@@ -39,13 +39,13 @@ const origCommon = fs.readFileSync(commonPath, 'utf8');
 
 // Backup generated dataset files for relational & closure mutations
 const commMemPath = path.join(rootDir, 'generated/committee-memberships/.committee-memberships.json');
-const commMeetingsPath = path.join(rootDir, 'generated/committee-meetings/.committee-meetings.json');
+const salesDealsPath = path.join(rootDir, 'generated/sales-deals/.sales-deals.json');
 const ordersPath = path.join(rootDir, 'generated/orders/.orders.part-01.json');
 const peoplePath = path.join(rootDir, 'generated/people/.people.json');
 const orgsPath = path.join(rootDir, 'generated/organizations/.organizations.json');
 
 const origCommMem = fs.readFileSync(commMemPath, 'utf8');
-const origCommMeetings = fs.readFileSync(commMeetingsPath, 'utf8');
+const origSalesDeals = fs.readFileSync(salesDealsPath, 'utf8');
 const origOrders = fs.readFileSync(ordersPath, 'utf8');
 const origPeople = fs.readFileSync(peoplePath, 'utf8');
 const origOrgs = fs.readFileSync(orgsPath, 'utf8');
@@ -120,18 +120,17 @@ try {
   fs.writeFileSync(commMemPath, JSON.stringify(mutatedCommMem7, null, 2), 'utf8');
   runValidatorExpectingFailure('Mutation 7: committee-membership-covered-by-term', 'committee-membership-covered-by-term');
 
-  // Mutation 8: Relational Rule 2 (outcome-derived-from-ballots: motion-outcome-derived-from-votes)
-  console.log('Running Mutation 8: Relational Rule 2 (outcome contradicts ballots)...');
+  // Mutation 8: Relational Rule 2 (path-match: sales-deal-pipeline-matches-stage)
+  console.log('Running Mutation 8: Relational Rule 2 (sales deal pipeline differs from stage pipeline)...');
   fs.writeFileSync(commMemPath, origCommMem, 'utf8'); // restore
-  const mutatedMeetings8 = JSON.parse(origCommMeetings);
-  const meetingWithMotion = mutatedMeetings8.find(m => m.collections?.Motions?.length > 0);
-  meetingWithMotion.collections.Motions[0].fields.Result = 'Failed';
-  fs.writeFileSync(commMeetingsPath, JSON.stringify(mutatedMeetings8, null, 2), 'utf8');
-  runValidatorExpectingFailure('Mutation 8: motion-outcome-derived-from-votes', 'motion-outcome-derived-from-votes');
+  const mutatedDeals8 = JSON.parse(origSalesDeals);
+  mutatedDeals8[0].fields.PipelineID = '00000000-0000-0000-0000-000000000000';
+  fs.writeFileSync(salesDealsPath, JSON.stringify(mutatedDeals8, null, 2), 'utf8');
+  runValidatorExpectingFailure('Mutation 8: sales-deal-pipeline-matches-stage', 'sales-deal-pipeline-matches-stage');
 
   // Mutation 9: Relational Rule 3 (path-match: order-line-company-matches-order)
   console.log('Running Mutation 9: Relational Rule 3 (order line company differs from order)...');
-  fs.writeFileSync(commMeetingsPath, origCommMeetings, 'utf8'); // restore
+  fs.writeFileSync(salesDealsPath, origSalesDeals, 'utf8'); // restore
   const mutatedOrders9 = JSON.parse(origOrders);
   mutatedOrders9[0].collections.Lines[0].fields.CompanyID = '00000000-0000-0000-0000-000000000000';
   fs.writeFileSync(ordersPath, JSON.stringify(mutatedOrders9, null, 2), 'utf8');
@@ -171,7 +170,7 @@ try {
   fs.writeFileSync(domainPath, origDomain, 'utf8');
   fs.writeFileSync(commonPath, origCommon, 'utf8');
   fs.writeFileSync(commMemPath, origCommMem, 'utf8');
-  fs.writeFileSync(commMeetingsPath, origCommMeetings, 'utf8');
+  fs.writeFileSync(salesDealsPath, origSalesDeals, 'utf8');
   fs.writeFileSync(ordersPath, origOrders, 'utf8');
   fs.writeFileSync(peoplePath, origPeople, 'utf8');
   fs.writeFileSync(orgsPath, origOrgs, 'utf8');

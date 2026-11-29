@@ -1,0 +1,163 @@
+[
+  {
+    "fields": {
+      "ContractNumber": "CTR-ICF-SPN-2026-001",
+      "ContractTypeID": "@lookup:MJ_BizApps_Contracts: Contract Types.Name=Statement of Work",
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "CustomerOrganizationID": "B2608766-48B5-5EBB-9832-DDEF8D204B45",
+      "PrimaryContactPersonID": "18E19D9B-159C-5906-BCF8-EE2E568787E3",
+      "EffectiveDate": "2026-04-12",
+      "ExecutedDate": "2026-04-12",
+      "EndDate": "2027-12-31",
+      "AutoRenew": true,
+      "RenewalNoticeDays": 60,
+      "CancellationWindowDays": 30,
+      "AnnualIncreasePercent": 5,
+      "HasModifications": false,
+      "Description": "Executed ICF corporate sponsorship and pavilion agreement for 2026 World Cheese Congress — Platinum Equipment Pavilion.",
+      "Notes": "Standard ICF Sponsorship Terms; invoiced in two installments.",
+      "CarryDiscountOnRenewal": false
+    },
+    "primaryKey": {
+      "ID": "4D26AD58-F0AF-5160-99EF-8DDDA5DC82B6"
+    }
+  },
+  {
+    "fields": {
+      "ContractNumber": "CTR-ICF-SPN-2026-002",
+      "ContractTypeID": "@lookup:MJ_BizApps_Contracts: Contract Types.Name=Statement of Work",
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "CustomerOrganizationID": "1819076D-F1A9-5B04-9C43-83113B304F13",
+      "PrimaryContactPersonID": "ABA4D9FC-9BC5-5FE0-8BBE-DD7E145BB478",
+      "EffectiveDate": "2026-04-28",
+      "ExecutedDate": "2026-04-28",
+      "EndDate": "2027-12-31",
+      "AutoRenew": true,
+      "RenewalNoticeDays": 60,
+      "CancellationWindowDays": 30,
+      "AnnualIncreasePercent": 5,
+      "HasModifications": false,
+      "Description": "Executed ICF corporate sponsorship and pavilion agreement for 2026–27 Annual Culture Innovation Title Sponsorship.",
+      "Notes": "Standard ICF Sponsorship Terms; invoiced in two installments.",
+      "CarryDiscountOnRenewal": false
+    },
+    "primaryKey": {
+      "ID": "F28CB8B7-CC27-53C6-918F-446629E1D22E"
+    }
+  },
+  {
+    "fields": {
+      "ContractNumber": "CTR-ICF-SPN-2026-003",
+      "ContractTypeID": "@lookup:MJ_BizApps_Contracts: Contract Types.Name=Statement of Work",
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "CustomerOrganizationID": "C884AC10-D8D7-56CE-BA61-CB58FE99AD65",
+      "PrimaryContactPersonID": "BC1476AB-877F-50ED-96BC-3FF807B06310",
+      "EffectiveDate": "2026-06-08",
+      "ExecutedDate": "2026-06-08",
+      "EndDate": "2027-12-31",
+      "AutoRenew": true,
+      "RenewalNoticeDays": 60,
+      "CancellationWindowDays": 30,
+      "AnnualIncreasePercent": 5,
+      "HasModifications": false,
+      "Description": "Executed ICF corporate sponsorship and pavilion agreement for Official Cold-Chain Logistics Partner & Congress Lounge.",
+      "Notes": "Standard ICF Sponsorship Terms; invoiced in two installments.",
+      "CarryDiscountOnRenewal": false
+    },
+    "primaryKey": {
+      "ID": "59740B0A-0154-558B-8E2B-A18E76AAA8D7"
+    }
+  },
+  {
+    "fields": {
+      "ContractNumber": "CTR-ICF-SPN-2026-004",
+      "ContractTypeID": "@lookup:MJ_BizApps_Contracts: Contract Types.Name=Statement of Work",
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "CustomerOrganizationID": "F2689C43-90DB-541B-AF60-68E0369A199A",
+      "PrimaryContactPersonID": "80642866-8314-572D-B0E4-7131F211EE5B",
+      "EffectiveDate": "2026-07-11",
+      "ExecutedDate": "2026-07-11",
+      "EndDate": "2027-12-31",
+      "AutoRenew": true,
+      "RenewalNoticeDays": 60,
+      "CancellationWindowDays": 30,
+      "AnnualIncreasePercent": 5,
+      "HasModifications": false,
+      "Description": "Executed ICF corporate sponsorship and pavilion agreement for Cave Telemetry Live Demo Pavilion & Judging Sponsor.",
+      "Notes": "Standard ICF Sponsorship Terms; invoiced in two installments.",
+      "CarryDiscountOnRenewal": false
+    },
+    "primaryKey": {
+      "ID": "3CD2C8AD-FBF4-513F-821D-F7BCEFD63EA7"
+    }
+  },
+  {
+    "fields": {
+      "ContractNumber": "CTR-ICF-SPN-2026-005",
+      "ContractTypeID": "@lookup:MJ_BizApps_Contracts: Contract Types.Name=Statement of Work",
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "CustomerOrganizationID": "1A2A9DDA-A4A3-5502-B380-652D06A8A903",
+      "PrimaryContactPersonID": "AB267CD0-09C0-502F-98DB-62FC9C708950",
+      "EffectiveDate": "2026-07-29",
+      "ExecutedDate": "2026-07-29",
+      "EndDate": "2027-12-31",
+      "AutoRenew": true,
+      "RenewalNoticeDays": 60,
+      "CancellationWindowDays": 30,
+      "AnnualIncreasePercent": 5,
+      "HasModifications": false,
+      "Description": "Executed ICF corporate sponsorship and pavilion agreement for Artisan Packaging Showcase Booth & Competition Ribbon Sponsor.",
+      "Notes": "Standard ICF Sponsorship Terms; invoiced in two installments.",
+      "CarryDiscountOnRenewal": false
+    },
+    "primaryKey": {
+      "ID": "681CEF5D-17E6-5695-9E1B-5B97CF08F508"
+    }
+  },
+  {
+    "fields": {
+      "ContractNumber": "CTR-ICF-SPN-2026-006",
+      "ContractTypeID": "@lookup:MJ_BizApps_Contracts: Contract Types.Name=Statement of Work",
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "CustomerOrganizationID": "DD7792EA-308A-533B-80A2-4C1118C9FA56",
+      "PrimaryContactPersonID": "36715B1D-EBFD-5AF4-878B-A9667170B7E6",
+      "EffectiveDate": "2026-08-18",
+      "ExecutedDate": "2026-08-18",
+      "EndDate": "2027-12-31",
+      "AutoRenew": true,
+      "RenewalNoticeDays": 60,
+      "CancellationWindowDays": 30,
+      "AnnualIncreasePercent": 5,
+      "HasModifications": false,
+      "Description": "Executed ICF corporate sponsorship and pavilion agreement for Heritage Copper Vat Craftsmanship Scholarship Sponsor.",
+      "Notes": "Standard ICF Sponsorship Terms; invoiced in two installments.",
+      "CarryDiscountOnRenewal": false
+    },
+    "primaryKey": {
+      "ID": "07E9194A-2261-54CC-A456-0BF3B71D188A"
+    }
+  },
+  {
+    "fields": {
+      "ContractNumber": "CTR-ICF-SPN-2026-007",
+      "ContractTypeID": "@lookup:MJ_BizApps_Contracts: Contract Types.Name=Statement of Work",
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "CustomerOrganizationID": "1A2498CB-845A-5B0A-8256-7355AD127C8B",
+      "PrimaryContactPersonID": "D050D583-F231-5231-B009-3D46C4074C93",
+      "EffectiveDate": "2026-09-08",
+      "ExecutedDate": "2026-09-08",
+      "EndDate": "2027-12-31",
+      "AutoRenew": true,
+      "RenewalNoticeDays": 60,
+      "CancellationWindowDays": 30,
+      "AnnualIncreasePercent": 5,
+      "HasModifications": false,
+      "Description": "Executed ICF corporate sponsorship and pavilion agreement for FSMA Food Safety Webinar Series & Lab Testing Partner.",
+      "Notes": "Standard ICF Sponsorship Terms; invoiced in two installments.",
+      "CarryDiscountOnRenewal": false
+    },
+    "primaryKey": {
+      "ID": "C9D8CEF1-A927-59CC-8747-BEA07B907505"
+    }
+  }
+]

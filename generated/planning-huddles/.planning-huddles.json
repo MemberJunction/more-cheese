@@ -1,0 +1,41 @@
+[
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "Name": "ICF Weekly Leadership L10 Huddle",
+      "Cadence": "Weekly",
+      "DurationMinutes": 60,
+      "FacilitatorPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "6009733F-6424-5987-8E44-96B83DB2208E"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "Name": "Monthly Committee Chairs Alignment Huddle",
+      "Cadence": "Monthly",
+      "DurationMinutes": 45,
+      "FacilitatorPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "243CE984-C865-5089-9081-0822CFA82BE0"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "71BDFFC2-61E5-5831-A99B-2696F6DC50A3",
+      "Name": "World Cheese Congress & Sponsorship Standup",
+      "Cadence": "Weekly",
+      "DurationMinutes": 30,
+      "FacilitatorPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "876E57D9-E312-5A94-BF3B-8B512C0526CF"
+    }
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "fields": {
+      "Name": "Creamery-to-Distributor Placement",
+      "Code": "ICF-DIST",
+      "Category": "Artisan Dairy & Cheese",
+      "Description": "Regional and national specialty cheese distribution onboarding, margin structuring, and cut-and-wrap retail placement.",
+      "IconClass": "fa-solid fa-store",
+      "DisplayRank": 100,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "55C4E33F-2844-5545-B581-FA75273A68BB"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Cold-Chain & Reefer Freight Logistics",
+      "Code": "ICF-COLD",
+      "Category": "Artisan Dairy & Cheese",
+      "Description": "Consolidated LTL 36-40F refrigerated trucking, cross-dock consolidation, and temperature-monitored cheese freight.",
+      "IconClass": "fa-solid fa-snowflake",
+      "DisplayRank": 101,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "3A808F7C-3303-5BB6-B7A8-738624B69EF8"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Dairy Sensory & Pathogen Lab Testing",
+      "Code": "ICF-LAB",
+      "Category": "Artisan Dairy & Cheese",
+      "Description": "ISO-17025 accredited Listeria/E. coli/Staph testing, water activity assays, and blind sensory defect panels.",
+      "IconClass": "fa-solid fa-vial-virus",
+      "DisplayRank": 102,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "0D29CDD4-C7EB-5C31-A305-513E17653119"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Master Affineur & Cave Consulting",
+      "Code": "ICF-AFF",
+      "Category": "Artisan Dairy & Cheese",
+      "Description": "Aging cave ventilation design, rind flora troubleshooting, brine chemistry, and new wheel development.",
+      "IconClass": "fa-solid fa-cheese",
+      "DisplayRank": 103,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "B0B6AC79-49E3-5634-91F5-E91694CAA16D"
+    }
+  },
+  {
+    "fields": {
+      "Name": "FSMA & Raw-Milk Regulatory Compliance",
+      "Code": "ICF-FSMA",
+      "Category": "Artisan Dairy & Cheese",
+      "Description": "FDA Preventive Controls food safety plans, environmental monitoring programs, and mock recall audits.",
+      "IconClass": "fa-solid fa-shield-halved",
+      "DisplayRank": 104,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "0D148C29-F033-504D-A713-5CD57E972779"
+    }
+  },
+  {
+    "fields": {
+      "Name": "PDO/PGI Export & Customs Brokerage",
+      "Code": "ICF-EXPORT",
+      "Category": "Artisan Dairy & Cheese",
+      "Description": "USDA/EU dairy health certificates, 60-day raw-milk aging documentation, and perishable air/ocean customs clearance.",
+      "IconClass": "fa-solid fa-earth-americas",
+      "DisplayRank": 105,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "B393144F-8D6B-5F5E-B996-DD351C36496C"
+    }
+  }
+]

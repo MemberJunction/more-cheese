@@ -1,0 +1,66 @@
+[
+  {
+    "fields": {
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-03-31",
+      "CapturedAt": "2026-03-31T23:00:00Z",
+      "CommitAmount": 150000,
+      "BestCaseAmount": 210000,
+      "PipelineAmount": 340000,
+      "ClosedAmount": 85000
+    },
+    "primaryKey": {
+      "ID": "BE1F674B-F291-52F6-8B01-8C2FE48455B1"
+    }
+  },
+  {
+    "fields": {
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "PeriodStart": "2026-04-01",
+      "PeriodEnd": "2026-06-30",
+      "CapturedAt": "2026-06-30T23:00:00Z",
+      "CommitAmount": 195000,
+      "BestCaseAmount": 280000,
+      "PipelineAmount": 410000,
+      "ClosedAmount": 222000
+    },
+    "primaryKey": {
+      "ID": "1F710113-4D33-52F1-B0CE-6731F4FBF587"
+    }
+  },
+  {
+    "fields": {
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "PeriodStart": "2026-07-01",
+      "PeriodEnd": "2026-09-30",
+      "CapturedAt": "2026-09-30T23:00:00Z",
+      "CommitAmount": 245000,
+      "BestCaseAmount": 365000,
+      "PipelineAmount": 485000,
+      "ClosedAmount": 376000
+    },
+    "primaryKey": {
+      "ID": "0C6B3CD7-FB20-54B9-A70D-9390F456C193"
+    }
+  },
+  {
+    "fields": {
+      "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "PeriodStart": "2026-10-01",
+      "PeriodEnd": "2026-12-31",
+      "CapturedAt": "2026-10-31T18:00:00Z",
+      "CommitAmount": 232000,
+      "BestCaseAmount": 409000,
+      "PipelineAmount": 545000,
+      "ClosedAmount": 376000
+    },
+    "primaryKey": {
+      "ID": "60986854-DC18-5729-AEC7-B2E048B17CB8"
+    }
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "fields": {
+      "Name": "Dairy & Creamery Equipment",
+      "Code": "dairy-equipment",
+      "Description": "Verified cheese vats, pneumatic presses, curd knives, pasteurizers, and hoops from ICF member creameries and builders.",
+      "ComparableSchemaVersion": 1,
+      "IntermediationLevel": "OutcomeReporting",
+      "RequiresModeration": false,
+      "DefaultListingDays": 90,
+      "DefaultCurrencyCode": "USD",
+      "AllowSelfAssessedCondition": true,
+      "GuideMinimumAgeDays": 0,
+      "GuideMinimumContributors": 2,
+      "GuideMaximumContributorShare": 0.6,
+      "Sequence": 1,
+      "IsActive": true,
+      "Icon": "fa-solid fa-industry",
+      "Color": "#B45309",
+      "RequiresVerification": false,
+      "ReviewPolicyID": "@lookup:MJ_BizApps_Marketplace: Review Policies.Name=Auto-Approve Trusted Sellers When Checks Pass",
+      "SoldDisplayDays": 30,
+      "RenewalMode": "Manual",
+      "RenewalNoticeDays": 14,
+      "EligibilityReminderDays": 14,
+      "PaymentGraceDays": 7
+    },
+    "primaryKey": {
+      "ID": "9E1D6D57-0F80-5CF3-80B0-6A85DE564F84"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Starter Cultures, Rennet & Molds",
+      "Code": "cultures-rennet",
+      "Description": "Artisan mesophilic and thermophilic starters, botanical and calf rennet, and Penicillium aging molds.",
+      "ComparableSchemaVersion": 1,
+      "IntermediationLevel": "OutcomeReporting",
+      "RequiresModeration": false,
+      "DefaultListingDays": 90,
+      "DefaultCurrencyCode": "USD",
+      "AllowSelfAssessedCondition": true,
+      "GuideMinimumAgeDays": 0,
+      "GuideMinimumContributors": 2,
+      "GuideMaximumContributorShare": 0.6,
+      "Sequence": 2,
+      "IsActive": true,
+      "Icon": "fa-solid fa-flask",
+      "Color": "#047857",
+      "RequiresVerification": false,
+      "ReviewPolicyID": "@lookup:MJ_BizApps_Marketplace: Review Policies.Name=Auto-Approve Trusted Sellers When Checks Pass",
+      "SoldDisplayDays": 30,
+      "RenewalMode": "Manual",
+      "RenewalNoticeDays": 14,
+      "EligibilityReminderDays": 14,
+      "PaymentGraceDays": 7
+    },
+    "primaryKey": {
+      "ID": "90957931-4DA5-59C8-A272-4EF33BBBDB35"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Cave-Aging & Climate Sensors",
+      "Code": "aging-sensors",
+      "Description": "Wireless hygrometers, brine salinity meters, ammonia/CO2 monitors, and automated cave misting controllers.",
+      "ComparableSchemaVersion": 1,
+      "IntermediationLevel": "OutcomeReporting",
+      "RequiresModeration": false,
+      "DefaultListingDays": 90,
+      "DefaultCurrencyCode": "USD",
+      "AllowSelfAssessedCondition": true,
+      "GuideMinimumAgeDays": 0,
+      "GuideMinimumContributors": 2,
+      "GuideMaximumContributorShare": 0.6,
+      "Sequence": 3,
+      "IsActive": true,
+      "Icon": "fa-solid fa-temperature-half",
+      "Color": "#1D4ED8",
+      "RequiresVerification": false,
+      "ReviewPolicyID": "@lookup:MJ_BizApps_Marketplace: Review Policies.Name=Auto-Approve Trusted Sellers When Checks Pass",
+      "SoldDisplayDays": 30,
+      "RenewalMode": "Manual",
+      "RenewalNoticeDays": 14,
+      "EligibilityReminderDays": 14,
+      "PaymentGraceDays": 7
+    },
+    "primaryKey": {
+      "ID": "998DFB46-22DA-5429-9B53-4F1B236D3CA7"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Specialty Packaging, Wax & Wrapping",
+      "Code": "specialty-packaging",
+      "Description": "Micro-perforated two-ply cheese paper, food-grade wax blocks, spruce aging boards, and cold-pack shippers.",
+      "ComparableSchemaVersion": 1,
+      "IntermediationLevel": "OutcomeReporting",
+      "RequiresModeration": false,
+      "DefaultListingDays": 90,
+      "DefaultCurrencyCode": "USD",
+      "AllowSelfAssessedCondition": true,
+      "GuideMinimumAgeDays": 0,
+      "GuideMinimumContributors": 2,
+      "GuideMaximumContributorShare": 0.6,
+      "Sequence": 4,
+      "IsActive": true,
+      "Icon": "fa-solid fa-box-open",
+      "Color": "#7C3AED",
+      "RequiresVerification": false,
+      "ReviewPolicyID": "@lookup:MJ_BizApps_Marketplace: Review Policies.Name=Auto-Approve Trusted Sellers When Checks Pass",
+      "SoldDisplayDays": 30,
+      "RenewalMode": "Manual",
+      "RenewalNoticeDays": 14,
+      "EligibilityReminderDays": 14,
+      "PaymentGraceDays": 7
+    },
+    "primaryKey": {
+      "ID": "F4F23484-6574-57A8-84C4-1E3BF086E4B2"
+    }
+  }
+]

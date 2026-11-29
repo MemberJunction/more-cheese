@@ -1,0 +1,218 @@
+[
+  {
+    "fields": {
+      "DealID": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+      "SalesContactID": "18E19D9B-159C-5906-BCF8-EE2E568787E3",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "9147B477-A631-5C5F-9D97-E521E2E5D08B"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "5FFF562F-8FA1-5432-A570-55EAA77A5988",
+      "SalesContactID": "ABA4D9FC-9BC5-5FE0-8BBE-DD7E145BB478",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "66CF4316-759C-5C9B-8DB7-C0099FBA1933"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "887534BB-69B9-508B-9342-6251ACDF9CEE",
+      "SalesContactID": "BC1476AB-877F-50ED-96BC-3FF807B06310",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "9A8B2809-E8B1-5597-9CA8-20E479795675"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "16C2F1C9-066D-59C9-857A-AB2966CE5573",
+      "SalesContactID": "80642866-8314-572D-B0E4-7131F211EE5B",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "229295B4-FBD5-5C74-958D-256B106F5CE1"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "C1CEE323-DD4B-5180-9328-0D8955158F32",
+      "SalesContactID": "AB267CD0-09C0-502F-98DB-62FC9C708950",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "067ECFD8-9158-5F15-95AE-043AA1318DB1"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "383FF18F-AFE8-59B2-AA31-214289261994",
+      "SalesContactID": "36715B1D-EBFD-5AF4-878B-A9667170B7E6",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "CFDD52DB-1D8C-5833-966D-7143339A3EE5"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "65DED5FB-8637-503D-8091-1A88351271DA",
+      "SalesContactID": "D050D583-F231-5231-B009-3D46C4074C93",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "94AF52C2-C2EE-578D-B5A8-46D2B2F4F209"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "24EE1CF4-6676-5ADB-AC07-E2920C19E4F6",
+      "SalesContactID": "18E19D9B-159C-5906-BCF8-EE2E568787E3",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "01ED629D-F34B-593F-82E6-4DD4C7B38792"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "F908AF21-1F52-5C46-A1D4-7774461898D3",
+      "SalesContactID": "3F50CC55-D5EE-55E8-B96F-92EBC9398A08",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "0196ECE9-035D-550E-98C1-16D31CFECDEA"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "AD006CB0-18EC-5EEF-B403-58D14172465A",
+      "SalesContactID": "D91077BA-DA40-5668-BC54-AE3D54FBF1E5",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Technical Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "2032736B-8B9F-59FF-847E-683D5B3D0C42"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "03EBC575-14E5-5F41-AA1C-33D40B8782CC",
+      "SalesContactID": "634B6B56-B3F5-5E04-B1CF-BD22A5FCEAA0",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "50B4F345-4F65-5453-84C5-DBDEB6FD7177"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "44490FAF-8E05-5AA9-B023-4955D87A0049",
+      "SalesContactID": "D574D3A1-B698-5E70-A304-A693255343D6",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Technical Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "4C56FA97-3677-5887-B650-D86EBB1FAD01"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "4B32C098-D48C-5E89-86DD-19F51D1E68BA",
+      "SalesContactID": "A8D1BB3A-2A99-5F88-85FB-D5C26758C6A1",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Influencer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "7F85A2A8-4B18-5E35-8EBB-496AD5FCE79E"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "3D7A791A-4A8B-5992-B3F7-B2B1BEFA6DCE",
+      "SalesContactID": "ABA4D9FC-9BC5-5FE0-8BBE-DD7E145BB478",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "50DFC99D-A353-5718-A9C5-D11DB9D8D133"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "D1A914B6-E968-5A23-8213-35247FA584F8",
+      "SalesContactID": "BC1476AB-877F-50ED-96BC-3FF807B06310",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "A6D7B417-4E91-542F-AA16-ACED8A8BFDD3"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "D4C01F30-4650-5B88-A814-5D4FF7BDFA6D",
+      "SalesContactID": "3F50CC55-D5EE-55E8-B96F-92EBC9398A08",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "5F75F949-00F2-5170-805D-3A32E8FA509C"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "0A19301A-55F7-5E60-9945-69CEDCB4B7D4",
+      "SalesContactID": "D91077BA-DA40-5668-BC54-AE3D54FBF1E5",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Technical Buyer",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "C3773DE1-F4B4-587F-938E-0E2664795A6B"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "E6F80D07-20E9-5C22-9C12-5A755710EE77",
+      "SalesContactID": "80642866-8314-572D-B0E4-7131F211EE5B",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "Influence": 90,
+      "Notes": "Primary sponsorship decision contact."
+    },
+    "primaryKey": {
+      "ID": "FF0BDD3C-C345-55FF-9EB2-834BA7D93C9E"
+    }
+  }
+]

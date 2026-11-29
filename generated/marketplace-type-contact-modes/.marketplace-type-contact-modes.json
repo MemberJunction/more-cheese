@@ -1,0 +1,46 @@
+[
+  {
+    "fields": {
+      "ListingTypeID": "9E1D6D57-0F80-5CF3-80B0-6A85DE564F84",
+      "ContactModeID": "@lookup:MJ_BizApps_Marketplace: Contact Modes.Name=Signed-In Inquiry",
+      "IsDefault": true,
+      "Sequence": 1
+    },
+    "primaryKey": {
+      "ID": "BEE3F6A9-31B0-5F60-85CF-85E30446995F"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "90957931-4DA5-59C8-A272-4EF33BBBDB35",
+      "ContactModeID": "@lookup:MJ_BizApps_Marketplace: Contact Modes.Name=Signed-In Inquiry",
+      "IsDefault": true,
+      "Sequence": 2
+    },
+    "primaryKey": {
+      "ID": "782E0E20-ED6D-50A3-B635-3507C059EAA5"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "998DFB46-22DA-5429-9B53-4F1B236D3CA7",
+      "ContactModeID": "@lookup:MJ_BizApps_Marketplace: Contact Modes.Name=Signed-In Inquiry",
+      "IsDefault": true,
+      "Sequence": 3
+    },
+    "primaryKey": {
+      "ID": "A54B7687-9067-5305-828D-959962ED58CB"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "F4F23484-6574-57A8-84C4-1E3BF086E4B2",
+      "ContactModeID": "@lookup:MJ_BizApps_Marketplace: Contact Modes.Name=Signed-In Inquiry",
+      "IsDefault": true,
+      "Sequence": 4
+    },
+    "primaryKey": {
+      "ID": "EB595E64-2088-57E0-951B-53D38EAB7F54"
+    }
+  }
+]

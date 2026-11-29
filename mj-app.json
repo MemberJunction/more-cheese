@@ -41,7 +41,7 @@
       "repository": "https://github.com/MemberJunction/bizapps-accounting"
     },
     "mj-committees": {
-      "version": ">=1.3.0 <7.0.0",
+      "version": ">=6.3.0-edge.1 <7.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-committees"
     },
     "mj-bizapps-forms": {
@@ -49,7 +49,7 @@
       "repository": "https://github.com/MemberJunction/bizapps-forms"
     },
     "mj-bizapps-tasks": {
-      "version": ">=1.0.0 <7.0.0",
+      "version": ">=6.3.0-edge.1 <7.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-tasks"
     },
     "mj-bizapps-issues": {
@@ -65,12 +65,36 @@
       "repository": "https://github.com/MemberJunction/bizapps-sonar"
     },
     "mj-bizapps-collaboration": {
-      "version": ">=0.1.0 <7.0.0",
+      "version": ">=6.3.0-edge.1 <7.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-collaboration"
     },
     "mj-bizapps-community": {
       "version": ">=0.1.0 <7.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-community"
+    },
+    "mj-bizapps-voting": {
+      "version": ">=6.3.0-edge.1 <7.0.0",
+      "repository": "https://github.com/MemberJunction/bizapps-voting"
+    },
+    "mj-bizapps-planning": {
+      "version": ">=6.3.0-edge.1 <7.0.0",
+      "repository": "https://github.com/MemberJunction/bizapps-planning"
+    },
+    "mj-bizapps-contracts": {
+      "version": ">=6.3.0-edge.1 <7.0.0",
+      "repository": "https://github.com/MemberJunction/bizapps-contracts"
+    },
+    "mj-bizapps-sales": {
+      "version": ">=6.32.0 <7.0.0",
+      "repository": "https://github.com/MemberJunction/bizapps-sales"
+    },
+    "mj-bizapps-marketplace": {
+      "version": ">=6.3.0-edge.1 <7.0.0",
+      "repository": "https://github.com/MemberJunction/bizapps-marketplace"
+    },
+    "mj-bizapps-referrals": {
+      "version": ">=6.3.0-edge.1 <7.0.0",
+      "repository": "https://github.com/MemberJunction/bizapps-referrals"
     },
     "skip-client": {
       "version": ">=0.3.0",

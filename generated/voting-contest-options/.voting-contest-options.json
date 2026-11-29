@@ -1,0 +1,898 @@
+[
+  {
+    "fields": {
+      "ContestID": "96FE1F1E-B4E1-5A92-B6F2-072B52283107",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "50488F37-24D9-5292-B442-0304AE79E1F7"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "96FE1F1E-B4E1-5A92-B6F2-072B52283107",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "15E1311E-33AE-5089-8B04-83B8BD3C28D4"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "268CB733-CA3E-5B86-B243-06B5C1669028",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "CC90A518-D972-5938-9BAD-9C6F755B6115"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "268CB733-CA3E-5B86-B243-06B5C1669028",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "35431311-8EB4-5110-B8E7-CF619E45B7F0"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "0CDC0876-D73D-54A7-8C61-0FC263635FD7",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "E6DC1768-4608-5A0D-82DA-F9F817DD1387"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "0CDC0876-D73D-54A7-8C61-0FC263635FD7",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "FF083838-BFF3-5E9D-8C98-6D36C4F0606A"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "7B7C8A3F-5593-55E4-871D-4C02C5D6FD3D",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "0486085C-C9AE-5F9D-AD90-5CF12B9ACF01"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "7B7C8A3F-5593-55E4-871D-4C02C5D6FD3D",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "8E322EB8-CBD6-5831-BD56-B86A0F7C4283"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "62E365CA-0A67-5BCC-AD2D-B77451092DF4",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "EAF0E7AE-14E6-5ED2-B013-B77C7DF9AB06"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "62E365CA-0A67-5BCC-AD2D-B77451092DF4",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "C618879D-3FA7-566E-8DDD-A6A881725016"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2E21EA77-6C60-5B47-92FF-BC1268D336C0",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "5AA6B350-A772-505E-83EE-03386A2672A7"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2E21EA77-6C60-5B47-92FF-BC1268D336C0",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "37E714C7-3013-5329-BBC8-004F708FD81A"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "242A2D59-6B0F-5410-9E0D-0BDCA6435DED",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "609E2264-4416-5FF5-B21E-450A50A6305A"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "242A2D59-6B0F-5410-9E0D-0BDCA6435DED",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "6776364C-D1A5-504C-900A-19FC3527EF63"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "AB91CD49-7D97-535D-887A-8EB9B5825EA5",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "608472BF-587E-5A77-A7F0-65F0A1EB6A79"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "AB91CD49-7D97-535D-887A-8EB9B5825EA5",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "1B620C36-1665-5B8D-9E9F-F28EB25DDC14"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "4E97FA5A-B6DB-5E50-B4B0-BB20B4391294",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "C7FDC09B-B82D-50B8-AD9E-37F31FA1AB80"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "4E97FA5A-B6DB-5E50-B4B0-BB20B4391294",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "21B55458-412C-5422-BD59-35E1580DF8A1"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "9E9BB17E-5E7B-5AB5-A33F-FFE1D4107949",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "F7CBE4FE-7E26-5B83-A59D-D4041010B4E3"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "9E9BB17E-5E7B-5AB5-A33F-FFE1D4107949",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "4580C636-6270-58ED-B1C4-2D4C2975436D"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "5D8A4696-C239-50BD-908D-111E5388F90B",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "22B9B0B6-9840-5C2E-97D8-5A4D605ADE5E"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "5D8A4696-C239-50BD-908D-111E5388F90B",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "DA50E6DE-4E24-5ACE-A3F8-13CA6F615F03"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "AD1BD998-50F2-565A-A403-091095FEEBA5",
+      "Description": "Vote in favor of adopting the motion.",
+      "Sequence": 1,
+      "Label": "Yes (Approve)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "910A62BE-8C9C-56E8-A27B-05F7E228576A"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "AD1BD998-50F2-565A-A403-091095FEEBA5",
+      "Description": "Vote against adopting the motion.",
+      "Sequence": 2,
+      "Label": "No (Oppose)",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "DFA9B41F-F587-5F49-99A2-2618FD310795"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "4FCC8FBF-83A9-5F0D-A4BD-AB198AF92EF4",
+      "Description": "Owner — Active member of Standards Committee.",
+      "Sequence": 1,
+      "Label": "Matteo Mikkelsen",
+      "CandidatePersonID": "5544CB6B-86DC-58AE-B998-01B75615B1B0",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "9E6BB029-CE71-5FFB-9A01-B7B6844D0158"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "4FCC8FBF-83A9-5F0D-A4BD-AB198AF92EF4",
+      "Description": "Affineur — Active member of Standards Committee.",
+      "Sequence": 2,
+      "Label": "Damien Bergman",
+      "CandidatePersonID": "FB0FA9E7-BEB6-5525-86E5-E580AFBCE8E0",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "D78E7735-7EAC-53E6-A6C5-BE320343572E"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "4FCC8FBF-83A9-5F0D-A4BD-AB198AF92EF4",
+      "Description": "Instructor — Active member of Standards Committee.",
+      "Sequence": 3,
+      "Label": "Abena Fenwick-Ludlow",
+      "CandidatePersonID": "66D713AB-A42E-5EFB-AF8B-DA620CB0FD61",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "42838D1C-DC71-5B84-ACDE-8E7E0CD2410F"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "C81D9909-861A-5CB3-BDD4-1731E41441DE",
+      "Description": "Affineur — Active member of Standards Committee.",
+      "Sequence": 1,
+      "Label": "Damien Bergman",
+      "CandidatePersonID": "FB0FA9E7-BEB6-5525-86E5-E580AFBCE8E0",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "DB193EA0-E4E6-5EA2-8433-DC7F5C4A785A"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "C81D9909-861A-5CB3-BDD4-1731E41441DE",
+      "Description": "Instructor — Active member of Standards Committee.",
+      "Sequence": 2,
+      "Label": "Abena Fenwick-Ludlow",
+      "CandidatePersonID": "66D713AB-A42E-5EFB-AF8B-DA620CB0FD61",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "3A1A6C0A-B494-5D70-9BF4-4E1BEE75AB48"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "C81D9909-861A-5CB3-BDD4-1731E41441DE",
+      "Description": "Herd Manager — Active member of Standards Committee.",
+      "Sequence": 3,
+      "Label": "Cesar Ferris",
+      "CandidatePersonID": "B2A26737-D6CB-5149-8848-01C2954C376E",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "9816F2AB-F5F9-59AB-8E97-A60E3666EF93"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "A719FED0-8FD4-54A3-AA24-16C57C68EA2B",
+      "Description": "ICF Member — Active member of Food Safety Committee.",
+      "Sequence": 1,
+      "Label": "Cesar Sorensen",
+      "CandidatePersonID": "71BBDF70-8C62-5113-9B59-5E680181CAFA",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "496DA873-B64B-54BE-B9BA-5BB220803A0C"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "A719FED0-8FD4-54A3-AA24-16C57C68EA2B",
+      "Description": "Food Safety Consultant — Active member of Food Safety Committee.",
+      "Sequence": 2,
+      "Label": "Yun Kone",
+      "CandidatePersonID": "459759C2-7083-5C88-ADF4-14B00F4AA3CD",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "E8C07776-E797-5C1C-A91D-1983EFEB7EE4"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "A719FED0-8FD4-54A3-AA24-16C57C68EA2B",
+      "Description": "Curriculum Lead — Active member of Food Safety Committee.",
+      "Sequence": 3,
+      "Label": "Hannah Faucher",
+      "CandidatePersonID": "62031C6C-6A0F-56D4-8214-04013B0245F1",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "B7ED1F22-48D1-5C3B-BA77-BB0C1B3606CA"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "BA42DCCC-9821-5D8F-8B77-954B0D2327C3",
+      "Description": "Food Safety Consultant — Active member of Food Safety Committee.",
+      "Sequence": 1,
+      "Label": "Yun Kone",
+      "CandidatePersonID": "459759C2-7083-5C88-ADF4-14B00F4AA3CD",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "031F2DEB-CD11-5F18-A1BB-C2C3A25FDC7C"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "BA42DCCC-9821-5D8F-8B77-954B0D2327C3",
+      "Description": "Curriculum Lead — Active member of Food Safety Committee.",
+      "Sequence": 2,
+      "Label": "Hannah Faucher",
+      "CandidatePersonID": "62031C6C-6A0F-56D4-8214-04013B0245F1",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "B625AC32-AAEC-5FA8-A1B6-F79EDD28A662"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "BA42DCCC-9821-5D8F-8B77-954B0D2327C3",
+      "Description": "Specialty Cheese Buyer — Active member of Food Safety Committee.",
+      "Sequence": 3,
+      "Label": "Nadia Figueroa",
+      "CandidatePersonID": "A93AF7D8-78BB-53A8-BA92-DFFFB1EBB72C",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "FC4DAF0B-3326-50D5-82EA-CBC9FF9F53E2"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "BAB7866E-EB79-57B0-A90A-03BAD0BD0104",
+      "Description": "Owner — Active member of Education Committee.",
+      "Sequence": 1,
+      "Label": "Marta Ackerley",
+      "CandidatePersonID": "3CEC8FC4-71D3-5BCE-A9C6-E8C21F13C689",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "2A2DE235-B868-5C42-B003-F078684C2687"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "BAB7866E-EB79-57B0-A90A-03BAD0BD0104",
+      "Description": "Quality Manager — Active member of Education Committee.",
+      "Sequence": 2,
+      "Label": "Tessa Duarte",
+      "CandidatePersonID": "E535DD86-20AD-5841-A5D8-DCA26A3C1038",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "2AE474BF-33A1-5713-B2CF-7151CB786EB6"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "BAB7866E-EB79-57B0-A90A-03BAD0BD0104",
+      "Description": "Counter Lead — Active member of Education Committee.",
+      "Sequence": 3,
+      "Label": "Akira Kaur",
+      "CandidatePersonID": "965ED95C-59D7-55DE-AA49-FCC9041BC734",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "0B9B3F7F-1258-5ACB-8D64-80B040383708"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "7227BAC4-A7F1-5BB9-AC7E-96FCAF6AC0FD",
+      "Description": "Quality Manager — Active member of Education Committee.",
+      "Sequence": 1,
+      "Label": "Tessa Duarte",
+      "CandidatePersonID": "E535DD86-20AD-5841-A5D8-DCA26A3C1038",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "721B84D7-B279-5567-B362-B4684B64BE34"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "7227BAC4-A7F1-5BB9-AC7E-96FCAF6AC0FD",
+      "Description": "Counter Lead — Active member of Education Committee.",
+      "Sequence": 2,
+      "Label": "Akira Kaur",
+      "CandidatePersonID": "965ED95C-59D7-55DE-AA49-FCC9041BC734",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "5064FFD5-B291-5BF7-BEF3-66FEFEBF1065"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "7227BAC4-A7F1-5BB9-AC7E-96FCAF6AC0FD",
+      "Description": "Principal — Active member of Education Committee.",
+      "Sequence": 3,
+      "Label": "Sora Cabrera",
+      "CandidatePersonID": "2E64DD9E-FAA0-5AB2-9A12-99F3021AD38F",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "A9D20900-6296-5B82-81F4-4248E990EDF0"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2EE3EFA9-A749-5F9C-93D5-97BDD8688714",
+      "Description": "Head Cheesemaker — Standing committee veteran running for the 2027–2029 Board class.",
+      "Sequence": 1,
+      "Label": "Elena Rodriguez",
+      "CandidatePersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "FE794863-1B94-56F1-9798-3D5D45CF1F88"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2EE3EFA9-A749-5F9C-93D5-97BDD8688714",
+      "Description": "Assistant Cheesemaker — Standing committee veteran running for the 2027–2029 Board class.",
+      "Sequence": 2,
+      "Label": "Danielle Okafor",
+      "CandidatePersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "FF1DB12F-A32A-5765-859A-10DB6DEF495F"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2EE3EFA9-A749-5F9C-93D5-97BDD8688714",
+      "Description": "Affinage Apprentice — Standing committee veteran running for the 2027–2029 Board class.",
+      "Sequence": 3,
+      "Label": "Priya Natarajan",
+      "CandidatePersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "19E2ED33-B575-55FB-A7F6-19BFF88876BE"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2EE3EFA9-A749-5F9C-93D5-97BDD8688714",
+      "Description": "Cheesemonger — Standing committee veteran running for the 2027–2029 Board class.",
+      "Sequence": 4,
+      "Label": "Sofia Marchetti",
+      "CandidatePersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "8DAB3A71-BD45-588F-BE98-B4F523BD3850"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2EE3EFA9-A749-5F9C-93D5-97BDD8688714",
+      "Description": "Affineur & Owner — Standing committee veteran running for the 2027–2029 Board class.",
+      "Sequence": 5,
+      "Label": "Henri Dubois",
+      "CandidatePersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "6FFCBB55-6FBF-5DEA-BEF0-AF77DD6524CF"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2EE3EFA9-A749-5F9C-93D5-97BDD8688714",
+      "Description": "Principal — Standing committee veteran running for the 2027–2029 Board class.",
+      "Sequence": 6,
+      "Label": "Gwen Whitfield",
+      "CandidatePersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "4DD394B8-B4A2-52FF-B7AD-579F8AF2CD1B"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "D3649973-FBF5-5059-969F-4EF787E5CE47",
+      "Description": "Ratify the Protected Appellation Registry charter.",
+      "Sequence": 1,
+      "Label": "Yes — Adopt Amendment I",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "F4C75F84-A2FA-5BB8-A420-75D36C1ADAA8"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "D3649973-FBF5-5059-969F-4EF787E5CE47",
+      "Description": "Retain existing Article IV language.",
+      "Sequence": 2,
+      "Label": "No — Reject Amendment I",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "A8C0E073-3A86-5EB5-A0D8-D3CC145DEBF2"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "880742D2-59A6-5DF8-8F32-D4FD8531E96F",
+      "Description": "Approve the emerging farmstead dues tier.",
+      "Sequence": 1,
+      "Label": "Yes — Adopt Amendment II",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "A19C85AB-274C-5EDD-8DBA-C0664226D905"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "880742D2-59A6-5DF8-8F32-D4FD8531E96F",
+      "Description": "Keep current flat producer dues schedule.",
+      "Sequence": 2,
+      "Label": "No — Reject Amendment II",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "DD4273E7-1FA7-5D05-A472-2D149EC9DF57"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "90F4EC55-9C41-55BB-B335-097307DEFA1D",
+      "Description": "Halle Tony Garnier & Rhone-Alpes cave study tours.",
+      "Sequence": 1,
+      "Label": "Lyon, France",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "95CCDFFB-8FD7-5B79-88ED-97BDB4365ADB"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "90F4EC55-9C41-55BB-B335-097307DEFA1D",
+      "Description": "Emilia-Romagna Parmigiano aging consortium facilities.",
+      "Sequence": 2,
+      "Label": "Parma, Italy",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "7C3F7336-E05F-56D2-BEE0-3EFC0F5CE4D4"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "90F4EC55-9C41-55BB-B335-097307DEFA1D",
+      "Description": "Monona Terrace & Midwest dairy innovation showcase.",
+      "Sequence": 3,
+      "Label": "Madison, Wisconsin, USA",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "E6ECDCBF-29BE-520E-B3D4-A237ED6C2AA7"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "90F4EC55-9C41-55BB-B335-097307DEFA1D",
+      "Description": "Alpine summer pasture & copper-kettle heritage forum.",
+      "Sequence": 4,
+      "Label": "Gruyeres, Switzerland",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "50A68771-BF04-54C2-AB62-BF3C7F5D3C27"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "3A89546E-6B64-56AA-82C0-3327779D9FD9",
+      "Description": "Raw Jersey cow milk, spruce-bark aged washed rind (Pacific Northwest).",
+      "Sequence": 1,
+      "Label": "Alder Creek 24-Month Alpine Reserve",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "1F9159C3-D2CA-5823-B6FE-BB5F3C051B61"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "3A89546E-6B64-56AA-82C0-3327779D9FD9",
+      "Description": "Ewe milk mountain tomme aged 14 months in limestone caves.",
+      "Sequence": 2,
+      "Label": "Val d-Or Tomme de Brebis",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "75FD507F-DD01-5C2D-A5A7-162D4CED1BAD"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "3A89546E-6B64-56AA-82C0-3327779D9FD9",
+      "Description": "Geotrichum-dusted farmstead chevre with vegetable ash line.",
+      "Sequence": 3,
+      "Label": "Champlain Ash-Ripened Goat Pyramid",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "07511E35-FF0C-5BCA-9974-936F920E83CB"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "3A89546E-6B64-56AA-82C0-3327779D9FD9",
+      "Description": "Lard-bound 18-month cheddar with crystalline tyrosine crunch.",
+      "Sequence": 4,
+      "Label": "Driftless Clothbound Farmhouse Cheddar",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "9FBDFA79-B02D-515F-A709-F9E31D306D0B"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "3A89546E-6B64-56AA-82C0-3327779D9FD9",
+      "Description": "Rich raw-milk blue pierced with wild alpine Penicillium roqueforti.",
+      "Sequence": 5,
+      "Label": "Mont-Blanc Bleu des Alpages",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "2F64951F-5D29-5124-A021-9B3A5E4A8940"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "3A89546E-6B64-56AA-82C0-3327779D9FD9",
+      "Description": "Hay-aged sheep wheel with toasted hazelnut finish.",
+      "Sequence": 6,
+      "Label": "Maremma Pecorino Stagionato al Fieno",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "71FC025E-CAC2-5907-8AE4-0AF64F5E8AC9"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2795A360-D935-5839-BC03-BF696D8EDFB6",
+      "Description": "Endorse the 2027–2030 ICF cold-chain sustainability commitments.",
+      "Sequence": 1,
+      "Label": "Ratify Charter",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "88A0A168-42EA-5941-A712-2FC13455FA30"
+    }
+  },
+  {
+    "fields": {
+      "ContestID": "2795A360-D935-5839-BC03-BF696D8EDFB6",
+      "Description": "Return charter to the Food Safety & Standards committees for revision.",
+      "Sequence": 2,
+      "Label": "Do Not Ratify",
+      "CandidatePersonID": null,
+      "IsWriteIn": false,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "7B13E969-9779-50DF-959B-77F4D8137F8E"
+    }
+  }
+]

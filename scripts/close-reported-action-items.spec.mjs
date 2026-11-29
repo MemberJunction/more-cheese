@@ -80,7 +80,16 @@ test('nothing to check yet: no tasks, no change', () => {
 test('the committed tree has no action item open past a meeting that heard it', () => {
     const read = (rel) => JSON.parse(fs.readFileSync(path.join(GENERATED, rel), 'utf8'));
     const tasks = read('tasks/.tasks.json');
-    const stats = closeReportedActionItems({ tasks, meetings: read('committee-meetings/.committee-meetings.json'), committees: read('committees/.committees.json') });
+    const govByMeeting = new Map(
+        read('committee-meeting-governances/.committee-meeting-governances.json').map((g) => [String(g.fields.MeetingID).toUpperCase(), g.fields.CommitteeID])
+    );
+    const meetings = read('meetings/.meetings.json')
+        .filter((m) => govByMeeting.has(String(m.primaryKey.ID).toUpperCase()))
+        .map((m) => ({
+            primaryKey: m.primaryKey,
+            fields: { ...m.fields, CommitteeID: govByMeeting.get(String(m.primaryKey.ID).toUpperCase()), StartDateTime: m.fields.StartsAt },
+        }));
+    const stats = closeReportedActionItems({ tasks, meetings, committees: read('committees/.committees.json') });
     assert.equal(stats.closed, 0, 'run npm run generate: the committed tasks predate the action items pass');
     assert.ok(stats.actionItems > 0);
 });

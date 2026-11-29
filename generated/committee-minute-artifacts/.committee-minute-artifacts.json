@@ -1,0 +1,2702 @@
+[
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q1 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q1 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q1 2024 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2024-01-09\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-01-09T16:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-01-09T18:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "5c2a12f0ad251142dc4f6d9e00393d72faa3b806b64ba2e75167b9e726d8967d",
+            "Name": "Standards Committee — Q1 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "E8E3E3C4-B041-5239-BFC9-796484EBA23D"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "1FBFBC9F-6A87-5039-BCAD-B54127C67E1F"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q2 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q2 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q2 2024 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2024-04-22\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-04-22T17:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-04-22T18:15:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "84aabb63fa41b3ec7ac599be92f5fa5a2776558fc0fbd3ad3cb1f6636d213e34",
+            "Name": "Standards Committee — Q2 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "12F93CB2-78AC-5692-A329-7F6F0A886482"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "8B86B4BD-B9E1-5B8E-A05F-4FDC8B7CECB3"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q3 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q3 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q3 2024 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2024-07-03\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-07-03T16:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-07-03T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "05e3add2fee27a6e01e452f3dac64719f02c934e68695124c1e14cf9edfcaf13",
+            "Name": "Standards Committee — Q3 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "BE474BD6-5185-580D-9E8A-06CF89406D2D"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "AB1B5F37-1F75-5D81-808A-4B952AC10947"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q4 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q4 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q4 2024 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2024-10-14\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-10-14T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-10-14T17:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "3858d98302ee9828c84cb72dd3fdfb851b3d39f928b57cd85b2ae28b75a38c68",
+            "Name": "Standards Committee — Q4 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "EF8C9D8F-1BC3-5C24-BC1E-EE3B23E3B2F6"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "F4565A53-961C-5E62-87C0-7A8F538D2835"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q1 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q1 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q1 2025 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2025-01-13\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-01-13T16:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-01-13T18:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "095a8e0ef40c7f8684a55eb76317f380f772002d0fb6d841eb7c6d52d538752c",
+            "Name": "Standards Committee — Q1 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "0F742856-581C-5E3A-A25E-B6BE513420D7"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "CC6E8908-3DD6-543C-9B5E-7D69AB274234"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q2 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q2 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q2 2025 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2025-04-21\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-04-21T16:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-04-21T18:15:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "4db7e0b61a52e6bb387525752aa8aa5359ddc427cae7ce71d0342b933609f871",
+            "Name": "Standards Committee — Q2 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "4006252B-9C3A-53C1-8EAC-7F2E766833F1"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "65115961-5ECB-57DF-ADA6-328FDE71C9CA"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q3 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q3 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q3 2025 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2025-07-03\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-07-03T17:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-07-03T18:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "bc0f8d6b5ca37a2c26695638af58071fe377ad4918794e9a7b255817af0f12e1",
+            "Name": "Standards Committee — Q3 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "8754D26E-3CBB-5F77-94BB-73F514B68D5D"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "097CA4DD-C021-54C3-8D59-BE9860B96F52"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q4 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q4 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q4 2025 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2025-10-13\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-10-13T16:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-10-13T17:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "c6f9e986ec72b68c036bfaeea2595f28ec402625497e4e2163380cf9c7b928c4",
+            "Name": "Standards Committee — Q4 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "6035CE4E-C18B-591E-9FA6-C1C570FBA72F"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "05A66B58-F449-5F8F-8D3A-926620B16578"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q1 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q1 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q1 2026 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2026-01-09\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-01-09T16:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-01-09T17:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "7cc8e236fc614b76087370e9914d945ed39941d2553dba666179227a35bfbc15",
+            "Name": "Standards Committee — Q1 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "470B6703-8B85-52B6-98F5-ACF5B982EBAC"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "608A8E44-9384-5881-BD92-A5AA619BF78E"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q2 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q2 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q2 2026 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2026-04-15\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-04-15T16:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-04-15T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "d2a04833ef6c813b322c3a73965f785994125b924a408e6c97e4cbddfe53aef4",
+            "Name": "Standards Committee — Q2 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "701141AB-A518-5478-B8E0-9DDD3B88A36A"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "70E90504-8076-56CF-8184-6CAD47FCA1B0"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Standards Committee — Q3 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Standards Committee — Q3 2026 meeting (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Standards Committee — Q3 2026 meeting — Official Minutes\n\n- **Committee**: Standards Committee\n- **Date**: 2026-07-02\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-07-02T16:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-07-02T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "da6da2b792b992b9e22a3e70df6038f56649ca71c1b10bd9c27cf9d2df683946",
+            "Name": "Standards Committee — Q3 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 495,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "B6BD3CBE-6F1B-54A9-862D-E5EB0B0DB4A4"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "8021364A-BF71-5D78-A713-69223D62A6D2"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q1 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q1 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q1 2024 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2024-01-02\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-01-02T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-01-02T15:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "3a1aee9054a17b15dbae0c2d0ed25d608a4629feade35a7abd92be08e3c41878",
+            "Name": "Food Safety Committee — Q1 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "48D8D71D-C16B-55E0-873E-77649A471B16"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "DF6CEF01-C982-5370-9754-B7177B4A6449"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q2 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q2 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q2 2024 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2024-04-12\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-04-12T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-04-12T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "915c776e3b5c66177b9b32df146c433dd6c9daade797342761ab02ca4187a025",
+            "Name": "Food Safety Committee — Q2 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "99619DF3-9E2C-5395-954B-C0B253F7E578"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "423D4158-A599-507C-B3BA-40C451FDB3CD"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q3 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q3 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q3 2024 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2024-07-18\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-07-18T15:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-07-18T17:15:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "00d3cbb0dc2d6acc26d32dfff6674babbd4c91058023bfe3c2cb93bcd93ff8ca",
+            "Name": "Food Safety Committee — Q3 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "918675AB-46CB-56D7-AD91-AD2B7772B47F"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "340734C5-D035-5441-A9E5-2D078829FFB9"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q4 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q4 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q4 2024 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2024-10-07\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-10-07T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-10-07T15:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "8177ba9c211bb1b0ef383c9e1ac346bdaf6ae0217d4f4fa1c1fd73ccc551e513",
+            "Name": "Food Safety Committee — Q4 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "990FA8B7-55BB-53BB-A102-EF43F52F951C"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "A7244657-2B5C-5894-AEF9-E369004C7347"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q1 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q1 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q1 2025 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2025-01-06\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-01-06T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-01-06T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "b90bfc0c686741a1ed48839c2334b41cb0c17a4a7d16b6d58366f562199a25a6",
+            "Name": "Food Safety Committee — Q1 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "E44DE52C-ABB6-5F36-B3D9-BEE1F86D93C2"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "058AC58F-40A3-51F3-97BD-B8FE54F74163"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q2 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q2 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q2 2025 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2025-04-09\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-04-09T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-04-09T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "455ad4745d4a6b9b6c4d01c07d6d152acdc243a9c1adff1dbf0d2a82244432a7",
+            "Name": "Food Safety Committee — Q2 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "7DDDC9F9-0176-59A7-BC41-A841EBC11CFF"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "9A7893F0-2FF7-5E54-9A0F-4A7C0AD84357"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q3 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q3 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q3 2025 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2025-07-17\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-07-17T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-07-17T15:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "9411da4952a5babb660c60f8c42e1e4d8de1c2795fe2209344b196c0bd32699d",
+            "Name": "Food Safety Committee — Q3 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "705FB109-C927-5B88-874D-E7CBD4E3E716"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "FE8082BC-D2D0-5F3C-906D-08EFB6B70360"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q4 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q4 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q4 2025 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2025-10-06\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-10-06T14:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-10-06T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "accbeb9823afa0290241b86ac389183d3ed908a6897098fba3459c69776ca7d2",
+            "Name": "Food Safety Committee — Q4 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "CD9813E3-75F9-52C8-A715-B248BC76067D"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "61B0CB8C-FFD5-5D63-B4F8-7290A0897B96"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q1 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q1 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q1 2026 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2026-01-05\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-01-05T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-01-05T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "8b69464853dd9db0604695703a8734dd0f506adfcf7d12102180c211651636d0",
+            "Name": "Food Safety Committee — Q1 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "1D376F18-CA09-5958-A0D4-5D5742D392F5"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "6AD57045-32C1-51AF-B93F-A49479A31CEE"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q2 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q2 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q2 2026 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2026-04-13\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-04-13T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-04-13T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "8e659f115642cd8584a07b0372bc9516cf9ffe596ac289fb4cd2a8afa8256514",
+            "Name": "Food Safety Committee — Q2 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 492,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "A560F547-54D7-54D7-8E1F-BE6D4E0BDDBA"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "16FD021B-1E99-5E10-9179-38BF297B77B3"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Food Safety Committee — Q3 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Food Safety Committee — Q3 2026 meeting (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Food Safety Committee — Q3 2026 meeting — Official Minutes\n\n- **Committee**: Food Safety Committee\n- **Date**: 2026-07-16\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-07-16T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-07-16T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "c4f7e5d7aaa3b957754f305e3478604c4e8df9937c60a1463a57c59ee04f39c2",
+            "Name": "Food Safety Committee — Q3 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 499,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "36217B01-26C1-5404-97E0-93D944D96291"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "577F24F3-3EB0-5EDE-B988-377626CD80E1"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q1 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q1 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q1 2024 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2024-01-19\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-01-19T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-01-19T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "9b46da34f44a4f3434b5ccef51a00f8fbb942caf22d62a9edc719e995ec2f851",
+            "Name": "Education Committee — Q1 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "5B27AC7A-5F29-54FD-A823-9C6252315E2D"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "E9013831-9FF5-5230-9723-64EAEE57486C"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q2 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q2 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q2 2024 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2024-04-02\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-04-02T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-04-02T15:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "0af3ffc2d839d69070db29af379ea3be0304e6e07683e26eaf3c756345d96cdf",
+            "Name": "Education Committee — Q2 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "8CD45CD0-160A-5F1C-90B0-414B885FC8A2"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "BC0F2A84-8B79-5845-9697-5BE0AE3B53FD"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q3 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q3 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q3 2024 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2024-07-12\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-07-12T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-07-12T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "e1c0591e6b7d3f7d225f137ecf7017ce8f0229d737f321ea556fcc7e82a055e9",
+            "Name": "Education Committee — Q3 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "7A615760-CBBD-5491-B1B6-88C467B7570C"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "E5169318-DBFD-5D7E-89A9-A5636850ADC5"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q4 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q4 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q4 2024 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2024-10-18\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-10-18T14:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-10-18T16:15:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "2c42088f949ae2bd6c2013e54a19fe259d36222ab68942bdbb7f3e7541398a5c",
+            "Name": "Education Committee — Q4 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "38C25400-099D-50A4-A907-8F8F646C94C0"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "2148A44C-6993-5ECC-9DA9-AF276F691A4E"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q1 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q1 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q1 2025 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2025-01-20\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-01-20T15:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-01-20T17:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "7fd50683370c04dca051ae47ee66b399a22b4f277807f08db703dbbc3fbe8606",
+            "Name": "Education Committee — Q1 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "CD2695FC-AA52-56A7-AE9B-C7439DCA5B0D"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "E794703F-101B-530D-A976-1DA91207DCDC"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q2 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q2 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q2 2025 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2025-04-07\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-04-07T15:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-04-07T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "70ec33006cdc0f1bbcd6d1b07bfbd9e73480ef54372db71d98f703b415e3c339",
+            "Name": "Education Committee — Q2 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "F44B055F-7A27-59AA-A6A6-8ABF8A947932"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "ED55B039-7EA4-56E8-8A44-C64E6CE364AC"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q3 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q3 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q3 2025 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2025-07-10\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-07-10T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-07-10T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "f05256576fe4baed1a10c86f582bdfa4e4109acbb69b69974b076533acc7c6ae",
+            "Name": "Education Committee — Q3 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "74456F6D-7863-5143-9D0B-317E9563695B"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "3E72BBD7-2682-5199-8882-958AC569F8EE"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q4 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q4 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q4 2025 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2025-10-20\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-10-20T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-10-20T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "2f9289e6a9453d8ea92d0f4555c37c53af0835d70b0dd0053eddbb5e10c2b813",
+            "Name": "Education Committee — Q4 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "4A2BA475-A38E-5A18-9498-679D21475D64"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "CC1947F4-3D3E-5AF2-B1CD-FA3793FDF484"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q1 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q1 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q1 2026 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2026-01-19\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-01-19T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-01-19T17:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "3251a678a1e19d03f26a6506376f9020b3203a5e0ee9899f386700b71f2def09",
+            "Name": "Education Committee — Q1 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "D4692D27-3C66-5454-98AC-E29CC195AAA6"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "58615861-FD0E-5611-BB67-6BC854E360F3"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q2 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q2 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q2 2026 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2026-04-03\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-04-03T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-04-03T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "ee80e9a6946542d6163b6cdddd2ad62f34cc6170c92379d52bf1bf2a20cc4fef",
+            "Name": "Education Committee — Q2 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 488,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "6A2A19EC-D5B7-59CF-89C8-ECC92D4A4EAC"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "D6A34EC1-E8BC-563E-961C-46D1C5246270"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Education Committee — Q3 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Education Committee — Q3 2026 meeting (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Education Committee — Q3 2026 meeting — Official Minutes\n\n- **Committee**: Education Committee\n- **Date**: 2026-07-10\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-07-10T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-07-10T15:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "a8e06b9fbac12699491018ec43aae990ace4fd6c428b22a81d0921dbc3d2717c",
+            "Name": "Education Committee — Q3 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 495,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "6328B5FB-E760-5D87-919B-8EC837B368E4"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "FEF2661E-B161-5A19-9BDE-B81EA675C8D2"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q1 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q1 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q1 2024 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2024-01-04\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-01-04T14:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-01-04T15:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "4e88e303e1b4fb6ce0ad421bc0db83cf278dea92378ef90ed7269c42d328ab3b",
+            "Name": "Awards & Competition Committee — Q1 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "ADCB40B8-70DA-5683-8ABB-A75E199C3B60"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "7C3993E1-6093-565E-8620-CECFC6DF6B0E"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q2 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q2 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q2 2024 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2024-04-09\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-04-09T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-04-09T15:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "6d2c854281505d4e3f697305b47f2315395f12a3fafa0ec359d5353a54b17acc",
+            "Name": "Awards & Competition Committee — Q2 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "DE3E2775-9BE8-5CD1-B0AF-100D60A29532"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "0735AE4D-BF51-5F1E-90F9-D3D929E9B152"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q3 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q3 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q3 2024 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2024-07-15\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-07-15T13:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-07-15T14:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "1b486e1de28057c97cddfe60495901bf8ebbc767d50d5f40836bfed2b36f6cc6",
+            "Name": "Awards & Competition Committee — Q3 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "03031982-2BBC-5A5F-B287-432EB918C3CC"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "9C6FC892-E5E8-5051-AEE0-0F3D919BC147"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q4 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q4 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q4 2024 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2024-10-01\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-10-01T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-10-01T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "deb6a3d87f0288f5e5bc1254e1feb43d158d54e6ef35a164db058dd804497a94",
+            "Name": "Awards & Competition Committee — Q4 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "D90C78DB-1DB1-543F-90E9-32771BA5B701"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "A67FA990-A34A-544B-810C-B351D0316CDD"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q1 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q1 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q1 2025 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2025-01-02\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-01-02T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-01-02T15:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "e6c37581f6b1a91b5f3e4a05a86ddccf0577f3a0a6904e62fe0da866071715cb",
+            "Name": "Awards & Competition Committee — Q1 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "0B976E0B-A8C2-5CC7-9B1D-0E43EB86B6AB"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "E363F1B3-514B-5551-BD6B-69D48F5375DE"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q2 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q2 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q2 2025 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2025-04-14\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-04-14T13:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-04-14T14:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "067a1888f0c83c91ae935482129b3e57503d33e3d0ada92511def60e8504d68e",
+            "Name": "Awards & Competition Committee — Q2 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "A84F037A-8CAC-57A5-83C6-1953BE6B6649"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "991E5930-320A-5256-8EC3-24EEBD5380BB"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q3 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q3 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q3 2025 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2025-07-15\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-07-15T14:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-07-15T15:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "ee24bdbe9d5bd1f606f014fae1a47de530020d175f947e034f16d56e114381dc",
+            "Name": "Awards & Competition Committee — Q3 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "9037C884-1A27-5141-925C-381A9CE9F23B"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C02D94B2-A8B8-5B55-A6BD-3CC6736EA4B6"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q4 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q4 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q4 2025 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2025-10-03\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-10-03T13:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-10-03T14:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "3fe5e5d017c3b0f4cd402e398b0779943bd971ee9fd1643e121c826d0241a2fd",
+            "Name": "Awards & Competition Committee — Q4 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "9F11B91E-20A8-50CF-9559-06A839A1DE72"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "45A8914C-8606-577E-9156-CABCBEA7298A"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q1 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q1 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q1 2026 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2026-01-01\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-01-01T13:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-01-01T14:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "66420b6a21b043a7e5e3c01404f9b410d98df7747f87b3212dd4650c67eaf25f",
+            "Name": "Awards & Competition Committee — Q1 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "027CE75E-2670-5E9F-A916-7CF926B9B8F0"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "90639A90-A32C-505D-A05B-05B93F9379FE"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q2 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q2 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q2 2026 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2026-04-09\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-04-09T14:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-04-09T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "029baca552225f1611723119923e33a0d7df670d2385e8f7e62d96b06f47e152",
+            "Name": "Awards & Competition Committee — Q2 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "56E17656-F61D-559C-8A27-F9F00C0DD372"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "FF11E81D-F3B3-5C02-9B61-36D31FF471E3"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Awards & Competition Committee — Q3 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Awards & Competition Committee — Q3 2026 meeting (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Awards & Competition Committee — Q3 2026 meeting — Official Minutes\n\n- **Committee**: Awards & Competition Committee\n- **Date**: 2026-07-17\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-07-17T14:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-07-17T15:15:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "432baecf6be86de66fa6e0215865b0ae4fccfa746c6ba7e79c630343dc8992cf",
+            "Name": "Awards & Competition Committee — Q3 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 517,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "FA9B34F0-46DA-561C-AA48-9371CE8281B5"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "CB81C1A6-66C0-55D5-9D13-1C64E4767A87"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q1 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q1 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q1 2024 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2024-01-03\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-01-03T15:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-01-03T16:15:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "6f330e8745dc93e8a0d624e77d6aa418b58f7fe2a4ddf6e6d16dbff2be8343c4",
+            "Name": "Events Committee — Q1 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "324CC35F-8C7B-5C79-B6F2-FF325741BDB1"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "2C5FE915-CD67-55C7-855A-B41CABD5D01A"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q2 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q2 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q2 2024 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2024-04-10\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-04-10T15:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-04-10T16:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "08e9b708be0b1e1b2f12ed98c3f5e8db275b683dcd01c115d7038710eb1c73e4",
+            "Name": "Events Committee — Q2 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "358C8571-779F-5B8A-A50A-DAC5CCFFB5C9"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "0BEEDD7D-3949-5D3A-85C5-0213BAC8E970"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q3 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q3 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q3 2024 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2024-07-18\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-07-18T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-07-18T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "643006412db27b6c92e5e9eda5a080b222910d5412b779704d7d6af8e8fc13c5",
+            "Name": "Events Committee — Q3 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "016AD8B8-57C4-5099-B730-D50901232AEF"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "860FBAF6-0244-568D-88C5-2DA4EC73D0F9"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q4 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q4 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q4 2024 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2024-10-02\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-10-02T15:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-10-02T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "4fa3d80e2a83fc82026d1a2c925734989e57ea37ac8e7c3c59a613db6d23de27",
+            "Name": "Events Committee — Q4 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "256B9B1E-24AC-5341-9454-54CFAC1A4918"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "AA30414C-FBE6-5FB7-9CDF-E2B39C4401F7"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q1 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q1 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q1 2025 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2025-01-01\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-01-01T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-01-01T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "736978cae1ee0612af637b26ed03b3584f92f3a5372ee7535e56d86b9523691c",
+            "Name": "Events Committee — Q1 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "84714047-9ED5-54B7-AFD9-3BEED8764CEA"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "2CA6F5F3-2F07-5487-809E-717946B39C4C"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q2 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q2 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q2 2025 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2025-04-08\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-04-08T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-04-08T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "3c93f43a9aa4f71585360d41f543ee050e5b0494604380f684e974a85289c5db",
+            "Name": "Events Committee — Q2 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "39807CFA-E1A3-5818-AE18-00A12CB445BC"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "7E97CC78-159B-5BCF-B704-C207CF5B8F56"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q3 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q3 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q3 2025 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2025-07-16\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-07-16T16:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-07-16T17:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "98481d240a16871b50701a0701fdbd0a1877eaa90d054f45c58d6cec89251e3b",
+            "Name": "Events Committee — Q3 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "B6936203-CCA3-5412-BB45-B06E8CA74DD1"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "4E0F84FF-FF92-580C-8753-6FEFFB4CA2C8"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q4 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q4 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q4 2025 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2025-10-01\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-10-01T16:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-10-01T17:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "85fa3b49679c0127e316310a2fd377f8dc6556154a00b0feb715022f6f923d55",
+            "Name": "Events Committee — Q4 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "A0622D36-CDC7-5CC6-AEBF-D4AEE237CCA6"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C73F41AA-8C03-55D5-997A-152AEDAE9781"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q1 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q1 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q1 2026 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2026-01-01\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-01-01T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-01-01T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "cce9bc6feac46ada5da4eccb28f30b46e2668d3d9b7a7f7142d66451dfd4846b",
+            "Name": "Events Committee — Q1 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C270AF4C-4692-585A-A41D-50E72A0AF4AB"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "BAEF1C6B-D2A2-5C24-8966-BACD6E8D2757"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q2 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q2 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q2 2026 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2026-04-13\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-04-13T15:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-04-13T16:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "f07903eb85d774c2f1dc47d1a0834a7a217bba95f6113bd9ba52f136ce51ce3d",
+            "Name": "Events Committee — Q2 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 482,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "F1C7E6E3-B926-5CF4-9761-B02912639481"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "87D56ECA-358B-5A51-AF97-2F24938BBC9A"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Events Committee — Q3 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Events Committee — Q3 2026 meeting (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Events Committee — Q3 2026 meeting — Official Minutes\n\n- **Committee**: Events Committee\n- **Date**: 2026-07-15\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-07-15T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-07-15T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "a107f91eccf107d747b0cc9ab817dd83d7d49df9cb0ad85fc67930365259df7a",
+            "Name": "Events Committee — Q3 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 489,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "75BE38E2-1C31-5A08-946A-6760FDB521D0"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "94514B8D-217D-529D-B906-2811C110B2C0"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q1 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q1 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q1 2024 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2024-01-15\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-01-15T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-01-15T16:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "ff7f1a919d6163123bed6f0c072044d30b81ee12038d875a832a6730c3268faf",
+            "Name": "Membership & Outreach Committee — Q1 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C32AC8B6-CAC6-57EE-9E1A-A47B4F35E4E3"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "BD7234A5-F573-59BB-B52C-C109341F8DD1"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q2 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q2 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q2 2024 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2024-04-16\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-04-16T16:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-04-16T17:45:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "3878244333e2663833a9587ff82be7705842400f2485bc1a12b075380a867c23",
+            "Name": "Membership & Outreach Committee — Q2 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "BD670CA3-2C90-5D28-81C3-D00754A4315A"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "34E73F47-7D83-5B73-A2E0-872899E1DB97"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q3 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q3 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q3 2024 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2024-07-08\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-07-08T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-07-08T17:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "07b02841bff08743b722827551004750ee754f743700b41aba7d0531751b0bc4",
+            "Name": "Membership & Outreach Committee — Q3 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "1639BF9F-C85B-521B-A7DA-89AB9E15098F"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "59A82C26-B075-5748-9F6C-A3D41F14769E"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q4 2024 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q4 2024 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q4 2024 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2024-10-14\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2024-10-14T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2024 cycle.\n\n## Adjournment\nMeeting adjourned at 2024-10-14T17:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "a1c915bc75d6509e731b2257f0a3f8d5f431e0a0ee8896fbffbd897f287ad3ef",
+            "Name": "Membership & Outreach Committee — Q4 2024 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "97521A4D-4127-51BA-A7F8-9CB3EBE49531"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "E4E15AC2-8D7C-5CB0-AEC8-CFB1EB55C8ED"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q1 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q1 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q1 2025 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2025-01-13\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-01-13T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-01-13T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "2b9bbf0b8f8d103e29e8e850359e1068d5a040833ff32ccecb7198d932bbd2c5",
+            "Name": "Membership & Outreach Committee — Q1 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "F3FBC752-FB33-5088-B0D1-2B4D1F823ECB"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "BCB429FE-EC28-540B-8782-B3A01219E4F0"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q2 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q2 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q2 2025 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2025-04-21\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-04-21T15:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-04-21T17:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "957161b47fb4b628b82a55b688fe7de8b96e3bbbfc636b2fd98be5b6ceecd1f8",
+            "Name": "Membership & Outreach Committee — Q2 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "8AC02DC9-66B6-585A-978E-ABDC8F81DCA3"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "4216E82E-C777-5FA2-889E-BB7E2F3F3E3F"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q3 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q3 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q3 2025 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2025-07-03\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-07-03T16:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-07-03T18:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "100dbfdcb01b6f6dcf969377bef910839185604f7a5c2ae9e3840e26c6a5f801",
+            "Name": "Membership & Outreach Committee — Q3 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "34FBDB1F-F3FF-5344-9C28-EEC5804C40F4"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "89E31373-A865-5166-B6B2-711C37731D05"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q4 2025 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q4 2025 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q4 2025 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2025-10-08\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-10-08T15:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-10-08T16:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "5e9f2b58532de1f9d9c08f9de3bd6856d223987b3561614a284df4d8949c0adf",
+            "Name": "Membership & Outreach Committee — Q4 2025 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "BACBA7CF-E179-580D-85F3-22A25D57A767"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "662EE3C7-CCCB-5AE8-A154-9A42D73E8FD5"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q1 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q1 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q1 2026 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2026-01-09\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-01-09T16:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-01-09T18:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "e6fefb6bd9a7de6aea29ba667aafbc10af7ab5f2681855f74c54ad30a1f5709b",
+            "Name": "Membership & Outreach Committee — Q1 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "498F387D-80EE-570A-B3C7-E0EE0A8CEA25"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "271429A6-9C79-5CDC-91FA-B37017F2EFCA"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q2 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q2 2026 meeting (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q2 2026 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2026-04-15\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-04-15T15:30:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-04-15T17:00:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "15d44cface24e7a4ac30d7212e2667ed05cee7dc7cad33392890ac86dc6f325b",
+            "Name": "Membership & Outreach Committee — Q2 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 512,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "DA5183BE-4BF6-5140-9CB9-2D615FAB4B37"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "156E5A5C-B11D-51A2-890D-335C396F4594"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Membership & Outreach Committee — Q3 2026 meeting — Minutes",
+      "Description": "Formal parliamentary minutes for Membership & Outreach Committee — Q3 2026 meeting (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Membership & Outreach Committee — Q3 2026 meeting — Official Minutes\n\n- **Committee**: Membership & Outreach Committee\n- **Date**: 2026-07-06\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-07-06T15:15:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-07-06T16:15:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "b59f2493b922186cadb8b73db996944b931836c8f2aaa865847f9e6dd58c19c2",
+            "Name": "Membership & Outreach Committee — Q3 2026 meeting — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 519,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "2A264595-1457-5BC4-9509-2AA256B52B12"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "9DA55317-FDD0-5CC5-95C9-A08BFC73A769"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Raw-Milk Affineur Subcommittee — Q1 2025 Session — Minutes",
+      "Description": "Formal parliamentary minutes for Raw-Milk Affineur Subcommittee — Q1 2025 Session (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Raw-Milk Affineur Subcommittee — Q1 2025 Session — Official Minutes\n\n- **Committee**: Raw-Milk Affineur Subcommittee\n- **Date**: 2025-02-18\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-02-18T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-02-18T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "84495eff3afb606c2c404a4161d719e4f87b540db4e5497dd1625f1c78d525bf",
+            "Name": "Raw-Milk Affineur Subcommittee — Q1 2025 Session — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "20B8121E-210E-5C8B-8F85-28ED79E590CB"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "46115928-558E-5438-94D2-998EE8BE7174"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Raw-Milk Affineur Subcommittee — Q3 2025 Session — Minutes",
+      "Description": "Formal parliamentary minutes for Raw-Milk Affineur Subcommittee — Q3 2025 Session (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Raw-Milk Affineur Subcommittee — Q3 2025 Session — Official Minutes\n\n- **Committee**: Raw-Milk Affineur Subcommittee\n- **Date**: 2025-08-19\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-08-19T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-08-19T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "1647f5dc01f6d55b9a386107262aaaa74016098560bcba01bb585ead2a55f2dd",
+            "Name": "Raw-Milk Affineur Subcommittee — Q3 2025 Session — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 510,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "53E05E9C-9760-568E-8512-45C902525788"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "4C42021D-1DC7-5186-9174-094C62CDC0DE"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Raw-Milk Affineur Subcommittee — Q2 2026 Session — Minutes",
+      "Description": "Formal parliamentary minutes for Raw-Milk Affineur Subcommittee — Q2 2026 Session (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# Raw-Milk Affineur Subcommittee — Q2 2026 Session — Official Minutes\n\n- **Committee**: Raw-Milk Affineur Subcommittee\n- **Date**: 2026-05-14\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-05-14T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-05-14T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "047ffab3f97d5526798970e2fbca1920a3f63b27664f9871b1117197f3f56b00",
+            "Name": "Raw-Milk Affineur Subcommittee — Q2 2026 Session — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 517,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "64D27F4C-C9F2-59D6-AB70-15F508ED3C8D"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "0E969C6D-1C99-5BC2-8260-AC85E70401E2"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "FSMA Recall Readiness Subcommittee — Q1 2025 Session — Minutes",
+      "Description": "Formal parliamentary minutes for FSMA Recall Readiness Subcommittee — Q1 2025 Session (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# FSMA Recall Readiness Subcommittee — Q1 2025 Session — Official Minutes\n\n- **Committee**: FSMA Recall Readiness Subcommittee\n- **Date**: 2025-02-18\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-02-18T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-02-18T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "81fad6dd23f67efbbed217084cef76f4298f5e22dc1a6873c87a5a1ba131b930",
+            "Name": "FSMA Recall Readiness Subcommittee — Q1 2025 Session — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 518,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "736A6171-2C1A-5D7F-B90E-ABFB6D81603F"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "5D76D6B1-0D20-5B0F-A890-0A640DCD673F"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "FSMA Recall Readiness Subcommittee — Q3 2025 Session — Minutes",
+      "Description": "Formal parliamentary minutes for FSMA Recall Readiness Subcommittee — Q3 2025 Session (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# FSMA Recall Readiness Subcommittee — Q3 2025 Session — Official Minutes\n\n- **Committee**: FSMA Recall Readiness Subcommittee\n- **Date**: 2025-08-19\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-08-19T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-08-19T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "5d353512848c7c5461b90165de8e3d23d4eb1e6bc32a762be5d0e3faf39a0f43",
+            "Name": "FSMA Recall Readiness Subcommittee — Q3 2025 Session — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 518,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "EB877DAD-99F9-5932-9B61-6DD1379310F6"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "32298174-8818-5520-9D66-30B0D67EE15C"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "FSMA Recall Readiness Subcommittee — Q2 2026 Session — Minutes",
+      "Description": "Formal parliamentary minutes for FSMA Recall Readiness Subcommittee — Q2 2026 Session (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# FSMA Recall Readiness Subcommittee — Q2 2026 Session — Official Minutes\n\n- **Committee**: FSMA Recall Readiness Subcommittee\n- **Date**: 2026-05-14\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-05-14T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-05-14T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "a56d047d4f6c128d7728e6a3d1d1d1045a3d711c77ada39c234794e8ae19a168",
+            "Name": "FSMA Recall Readiness Subcommittee — Q2 2026 Session — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 525,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C7D2B905-D355-5F49-8BDC-FCFD05BFE248"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "FBD435FA-8BEE-5295-B41A-7428844A1840"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "World Cheese Judging Panel Subcommittee — Q1 2025 Session — Minutes",
+      "Description": "Formal parliamentary minutes for World Cheese Judging Panel Subcommittee — Q1 2025 Session (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# World Cheese Judging Panel Subcommittee — Q1 2025 Session — Official Minutes\n\n- **Committee**: World Cheese Judging Panel Subcommittee\n- **Date**: 2025-02-18\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-02-18T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-02-18T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "180528eb7b658ba03e11d5ebb20d664ac0ae55680af0e860bd2ff79d7a3bcffc",
+            "Name": "World Cheese Judging Panel Subcommittee — Q1 2025 Session — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 528,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "7BF15795-71FC-5158-86E5-40E9EF872322"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "71DF4021-1065-5890-AF15-23898C0785B9"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "World Cheese Judging Panel Subcommittee — Q3 2025 Session — Minutes",
+      "Description": "Formal parliamentary minutes for World Cheese Judging Panel Subcommittee — Q3 2025 Session (Approved).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# World Cheese Judging Panel Subcommittee — Q3 2025 Session — Official Minutes\n\n- **Committee**: World Cheese Judging Panel Subcommittee\n- **Date**: 2025-08-19\n- **Status**: Approved\n\n## Call to Order & Quorum\nThe meeting was called to order at 2025-08-19T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2025 cycle.\n\n## Adjournment\nMeeting adjourned at 2025-08-19T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "8b2327b646d03b84ad42c80d6bb9f06c0977bd85388015c3f51b3c5444649134",
+            "Name": "World Cheese Judging Panel Subcommittee — Q3 2025 Session — Minutes v1",
+            "Description": "Published markdown record (Approved)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 528,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "556D2E50-AF3B-5640-97EC-C073C05EFFB1"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "D547A8FC-AFF7-5A77-B07C-A24C12B723FC"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "World Cheese Judging Panel Subcommittee — Q2 2026 Session — Minutes",
+      "Description": "Formal parliamentary minutes for World Cheese Judging Panel Subcommittee — Q2 2026 Session (PendingApproval).",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Name=System",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Content": "# World Cheese Judging Panel Subcommittee — Q2 2026 Session — Official Minutes\n\n- **Committee**: World Cheese Judging Panel Subcommittee\n- **Date**: 2026-05-14\n- **Status**: PendingApproval\n\n## Call to Order & Quorum\nThe meeting was called to order at 2026-05-14T16:00:00Z. Quorum was verified by roll call.\n\n## Key Deliberations & Resolutions\nCommittee officers reviewed active ICF strategic milestones, subcommittee updates, and action items assigned for the 2026 cycle.\n\n## Adjournment\nMeeting adjourned at 2026-05-14T17:30:00Z.",
+            "UserID": "@lookup:MJ: Users.Name=System",
+            "ContentHash": "307d17810015deb6c6e4efc5de87be2f56ab4d9a49ed41f4bedb7a3b4256135b",
+            "Name": "World Cheese Judging Panel Subcommittee — Q2 2026 Session — Minutes v1",
+            "Description": "Published markdown record (PendingApproval)",
+            "ContentMode": "Text",
+            "ContentSizeBytes": 535,
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "4782CED1-0414-518C-949C-0D7332534E87"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "0F0AF094-CD4A-5814-B2F3-513EEE947A01"
+    }
+  }
+]

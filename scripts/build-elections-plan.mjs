@@ -155,6 +155,40 @@ const after = (iso, ms) => new Date(Date.parse(iso) + Math.floor(ms / 1000) * 10
 const draw = (key) => parseInt(crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 13), 16) / 2 ** 52;
 const gumbel = (key) => -Math.log(-Math.log(Math.min(Math.max(draw(key), 1e-12), 1 - 1e-12)));
 
+const MOTION_BALLOTS_FILE = 'data/elections/committee-motion-ballots.json';
+
+function loadCommitteeMeetings(root) {
+    const legacy = load(root, 'committee-meetings');
+    if (legacy.length > 0) {
+        return legacy.map((m) => ({
+            ...flat(m),
+            motions: children(m, 'Motions').map((mo) => ({ ...flat(mo), votes: children(mo, 'Votes').map(flat) })),
+        }));
+    }
+    const mtgs = load(root, 'meetings').map(flat);
+    const govByMeeting = new Map(load(root, 'committee-meeting-governances').map(flat).map((g) => [up(g.MeetingID), g]));
+    const ballotsByMotion = readJson(root, MOTION_BALLOTS_FILE, { motions: {} }).motions ?? {};
+    const motionsByMeeting = new Map();
+    for (const mo of load(root, 'committee-motions').map(flat)) {
+        if (!mo.MeetingID) continue;
+        const ballot = ballotsByMotion[up(mo.id)];
+        if (!ballot) continue; // only motions with recorded roll-call votes generate committee-motion replay elections
+        const key = up(mo.MeetingID);
+        if (!motionsByMeeting.has(key)) motionsByMeeting.set(key, []);
+        motionsByMeeting.get(key).push({
+            ...mo,
+            votes: (ballot.votes ?? []).map((v) => ({ id: up(v.id), MembershipID: up(v.membershipId), VoteValue: v.voteValue })),
+        });
+    }
+    return mtgs.map((m) => ({
+        ...m,
+        CommitteeID: govByMeeting.get(up(m.id))?.CommitteeID ?? null,
+        StartDateTime: m.StartsAt ?? m.StartDateTime,
+        EndDateTime: m.EndsAt ?? m.EndDateTime,
+        motions: motionsByMeeting.get(up(m.id)) ?? [],
+    })).filter((m) => m.CommitteeID);
+}
+
 function load(root, dir) {
     const d = path.join(root, 'generated', dir);
     if (!fs.existsSync(d)) return [];
@@ -199,10 +233,7 @@ export function loadWorld(root) {
         ...w,
         membershipTypes,
         registrations,
-        meetings: load(root, 'committee-meetings').map((m) => ({
-            ...flat(m),
-            motions: children(m, 'Motions').map((mo) => ({ ...flat(mo), votes: children(mo, 'Votes').map(flat) })),
-        })),
+        meetings: loadCommitteeMeetings(root),
         spaces: readJson(root, SPACES_PLAN, { spaces: [] }).spaces,
         statements: readJson(root, STATEMENTS_FILE, {}).statements ?? {},
         standards: readJson(root, STANDARDS_FILE, null),

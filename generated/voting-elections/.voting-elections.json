@@ -1,0 +1,382 @@
+[
+  {
+    "fields": {
+      "Name": "Raw-Milk Affineur Subcommittee — Adopt ICF 60-Day Cave Humidity & Microflora Monitoring Standard v2.1",
+      "Description": "Standardizes continuous cave hygrometer calibration and rind-flora logbooks for raw-milk producers.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "B26E3462-9688-5B01-84A9-4E0F22B100A7"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Raw-Milk Affineur Subcommittee — Ratify Winter Cave Affinage Temperature Tolerance Addendum (Between-Meeting E-Ballot)",
+      "Description": "Between-meeting e-ballot for Raw-Milk Affineur Subcommittee",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "14F47B6C-B0CA-59E5-9AC2-1A9EA2C84314"
+    }
+  },
+  {
+    "fields": {
+      "Name": "FSMA Recall Readiness Subcommittee — Approve Q4 2026 Multi-State Mock Trace-Back Drill Protocol",
+      "Description": "Establishes 4-hour lot-code trace-back benchmark and rapid lab notification checklist for ICF creameries.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "716A3ABA-70CD-5182-86B3-AA8FD07CF014"
+    }
+  },
+  {
+    "fields": {
+      "Name": "FSMA Recall Readiness Subcommittee — Authorize Emergency Environmental Swab Lab Co-Op Discount Pool (Between-Meeting E-Ballot)",
+      "Description": "Between-meeting e-ballot for FSMA Recall Readiness Subcommittee",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "EDCBB4A3-E584-5B33-9266-7A2C9BC596D6"
+    }
+  },
+  {
+    "fields": {
+      "Name": "World Cheese Judging Panel Subcommittee — Update 2026 World Cheese Championship Affineur Rind Scoring Weight",
+      "Description": "Adjusts technical rind & paste balance scoring from 25% to 30% in washed-rind and alpine categories.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "7EDAF3B2-2050-5601-B5CF-E4A5E58C127C"
+    }
+  },
+  {
+    "fields": {
+      "Name": "World Cheese Judging Panel Subcommittee — Confirm Blind Steward Calibration Rubric for 2026 Finals (Between-Meeting E-Ballot)",
+      "Description": "Between-meeting e-ballot for World Cheese Judging Panel Subcommittee",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "66065901-0198-596F-BA87-2C5129D38AC2"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Standards Committee — Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Standards Committee — Q3 2026 meeting. Outcome: 12–2, 0 abstaining.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "DC7683FB-ABA9-53F7-8D6B-230A42874834"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Food Safety Committee — Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Food Safety Committee — Q4 2025 meeting. Outcome: 3–8, 0 abstaining.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "C7C1532B-EA87-5D18-B3B8-3F2AA61DCB69"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Education Committee — Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Education Committee — Q3 2026 meeting. Outcome: 1–7, 3 abstaining.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "5B33D612-E114-50E3-884B-1950A0AC9248"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Awards & Competition Committee — Adopt the revised charter language",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q3 2026 meeting. Outcome: 16–1, 2 abstaining.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "391ECABD-D5CA-5CD6-8126-C972F5927704"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Events Committee — Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Events Committee — Q4 2025 meeting. Outcome: 0–3, 4 abstaining.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "0A45DD91-C1E2-51EA-9F44-08F6799F1991"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Membership & Outreach Committee — Publish the draft guidance document",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q2 2025 meeting. Outcome: 5–8, 0 abstaining.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=motion",
+      "Status": "Draft",
+      "SecrecyMode": "Open",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-02T14:00:00Z",
+      "ClosesAt": "2026-11-16T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "4006A60E-8A97-54B5-96D9-E2179C3A52CC"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Standards Committee — 2027–28 Officer Election",
+      "Description": "Biennial secret ballot of Standards Committee members to elect the 2027–28 Chair and Vice Chair.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=board-election",
+      "Status": "Draft",
+      "SecrecyMode": "Secret",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-10T00:00:00Z",
+      "ClosesAt": "2026-11-24T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "E450AC79-6FA1-5747-8816-83C2AA8D3FC4"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Food Safety Committee — 2027–28 Officer Election",
+      "Description": "Biennial secret ballot of Food Safety Committee members to elect the 2027–28 Chair and Vice Chair.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=board-election",
+      "Status": "Draft",
+      "SecrecyMode": "Secret",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-10T00:00:00Z",
+      "ClosesAt": "2026-11-24T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "B687B837-F9C6-5E94-AC01-7BE381AFEFA3"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Education Committee — 2027–28 Officer Election",
+      "Description": "Biennial secret ballot of Education Committee members to elect the 2027–28 Chair and Vice Chair.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=board-election",
+      "Status": "Draft",
+      "SecrecyMode": "Secret",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Voters",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-10T00:00:00Z",
+      "ClosesAt": "2026-11-24T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "3E37CE78-6E27-55F1-BF1A-C3A78AA79054"
+    }
+  },
+  {
+    "fields": {
+      "Name": "2026 ICF Board of Directors Annual Election",
+      "Description": "Annual member-wide Single Transferable Vote (STV) election filling three seats on the nine-member ICF Board of Directors for the 2027–2029 term.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=board-election",
+      "Status": "Draft",
+      "SecrecyMode": "Secret",
+      "AssuranceTier": "HighAssurance",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "Public",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-05T00:00:00Z",
+      "ClosesAt": "2026-12-05T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "1D80205E-C062-5670-909A-51E8914D7FB3"
+    }
+  },
+  {
+    "fields": {
+      "Name": "2026 ICF Protected Appellation & Raw-Milk Heritage Bylaw Referendum",
+      "Description": "Member-wide bylaw amendment establishing an ICF Protected Appellation Registry and a reduced micro-creamery dues tier for farmsteads producing under 20,000 lbs annually.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=amendment",
+      "Status": "Draft",
+      "SecrecyMode": "Secret",
+      "AssuranceTier": "HighAssurance",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "HostMembers",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-12T00:00:00Z",
+      "ClosesAt": "2026-12-12T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "A6DBF5AB-6B24-5D63-8BA4-A10ADE280ED4"
+    }
+  },
+  {
+    "fields": {
+      "Name": "2027 World Cheese Championship — Host City Member Ballot",
+      "Description": "Member-wide Instant Runoff (IRV) selection of the host city for the 2027 ICF World Cheese Championship & Annual Congress.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=referendum",
+      "Status": "Draft",
+      "SecrecyMode": "Secret",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "HostMembers",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-15T00:00:00Z",
+      "ClosesAt": "2026-12-15T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "6FC12BC8-5C6E-5724-B113-94E3346FE93C"
+    }
+  },
+  {
+    "fields": {
+      "Name": "2026 World Cheese Championship — Best-in-Show Member Choice Ballot",
+      "Description": "Approval ballot allowing ICF members to celebrate their favorite artisan cheeses among the 2026 World Cheese Championship Super Gold finalists.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=poll",
+      "Status": "Draft",
+      "SecrecyMode": "Secret",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "Live",
+      "ResultsAudience": "Public",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-01T00:00:00Z",
+      "ClosesAt": "2026-11-30T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "2D83946F-D17D-5998-8B9D-D7B7879B1942"
+    }
+  },
+  {
+    "fields": {
+      "Name": "ICF Cold-Chain Sustainability Charter Ratification",
+      "Description": "Association-wide ratification of voluntary recyclable insulated packaging and consolidated refrigerated freight targets for 2027–2030.",
+      "ElectionTypeID": "@lookup:MJ_BizApps_Voting: Election Types.Code=ratification",
+      "Status": "Draft",
+      "SecrecyMode": "Secret",
+      "AssuranceTier": "Standard",
+      "ResultsTiming": "AfterClose",
+      "ResultsAudience": "HostMembers",
+      "AllowRevote": false,
+      "OpensAt": "2026-11-20T00:00:00Z",
+      "ClosesAt": "2026-12-20T23:59:00Z",
+      "TimeZone": "UTC"
+    },
+    "primaryKey": {
+      "ID": "2383C3E8-0437-51FC-A451-0D5F7E9D2819"
+    }
+  }
+]

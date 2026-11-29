@@ -1,0 +1,56 @@
+[
+  {
+    "fields": {
+      "Name": "ICF Member Standard Referral",
+      "Code": "ICF_STANDARD",
+      "SLAResponseHours": 48,
+      "MaxCascadeAttempts": 3,
+      "PriorityWeight": 10,
+      "RequireConflictCheck": true,
+      "Description": "Standard member-to-member specialist matching with 48-hour response SLA.",
+      "IsActive": true,
+      "EscalationWarningPercent": 75,
+      "MaxEscalationLevel": 3,
+      "UrgentSLAMultiplier": 0.5
+    },
+    "primaryKey": {
+      "ID": "8A981077-B55C-5154-9768-B47780BA3618"
+    }
+  },
+  {
+    "fields": {
+      "Name": "ICF Urgent Cold-Chain & Food Safety SLA",
+      "Code": "ICF_PRIORITY",
+      "SLAResponseHours": 12,
+      "MaxCascadeAttempts": 4,
+      "PriorityWeight": 25,
+      "RequireConflictCheck": true,
+      "Description": "Expedited 12-hour SLA for perishable freight recovery, lab pathogen swabs, and inspection readiness.",
+      "IsActive": true,
+      "EscalationWarningPercent": 75,
+      "MaxEscalationLevel": 3,
+      "UrgentSLAMultiplier": 0.5
+    },
+    "primaryKey": {
+      "ID": "502ED239-DFAE-5460-ABCA-170FFB29F9E0"
+    }
+  },
+  {
+    "fields": {
+      "Name": "ICF Emerging Creamery Pro-Bono Advisory",
+      "Code": "ICF_MENTOR",
+      "SLAResponseHours": 72,
+      "MaxCascadeAttempts": 2,
+      "PriorityWeight": 5,
+      "RequireConflictCheck": false,
+      "Description": "Complimentary peer mentoring for first-3-year farmstead cheesemakers.",
+      "IsActive": true,
+      "EscalationWarningPercent": 75,
+      "MaxEscalationLevel": 3,
+      "UrgentSLAMultiplier": 0.5
+    },
+    "primaryKey": {
+      "ID": "884EEAB6-6B4C-5748-9E05-E7A48ADA5AE5"
+    }
+  }
+]

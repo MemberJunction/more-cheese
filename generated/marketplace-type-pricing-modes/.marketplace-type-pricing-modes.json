@@ -1,0 +1,46 @@
+[
+  {
+    "fields": {
+      "ListingTypeID": "9E1D6D57-0F80-5CF3-80B0-6A85DE564F84",
+      "PricingModeID": "@lookup:MJ_BizApps_Marketplace: Pricing Modes.Name=Fixed Price",
+      "IsDefault": true,
+      "Sequence": 1
+    },
+    "primaryKey": {
+      "ID": "A92A7FC9-569E-5A3C-87FD-14EEE17BD790"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "90957931-4DA5-59C8-A272-4EF33BBBDB35",
+      "PricingModeID": "@lookup:MJ_BizApps_Marketplace: Pricing Modes.Name=Fixed Price",
+      "IsDefault": true,
+      "Sequence": 2
+    },
+    "primaryKey": {
+      "ID": "99F0032D-D5B1-58AD-B3FF-D4398E12BEA2"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "998DFB46-22DA-5429-9B53-4F1B236D3CA7",
+      "PricingModeID": "@lookup:MJ_BizApps_Marketplace: Pricing Modes.Name=Fixed Price",
+      "IsDefault": true,
+      "Sequence": 3
+    },
+    "primaryKey": {
+      "ID": "A686CB32-2FE9-5B11-8408-91F29C0E27DF"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "F4F23484-6574-57A8-84C4-1E3BF086E4B2",
+      "PricingModeID": "@lookup:MJ_BizApps_Marketplace: Pricing Modes.Name=Fixed Price",
+      "IsDefault": true,
+      "Sequence": 4
+    },
+    "primaryKey": {
+      "ID": "0115F85D-0803-59E8-BF21-2A6601D56136"
+    }
+  }
+]

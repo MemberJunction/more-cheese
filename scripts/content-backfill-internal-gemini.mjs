@@ -323,7 +323,7 @@ export function buildPrompt(ctx) {
 - Coherence with the public record: at least one artifact touches something in this week's blog posts (a topic, an event, a course, a figure) without contradicting it, in passing and in the staff's own terms — the staff are running the association, not reviewing its blog.
 - Do not repeat a theme from RECENT INTERNAL TITLES.
 - Memo body 400–700 words; each email body 60–200 words (excluding frontmatter, header block and the fiction line); deck 6–12 slides of at most 5 bullets; CSV 5–25 data rows with unformatted numeric cells.
-- data_sources lists only directories that exist: generated/orders, generated/payments, generated/enrollments, generated/courses, generated/certifications, generated/member-certifications, generated/advocacy-actions, generated/committee-meetings, generated/committees, generated/competition-entries, generated/people, generated/organizations.
+- data_sources lists only directories that exist: generated/orders, generated/payments, generated/enrollments, generated/courses, generated/certifications, generated/member-certifications, generated/advocacy-actions, generated/meetings, generated/committee-meeting-governances, generated/committees, generated/competition-entries, generated/people, generated/organizations.
 - Fiction labels, verbatim. Markdown files: the first body line after the frontmatter is exactly
   ${FICTION_LINE}
   (emails: after the rendered header block, before the body). The CSV comment block carries exactly these two lines — the word is DATA, not DOCUMENT:

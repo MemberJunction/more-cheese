@@ -1,0 +1,262 @@
+[
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "OwnerSeatID": "8199D48D-6A93-51BA-AF40-945CB2B81627",
+      "Name": "Active Paying ICF Members",
+      "Description": "ICF strategic scorecard KPI tracking active paying icf members across the 2026 operating plan.",
+      "Category": "Customer",
+      "Unit": "Members",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Monthly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 2237,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Lagging",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 1
+    },
+    "primaryKey": {
+      "ID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "OwnerSeatID": "8199D48D-6A93-51BA-AF40-945CB2B81627",
+      "Name": "Annual Membership Renewal Rate",
+      "Description": "ICF strategic scorecard KPI tracking annual membership renewal rate across the 2026 operating plan.",
+      "Category": "Customer",
+      "Unit": "%",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Monthly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 84.6,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Lagging",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 2
+    },
+    "primaryKey": {
+      "ID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "OwnerSeatID": "15AC0980-3D67-5951-8924-BBEB913C5492",
+      "Name": "CCP Certification Completions YTD",
+      "Description": "ICF strategic scorecard KPI tracking ccp certification completions ytd across the 2026 operating plan.",
+      "Category": "Operations",
+      "Unit": "Certifications",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Monthly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 412,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Leading",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 3
+    },
+    "primaryKey": {
+      "ID": "3F0573F2-620D-557B-A403-8C58833FFB30"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "OwnerSeatID": "86898FD2-A39D-50A3-AD3A-A1685C54CDEB",
+      "Name": "World Cheese Congress Paid Registrations",
+      "Description": "ICF strategic scorecard KPI tracking world cheese congress paid registrations across the 2026 operating plan.",
+      "Category": "Financial",
+      "Unit": "Registrants",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Weekly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 1180,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Leading",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 4
+    },
+    "primaryKey": {
+      "ID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "OwnerSeatID": "18EC8EBA-4802-517A-A238-68072DA2F470",
+      "Name": "Corporate Sponsorship Qualified Pipeline",
+      "Description": "ICF strategic scorecard KPI tracking corporate sponsorship qualified pipeline across the 2026 operating plan.",
+      "Category": "Financial",
+      "Unit": "USD",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Weekly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 545000,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Leading",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 5
+    },
+    "primaryKey": {
+      "ID": "5B808B16-D7CD-56A9-9D79-60F929D8883C"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "OwnerSeatID": "4623A528-70C5-5F6A-AC59-F2792F413D9F",
+      "Name": "Active Committee Seat Fill Rate",
+      "Description": "ICF strategic scorecard KPI tracking active committee seat fill rate across the 2026 operating plan.",
+      "Category": "People",
+      "Unit": "%",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Monthly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 93.2,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Leading",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 6
+    },
+    "primaryKey": {
+      "ID": "F542E9D2-3CF5-5E7D-9413-792B71B39785"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "OwnerSeatID": "A4D50125-6246-574C-B16B-0AEAF79DA0D6",
+      "Name": "Standards & Bylaw Ballot Turnout Rate",
+      "Description": "ICF strategic scorecard KPI tracking standards & bylaw ballot turnout rate across the 2026 operating plan.",
+      "Category": "Operations",
+      "Unit": "%",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Quarterly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 68.5,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Leading",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 7
+    },
+    "primaryKey": {
+      "ID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "OwnerSeatID": "5E192049-94B4-5526-99D4-3C17A2D82FC8",
+      "Name": "Verified Artisan Marketplace Listings",
+      "Description": "ICF strategic scorecard KPI tracking verified artisan marketplace listings across the 2026 operating plan.",
+      "Category": "Operations",
+      "Unit": "Listings",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Monthly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 28,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Leading",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 8
+    },
+    "primaryKey": {
+      "ID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "1D0FED47-F850-561A-9CFB-649953199664",
+      "OwnerSeatID": "B2BFF3E8-3E50-55F4-A391-35A5E74F5DDE",
+      "Name": "Member Referral Median SLA Response",
+      "Description": "ICF strategic scorecard KPI tracking member referral median sla response across the 2026 operating plan.",
+      "Category": "Operations",
+      "Unit": "Hours",
+      "Direction": "LowerIsBetter",
+      "Cadence": "Weekly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 14.5,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Leading",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 9
+    },
+    "primaryKey": {
+      "ID": "367A4490-E5BD-5A46-BC28-A65DB159D248"
+    }
+  },
+  {
+    "fields": {
+      "OrganizationID": "C2C1B64B-5E5B-504C-8ED6-5FD291B2B771",
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "OwnerPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "OwnerSeatID": "4623A528-70C5-5F6A-AC59-F2792F413D9F",
+      "Name": "Creameries Completing Mock Recall Drill",
+      "Description": "ICF strategic scorecard KPI tracking creameries completing mock recall drill across the 2026 operating plan.",
+      "Category": "Operations",
+      "Unit": "%",
+      "Direction": "HigherIsBetter",
+      "Cadence": "Quarterly",
+      "Visibility": "Organization",
+      "Status": "Active",
+      "SourceType": "Manual",
+      "LastValue": 81,
+      "LastComputedAt": "2026-10-31T18:00:00Z",
+      "IsStale": false,
+      "IndicatorType": "Leading",
+      "TargetFormulaType": "Threshold",
+      "Sequence": 10
+    },
+    "primaryKey": {
+      "ID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783"
+    }
+  }
+]

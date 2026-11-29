@@ -1,0 +1,158 @@
+[
+  {
+    "fields": {
+      "ListingTypeID": "9E1D6D57-0F80-5CF3-80B0-6A85DE564F84",
+      "Name": "Copper & Stainless Cheese Vats",
+      "Description": "Jacketed pasteurizing and curd-making vats (50–1,000 gal).",
+      "Sequence": 1,
+      "IsActive": true,
+      "Icon": "fa-solid fa-fire-burner"
+    },
+    "primaryKey": {
+      "ID": "A3BEC539-8EDA-57B1-B786-2862E0B4FDBA"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "9E1D6D57-0F80-5CF3-80B0-6A85DE564F84",
+      "Name": "Pneumatic Presses & Hoops",
+      "Description": "Horizontal and vertical cheese presses, kadova molds, and stainless hoops.",
+      "Sequence": 2,
+      "IsActive": true,
+      "Icon": "fa-solid fa-compress"
+    },
+    "primaryKey": {
+      "ID": "D867175A-73BE-540A-8652-B83BD0C31BD4"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "9E1D6D57-0F80-5CF3-80B0-6A85DE564F84",
+      "Name": "Batch & HTST Pasteurizers",
+      "Description": "3-A sanitary pasteurizers and plate chillers for farmstead dairies.",
+      "Sequence": 3,
+      "IsActive": true,
+      "Icon": "fa-solid fa-temperature-arrow-up"
+    },
+    "primaryKey": {
+      "ID": "C3EAB299-B788-51DF-81B9-B2DB76B672BA"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "90957931-4DA5-59C8-A272-4EF33BBBDB35",
+      "Name": "Mesophilic & Thermophilic Cultures",
+      "Description": "Freeze-dried direct-vat-inoculation starter blends for alpine, chevre, and cheddar.",
+      "Sequence": 4,
+      "IsActive": true,
+      "Icon": "fa-solid fa-seedling"
+    },
+    "primaryKey": {
+      "ID": "2A0135A6-E72A-5258-A7DF-777F1022CBC1"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "90957931-4DA5-59C8-A272-4EF33BBBDB35",
+      "Name": "Animal, Microbial & Thistle Rennet",
+      "Description": "Single- and double-strength coagulants with documented IMCU activity.",
+      "Sequence": 5,
+      "IsActive": true,
+      "Icon": "fa-solid fa-droplet"
+    },
+    "primaryKey": {
+      "ID": "F85A312D-4977-58C9-9C9B-26D1D5E50C14"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "90957931-4DA5-59C8-A272-4EF33BBBDB35",
+      "Name": "Penicillium & Ripening Flora",
+      "Description": "Surface-ripening Geotrichum, Brevibacterium linens, and blue-vein cultures.",
+      "Sequence": 6,
+      "IsActive": true,
+      "Icon": "fa-solid fa-microscope"
+    },
+    "primaryKey": {
+      "ID": "4E0E334E-339C-5B50-A408-5E733464DFDF"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "998DFB46-22DA-5429-9B53-4F1B236D3CA7",
+      "Name": "Cave Hygrometers & pH Probes",
+      "Description": "Food-grade spear-tip pH meters and high-humidity cave probes (80–98% RH).",
+      "Sequence": 7,
+      "IsActive": true,
+      "Icon": "fa-solid fa-gauge-high"
+    },
+    "primaryKey": {
+      "ID": "A349C29A-D27B-526F-8B4E-97D9753407E0"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "998DFB46-22DA-5429-9B53-4F1B236D3CA7",
+      "Name": "Ammonia & CO2 Cave Monitors",
+      "Description": "Continuous air-exchange and ammonia alerts for washed-rind aging rooms.",
+      "Sequence": 8,
+      "IsActive": true,
+      "Icon": "fa-solid fa-wind"
+    },
+    "primaryKey": {
+      "ID": "4434CE07-E5A1-5F4D-B981-29A36AE7996D"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "998DFB46-22DA-5429-9B53-4F1B236D3CA7",
+      "Name": "Brine Salinity & Cooling Controllers",
+      "Description": "Automated brine refractometers and glycol tank telemetry.",
+      "Sequence": 9,
+      "IsActive": true,
+      "Icon": "fa-solid fa-water"
+    },
+    "primaryKey": {
+      "ID": "7A8D74EE-2DE9-580E-BBC1-6E70C46CB3DD"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "F4F23484-6574-57A8-84C4-1E3BF086E4B2",
+      "Name": "Breathable Micro-Perforated Cheese Paper",
+      "Description": "Two-ply European ripening wrap calibrated for bloomy and washed rinds.",
+      "Sequence": 10,
+      "IsActive": true,
+      "Icon": "fa-solid fa-scroll"
+    },
+    "primaryKey": {
+      "ID": "68F88880-FC12-5CAB-BBB0-1E1F38221531"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "F4F23484-6574-57A8-84C4-1E3BF086E4B2",
+      "Name": "Food-Grade Cheese Wax & Coatings",
+      "Description": "Red, yellow, and natural beeswax blends for aged gouda and cheddar wheels.",
+      "Sequence": 11,
+      "IsActive": true,
+      "Icon": "fa-solid fa-cubes"
+    },
+    "primaryKey": {
+      "ID": "0203EE85-62E7-5718-9941-79643CE09962"
+    }
+  },
+  {
+    "fields": {
+      "ListingTypeID": "F4F23484-6574-57A8-84C4-1E3BF086E4B2",
+      "Name": "Insulated Cold-Pack Shippers",
+      "Description": "Recyclable cellulose-fiber insulated mailers tested for 48-hour transit.",
+      "Sequence": 12,
+      "IsActive": true,
+      "Icon": "fa-solid fa-truck-fast"
+    },
+    "primaryKey": {
+      "ID": "E8C75DAC-6412-5639-A0F8-81F4DC5AE64D"
+    }
+  }
+]

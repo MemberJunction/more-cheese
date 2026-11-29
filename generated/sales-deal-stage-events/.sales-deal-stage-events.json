@@ -1,0 +1,326 @@
+[
+  {
+    "fields": {
+      "DealID": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "94410749-B154-53E9-B7FF-91877B6B1A4E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Won",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-04-12T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 85000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 100,
+      "Notes": "Advanced to Signed & Booked."
+    },
+    "primaryKey": {
+      "ID": "A1FED7E3-51D6-59FC-BEFC-53BD86A1BFD9"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "5FFF562F-8FA1-5432-A570-55EAA77A5988",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "94410749-B154-53E9-B7FF-91877B6B1A4E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Won",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-04-28T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 65000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 100,
+      "Notes": "Advanced to Signed & Booked."
+    },
+    "primaryKey": {
+      "ID": "B5B50EFC-4BBB-5A36-83ED-BED62812B7FE"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "887534BB-69B9-508B-9342-6251ACDF9CEE",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "94410749-B154-53E9-B7FF-91877B6B1A4E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Won",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-06-08T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 72000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 100,
+      "Notes": "Advanced to Signed & Booked."
+    },
+    "primaryKey": {
+      "ID": "40B61B3C-2A1F-5EE7-9077-705B4DA22310"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "16C2F1C9-066D-59C9-857A-AB2966CE5573",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "94410749-B154-53E9-B7FF-91877B6B1A4E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Won",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-07-11T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 42000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 100,
+      "Notes": "Advanced to Signed & Booked."
+    },
+    "primaryKey": {
+      "ID": "BB4E3779-EA4A-568D-A252-8778F38AE6AE"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "C1CEE323-DD4B-5180-9328-0D8955158F32",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "94410749-B154-53E9-B7FF-91877B6B1A4E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Won",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-07-29T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 36000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 100,
+      "Notes": "Advanced to Signed & Booked."
+    },
+    "primaryKey": {
+      "ID": "BBD69AFD-ACEE-5F27-8DDC-472088D0CDFD"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "383FF18F-AFE8-59B2-AA31-214289261994",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "94410749-B154-53E9-B7FF-91877B6B1A4E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Won",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-08-18T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 28000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 100,
+      "Notes": "Advanced to Signed & Booked."
+    },
+    "primaryKey": {
+      "ID": "8B16E290-327C-5A72-BED6-ECCE0249E8F3"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "65DED5FB-8637-503D-8091-1A88351271DA",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "94410749-B154-53E9-B7FF-91877B6B1A4E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Won",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-09-08T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 48000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 100,
+      "Notes": "Advanced to Signed & Booked."
+    },
+    "primaryKey": {
+      "ID": "4A1D374B-AC2B-5137-83C6-F93D8E839E62"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "24EE1CF4-6676-5ADB-AC07-E2920C19E4F6",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "37EF24DB-22F8-520A-A28B-C5E0FCD51E5B",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 110000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 80,
+      "Notes": "Advanced to Contract & Pavilion Review."
+    },
+    "primaryKey": {
+      "ID": "9C99605D-076B-57F1-8768-69EBE2882A0E"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "F908AF21-1F52-5C46-A1D4-7774461898D3",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "37EF24DB-22F8-520A-A28B-C5E0FCD51E5B",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 68000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 80,
+      "Notes": "Advanced to Contract & Pavilion Review."
+    },
+    "primaryKey": {
+      "ID": "39545426-E7C1-5598-8751-64447B3A3CB4"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "AD006CB0-18EC-5EEF-B403-58D14172465A",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "D4B41209-8389-5CBE-8211-EA18E7C4D28E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 75000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 55,
+      "Notes": "Advanced to Sponsor Prospectus Sent."
+    },
+    "primaryKey": {
+      "ID": "E58F9225-1369-579C-869A-5E7B2868B3B4"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "03EBC575-14E5-5F41-AA1C-33D40B8782CC",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "D4B41209-8389-5CBE-8211-EA18E7C4D28E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 44000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 55,
+      "Notes": "Advanced to Sponsor Prospectus Sent."
+    },
+    "primaryKey": {
+      "ID": "02A752D5-9544-56A8-889B-5A301CFAE52D"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "44490FAF-8E05-5AA9-B023-4955D87A0049",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 32000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 30,
+      "Notes": "Advanced to Qualification."
+    },
+    "primaryKey": {
+      "ID": "4C5B7318-BD41-5189-867F-768548E0E6EB"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "4B32C098-D48C-5E89-86DD-19F51D1E68BA",
+      "FromStageID": null,
+      "ToStageID": "6311D6B0-CA0D-5FB7-A30F-85631495E3FB",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 22000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 15,
+      "Notes": "Advanced to Prospecting."
+    },
+    "primaryKey": {
+      "ID": "212A0104-A8C6-595C-B6F1-38C0B919FC2A"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "3D7A791A-4A8B-5992-B3F7-B2B1BEFA6DCE",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "37EF24DB-22F8-520A-A28B-C5E0FCD51E5B",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 54000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 80,
+      "Notes": "Advanced to Contract & Pavilion Review."
+    },
+    "primaryKey": {
+      "ID": "AA004EFD-AF2D-566A-9446-8E133C6E9496"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "D1A914B6-E968-5A23-8213-35247FA584F8",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "D4B41209-8389-5CBE-8211-EA18E7C4D28E",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 58000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 55,
+      "Notes": "Advanced to Sponsor Prospectus Sent."
+    },
+    "primaryKey": {
+      "ID": "EF4123E6-37ED-5509-8B1E-A8CCF68FB843"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "D4C01F30-4650-5B88-A814-5D4FF7BDFA6D",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "ABECFC40-1781-5991-86FE-86C70E18E636",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Lost",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-06-24T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 25000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 0,
+      "Notes": "Advanced to Closed Lost."
+    },
+    "primaryKey": {
+      "ID": "ADB1E241-8713-5227-9F9F-157E61378137"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "0A19301A-55F7-5E60-9945-69CEDCB4B7D4",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "ABECFC40-1781-5991-86FE-86C70E18E636",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Lost",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-05-10T16:30:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 30000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 0,
+      "Notes": "Advanced to Closed Lost."
+    },
+    "primaryKey": {
+      "ID": "EDA3B885-6BFF-5D7E-859C-4D406C9A7D2B"
+    }
+  },
+  {
+    "fields": {
+      "DealID": "E6F80D07-20E9-5C22-9C12-5A755710EE77",
+      "FromStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToStageID": "7C94354F-0A08-5247-B857-A19AD7C27738",
+      "ToDealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "ChangedByUserID": "@lookup:MJ: Users.Name=System",
+      "ChangedAt": "2026-10-15T14:00:00Z",
+      "DaysInPreviousStage": 18,
+      "AmountAtTransition": 49000,
+      "AmountAtTransitionIsComputed": false,
+      "ProbabilityAtTransition": 30,
+      "Notes": "Advanced to Qualification."
+    },
+    "primaryKey": {
+      "ID": "AC82CDCB-8C38-58E0-9D22-245831FD21E3"
+    }
+  }
+]

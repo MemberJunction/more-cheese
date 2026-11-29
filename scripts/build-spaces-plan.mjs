@@ -82,14 +82,19 @@ export function loadWorld(root) {
     const asOf = day(checkpoint.continuity?.asOfDate ?? checkpoint.releaseDate);
     const people = load(root, 'people').map(flat);
     const profiles = load(root, 'member-profiles').map((r) => ({ ...r.fields, PersonID: up(r.fields.PersonID) }));
-    const committees = load(root, 'committees').map(flat);
-    const terms = load(root, 'committee-terms').map(flat);
-    const memberships = load(root, 'committee-memberships').map(flat).map((m) => ({
-        ...m,
-        PersonID: up(m.PersonID),
-        role: String(m.RoleID).replace(/^@lookup:.*Name=/, ''),
-        committeeID: up(terms.find((t) => t.id === up(m.TermID))?.CommitteeID),
-    }));
+    const committees = load(root, 'committees').map(flat).filter((c) => !c.ParentID);
+    const rootCommitteeIds = new Set(committees.map((c) => c.id));
+    const terms = load(root, 'committee-terms').map(flat).filter((t) => rootCommitteeIds.has(up(t.ParentID ?? t.CommitteeID)));
+    const rootTermIds = new Set(terms.map((t) => t.id));
+    const memberships = load(root, 'committee-memberships').map(flat).filter((m) => rootTermIds.has(up(m.TermID))).map((m) => {
+        const term = terms.find((t) => t.id === up(m.TermID));
+        return {
+            ...m,
+            PersonID: up(m.PersonID),
+            role: String(m.RoleID).replace(/^@lookup:.*Name=/, ''),
+            committeeID: up(term?.ParentID ?? term?.CommitteeID),
+        };
+    });
     const products = new Map(load(root, 'products').map(flat).map((p) => [p.id, p]));
 
     // Memberships are Confirmed '… Membership (annual)' purchases that were never reversed (vault-facts.mjs).
@@ -294,9 +299,11 @@ export function buildPlan(w) {
         return out;
     };
 
-    // Committees: one space each, seated from the latest membership of each person on that committee.
-    const committeeByName = new Map(w.committees.map((c) => [c.Name, c]));
-    for (const c of [...w.committees].sort((a, b) => (a.Name < b.Name ? -1 : 1))) {
+    // Committees: one space per root committee, seated from the latest membership of each person on that committee.
+    // Nested sub-committees (ParentID != null) live natively as C4 Collaboration Spaces under their parent committee.
+    const rootCommittees = w.committees.filter((c) => !c.ParentID);
+    const committeeByName = new Map(rootCommittees.map((c) => [c.Name, c]));
+    for (const c of [...rootCommittees].sort((a, b) => (a.Name < b.Name ? -1 : 1))) {
         const latest = new Map();
         for (const m of w.memberships.filter((m) => m.committeeID === c.id).sort((a, b) => (day(a.StartDate) < day(b.StartDate) ? -1 : 1))) latest.set(m.PersonID, m);
         const rows = [...latest.values()].filter((m) => ix.eligible(m.PersonID));
@@ -308,7 +315,7 @@ export function buildPlan(w) {
         const slug = c.Name.replace(/ Committee$/, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         space({
             key: `committee-${slug}`, type: 'working-group', name: c.Name, description: c.MissionStatement,
-            startedAt: day(c.FormationDate), seats,
+            startedAt: day(c.StartedAt ?? c.FormationDate), seats,
             // The committee's action items, filed into its space (Loom writes them as "recorded at the <Committee> meeting")
             tasks: (w.tasks ?? []).filter((t) => String(t.Description ?? '').includes(`recorded at the ${c.Name} meeting`)).map((t) => t.id).sort(),
             anchors: [{ entity: COMMITTEES_ENTITY, recordId: c.id, role: 'primary', isPrimary: true }],

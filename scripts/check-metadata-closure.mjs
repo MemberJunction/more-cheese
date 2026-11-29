@@ -233,6 +233,19 @@ const pkOwnerMap = new Map();
 const SECOND_PASS_DIRECTORIES = new Map([
   ['sonar-score-models-activate', 'sonar-score-models'],
   ['conversations-owner', 'conversations'], // created as System (owner gate on details), then ownership flipped to the demo user
+  // C4 Collaboration Space lifecycle open/close bootstrap passes for historical Committee Terms
+  // (SpaceEntityServer refuses creating a Space already closed, and CommitteeSpaceServerDriver allows at most one open term per committee)
+  ['committee-terms-2015', 'committee-terms'],
+  ['committee-terms-2015-close', 'committee-terms'],
+  ['committee-terms-2017', 'committee-terms'],
+  ['committee-terms-2017-close', 'committee-terms'],
+  ['committee-terms-2019', 'committee-terms'],
+  ['committee-terms-2019-close', 'committee-terms'],
+  ['committee-terms-2021', 'committee-terms'],
+  ['committee-terms-2021-close', 'committee-terms'],
+  ['committee-terms-2023', 'committee-terms'],
+  ['committee-terms-2023-close', 'committee-terms'],
+  ['meetings-open', 'meetings'],
 ]);
 let duplicatePks = 0;
 for (const [dir, pks] of primaryKeysByDir.entries()) {

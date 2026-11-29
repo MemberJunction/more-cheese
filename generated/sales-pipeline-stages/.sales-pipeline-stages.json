@@ -1,0 +1,98 @@
+[
+  {
+    "fields": {
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "Name": "Prospecting",
+      "Code": "PROSPECTING",
+      "DisplayOrder": 1,
+      "Probability": 15,
+      "ForecastCategoryTypeID": "@lookup:MJ_BizApps_Sales: Forecast Category Types.Name=Pipeline",
+      "DealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "RottingDays": 30,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "6311D6B0-CA0D-5FB7-A30F-85631495E3FB"
+    }
+  },
+  {
+    "fields": {
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "Name": "Qualification",
+      "Code": "QUALIFICATION",
+      "DisplayOrder": 2,
+      "Probability": 30,
+      "ForecastCategoryTypeID": "@lookup:MJ_BizApps_Sales: Forecast Category Types.Name=Pipeline",
+      "DealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "RottingDays": 30,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "7C94354F-0A08-5247-B857-A19AD7C27738"
+    }
+  },
+  {
+    "fields": {
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "Name": "Sponsor Prospectus Sent",
+      "Code": "PROSPECTUS",
+      "DisplayOrder": 3,
+      "Probability": 55,
+      "ForecastCategoryTypeID": "@lookup:MJ_BizApps_Sales: Forecast Category Types.Name=Best Case",
+      "DealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "RottingDays": 30,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "D4B41209-8389-5CBE-8211-EA18E7C4D28E"
+    }
+  },
+  {
+    "fields": {
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "Name": "Contract & Pavilion Review",
+      "Code": "NEGOTIATION",
+      "DisplayOrder": 4,
+      "Probability": 80,
+      "ForecastCategoryTypeID": "@lookup:MJ_BizApps_Sales: Forecast Category Types.Name=Commit",
+      "DealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Open",
+      "RottingDays": 30,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "37EF24DB-22F8-520A-A28B-C5E0FCD51E5B"
+    }
+  },
+  {
+    "fields": {
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "Name": "Signed & Booked",
+      "Code": "SIGNED_BOOKED",
+      "DisplayOrder": 5,
+      "Probability": 100,
+      "ForecastCategoryTypeID": "@lookup:MJ_BizApps_Sales: Forecast Category Types.Name=Closed",
+      "DealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Won",
+      "RottingDays": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "94410749-B154-53E9-B7FF-91877B6B1A4E"
+    }
+  },
+  {
+    "fields": {
+      "PipelineID": "5478D237-A1B4-5166-AEA3-776CFAC5B110",
+      "Name": "Closed Lost",
+      "Code": "CLOSED_LOST",
+      "DisplayOrder": 6,
+      "Probability": 0,
+      "ForecastCategoryTypeID": "@lookup:MJ_BizApps_Sales: Forecast Category Types.Name=Omitted",
+      "DealStatusTypeID": "@lookup:MJ_BizApps_Sales: Deal Status Types.Name=Lost",
+      "RottingDays": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "ABECFC40-1781-5991-86FE-86C70E18E636"
+    }
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "fields": {
+      "HuddleID": "6009733F-6424-5987-8E44-96B83DB2208E",
+      "PersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "Role": "Facilitator",
+      "Sequence": 1
+    },
+    "primaryKey": {
+      "ID": "E4D2E178-5C7D-559A-88D7-A622F0FE3EA6"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "6009733F-6424-5987-8E44-96B83DB2208E",
+      "PersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "Role": "Participant",
+      "Sequence": 2
+    },
+    "primaryKey": {
+      "ID": "F51C5963-DB2C-560E-A38C-32FE37FD4949"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "6009733F-6424-5987-8E44-96B83DB2208E",
+      "PersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "Role": "Participant",
+      "Sequence": 3
+    },
+    "primaryKey": {
+      "ID": "B8093429-3F09-5310-A144-D637E14B86E0"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "6009733F-6424-5987-8E44-96B83DB2208E",
+      "PersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "Role": "Participant",
+      "Sequence": 4
+    },
+    "primaryKey": {
+      "ID": "4291321C-73E1-5E45-B6F3-2DD372922998"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "6009733F-6424-5987-8E44-96B83DB2208E",
+      "PersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "Role": "Participant",
+      "Sequence": 5
+    },
+    "primaryKey": {
+      "ID": "ADA4322B-5989-5590-A6B7-4DA3420EFA90"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "6009733F-6424-5987-8E44-96B83DB2208E",
+      "PersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "Role": "Participant",
+      "Sequence": 6
+    },
+    "primaryKey": {
+      "ID": "622FC020-9600-5B8E-8AD5-E7629955F78D"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "6009733F-6424-5987-8E44-96B83DB2208E",
+      "PersonID": "1D0FED47-F850-561A-9CFB-649953199664",
+      "Role": "Participant",
+      "Sequence": 7
+    },
+    "primaryKey": {
+      "ID": "13325E21-A9D0-57F3-B391-D72A4463F33E"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "243CE984-C865-5089-9081-0822CFA82BE0",
+      "PersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "Role": "Facilitator",
+      "Sequence": 1
+    },
+    "primaryKey": {
+      "ID": "BF5154EB-38AA-5CA5-AA25-6B04F555AC94"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "243CE984-C865-5089-9081-0822CFA82BE0",
+      "PersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "Role": "Participant",
+      "Sequence": 2
+    },
+    "primaryKey": {
+      "ID": "07DF7ABE-05D2-57E7-B58A-341F1326B946"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "243CE984-C865-5089-9081-0822CFA82BE0",
+      "PersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "Role": "Participant",
+      "Sequence": 3
+    },
+    "primaryKey": {
+      "ID": "0424C853-56D0-5B32-9222-7A703E09E557"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "243CE984-C865-5089-9081-0822CFA82BE0",
+      "PersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "Role": "Participant",
+      "Sequence": 4
+    },
+    "primaryKey": {
+      "ID": "939B9348-C861-542C-9713-91A68D175A57"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "243CE984-C865-5089-9081-0822CFA82BE0",
+      "PersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "Role": "Participant",
+      "Sequence": 5
+    },
+    "primaryKey": {
+      "ID": "8D2D02F1-EEE5-5F01-8A86-BB08FED4125A"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "876E57D9-E312-5A94-BF3B-8B512C0526CF",
+      "PersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "Role": "Facilitator",
+      "Sequence": 1
+    },
+    "primaryKey": {
+      "ID": "A41240FB-7ADB-5350-AF43-EE813212016B"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "876E57D9-E312-5A94-BF3B-8B512C0526CF",
+      "PersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "Role": "Participant",
+      "Sequence": 2
+    },
+    "primaryKey": {
+      "ID": "A5AEF3E9-8F04-5159-AB6A-9936B02B1E0B"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "876E57D9-E312-5A94-BF3B-8B512C0526CF",
+      "PersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "Role": "Participant",
+      "Sequence": 3
+    },
+    "primaryKey": {
+      "ID": "E6B28610-E5B1-5929-9B3B-0DCE799054B4"
+    }
+  },
+  {
+    "fields": {
+      "HuddleID": "876E57D9-E312-5A94-BF3B-8B512C0526CF",
+      "PersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "Role": "Participant",
+      "Sequence": 4
+    },
+    "primaryKey": {
+      "ID": "82FB437A-539D-5840-A0BD-821A5BD159F3"
+    }
+  }
+]

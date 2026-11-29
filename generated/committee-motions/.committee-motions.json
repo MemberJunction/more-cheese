@@ -1,0 +1,1820 @@
+[
+  {
+    "fields": {
+      "MeetingID": "FB265F55-4821-5AFC-9EF1-7425A4E3AFAC",
+      "AgendaItemID": "8E33DD39-4C61-5FA6-B537-A818748620EC",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Approve co-hosting the regional workshop",
+      "Description": "Formal motion introduced at Standards Committee — Q2 2015 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "D06A9EA9-97B6-5252-9D9D-7C087C2A7858",
+      "SecondedByMembershipID": "2D5C1075-0CC0-5C54-A6F8-FF187C20A6AD",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "CFF9408A-6D0E-50B1-B4EC-474D50139D8F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6F66D029-E3BF-5091-B72D-503E06A5BC36",
+      "AgendaItemID": "24CBDF64-31A5-52B1-A9A5-7D88F8CB51F4",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Standards Committee — Q2 2016 meeting. Outcome: 1–2, 0 abstaining.",
+      "MovedByMembershipID": "D06A9EA9-97B6-5252-9D9D-7C087C2A7858",
+      "SecondedByMembershipID": "2D5C1075-0CC0-5C54-A6F8-FF187C20A6AD",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "EC069F3E-D69C-51D8-9E66-D677A9DE9018"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F4E79BAF-102B-5EFF-89D2-B473E452998A",
+      "AgendaItemID": "D3ACA682-B59A-5226-81D0-8F37BA19C85E",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Standards Committee — Q2 2017 meeting. Outcome: 2–1, 0 abstaining.",
+      "MovedByMembershipID": "BF5BCD7E-ABDE-5384-8ECE-815354C8CD18",
+      "SecondedByMembershipID": "09CE704D-8E20-5300-8547-2FCBA314933B",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "CB0FA26B-CD86-5594-AF1C-2A49823A47F3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4F1BDDE2-4BFD-58ED-BCE8-E4C2E547D1ED",
+      "AgendaItemID": "CCAB4A67-493F-56FA-8B24-395F52123470",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Approve co-hosting the regional workshop",
+      "Description": "Formal motion introduced at Standards Committee — Q1 2018 meeting. Outcome: 2–0, 1 abstaining.",
+      "MovedByMembershipID": "09CE704D-8E20-5300-8547-2FCBA314933B",
+      "SecondedByMembershipID": "7BB69ED6-07B8-5BF5-863F-69FF603C2B04",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "DE50055C-F8C1-57DE-B6B8-FD73815AF8A9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DF33F8A8-4F29-523A-B737-8DE1D6ABF64A",
+      "AgendaItemID": "70BBA78F-B0E6-5768-847A-E7986C11B5E3",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Standards Committee — Q3 2018 meeting. Outcome: 0–1, 1 abstaining.",
+      "MovedByMembershipID": "7BB69ED6-07B8-5BF5-863F-69FF603C2B04",
+      "SecondedByMembershipID": "BF5BCD7E-ABDE-5384-8ECE-815354C8CD18",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–1, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "ADFC3199-9259-541D-BD72-5578D8711FC4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "AF76EF15-E226-5F24-8FAD-527F89B35EAF",
+      "AgendaItemID": "24B63D3D-652A-5CBD-B2EE-3CD1C7F431EB",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Standards Committee — Q4 2018 meeting. Outcome: 1–2, 0 abstaining.",
+      "MovedByMembershipID": "09CE704D-8E20-5300-8547-2FCBA314933B",
+      "SecondedByMembershipID": "BF5BCD7E-ABDE-5384-8ECE-815354C8CD18",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "30EAB753-890D-514D-BA9D-E65BDDEC94E0"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B0AF12A3-EAA0-5AC3-9E57-D874FC08675F",
+      "AgendaItemID": "FE97860F-2217-5171-96A2-56F5493C4379",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Standards Committee — Q1 2019 meeting. Outcome: 1–1, 0 abstaining.",
+      "MovedByMembershipID": "6586881C-648E-5D9B-935B-FFD0E759F5F8",
+      "SecondedByMembershipID": "5D300B14-ED0A-566C-84BB-75D77EA77FBA",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "9CD1AE50-FAAF-51DC-8650-945399C6E43A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3588E7CE-3EBB-5E90-92A6-9CDFB29E1271",
+      "AgendaItemID": "A4EDE526-4467-5FDF-B050-C5F0608468BC",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Standards Committee — Q2 2020 meeting. Outcome: 4–0, 0 abstaining.",
+      "MovedByMembershipID": "D2FFADEC-1050-5DFA-85C4-152123828111",
+      "SecondedByMembershipID": "5D300B14-ED0A-566C-84BB-75D77EA77FBA",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "4–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "7F54A259-2EB5-5B85-9689-B979786D925D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "064D075E-9BDE-5767-9116-7B42C04E2C80",
+      "AgendaItemID": "53447E7B-17EC-56AC-A45F-87370D78B29B",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Standards Committee — Q1 2022 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "56038489-6407-54F4-85B3-0A4613A6A3B7",
+      "SecondedByMembershipID": "D35188DD-3B87-5A89-9853-0CD0D303B3F6",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "87AD0067-36B3-5FC5-AF32-97A86848C795"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E70182B2-717F-5D33-AB44-2234182ADF39",
+      "AgendaItemID": "31A8FA01-C54F-5C34-B83A-D04B7FC86870",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Standards Committee — Q4 2022 meeting. Outcome: 4–0, 0 abstaining.",
+      "MovedByMembershipID": "951F5480-BD3A-5D74-86AF-4C34CA82DE7A",
+      "SecondedByMembershipID": "4F5DEBA4-5AF8-528A-A497-71AB813D7B18",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "4–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "01785E85-D22C-57FA-816E-A29E251086C2"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2205DA8A-82EE-5780-95A3-069E98489D46",
+      "AgendaItemID": "1DC1D575-F494-51B2-83A6-063E942C3F50",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Standards Committee — Q2 2023 meeting. Outcome: 9–2, 1 abstaining.",
+      "MovedByMembershipID": "BB66D64F-4E2D-5592-A782-5F9611E14476",
+      "SecondedByMembershipID": "0BB50CE2-7877-53DE-A2B2-761BCD84BAEC",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "9–2, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "169D48DC-CDC6-5270-8594-376C74BBB061"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E3D36619-7CDD-5396-91AB-82190FF25232",
+      "AgendaItemID": "37A01FEA-A7AD-57FF-8097-C713CEE3685B",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Standards Committee — Q3 2023 meeting. Outcome: 8–0, 1 abstaining.",
+      "MovedByMembershipID": "D8B39038-A9A3-58A5-B7DD-CD73BE63AB1E",
+      "SecondedByMembershipID": "14179097-1B93-50B4-9450-1B854A8959B4",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "8–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "F60B524B-2279-5E52-A4C1-EE546909DBD7"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "00A2211A-3E03-50A7-BBC0-AB33579C1CA0",
+      "AgendaItemID": "209EB80C-6CD8-5F8C-8690-CD9978225FEB",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Standards Committee — Q4 2023 meeting. Outcome: 8–1, 2 abstaining.",
+      "MovedByMembershipID": "AF2A14E2-EF51-562C-B402-60088570737B",
+      "SecondedByMembershipID": "02BC64CC-8639-5DF5-AA63-790156FE50A7",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "8–1, 2 abstaining"
+    },
+    "primaryKey": {
+      "ID": "ABA0F813-4C72-5CE2-A584-93ADB78F18EF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DF8E67BC-1792-5616-9961-5BC16C926693",
+      "AgendaItemID": "AE43F723-4FDC-5B4B-B87F-C8A24308550D",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Approve co-hosting the regional workshop",
+      "Description": "Formal motion introduced at Standards Committee — Q2 2025 meeting. Outcome: 10–1, 1 abstaining.",
+      "MovedByMembershipID": "AF7B44E4-7665-57BA-9C51-70BB7B7814D9",
+      "SecondedByMembershipID": "C40F682E-C754-5A80-B12C-F99DC65B0DBE",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "10–1, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "581C9878-E2E0-5240-BB9F-AB35C384D869"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A871C0EF-45C6-5CE4-8C02-B8EA1D028505",
+      "AgendaItemID": "5B207076-5456-58DB-B2F2-FF92DE5B0B67",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Standards Committee — Q2 2026 meeting. Outcome: 10–0, 1 abstaining.",
+      "MovedByMembershipID": "AF7B44E4-7665-57BA-9C51-70BB7B7814D9",
+      "SecondedByMembershipID": "07E52222-7147-5B56-8FB6-037DD93FF8AE",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "10–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "550F2262-6EA0-5984-8170-8DEB8AC13121"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D7D07425-1556-5401-9106-CAEEF3960377",
+      "AgendaItemID": "C520437F-6798-5C31-BC96-172A482ACBB2",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Standards Committee — Q3 2026 meeting. Outcome: 12–2, 0 abstaining.",
+      "MovedByMembershipID": "715B1108-771F-5C74-8243-C89EC067A1ED",
+      "SecondedByMembershipID": "5157C737-F3D1-50B0-8301-C15C13FA734B",
+      "Result": "Passed",
+      "VotingElectionID": "DC7683FB-ABA9-53F7-8D6B-230A42874834",
+      "ResultSummary": "12–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "3A4C3B9F-8FB8-565F-8152-67383458DDBB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2233376B-7DC9-5E9F-8170-0E9134F781D6",
+      "AgendaItemID": "4A18221C-6483-59B7-A69A-7DC1182368B7",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Food Safety Committee — Q3 2016 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "833EB3FC-24D1-57DD-AE90-E98CABBE8E6E",
+      "SecondedByMembershipID": "972FE13C-8F54-51DB-B822-B7A6B0E7AAF3",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "DED8AC02-1869-5ED0-AE55-9E42D63FD93A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "95125DD2-600F-5667-89FF-9F450A626399",
+      "AgendaItemID": "36DAE288-2590-54D4-9565-61D30E41664D",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Food Safety Committee — Q4 2017 meeting. Outcome: 2–2, 0 abstaining.",
+      "MovedByMembershipID": "CF538074-576D-52D1-B8BA-82E8A6112FBC",
+      "SecondedByMembershipID": "43EE3451-009D-52FF-B85D-F562DF8F2581",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "B0DA34C0-069A-5220-9E7C-F88AFA55156F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "11BF82C3-4FF7-594D-8E9C-9766BE7479F9",
+      "AgendaItemID": "C8A16F59-B002-523D-A5DF-E102B185C7AF",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Food Safety Committee — Q1 2018 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "43EE3451-009D-52FF-B85D-F562DF8F2581",
+      "SecondedByMembershipID": "12FE3E7D-0A47-5C9E-889F-1D61FC892360",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "4B41924D-0615-5E03-A044-237CFBECF027"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3202ABCE-EE38-500F-B184-8F0EC8EC27F6",
+      "AgendaItemID": "9716BE7E-7FAE-523C-A461-F160D4B7E7FF",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Approve co-hosting the regional workshop",
+      "Description": "Formal motion introduced at Food Safety Committee — Q2 2018 meeting. Outcome: 1–2, 1 abstaining.",
+      "MovedByMembershipID": "12FE3E7D-0A47-5C9E-889F-1D61FC892360",
+      "SecondedByMembershipID": "CF538074-576D-52D1-B8BA-82E8A6112FBC",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "599356A9-219A-5F61-8129-27869F3B1685"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8C7CF8E4-16A2-5C1F-A55D-A81113EE1513",
+      "AgendaItemID": "0AC4F4FA-0786-5915-9D30-86AC145E22BA",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Food Safety Committee — Q3 2018 meeting. Outcome: 3–0, 1 abstaining.",
+      "MovedByMembershipID": "ACA8BAB2-6031-5040-B4D8-A18E0461D7CB",
+      "SecondedByMembershipID": "12FE3E7D-0A47-5C9E-889F-1D61FC892360",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "3F7F52EE-C0ED-5B99-BCA0-4F0EBF230723"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "471844F2-1D9A-5144-A08D-A92B14737A69",
+      "AgendaItemID": "BAB8ECA1-34F3-587E-A354-78BEB8B4ECED",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Food Safety Committee — Q3 2019 meeting. Outcome: 1–2, 0 abstaining.",
+      "MovedByMembershipID": "0613795F-821D-5F1C-9390-6A3DE2B387A8",
+      "SecondedByMembershipID": "8D1D4749-8E9B-5F72-A479-D9EEC87E1C7D",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "7334BDF9-0EC3-56C7-8A29-C423B333CFEB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "656A685D-2ADC-50EA-BA83-C47120DCD55A",
+      "AgendaItemID": "D72034C2-9321-51F3-9B04-235E8B0D73CD",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Food Safety Committee — Q4 2020 meeting. Outcome: 4–2, 0 abstaining.",
+      "MovedByMembershipID": "0319DD8D-00AF-50D8-9868-54D2D3092F92",
+      "SecondedByMembershipID": "2CE5C3D1-D30F-55A9-B4A3-130FE6248908",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "4–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "DF21E1D6-0A53-58E4-BB80-5B368E020FC8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7B633929-1908-5D05-9F72-EEAC2A1CB2A8",
+      "AgendaItemID": "BA4DB81D-DC1A-5541-B952-8DF5C3766CFA",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Food Safety Committee — Q2 2021 meeting. Outcome: 1–3, 1 abstaining.",
+      "MovedByMembershipID": "49A866DD-AFAC-53CB-9978-B00FCA1F4430",
+      "SecondedByMembershipID": "10653CE0-8798-5CDB-83AF-D810D8B3B322",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–3, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "EF7F2B46-3C47-51BE-AAED-5071BB39E95A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2C3D979C-ECF6-5FAD-A8D0-6B408C7F52F2",
+      "AgendaItemID": "63856DA1-582C-511B-AAD0-F13BA48039DA",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Food Safety Committee — Q2 2022 meeting. Outcome: 1–2, 1 abstaining.",
+      "MovedByMembershipID": "8EA08774-353B-5CC3-AD22-B052F3D61752",
+      "SecondedByMembershipID": "709CF513-B40C-5791-B509-6831D64E9796",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "2772EF54-70C9-52B2-9908-FE95C1034606"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A6981890-CB0C-5941-BB07-FDE1586C8162",
+      "AgendaItemID": "1E98A741-584C-5A34-8D8E-AA76272AD426",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Food Safety Committee — Q1 2023 meeting. Outcome: 8–2, 2 abstaining.",
+      "MovedByMembershipID": "0078B992-F7D5-5C6F-B0AB-78FB5E45EE4A",
+      "SecondedByMembershipID": "5E7D400E-E73B-5BC5-9C58-90B28C1C969C",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "8–2, 2 abstaining"
+    },
+    "primaryKey": {
+      "ID": "49AEAB97-083F-5014-AC56-014C52C8D6DD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "45122C0E-C53B-5578-A218-9CFB5220807D",
+      "AgendaItemID": "EC1EC2FA-01B2-577A-83F4-861F094D15FA",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Food Safety Committee — Q2 2023 meeting. Outcome: 2–5, 2 abstaining.",
+      "MovedByMembershipID": "AAD9795A-C4FB-5F21-A4F8-2559C6139BE1",
+      "SecondedByMembershipID": "5E7D400E-E73B-5BC5-9C58-90B28C1C969C",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–5, 2 abstaining"
+    },
+    "primaryKey": {
+      "ID": "02E3B262-EF14-5FE3-B303-E0F06850615C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3B51C612-4EA1-5D78-B826-269015AAE555",
+      "AgendaItemID": "07585F45-2EB4-564B-B5DE-107A7A36AFA9",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Food Safety Committee — Q3 2024 meeting. Outcome: 7–1, 2 abstaining.",
+      "MovedByMembershipID": "9A0F39C3-9A8E-5B39-A128-396E9519AC6A",
+      "SecondedByMembershipID": "DBAE504D-5198-5B8D-BFD7-68C208455111",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "7–1, 2 abstaining"
+    },
+    "primaryKey": {
+      "ID": "02EE0637-461E-58E9-8E90-6FE1B6614F0C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "74A5ADD6-25E6-5DE0-A506-8A3FD60080E4",
+      "AgendaItemID": "859108C2-F822-5F7E-BB59-66117E2541FA",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Food Safety Committee — Q4 2025 meeting. Outcome: 3–8, 0 abstaining.",
+      "MovedByMembershipID": "66AB454F-5186-5DBF-B4CA-8714F38BC843",
+      "SecondedByMembershipID": "FFD63A22-D19F-5AB7-AF88-68D56AE145BA",
+      "Result": "Failed",
+      "VotingElectionID": "C7C1532B-EA87-5D18-B3B8-3F2AA61DCB69",
+      "ResultSummary": "3–8, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "C18BD3B1-63C6-5C36-8F17-2AF10ABF9822"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "117B027B-1EB2-5D49-BFAB-8CA987A0B77B",
+      "AgendaItemID": "CC4DD645-4B90-5E07-B943-F5DC7E22621E",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Education Committee — Q4 2015 meeting. Outcome: 3–0, 0 abstaining.",
+      "MovedByMembershipID": "B9B3EB73-3793-5416-96AC-1BABEC3C96BF",
+      "SecondedByMembershipID": "78540635-F79A-5597-82A1-14DDE2DC602F",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "BF6FA632-76A0-5D93-A019-42CAB9574D2B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "49DD1021-58CA-525F-8B33-BA333758D9FC",
+      "AgendaItemID": "AD5C1F39-CA9F-5EB3-B2C2-21EAED7C117C",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Education Committee — Q3 2016 meeting. Outcome: 2–0, 1 abstaining.",
+      "MovedByMembershipID": "3A34FEDF-DFDA-526C-BC70-1C2042269F78",
+      "SecondedByMembershipID": "B9B3EB73-3793-5416-96AC-1BABEC3C96BF",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "3F7CDD47-E887-5A33-B6F9-34E8B5A61493"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "03A2067F-04ED-506D-86D7-1B742D5A9B7C",
+      "AgendaItemID": "7B3511D2-F23D-52AC-8006-D502BF9CFF56",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Education Committee — Q4 2016 meeting. Outcome: 1–2, 0 abstaining.",
+      "MovedByMembershipID": "3A34FEDF-DFDA-526C-BC70-1C2042269F78",
+      "SecondedByMembershipID": "B9B3EB73-3793-5416-96AC-1BABEC3C96BF",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "756908DB-FB56-5ED1-BDFD-939E93C7B200"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7F1D2D6E-0616-5444-8C4B-20F54CBE5D3A",
+      "AgendaItemID": "B9E5B389-2724-51E1-80C6-1E1BF95DF038",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Education Committee — Q3 2017 meeting. Outcome: 1–1, 0 abstaining.",
+      "MovedByMembershipID": "09A9E87C-6FF4-5C2E-A7B8-F4B4AD1CF80F",
+      "SecondedByMembershipID": "085FF456-A370-56A5-9813-8D1BA7C20DA4",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "DA04671A-1293-56A8-8B30-842BDBB69344"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2EFF8749-2AC3-5C5C-A2E9-43C72688F407",
+      "AgendaItemID": "11D626D4-1519-548B-B9E3-FC60B512CC31",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Approve co-hosting the regional workshop",
+      "Description": "Formal motion introduced at Education Committee — Q4 2018 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "085FF456-A370-56A5-9813-8D1BA7C20DA4",
+      "SecondedByMembershipID": "09A9E87C-6FF4-5C2E-A7B8-F4B4AD1CF80F",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "8DDA7EF9-B96A-597F-9EB2-F8DBAC14BAC7"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "385C4095-F1F4-5CB0-A8BE-CC469B24190F",
+      "AgendaItemID": "45A61C66-B8C0-52CB-A330-2B15729DBE92",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Education Committee — Q1 2019 meeting. Outcome: 3–0, 0 abstaining.",
+      "MovedByMembershipID": "1C2316D2-DE68-52B8-A576-ED4D5F74380B",
+      "SecondedByMembershipID": "B42B4BE1-543C-5829-93FF-F37A85BB9E3E",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "114CF071-BED3-5911-8C18-5D72F2B5EC5A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5E8D284A-CD86-5341-AB47-54579A136768",
+      "AgendaItemID": "C1F7994E-198D-58B5-85E1-C8B0F5CC2F58",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Education Committee — Q2 2019 meeting. Outcome: 2–1, 0 abstaining.",
+      "MovedByMembershipID": "1C2316D2-DE68-52B8-A576-ED4D5F74380B",
+      "SecondedByMembershipID": "B7ADAF15-8A62-5AB1-BA80-196BF9219FF5",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "9BF52DB8-B2A3-5D4D-B237-4459B37E89F1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8BF1A0DC-F046-5782-AC6D-A4A416B3D9F6",
+      "AgendaItemID": "9D40E7CD-458A-5778-9680-820644FB588C",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Education Committee — Q3 2019 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "73DC5721-11AE-539C-9801-EA48DA6D2607",
+      "SecondedByMembershipID": "B42B4BE1-543C-5829-93FF-F37A85BB9E3E",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "2680300B-7B45-5B1F-93A5-F4BEA33D7A73"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DA8DD229-3ADF-54CB-830B-EE79E5E637F0",
+      "AgendaItemID": "2E53A6CB-8A60-5486-83A9-FB59DD320F0E",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Education Committee — Q4 2019 meeting. Outcome: 0–2, 0 abstaining.",
+      "MovedByMembershipID": "73DC5721-11AE-539C-9801-EA48DA6D2607",
+      "SecondedByMembershipID": "1C2316D2-DE68-52B8-A576-ED4D5F74380B",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "BC1B6C1A-8B1B-5997-87C2-A13DD7FEED83"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5BD6EB77-CAF4-599C-8EA0-0944C8AA3868",
+      "AgendaItemID": "9460D21D-7EFB-529E-82AD-8D4D1337F986",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Education Committee — Q4 2020 meeting. Outcome: 0–1, 1 abstaining.",
+      "MovedByMembershipID": "1C2316D2-DE68-52B8-A576-ED4D5F74380B",
+      "SecondedByMembershipID": "B7ADAF15-8A62-5AB1-BA80-196BF9219FF5",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–1, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "0FAA922C-1CC9-5C42-BAD3-04F0AA3B83CF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A04BB2B4-23FA-5C3F-88E1-5E28F539205B",
+      "AgendaItemID": "84AA1916-4684-5807-8B50-1641E0A351D3",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Education Committee — Q1 2021 meeting. Outcome: 3–1, 0 abstaining.",
+      "MovedByMembershipID": "8F4870C8-C1BD-522C-9165-D5D3F10F6407",
+      "SecondedByMembershipID": "EF091B81-3647-509A-90A2-29C0242CA24B",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "B971F658-A5EE-53AB-827D-8BED6BC44E33"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C89B8F1A-EE8A-59AC-B33A-801409AEED58",
+      "AgendaItemID": "ECEA2797-B1AD-5832-8BCC-2E812928DB7F",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Education Committee — Q2 2021 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "EF091B81-3647-509A-90A2-29C0242CA24B",
+      "SecondedByMembershipID": "8F4870C8-C1BD-522C-9165-D5D3F10F6407",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "5B47D94E-F07A-5537-979E-816BB0C1913F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "1DF999DA-FDD5-58AB-ADB1-5F41C3CB934E",
+      "AgendaItemID": "2FA56C2D-154A-5856-8D0F-DF305EC6A379",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Education Committee — Q3 2022 meeting. Outcome: 0–3, 0 abstaining.",
+      "MovedByMembershipID": "EF091B81-3647-509A-90A2-29C0242CA24B",
+      "SecondedByMembershipID": "8F4870C8-C1BD-522C-9165-D5D3F10F6407",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–3, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "4E51B58C-875E-589A-9069-07E47E764F25"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "32BD4B6D-FC34-5EFD-B29C-A2203C759C12",
+      "AgendaItemID": "E8EA643F-6D68-5BB9-A7AE-D703E1E4142C",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Education Committee — Q4 2023 meeting. Outcome: 1–7, 0 abstaining.",
+      "MovedByMembershipID": "1F068CB2-FB2A-518E-9970-6D8563C8823E",
+      "SecondedByMembershipID": "2C0352B4-8886-5F37-9A39-8231E5C40EF7",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–7, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "2AE7ED67-FF5A-514A-9A5F-B4756C20966D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8F0F9282-296A-58A5-8E3D-81D483121A31",
+      "AgendaItemID": "A665DB0A-3210-56C3-8869-B0966D3EA9AB",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Education Committee — Q3 2024 meeting. Outcome: 9–1, 1 abstaining.",
+      "MovedByMembershipID": "21CD44EE-1518-5297-AA5A-0E0A3B421C0F",
+      "SecondedByMembershipID": "A3B336B7-5F42-55FD-895D-47DCCF4FE978",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "9–1, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "3B1A3F10-0170-5048-B73A-B6E1D8F684D5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D3EADECE-97CB-5A58-B71C-CEBFC831CE1C",
+      "AgendaItemID": "D4BB3138-5ACB-566A-BE51-451779A64576",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Education Committee — Q4 2024 meeting. Outcome: 0–4, 3 abstaining.",
+      "MovedByMembershipID": "4D72AFC8-822F-5DDF-A9B8-B0A7DE0A82EF",
+      "SecondedByMembershipID": "D599895F-CCBB-50C1-A09F-AB15DF550D4E",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–4, 3 abstaining"
+    },
+    "primaryKey": {
+      "ID": "601883AC-A10C-53EE-B80B-62174160199B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "18A872C5-9BB1-572A-842C-6A3C61359C3D",
+      "AgendaItemID": "5CD7E71A-1390-53FA-BC24-08DD15BB3CE9",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Education Committee — Q3 2026 meeting. Outcome: 1–7, 3 abstaining.",
+      "MovedByMembershipID": "4432F3CD-1BA9-53CC-8243-63B8688367BF",
+      "SecondedByMembershipID": "493B4DB0-C50F-577F-8ADA-729A78B88FA0",
+      "Result": "Failed",
+      "VotingElectionID": "5B33D612-E114-50E3-884B-1950A0AC9248",
+      "ResultSummary": "1–7, 3 abstaining"
+    },
+    "primaryKey": {
+      "ID": "2F453C07-F65E-55F1-BBAA-0E4A6449311A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "79CA78E8-E4B2-5DAE-BA95-56763EBAEFC3",
+      "AgendaItemID": "F4575DD2-2D96-5E8D-BBD3-0EBC30A54371",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q3 2015 meeting. Outcome: 1–2, 0 abstaining.",
+      "MovedByMembershipID": "7BED5BB8-C4DF-50E8-8341-23227B37022E",
+      "SecondedByMembershipID": "C1EC219F-BDB5-5280-8935-58D59BDB5664",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "6DEE095C-E002-56BD-9899-D3EA6E5962CB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DB6C495C-6A26-56BD-9849-240092D1709F",
+      "AgendaItemID": "2B1968AE-E06B-5BAA-BFF5-A1573663EEAA",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q1 2017 meeting. Outcome: 1–3, 0 abstaining.",
+      "MovedByMembershipID": "214EE1A0-E8C4-55E1-B44C-A522D438E198",
+      "SecondedByMembershipID": "BA2C3FD6-BC4B-5FC3-A3D4-8C98471DACDE",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–3, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "80C2059E-B568-5976-A781-1FD987BF7B7F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BC9BD1A1-B35C-5204-AC8A-A593A1DD312C",
+      "AgendaItemID": "3EACFD77-5752-5C21-90E9-462802EDE694",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q2 2018 meeting. Outcome: 2–0, 2 abstaining.",
+      "MovedByMembershipID": "8BD899C9-2648-54DD-82A0-6E2ECD3A52C0",
+      "SecondedByMembershipID": "214EE1A0-E8C4-55E1-B44C-A522D438E198",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 2 abstaining"
+    },
+    "primaryKey": {
+      "ID": "003C0161-FD56-59B8-9E23-D266E39B96DB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BAA91CC6-418D-5384-AC72-F9F4126BC477",
+      "AgendaItemID": "5E236765-53DD-58D2-A519-4B1147D5D1B9",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q1 2019 meeting. Outcome: 4–0, 1 abstaining.",
+      "MovedByMembershipID": "135BB3D9-A7F1-52D4-8980-7FDD71852800",
+      "SecondedByMembershipID": "458434F0-829A-5880-A438-D7B4D99A009B",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "4–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "70173562-CE1F-5679-91F3-368E85339461"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5E57DEC2-EC06-5E73-82A3-2A338CA931BA",
+      "AgendaItemID": "3E3E2A03-13B7-5AE5-8CA4-5F94050F765C",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q2 2021 meeting. Outcome: 5–0, 0 abstaining.",
+      "MovedByMembershipID": "12BD6E37-7159-5929-A184-B4C1205EDE43",
+      "SecondedByMembershipID": "8B8CA5AC-4C1C-5D9C-A0F7-DC937977C016",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "5–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "10D9DD93-CE97-5372-93D6-43BE74D9DA16"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E608CB5E-3E77-5AF7-93D0-AD8294EEF40E",
+      "AgendaItemID": "D37E12C8-FD93-59CC-B7D7-24C514A4AE3B",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q4 2021 meeting. Outcome: 2–2, 0 abstaining.",
+      "MovedByMembershipID": "A9A7CCB4-B071-5DE8-B1C4-7CF380809044",
+      "SecondedByMembershipID": "94073910-D11F-5D23-A7AF-3DC0BB6E2A1B",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "7BFF4238-FE25-57FD-A5A1-809065B661A9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "FF5B72E7-5172-594A-9F61-F062F991FD74",
+      "AgendaItemID": "8259A317-53E6-5606-8E4D-BC0D5C0A9693",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q2 2022 meeting. Outcome: 3–0, 2 abstaining.",
+      "MovedByMembershipID": "8B8CA5AC-4C1C-5D9C-A0F7-DC937977C016",
+      "SecondedByMembershipID": "A9A7CCB4-B071-5DE8-B1C4-7CF380809044",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–0, 2 abstaining"
+    },
+    "primaryKey": {
+      "ID": "A3BBE12C-AE4B-5516-A5D4-A9FCBE743A84"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7F0379F9-A141-50E1-BCCC-B79556417879",
+      "AgendaItemID": "BE164710-D459-5526-8162-336B308A703A",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Approve co-hosting the regional workshop",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q4 2022 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "12BD6E37-7159-5929-A184-B4C1205EDE43",
+      "SecondedByMembershipID": "94073910-D11F-5D23-A7AF-3DC0BB6E2A1B",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "71E672C8-E55D-5319-9653-0F1C2D4B22E7"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "0C1E37D7-0E40-504F-9BDE-17655AB700AD",
+      "AgendaItemID": "459FCA64-B779-582E-9F2C-BAC416D1ED3D",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q4 2024 meeting. Outcome: 9–0, 0 abstaining.",
+      "MovedByMembershipID": "BF90E094-72EA-5D27-9FAB-DD5E4BEEAF04",
+      "SecondedByMembershipID": "5DAF6B2C-18B3-53E8-9EC8-AE09CF678869",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "9–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "03559366-C25B-5C53-8237-28E3BBC5FABF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "576B2DA7-23EE-5A64-AEC9-2CFD84EE76BF",
+      "AgendaItemID": "3AB545E4-DF04-5039-A435-2A21B4CF01C6",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q3 2025 meeting. Outcome: 4–13, 0 abstaining.",
+      "MovedByMembershipID": "80743A73-2004-59D5-9506-CF18C6CC9034",
+      "SecondedByMembershipID": "3C8E8BEF-583F-5E80-9DDA-69E18C4C843E",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "4–13, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "829081E8-74D5-5F8D-900D-7003797172F4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "ED36592C-BB9B-5BAB-AAC4-DC688FB2D3C4",
+      "AgendaItemID": "84F3B34C-5791-5D83-B092-689045B14CF7",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q4 2025 meeting. Outcome: 6–10, 3 abstaining.",
+      "MovedByMembershipID": "6B47F66E-BFD6-5DD7-96D5-CC0F06AB3F75",
+      "SecondedByMembershipID": "E32F604C-A370-5477-8BD7-FB38102C6249",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "6–10, 3 abstaining"
+    },
+    "primaryKey": {
+      "ID": "6544CDCD-5DFC-5506-A721-4C8E316D9867"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "43DB466E-F422-5F6C-AF2A-05CFE920D83A",
+      "AgendaItemID": "B2CBE348-3645-52AD-ABCC-8350A764C4C0",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Awards & Competition Committee — Q3 2026 meeting. Outcome: 16–1, 2 abstaining.",
+      "MovedByMembershipID": "AD9B58C7-B5F1-5901-BEED-C4DC89A70BA5",
+      "SecondedByMembershipID": "80743A73-2004-59D5-9506-CF18C6CC9034",
+      "Result": "Passed",
+      "VotingElectionID": "391ECABD-D5CA-5CD6-8126-C972F5927704",
+      "ResultSummary": "16–1, 2 abstaining"
+    },
+    "primaryKey": {
+      "ID": "B6AD463A-6C48-5389-A9C7-700E5A6B0EF1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C5944A6B-AD80-51E5-9EB4-1F9AE73AFB7B",
+      "AgendaItemID": "06F3FBF4-49AA-5218-9670-4200FFF9D10A",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Events Committee — Q1 2015 meeting. Outcome: 0–1, 1 abstaining.",
+      "MovedByMembershipID": "F080AEF6-F310-5656-8B55-290F7F656CCA",
+      "SecondedByMembershipID": "D8851341-B22B-5DFF-B3E5-CEBB678FEBA1",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–1, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "5F96E419-8A9D-5AE9-BB59-6311587600FA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DCD9ACB0-0E06-5790-B2E8-5020A3C985B0",
+      "AgendaItemID": "1059A17A-428A-5E32-9491-A9F48512E34A",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Events Committee — Q3 2015 meeting. Outcome: 1–2, 0 abstaining.",
+      "MovedByMembershipID": "052AEF97-6642-50AE-B46C-8C51B1E5F62F",
+      "SecondedByMembershipID": "F080AEF6-F310-5656-8B55-290F7F656CCA",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "29A6A2B9-EF7D-5B94-AF5E-01DB1BC74F0E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6AA2EC19-C88F-5E6B-840D-084470A020E3",
+      "AgendaItemID": "0CEF8C81-5866-56ED-A92F-7AB31E815E1F",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Events Committee — Q2 2016 meeting. Outcome: 0–2, 0 abstaining.",
+      "MovedByMembershipID": "F080AEF6-F310-5656-8B55-290F7F656CCA",
+      "SecondedByMembershipID": "052AEF97-6642-50AE-B46C-8C51B1E5F62F",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "5E0CEC72-9CC6-53CA-AD5D-E9B39358A926"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4C8A7796-3098-52B2-8230-98B9CE242F5B",
+      "AgendaItemID": "30601031-5A88-5501-9B95-424944690788",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Events Committee — Q3 2016 meeting. Outcome: 1–0, 1 abstaining.",
+      "MovedByMembershipID": "F080AEF6-F310-5656-8B55-290F7F656CCA",
+      "SecondedByMembershipID": "052AEF97-6642-50AE-B46C-8C51B1E5F62F",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "3ACBF902-3CF2-5051-99FB-841EAFD6A29E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D4EBC36D-F161-54C0-85B2-76CF6540EC10",
+      "AgendaItemID": "E4A2528E-D70A-5542-8A26-6FDD65F3F1F3",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Events Committee — Q1 2017 meeting. Outcome: 0–2, 1 abstaining.",
+      "MovedByMembershipID": "9F83FDC6-E2FA-5124-AF86-6F94B0E7DB8B",
+      "SecondedByMembershipID": "9153017C-3CF2-5593-A465-84FEFC60F2DC",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–2, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "01B3F100-9447-55CA-9E5D-089D97F1C220"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "76C1DF0B-93F5-539C-A8B5-93218DC3C155",
+      "AgendaItemID": "2C45FA90-77A8-58BB-AFF8-8B09198210F1",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Events Committee — Q1 2018 meeting. Outcome: 2–2, 0 abstaining.",
+      "MovedByMembershipID": "232F5D6E-A0F2-5C2B-A616-DF4CBDF818AB",
+      "SecondedByMembershipID": "E71B0421-A413-514E-BB5B-B176CF2AED8B",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "8DF21683-7D35-5D20-B045-F2B8E10D54EB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B6F4A7C1-0588-563A-886E-722C707D41A6",
+      "AgendaItemID": "4CE7E0C1-3048-5FCD-8CE8-717290772C54",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Events Committee — Q4 2018 meeting. Outcome: 3–0, 1 abstaining.",
+      "MovedByMembershipID": "9F83FDC6-E2FA-5124-AF86-6F94B0E7DB8B",
+      "SecondedByMembershipID": "E71B0421-A413-514E-BB5B-B176CF2AED8B",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "E48387E2-18F9-589E-807C-71B209C0929D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B7760FD2-6E85-5135-A89B-3A7A08240E1E",
+      "AgendaItemID": "343CBFD8-7FFC-5446-899F-0DABF34BB1D6",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Events Committee — Q2 2019 meeting. Outcome: 0–5, 0 abstaining.",
+      "MovedByMembershipID": "D0D37AF3-DF2E-5005-B5E1-88E9BFB3E7D8",
+      "SecondedByMembershipID": "7AB95FBA-40BA-5C25-BF40-B0A126B25C85",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–5, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "C8B86773-41EC-5802-B416-4FC49543AF2F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "43A20FF6-A7AB-5F82-A7BF-45922555194B",
+      "AgendaItemID": "37184AD2-E1D9-5A75-B291-B83B619B2845",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Events Committee — Q2 2020 meeting. Outcome: 3–0, 0 abstaining.",
+      "MovedByMembershipID": "AB37DBAE-E18C-532D-B689-1B6AD9EA8FAC",
+      "SecondedByMembershipID": "49976B4D-4C58-5BE4-B1B6-027A0D0BE9FE",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "B07DA52D-E570-5967-8082-1B1EFDA61DD1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A388F4F2-2AB0-56E2-887A-931C6EF7E198",
+      "AgendaItemID": "D4DB781F-6829-5ACA-9899-1BB7477890F0",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Events Committee — Q3 2020 meeting. Outcome: 3–1, 0 abstaining.",
+      "MovedByMembershipID": "4D559ADD-334F-5674-82D8-94BE1A5FA142",
+      "SecondedByMembershipID": "49976B4D-4C58-5BE4-B1B6-027A0D0BE9FE",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "CC818ABE-79D8-54F9-8A71-60B0C3509BC9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "291C7748-D6D4-55D2-838A-D59A618C176A",
+      "AgendaItemID": "29B5AE92-60C6-5033-AF33-D2673F83D993",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Events Committee — Q4 2020 meeting. Outcome: 4–0, 0 abstaining.",
+      "MovedByMembershipID": "AB37DBAE-E18C-532D-B689-1B6AD9EA8FAC",
+      "SecondedByMembershipID": "4D559ADD-334F-5674-82D8-94BE1A5FA142",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "4–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "4D162A2D-6082-5B65-9EF9-E4AA8549A289"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A6BCE334-6AE9-5D39-8921-8B11748779D0",
+      "AgendaItemID": "408604B4-0A58-5F40-B71D-A1E189C228A8",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Events Committee — Q2 2021 meeting. Outcome: 3–0, 0 abstaining.",
+      "MovedByMembershipID": "EFD2D39D-1047-560D-893E-307D98D80315",
+      "SecondedByMembershipID": "CEF0EAE9-E7B5-5D1D-A5B4-C814284A13D1",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "B6D5AB51-03D3-5C0E-A118-AB1DA419B78E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2F6532AE-F77E-533C-97DD-5AA24252554B",
+      "AgendaItemID": "867785A7-C591-5E9F-A0B9-1825BB777A1A",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Events Committee — Q3 2021 meeting. Outcome: 2–2, 1 abstaining.",
+      "MovedByMembershipID": "652E1CB8-4DAA-5028-AB6B-7B9267285A07",
+      "SecondedByMembershipID": "CEF0EAE9-E7B5-5D1D-A5B4-C814284A13D1",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–2, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "B3F52DCA-B626-5F14-8DE4-71A3CE9E8EE8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CDD9B05F-5319-516D-8061-4E6461C97F2E",
+      "AgendaItemID": "B518ED09-8DE3-56F0-8128-761263AD7914",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Approve the speaker honorarium policy",
+      "Description": "Formal motion introduced at Events Committee — Q1 2023 meeting. Outcome: 3–1, 1 abstaining.",
+      "MovedByMembershipID": "3FED4B18-5562-59BD-BEE6-FF76A8BACD67",
+      "SecondedByMembershipID": "B62D6A24-2AC7-5A8D-A8AE-CC7456FEC53B",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–1, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "DEC105C5-A2E3-5435-AA30-B85452F050D4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B9B71397-2321-5CC5-9DCA-F24244A97F3E",
+      "AgendaItemID": "CE70EDD2-19F0-5E0E-A7A2-122802B1DE96",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Endorse the proposed program changes",
+      "Description": "Formal motion introduced at Events Committee — Q2 2023 meeting. Outcome: 2–5, 0 abstaining.",
+      "MovedByMembershipID": "B62D6A24-2AC7-5A8D-A8AE-CC7456FEC53B",
+      "SecondedByMembershipID": "3FC507EA-5DD0-57B7-A772-15B858F4664B",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–5, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "47F86CD2-F71D-5385-9EA6-125EC9FE90C0"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D53C869D-B1F4-55D9-A800-E3B95018E1C7",
+      "AgendaItemID": "B074B862-F2BC-5FCA-80E1-6064FFC05F17",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Events Committee — Q3 2023 meeting. Outcome: 1–3, 0 abstaining.",
+      "MovedByMembershipID": "9AA03E3B-5F45-5E51-9262-FAE89FD3D894",
+      "SecondedByMembershipID": "3FED4B18-5562-59BD-BEE6-FF76A8BACD67",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–3, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "16118FCE-C9FC-5415-8A4C-EF8C9EFBF020"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B36156C1-E02C-5ED0-97DE-97626E12544D",
+      "AgendaItemID": "69C39845-D3D6-5276-9C8D-00CEA027D676",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Events Committee — Q1 2024 meeting. Outcome: 6–0, 1 abstaining.",
+      "MovedByMembershipID": "9AA03E3B-5F45-5E51-9262-FAE89FD3D894",
+      "SecondedByMembershipID": "3FED4B18-5562-59BD-BEE6-FF76A8BACD67",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "6–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "890C3DB5-7C17-5707-9DE8-651F384EC47D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "35BB76BD-EA58-51C2-8B9B-CEE6FD9EA681",
+      "AgendaItemID": "22EB0CAD-5924-5A21-9373-85160E864BFA",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Events Committee — Q4 2024 meeting. Outcome: 2–3, 1 abstaining.",
+      "MovedByMembershipID": "9AA03E3B-5F45-5E51-9262-FAE89FD3D894",
+      "SecondedByMembershipID": "3C4D40A7-FFD4-5095-8096-12EFB9D0A928",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–3, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "8637D6E4-8166-510B-BDCC-A88A29A51260"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CA253A0F-78A9-5FDA-94BB-571BCC43E0B2",
+      "AgendaItemID": "5F87A1D9-5FD2-5151-B94C-42581BF72AE1",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Events Committee — Q1 2025 meeting. Outcome: 10–0, 1 abstaining.",
+      "MovedByMembershipID": "600BC93A-515F-5DD9-A466-0FD9ABDE6BF6",
+      "SecondedByMembershipID": "CAC6BBCF-31DE-5CA5-9A4D-78391B77AAD7",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "10–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "55CA723F-18AB-5A6A-A29B-80C92283A24C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "EB1CBD15-227E-5425-9444-6C7931ED29E2",
+      "AgendaItemID": "5BF25ADA-7F2D-52EB-AC8E-DA5215DA9341",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Events Committee — Q3 2025 meeting. Outcome: 3–5, 1 abstaining.",
+      "MovedByMembershipID": "79502773-A1B2-55EF-B7A1-A8E23A41C0E8",
+      "SecondedByMembershipID": "D51D9FAB-785B-5FFD-82EF-8F2E0E06DC95",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–5, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "B5C9531A-1F04-5425-9FCA-F30CEBE2B62E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6DB18C31-5D86-505B-B06A-C02BD1415A10",
+      "AgendaItemID": "B6D9E59B-3B60-5558-BC2B-0EFB66DAD5EE",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Events Committee — Q4 2025 meeting. Outcome: 0–3, 4 abstaining.",
+      "MovedByMembershipID": "D742C20E-C8DB-5AF3-A508-6838EE514ADC",
+      "SecondedByMembershipID": "150407A6-8220-50D0-90D5-6D3E8C0E0AAB",
+      "Result": "Failed",
+      "VotingElectionID": "0A45DD91-C1E2-51EA-9F44-08F6799F1991",
+      "ResultSummary": "0–3, 4 abstaining"
+    },
+    "primaryKey": {
+      "ID": "0A6BF9C8-73E9-5DF5-880B-0795AAC72039"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2F039ADA-ED6B-51B4-975D-8F5B5419C043",
+      "AgendaItemID": "8ADBCFF0-3674-59A0-90EB-232AD86EFAB8",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q3 2017 meeting. Outcome: 1–1, 0 abstaining.",
+      "MovedByMembershipID": "B9D5DA94-0F55-5A12-B8E4-488B00FC1C5F",
+      "SecondedByMembershipID": "382163D6-AC91-5E03-B0C4-E992818C1AA9",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "FB566671-9157-57AE-9FB8-351098221BE9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "141D781C-25C7-523A-97DF-97D5CA3A56A6",
+      "AgendaItemID": "F5ABC3B9-2BE7-565A-8054-A04C573B5113",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Approve co-hosting the regional workshop",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q3 2018 meeting. Outcome: 0–2, 0 abstaining.",
+      "MovedByMembershipID": "5A469554-2A4C-5A46-956C-B7504CF5BC46",
+      "SecondedByMembershipID": "B9D5DA94-0F55-5A12-B8E4-488B00FC1C5F",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "0–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "C4B542F7-23EF-50BC-84F0-1F051A4F553A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3D3D3AB1-AA8D-5756-AA15-882BB08A33E4",
+      "AgendaItemID": "CE6D9D52-C311-56B4-92E4-07EDF17F0E8F",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q1 2019 meeting. Outcome: 1–2, 0 abstaining.",
+      "MovedByMembershipID": "35EE7092-8722-524C-A4A2-FCAD28D34804",
+      "SecondedByMembershipID": "24461592-C427-540C-8CBA-15407DF6A2AC",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "3D6E7D13-0217-5AAA-AD9E-C3A35F869961"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4A4EDB3C-E143-53D3-B6F0-78855FEC90AC",
+      "AgendaItemID": "2E444856-B404-5F77-A3E2-C25A42398066",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q2 2020 meeting. Outcome: 1–1, 0 abstaining.",
+      "MovedByMembershipID": "24461592-C427-540C-8CBA-15407DF6A2AC",
+      "SecondedByMembershipID": "35EE7092-8722-524C-A4A2-FCAD28D34804",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "A275116F-4815-53AA-B027-03934C68A509"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BD084C98-B925-579E-8FBA-0E35E823CC23",
+      "AgendaItemID": "26FDB287-41D3-5B30-AAFA-4191F78E62D1",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q4 2020 meeting. Outcome: 3–0, 0 abstaining.",
+      "MovedByMembershipID": "FF64ED36-EE3E-51C2-AFD2-A98859261CAC",
+      "SecondedByMembershipID": "35EE7092-8722-524C-A4A2-FCAD28D34804",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "1783BDE5-7EA5-56C1-A169-1275588D6802"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "19C74951-D240-53C5-9698-22BD7650F89B",
+      "AgendaItemID": "0BA4EEBE-1B2F-531D-9144-055FE88B2BF3",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q1 2021 meeting. Outcome: 5–0, 0 abstaining.",
+      "MovedByMembershipID": "B9E7969E-2290-5F16-87AA-9D4AA1FF18CC",
+      "SecondedByMembershipID": "BFF43114-ADC5-56CC-B90C-37D52F25179B",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "5–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "DC57C929-9DEF-50A6-A04D-F9B68FE940CD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "25E574E2-D5EE-5AC8-AE5D-662A4FB12EA1",
+      "AgendaItemID": "BDDB5B99-85D8-56AD-A623-39F009F1274F",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q4 2021 meeting. Outcome: 1–3, 0 abstaining.",
+      "MovedByMembershipID": "B9E7969E-2290-5F16-87AA-9D4AA1FF18CC",
+      "SecondedByMembershipID": "C3D93DF1-6A94-53F8-A100-436A7FFCFBFD",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–3, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "8D4C620C-8DF2-5E39-BCAE-CDE94A92728A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C5928FB3-55CD-5B7C-AF13-9592E9254059",
+      "AgendaItemID": "90652DA4-C6D7-5924-9A53-17B226BCF5C0",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Approve the quarterly budget request",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q1 2022 meeting. Outcome: 3–2, 0 abstaining.",
+      "MovedByMembershipID": "D3C50F01-1E21-53C3-9DD8-C9155ADEFE30",
+      "SecondedByMembershipID": "C3D93DF1-6A94-53F8-A100-436A7FFCFBFD",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "3–2, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "E3E2E370-487D-5B1E-B5E1-263D64D461CB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9DF85DC0-F1B8-5CBF-A6B2-705043E0CACC",
+      "AgendaItemID": "801709A1-100F-5D4F-A60D-D098BA118316",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q3 2022 meeting. Outcome: 2–0, 0 abstaining.",
+      "MovedByMembershipID": "C3D93DF1-6A94-53F8-A100-436A7FFCFBFD",
+      "SecondedByMembershipID": "D3C50F01-1E21-53C3-9DD8-C9155ADEFE30",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–0, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "B73503E7-207E-5A79-8D17-83F2E2D70000"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "55CA6679-B6BF-557E-BD8C-A66DDAF808AD",
+      "AgendaItemID": "1900586C-9FD6-517D-A8E9-DEC9AF98E248",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q4 2022 meeting. Outcome: 1–4, 0 abstaining.",
+      "MovedByMembershipID": "579C8ADB-09F7-5BCF-9B95-97500F585771",
+      "SecondedByMembershipID": "BFF43114-ADC5-56CC-B90C-37D52F25179B",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "1–4, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "47CB465F-B4CC-5296-AF3A-2E36EC63A6F4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4F1C5D78-0FE1-5303-8755-AE815478468F",
+      "AgendaItemID": "54D9EE6F-E094-540F-A9EA-FE96EECACBC2",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q1 2023 meeting. Outcome: 11–0, 1 abstaining.",
+      "MovedByMembershipID": "6BF63414-1203-5413-BE99-A3800C934AC9",
+      "SecondedByMembershipID": "D0A805CF-9D7F-51F0-8DC9-FD4274D73DAD",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "11–0, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "175F1D4C-4B5B-5E48-9DF5-6F1692402BA9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E4985F01-8143-5B17-B574-483366371589",
+      "AgendaItemID": "C33ED115-9861-57D8-B0E9-9E757E1D6163",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Adopt the revised charter language",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q1 2024 meeting. Outcome: 10–1, 0 abstaining.",
+      "MovedByMembershipID": "A36C2198-10AE-595E-95E5-518A9F63CA8D",
+      "SecondedByMembershipID": "2481DF73-D5AB-57E5-B905-78F4D49064F0",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "10–1, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "BA081AE3-7037-50E5-B36E-A281858AE4E6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9D64275D-A1E9-5BB5-91E6-B66BEE202BF8",
+      "AgendaItemID": "5ECD89D2-5399-5A83-9EE4-2224F924F290",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Form a working group on member feedback",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q2 2024 meeting. Outcome: 9–1, 1 abstaining.",
+      "MovedByMembershipID": "DB3B37AE-FBCB-5172-B50F-A7697F74546B",
+      "SecondedByMembershipID": "2E2E0E28-7700-566D-A1CE-7A2038C30282",
+      "Result": "Passed",
+      "VotingElectionID": null,
+      "ResultSummary": "9–1, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "0C74B405-D2AD-5B71-AF5E-A3A2D33C3C0F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2F2762FB-22D3-5DAD-973B-A68DC2A08D2D",
+      "AgendaItemID": "56FB0C84-98ED-53E8-BDB3-6D626CE9A87E",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q3 2024 meeting. Outcome: 4–7, 1 abstaining.",
+      "MovedByMembershipID": "2481DF73-D5AB-57E5-B905-78F4D49064F0",
+      "SecondedByMembershipID": "0EA990AD-3684-5983-A33E-ABA20F9D7E06",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "4–7, 1 abstaining"
+    },
+    "primaryKey": {
+      "ID": "FDA1486E-0306-52BC-9992-988ADC49E43B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8520DD96-3C47-5619-85E9-A011F18DB9A9",
+      "AgendaItemID": "DD41FFAC-0546-5302-BF0D-589042B8F078",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q4 2024 meeting. Outcome: 2–7, 2 abstaining.",
+      "MovedByMembershipID": "87D689CE-C94B-5FEA-9B5B-139AEA63ED76",
+      "SecondedByMembershipID": "DB3B37AE-FBCB-5172-B50F-A7697F74546B",
+      "Result": "Failed",
+      "VotingElectionID": null,
+      "ResultSummary": "2–7, 2 abstaining"
+    },
+    "primaryKey": {
+      "ID": "BF6FFF86-4B74-5998-B63C-FE68239745C0"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2E70BCE3-8691-5C29-91B6-B60425C7D4D4",
+      "AgendaItemID": "6EC9622C-B9A2-5953-9FF3-C7D0124FBBC6",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Sequence": 1,
+      "Name": "Publish the draft guidance document",
+      "Description": "Formal motion introduced at Membership & Outreach Committee — Q2 2025 meeting. Outcome: 5–8, 0 abstaining.",
+      "MovedByMembershipID": "21D47006-EEB0-5DA2-8551-24EBB1622DE2",
+      "SecondedByMembershipID": "C5F6D485-4731-53F7-9DB2-EFF43CB8BFEC",
+      "Result": "Failed",
+      "VotingElectionID": "4006A60E-8A97-54B5-96D9-E2179C3A52CC",
+      "ResultSummary": "5–8, 0 abstaining"
+    },
+    "primaryKey": {
+      "ID": "7C9058A0-A0D2-59CA-8227-5499163854EF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8075BDCB-71DC-59BB-9E95-1775B91F225B",
+      "AgendaItemID": "DEB83A1C-7E1E-5A7E-A7B8-66A856C485AD",
+      "CommitteeID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "Sequence": 1,
+      "Name": "Adopt ICF 60-Day Cave Humidity & Microflora Monitoring Standard v2.1",
+      "Description": "Standardizes continuous cave hygrometer calibration and rind-flora logbooks for raw-milk producers.",
+      "MovedByMembershipID": "D52EEF34-4A97-5F87-A409-998B1FFC57B3",
+      "SecondedByMembershipID": "A8E932E6-0DA3-5847-A6B9-6375E5EF1165",
+      "Result": "Passed",
+      "VotingElectionID": "B26E3462-9688-5B01-84A9-4E0F22B100A7",
+      "ResultSummary": "7–0, 1 abstaining (carried via BizApps Voting e-ballot)"
+    },
+    "primaryKey": {
+      "ID": "A835ED68-6F9B-51D8-8813-5D590B75CD3F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": null,
+      "AgendaItemID": null,
+      "CommitteeID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "Sequence": 1,
+      "Name": "Ratify Winter Cave Affinage Temperature Tolerance Addendum (Between-Meeting E-Ballot)",
+      "Description": "Between-meeting electronic ballot conducted for Raw-Milk Affineur Subcommittee members under ICF parliamentary e-vote bylaws.",
+      "MovedByMembershipID": "D52EEF34-4A97-5F87-A409-998B1FFC57B3",
+      "SecondedByMembershipID": "A8E932E6-0DA3-5847-A6B9-6375E5EF1165",
+      "Result": "Pending",
+      "VotingElectionID": "14F47B6C-B0CA-59E5-9AC2-1A9EA2C84314",
+      "ResultSummary": "Queued for BizApps Voting electronic roll-call ballot"
+    },
+    "primaryKey": {
+      "ID": "E6C737F9-9C99-5B73-BEE8-172DCF555447"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "AAC88785-3BC8-5BF5-9CFD-61CCD95D949B",
+      "AgendaItemID": "3D067DC4-60FF-58E7-809B-E9BEE3380EE7",
+      "CommitteeID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "Sequence": 1,
+      "Name": "Approve Q4 2026 Multi-State Mock Trace-Back Drill Protocol",
+      "Description": "Establishes 4-hour lot-code trace-back benchmark and rapid lab notification checklist for ICF creameries.",
+      "MovedByMembershipID": "717A1444-4373-5CE0-BD2E-4672D4481F43",
+      "SecondedByMembershipID": "5A986833-25B3-574A-AF57-ABB1794C899A",
+      "Result": "Passed",
+      "VotingElectionID": "716A3ABA-70CD-5182-86B3-AA8FD07CF014",
+      "ResultSummary": "7–0, 1 abstaining (carried via BizApps Voting e-ballot)"
+    },
+    "primaryKey": {
+      "ID": "F6B759F8-FE9B-5873-B064-B0CC6A99BFB8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": null,
+      "AgendaItemID": null,
+      "CommitteeID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "Sequence": 1,
+      "Name": "Authorize Emergency Environmental Swab Lab Co-Op Discount Pool (Between-Meeting E-Ballot)",
+      "Description": "Between-meeting electronic ballot conducted for FSMA Recall Readiness Subcommittee members under ICF parliamentary e-vote bylaws.",
+      "MovedByMembershipID": "717A1444-4373-5CE0-BD2E-4672D4481F43",
+      "SecondedByMembershipID": "5A986833-25B3-574A-AF57-ABB1794C899A",
+      "Result": "Pending",
+      "VotingElectionID": "EDCBB4A3-E584-5B33-9266-7A2C9BC596D6",
+      "ResultSummary": "Queued for BizApps Voting electronic roll-call ballot"
+    },
+    "primaryKey": {
+      "ID": "7ECEB69A-4300-5574-B2CD-513AE8527D66"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3D900BE5-45D0-5F79-992D-A23A1E386868",
+      "AgendaItemID": "44AD67FF-DDB3-5686-B7FB-8D442F921BDF",
+      "CommitteeID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "Sequence": 1,
+      "Name": "Update 2026 World Cheese Championship Affineur Rind Scoring Weight",
+      "Description": "Adjusts technical rind & paste balance scoring from 25% to 30% in washed-rind and alpine categories.",
+      "MovedByMembershipID": "92D2EBEC-26F4-5A1E-960D-00F2424143D0",
+      "SecondedByMembershipID": "9F643483-58B3-5319-B70F-089444697D31",
+      "Result": "Passed",
+      "VotingElectionID": "7EDAF3B2-2050-5601-B5CF-E4A5E58C127C",
+      "ResultSummary": "7–0, 1 abstaining (carried via BizApps Voting e-ballot)"
+    },
+    "primaryKey": {
+      "ID": "8988A6E0-693A-5F9A-A050-EEFD95A02A7B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": null,
+      "AgendaItemID": null,
+      "CommitteeID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "Sequence": 1,
+      "Name": "Confirm Blind Steward Calibration Rubric for 2026 Finals (Between-Meeting E-Ballot)",
+      "Description": "Between-meeting electronic ballot conducted for World Cheese Judging Panel Subcommittee members under ICF parliamentary e-vote bylaws.",
+      "MovedByMembershipID": "92D2EBEC-26F4-5A1E-960D-00F2424143D0",
+      "SecondedByMembershipID": "9F643483-58B3-5319-B70F-089444697D31",
+      "Result": "Pending",
+      "VotingElectionID": "66065901-0198-596F-BA87-2C5129D38AC2",
+      "ResultSummary": "Queued for BizApps Voting electronic roll-call ballot"
+    },
+    "primaryKey": {
+      "ID": "5206BB4D-9A30-5826-A781-FA37E3F5F1F7"
+    }
+  }
+]

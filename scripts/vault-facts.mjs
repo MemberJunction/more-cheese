@@ -109,7 +109,7 @@ const memberCerts = load('member-certifications').map(flat);
 const certName = new Map(load('certifications').map(flat).map((c) => [c.id, c.Name]));
 const advocacy = load('advocacy-actions').map(flat);
 const committees = new Map(load('committees').map(flat).map((c) => [c.id, c.Name]));
-const meetings = load('committee-meetings').map(flat);
+const meetings = load('meetings').map(flat);
 const terms = new Map(load('committee-terms').map(flat).map((t) => [t.id, t]));
 const seats = load('committee-memberships').map(flat);
 const payments = load('payments').map(flat);
@@ -172,9 +172,9 @@ function governanceYear(year) {
     const y = String(year);
     const officers = seats
         .filter((m) => day(m.StartDate) <= `${y}-12-31` && (!m.EndDate || day(m.EndDate) >= `${y}-01-01`) && !String(m.RoleID).endsWith('Member'))
-        .map((m) => `${committees.get(up(terms.get(up(m.TermID))?.CommitteeID))}: ${String(m.RoleID).split('=').pop()} — ${people.get(up(m.PersonID))}`)
+        .map((m) => `${committees.get(up(terms.get(up(m.TermID))?.ParentID ?? terms.get(up(m.TermID))?.CommitteeID))}: ${String(m.RoleID).split('=').pop()} — ${people.get(up(m.PersonID))}`)
         .sort();
-    return { meetings: meetings.filter((m) => day(m.StartDateTime).startsWith(y)).length, officers };
+    return { meetings: meetings.filter((m) => day(m.StartsAt ?? m.StartDateTime).startsWith(y)).length, officers };
 }
 
 function year(y) {
@@ -224,7 +224,7 @@ function week(monday) {
         coursesStartingWithinEightWeeks: courses.filter((c) => day(c.StartDate) >= A && day(c.StartDate) <= addDays(B, 56)).map((c) => `${day(c.StartDate)} ${c.Name}`),
         certifications: { enrolled: memberCerts.filter((m) => inWeek(m.EnrolledOn)).length, awarded: memberCerts.filter((m) => inWeek(m.AwardedOn)).map((m) => `${certName.get(up(m.CertificationID))} — ${people.get(up(m.PersonID))}`) },
         advocacyActions: tally(advocacy.filter((a) => inWeek(a.ActionDate)), (a) => `${a.Kind} / ${a.Topic}`),
-        committeeMeetings: meetings.filter((m) => inWeek(m.StartDateTime)).map((m) => `${day(m.StartDateTime)} ${m.Name} (${m.Status})`),
+        committeeMeetings: meetings.filter((m) => inWeek(m.StartsAt ?? m.StartDateTime)).map((m) => `${day(m.StartsAt ?? m.StartDateTime)} ${m.Name} (${m.Status})`),
         dataEnds: dataEnd(),
     };
 }

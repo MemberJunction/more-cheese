@@ -1,0 +1,278 @@
+[
+  {
+    "fields": {
+      "Name": "Alpine Vat & Curd Systems",
+      "LegalName": "Alpine Vat & Curd Systems",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://alpinevat.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Customer",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Event",
+      "Territory": "North America",
+      "Tier": "Enterprise",
+      "ICPFitScore": 95,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$50M–$100M",
+      "HealthStatus": "Healthy",
+      "FirstClosedWonDate": "2025-06-15",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "B2608766-48B5-5EBB-9832-DDEF8D204B45"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Normandie Starter Culture Labs",
+      "LegalName": "Normandie Starter Culture Labs",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://normandiecultures.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Customer",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Partner",
+      "Territory": "Europe",
+      "Tier": "Enterprise",
+      "ICPFitScore": 92,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$25M–$50M",
+      "HealthStatus": "Healthy",
+      "FirstClosedWonDate": "2025-06-15",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "1819076D-F1A9-5B04-9C43-83113B304F13"
+    }
+  },
+  {
+    "fields": {
+      "Name": "GlacierChain Cold-Freight Logistics",
+      "LegalName": "GlacierChain Cold-Freight Logistics",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://glacierchain.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Customer",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Referral",
+      "Territory": "North America",
+      "Tier": "Enterprise",
+      "ICPFitScore": 89,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$100M+",
+      "HealthStatus": "Healthy",
+      "FirstClosedWonDate": "2025-06-15",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "C884AC10-D8D7-56CE-BA61-CB58FE99AD65"
+    }
+  },
+  {
+    "fields": {
+      "Name": "CheddarVault Cave Telemetry Inc.",
+      "LegalName": "CheddarVault Cave Telemetry Inc.",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://cheddarvault.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Customer",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Website",
+      "Territory": "North America",
+      "Tier": "Growth",
+      "ICPFitScore": 91,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$10M–$25M",
+      "HealthStatus": "Healthy",
+      "FirstClosedWonDate": "2025-06-15",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "F2689C43-90DB-541B-AF60-68E0369A199A"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Valtellina Wax & Breathable Wrap SpA",
+      "LegalName": "Valtellina Wax & Breathable Wrap SpA",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://valtellinawax.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Customer",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Event",
+      "Territory": "Europe",
+      "Tier": "Mid-Market",
+      "ICPFitScore": 86,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$10M–$25M",
+      "HealthStatus": "Healthy",
+      "FirstClosedWonDate": "2025-06-15",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "1A2A9DDA-A4A3-5502-B380-652D06A8A903"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Vermont Copper Kettle Works",
+      "LegalName": "Vermont Copper Kettle Works",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://vermontcopper.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Customer",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Existing Customer",
+      "Territory": "North America",
+      "Tier": "Mid-Market",
+      "ICPFitScore": 94,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$5M–$10M",
+      "HealthStatus": "Healthy",
+      "FirstClosedWonDate": "2025-06-15",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "DD7792EA-308A-533B-80A2-4C1118C9FA56"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Helvetia Botanical Rennet AG",
+      "LegalName": "Helvetia Botanical Rennet AG",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://helvetiarennet.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Prospect",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Opportunity",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Outbound",
+      "Territory": "Europe",
+      "Tier": "Enterprise",
+      "ICPFitScore": 90,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$25M–$50M",
+      "HealthStatus": "Prospecting",
+      "FirstClosedWonDate": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "867A4C48-1526-581E-B620-C55FAB5FE2CA"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Pacific Eco-Insulated Shippers",
+      "LegalName": "Pacific Eco-Insulated Shippers",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://pacificcoldpack.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Prospect",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Opportunity",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Event",
+      "Territory": "North America",
+      "Tier": "Mid-Market",
+      "ICPFitScore": 84,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$10M–$25M",
+      "HealthStatus": "Prospecting",
+      "FirstClosedWonDate": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "23E26E40-F572-5625-8527-6F4B6B5D3161"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Bavaria Pneumatic Dairy Presses GmbH",
+      "LegalName": "Bavaria Pneumatic Dairy Presses GmbH",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://bavariapress.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Prospect",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Opportunity",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Referral",
+      "Territory": "Europe",
+      "Tier": "Enterprise",
+      "ICPFitScore": 88,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$50M–$100M",
+      "HealthStatus": "Prospecting",
+      "FirstClosedWonDate": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "BFA097CD-839E-5EAB-A0A0-483E30C45867"
+    }
+  },
+  {
+    "fields": {
+      "Name": "LactoLab Rapid Pathogen Diagnostics",
+      "LegalName": "LactoLab Rapid Pathogen Diagnostics",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://lactolabdiagnostics.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Partner",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Partner",
+      "Territory": "North America",
+      "Tier": "Mid-Market",
+      "ICPFitScore": 93,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$10M–$25M",
+      "HealthStatus": "Prospecting",
+      "FirstClosedWonDate": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "1A2498CB-845A-5B0A-8256-7355AD127C8B"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Savoie Spruce Affinage Boards SAS",
+      "LegalName": "Savoie Spruce Affinage Boards SAS",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://savoieboards.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Prospect",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=SQL",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Website",
+      "Territory": "Europe",
+      "Tier": "Growth",
+      "ICPFitScore": 82,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$5M–$10M",
+      "HealthStatus": "Prospecting",
+      "FirstClosedWonDate": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "E573E4B3-F76F-5E0E-8979-6B5A2965F946"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Heartland Brine & Salinity Systems",
+      "LegalName": "Heartland Brine & Salinity Systems",
+      "OrganizationTypeID": "@lookup:MJ_BizApps_Common: Organization Types.Name=Corporation",
+      "Website": "https://heartlandbrine.morecheese.example",
+      "Status": "Active",
+      "AccountTypeID": "@lookup:MJ_BizApps_Sales: Account Types.Name=Prospect",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Opportunity",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Outbound",
+      "Territory": "North America",
+      "Tier": "Mid-Market",
+      "ICPFitScore": 85,
+      "IndustryCode": "DAIRY-SUPPLY",
+      "AnnualRevenueBand": "$10M–$25M",
+      "HealthStatus": "Prospecting",
+      "FirstClosedWonDate": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "7CEB8489-82DF-5373-A513-8369EC3FAA04"
+    }
+  }
+]

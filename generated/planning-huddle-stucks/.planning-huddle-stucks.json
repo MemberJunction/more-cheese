@@ -1,0 +1,62 @@
+[
+  {
+    "fields": {
+      "HuddleSessionID": "979CF96F-E4F1-5C8A-A10E-649CC3C16BBC",
+      "TaskID": "A1D3D607-AE91-57B8-B449-C08A349D70D1",
+      "RaisedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "NeedsHelpFromPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "Title": "Need 1-page mock recall drill checklist for single-herd farmsteads",
+      "Details": "Three rural chapters requested a mobile-friendly lot-code trace worksheet before committing to the Q4 drill.",
+      "Status": "InProgress"
+    },
+    "primaryKey": {
+      "ID": "81B9578E-70E5-5086-8B3A-CB3EA16E4A8D"
+    }
+  },
+  {
+    "fields": {
+      "HuddleSessionID": "FDFBD140-1061-5DD1-9297-0EEDE72D85A7",
+      "TaskID": "9DDB4894-C9CB-56FE-94E6-65F94A1625B8",
+      "RaisedByPersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "NeedsHelpFromPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "Title": "Confirm 3-phase power drops for Copper Kettle pavilion booths",
+      "Details": "Alpine Vat & Curd Systems requires 240V confirmation before countersigning Platinum Pavilion contract.",
+      "Status": "Open"
+    },
+    "primaryKey": {
+      "ID": "57FD12C6-DAA7-5FAC-85DC-83E42AAE4DFC"
+    }
+  },
+  {
+    "fields": {
+      "HuddleSessionID": "FB39608E-4609-5711-A56E-30E1798A28A8",
+      "TaskID": "46126CAE-7EF9-5BA2-8A24-FFA181BE3615",
+      "RaisedByPersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "NeedsHelpFromPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "Title": "Approve Trusted Seller badge verification rubric for used pasteurizers",
+      "Details": "Verification policy requires serial-plate photo and 12-month calibration log.",
+      "Status": "Resolved",
+      "ResolvedAt": "2026-10-19T16:30:00Z",
+      "ResolutionNotes": "Standards Committee signed off on the 3-point equipment verification checklist."
+    },
+    "primaryKey": {
+      "ID": "08F3D2D4-BDDA-58DC-99F5-BD20AF3E609B"
+    }
+  },
+  {
+    "fields": {
+      "HuddleSessionID": "1A6372C6-4EB6-5777-921A-D700C14B6315",
+      "TaskID": "CD06A649-04BD-5999-9CFA-3281EDF7E420",
+      "RaisedByPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "NeedsHelpFromPersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "Title": "Translate Protected Appellation Bylaw FAQ into French and Italian",
+      "Details": "European chapters requested bilingual summaries prior to ballot opening on Nov 12.",
+      "Status": "Resolved",
+      "ResolvedAt": "2026-10-28T14:00:00Z",
+      "ResolutionNotes": "Bilingual FAQs published in Member Hub and chapter spaces."
+    },
+    "primaryKey": {
+      "ID": "667BA210-1A6F-59A3-A5F0-801E6EF23F3A"
+    }
+  }
+]

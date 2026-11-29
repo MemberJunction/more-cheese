@@ -1,0 +1,236 @@
+[
+  {
+    "fields": {
+      "ProfessionalProfileID": "977AB52E-921D-50D1-9444-AC60283D3401",
+      "JurisdictionID": "2095E996-D0EF-5BF5-9E18-33692114EA05",
+      "LicenseNumber": "JUR-2001",
+      "AdmissionYear": 2016,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "28A8119E-3A69-55CD-ABE2-9B39FA705FEA"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "9C084314-9EAA-5E75-A219-0DD01CFA472D",
+      "JurisdictionID": "AE50CBCC-F27E-5B32-A0F4-B9FE9657C9FA",
+      "LicenseNumber": "JUR-2002",
+      "AdmissionYear": 2017,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "75351865-C1A6-56BF-A01B-3E17D815D36C"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "CB1D6A56-C319-58A8-98F1-7FC9F987D7D6",
+      "JurisdictionID": "611AA4E5-69F1-5066-A1E6-B59F2519FA76",
+      "LicenseNumber": "JUR-2003",
+      "AdmissionYear": 2018,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "632904F1-772C-575D-80AA-6D368F728455"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "62D77461-45CC-559C-8AD6-D987E01C41FD",
+      "JurisdictionID": "2BC61D3F-0624-5B68-82FE-0B7D20AFCD7B",
+      "LicenseNumber": "JUR-2004",
+      "AdmissionYear": 2019,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "3CE012EA-5014-523E-B2DB-CD21250A0644"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "046E7E6E-B9E8-5864-AA66-2534A4B8D718",
+      "JurisdictionID": "87B91F6C-1E73-533E-A087-19A8D508E91B",
+      "LicenseNumber": "JUR-2005",
+      "AdmissionYear": 2020,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "74BA126F-2AC6-5A70-96A9-257506F87E44"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "FC1A8C29-55AD-5A29-9891-F2254F4AAAA8",
+      "JurisdictionID": "2775809D-E965-5328-AB01-118193686B69",
+      "LicenseNumber": "JUR-2006",
+      "AdmissionYear": 2021,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "3FCFFA1C-C7C0-56E0-B0E3-887CCCD5151B"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "488A5E8D-4DA4-570B-B7CA-CDD975517DA7",
+      "JurisdictionID": "EE5C33D4-8E7B-5157-A3E5-1FC9454F6369",
+      "LicenseNumber": "JUR-2007",
+      "AdmissionYear": 2022,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "E1B715F5-B25A-529D-98E7-20E0363C60AA"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "AA220D74-BE04-5AB7-89C4-16076F758858",
+      "JurisdictionID": "4393459E-3CD3-5CB0-A205-D8F7E413552B",
+      "LicenseNumber": "JUR-2008",
+      "AdmissionYear": 2023,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "2FA841D5-36FF-54BD-A131-F96B43D76FE3"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "A80C83AF-3F2E-5866-977E-2D784093CE27",
+      "JurisdictionID": "2095E996-D0EF-5BF5-9E18-33692114EA05",
+      "LicenseNumber": "JUR-2009",
+      "AdmissionYear": 2016,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "3418BB01-D7ED-5432-BDD3-96444D29AFE9"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "4738F948-37A7-5436-BFEE-B093D19B1435",
+      "JurisdictionID": "AE50CBCC-F27E-5B32-A0F4-B9FE9657C9FA",
+      "LicenseNumber": "JUR-2010",
+      "AdmissionYear": 2017,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "21652CCE-087E-5DE7-A4F3-03DBF4F51CAD"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "83BA1444-25E2-58CB-BD04-3F453F13BC01",
+      "JurisdictionID": "611AA4E5-69F1-5066-A1E6-B59F2519FA76",
+      "LicenseNumber": "JUR-2011",
+      "AdmissionYear": 2018,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "E0A10973-64A2-5D6A-BE6F-C34985840D20"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "62DA8C52-8C54-504A-AC76-A26AF474D1A2",
+      "JurisdictionID": "2BC61D3F-0624-5B68-82FE-0B7D20AFCD7B",
+      "LicenseNumber": "JUR-2012",
+      "AdmissionYear": 2019,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "05BBCF5D-AAFA-5B75-A6B9-6D16EEA047C0"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "62B5B94C-ACF4-5177-BBC1-91DBA054E9F8",
+      "JurisdictionID": "87B91F6C-1E73-533E-A087-19A8D508E91B",
+      "LicenseNumber": "JUR-2013",
+      "AdmissionYear": 2020,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "05691F45-36EA-5DF3-8692-9D996C862E5E"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "F4E3F011-F0E4-5ACC-8051-8C26A3DE575F",
+      "JurisdictionID": "2775809D-E965-5328-AB01-118193686B69",
+      "LicenseNumber": "JUR-2014",
+      "AdmissionYear": 2021,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "C6FA355F-4409-5595-8810-2C7DD42DE501"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "64CF3E4E-B858-5EA2-BE53-7960B66A45F2",
+      "JurisdictionID": "EE5C33D4-8E7B-5157-A3E5-1FC9454F6369",
+      "LicenseNumber": "JUR-2015",
+      "AdmissionYear": 2022,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "05D463FD-C6C0-5D86-AA43-87D15E531BDD"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "D55E0FF8-B5CE-5636-8660-00EDDA6D0801",
+      "JurisdictionID": "4393459E-3CD3-5CB0-A205-D8F7E413552B",
+      "LicenseNumber": "JUR-2016",
+      "AdmissionYear": 2023,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "3ED4F6A9-5800-51C4-A5F4-732700EA4666"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "26D3D389-5640-5351-A402-261D72EA46BF",
+      "JurisdictionID": "2095E996-D0EF-5BF5-9E18-33692114EA05",
+      "LicenseNumber": "JUR-2017",
+      "AdmissionYear": 2016,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "38BC5DB4-D005-5266-88FA-26F05CE78A39"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "8FA50937-836A-5FE3-A884-C13F82BB6934",
+      "JurisdictionID": "AE50CBCC-F27E-5B32-A0F4-B9FE9657C9FA",
+      "LicenseNumber": "JUR-2018",
+      "AdmissionYear": 2017,
+      "StandingStatus": "GoodStanding",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "A692C7E3-25C6-5C01-A123-B1B5FC528275"
+    }
+  }
+]

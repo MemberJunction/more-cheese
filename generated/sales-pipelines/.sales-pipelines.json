@@ -1,0 +1,19 @@
+[
+  {
+    "fields": {
+      "Name": "ICF Sponsorships & Exhibitors",
+      "Code": "ICF_SPONSOR",
+      "Description": "Corporate sponsorship packages, World Cheese Congress exhibitor pavilions, and multi-year industry partnerships.",
+      "DealTypeID": "@lookup:MJ_BizApps_Sales: Deal Types.Name=New",
+      "DefaultForecastCategoryTypeID": "@lookup:MJ_BizApps_Sales: Forecast Category Types.Name=Pipeline",
+      "RequiresDealLines": false,
+      "IsDefault": false,
+      "DisplayRank": 10,
+      "IsActive": true,
+      "IncludeInForecast": true
+    },
+    "primaryKey": {
+      "ID": "5478D237-A1B4-5166-AEA3-776CFAC5B110"
+    }
+  }
+]

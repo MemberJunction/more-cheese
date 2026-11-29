@@ -1,0 +1,154 @@
+[
+  {
+    "fields": {
+      "ReferralRequestID": "BA2ED343-4B97-55F4-8523-BFA06E849A21",
+      "ReferralAssignmentID": "4E523110-529C-551F-9B99-1708AAA44CC1",
+      "ProfessionalProfileID": "977AB52E-921D-50D1-9444-AC60283D3401",
+      "OutcomeStatus": "Resolved",
+      "EngagedAt": "2026-04-08T10:00:00Z",
+      "ClosedAt": "2026-05-18T16:00:00Z",
+      "EstimatedFeeAmount": 18500,
+      "ReportedFeeAmount": 18500,
+      "CurrencyCode": "USD",
+      "ReportedByType": "Professional",
+      "ReportedAt": "2026-05-19T10:00:00Z",
+      "AttributionNotes": "Verified ICF member-to-member referral engagement."
+    },
+    "primaryKey": {
+      "ID": "7AA1771A-BBD8-5072-9E0D-CA80132C18C3"
+    }
+  },
+  {
+    "fields": {
+      "ReferralRequestID": "9DAB5623-0562-540D-8C5B-AD6BCCD765CE",
+      "ReferralAssignmentID": "D3C135DA-2577-582B-BC9A-44B25E904162",
+      "ProfessionalProfileID": "9C084314-9EAA-5E75-A219-0DD01CFA472D",
+      "OutcomeStatus": "Resolved",
+      "EngagedAt": "2026-04-08T10:00:00Z",
+      "ClosedAt": "2026-05-18T16:00:00Z",
+      "EstimatedFeeAmount": 4200,
+      "ReportedFeeAmount": 4200,
+      "CurrencyCode": "USD",
+      "ReportedByType": "Professional",
+      "ReportedAt": "2026-05-19T10:00:00Z",
+      "AttributionNotes": "Verified ICF member-to-member referral engagement."
+    },
+    "primaryKey": {
+      "ID": "83B441AA-27E2-5CC3-8C62-77CADAAE57C8"
+    }
+  },
+  {
+    "fields": {
+      "ReferralRequestID": "74A2D94B-839A-53AC-A9C9-DFDB5265BFE4",
+      "ReferralAssignmentID": "2D3EC3E7-DD95-5D9F-8210-E93A8341375E",
+      "ProfessionalProfileID": "CB1D6A56-C319-58A8-98F1-7FC9F987D7D6",
+      "OutcomeStatus": "Resolved",
+      "EngagedAt": "2026-05-08T10:00:00Z",
+      "ClosedAt": "2026-06-18T16:00:00Z",
+      "EstimatedFeeAmount": 2800,
+      "ReportedFeeAmount": 2800,
+      "CurrencyCode": "USD",
+      "ReportedByType": "Professional",
+      "ReportedAt": "2026-06-19T10:00:00Z",
+      "AttributionNotes": "Verified ICF member-to-member referral engagement."
+    },
+    "primaryKey": {
+      "ID": "6321C9E1-B14B-5FB6-AB56-B3376B0B6D10"
+    }
+  },
+  {
+    "fields": {
+      "ReferralRequestID": "3F076657-E3C3-579B-88F0-631F8B52B6C0",
+      "ReferralAssignmentID": "5DD12657-F6A7-5DBB-97D7-55BE757A7738",
+      "ProfessionalProfileID": "62D77461-45CC-559C-8AD6-D987E01C41FD",
+      "OutcomeStatus": "Resolved",
+      "EngagedAt": "2026-05-08T10:00:00Z",
+      "ClosedAt": "2026-06-18T16:00:00Z",
+      "EstimatedFeeAmount": 6400,
+      "ReportedFeeAmount": 6400,
+      "CurrencyCode": "USD",
+      "ReportedByType": "Professional",
+      "ReportedAt": "2026-06-19T10:00:00Z",
+      "AttributionNotes": "Verified ICF member-to-member referral engagement."
+    },
+    "primaryKey": {
+      "ID": "7A033868-F894-5327-8D67-1B99F40F0591"
+    }
+  },
+  {
+    "fields": {
+      "ReferralRequestID": "4C7F5F27-9E05-5B29-AAB7-F9571CCC1442",
+      "ReferralAssignmentID": "A3FC7CC1-4DCB-51E9-A0B9-D6F593EF9619",
+      "ProfessionalProfileID": "046E7E6E-B9E8-5864-AA66-2534A4B8D718",
+      "OutcomeStatus": "Resolved",
+      "EngagedAt": "2026-06-08T10:00:00Z",
+      "ClosedAt": "2026-07-18T16:00:00Z",
+      "EstimatedFeeAmount": 5100,
+      "ReportedFeeAmount": 5100,
+      "CurrencyCode": "USD",
+      "ReportedByType": "Professional",
+      "ReportedAt": "2026-07-19T10:00:00Z",
+      "AttributionNotes": "Verified ICF member-to-member referral engagement."
+    },
+    "primaryKey": {
+      "ID": "93551AB4-F1E1-5D14-914B-EEDBE295B251"
+    }
+  },
+  {
+    "fields": {
+      "ReferralRequestID": "7CFDA64F-F45A-5AB4-B1A1-CC1AE51E8DA2",
+      "ReferralAssignmentID": "C6F3D809-7215-535F-B871-4F0D6BE5DB67",
+      "ProfessionalProfileID": "FC1A8C29-55AD-5A29-9891-F2254F4AAAA8",
+      "OutcomeStatus": "Resolved",
+      "EngagedAt": "2026-06-08T10:00:00Z",
+      "ClosedAt": "2026-07-18T16:00:00Z",
+      "EstimatedFeeAmount": 9200,
+      "ReportedFeeAmount": 9200,
+      "CurrencyCode": "USD",
+      "ReportedByType": "Professional",
+      "ReportedAt": "2026-07-19T10:00:00Z",
+      "AttributionNotes": "Verified ICF member-to-member referral engagement."
+    },
+    "primaryKey": {
+      "ID": "66E4217E-F465-51A8-A0C1-B122E202D65C"
+    }
+  },
+  {
+    "fields": {
+      "ReferralRequestID": "7B5B965E-69EE-503A-AB57-A1D9D4AE6259",
+      "ReferralAssignmentID": "B006820C-EA40-5142-8C5F-9E3DF26AB795",
+      "ProfessionalProfileID": "977AB52E-921D-50D1-9444-AC60283D3401",
+      "OutcomeStatus": "Engaged",
+      "EngagedAt": "2026-07-08T10:00:00Z",
+      "ClosedAt": null,
+      "EstimatedFeeAmount": 12000,
+      "ReportedFeeAmount": null,
+      "CurrencyCode": "USD",
+      "ReportedByType": "Professional",
+      "ReportedAt": "2026-08-19T10:00:00Z",
+      "AttributionNotes": "Verified ICF member-to-member referral engagement."
+    },
+    "primaryKey": {
+      "ID": "E324DB59-508E-5A73-BD07-870BCD71B84B"
+    }
+  },
+  {
+    "fields": {
+      "ReferralRequestID": "2CE1AFFF-B3EB-576A-899E-B2689F181F4C",
+      "ReferralAssignmentID": "2082C320-044E-53CD-BCBD-DB5586249608",
+      "ProfessionalProfileID": "9C084314-9EAA-5E75-A219-0DD01CFA472D",
+      "OutcomeStatus": "Engaged",
+      "EngagedAt": "2026-07-08T10:00:00Z",
+      "ClosedAt": null,
+      "EstimatedFeeAmount": 7500,
+      "ReportedFeeAmount": null,
+      "CurrencyCode": "USD",
+      "ReportedByType": "Professional",
+      "ReportedAt": "2026-08-19T10:00:00Z",
+      "AttributionNotes": "Verified ICF member-to-member referral engagement."
+    },
+    "primaryKey": {
+      "ID": "C320A1C0-E4C0-538D-95AF-BD47FAA89650"
+    }
+  }
+]

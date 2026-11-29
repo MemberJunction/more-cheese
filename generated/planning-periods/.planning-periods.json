@@ -1,0 +1,152 @@
+[
+  {
+    "fields": {
+      "ParentID": null,
+      "Name": "ICF 2025–2028 Strategic Horizon",
+      "Code": "ICF-2025-2028",
+      "HorizonType": "MultiYear",
+      "StartDate": "2025-01-01",
+      "EndDate": "2028-12-31",
+      "Status": "Active",
+      "Description": "Four-year strategic horizon guiding ICF artisanal heritage, certification mastery, and global member commerce."
+    },
+    "primaryKey": {
+      "ID": "8B701136-0D34-5D9D-AA70-6C8897122000"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "8B701136-0D34-5D9D-AA70-6C8897122000",
+      "Name": "FY2025 Annual Operating Plan",
+      "Code": "FY2025",
+      "HorizonType": "Annual",
+      "StartDate": "2025-01-01",
+      "EndDate": "2025-12-31",
+      "Status": "Completed",
+      "Description": "Year 1 foundation: hardship dues stabilization and committee collaboration launch."
+    },
+    "primaryKey": {
+      "ID": "12B7647F-CB23-5A9A-AC97-81BE8504602B"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "8B701136-0D34-5D9D-AA70-6C8897122000",
+      "Name": "FY2026 Annual Operating Plan",
+      "Code": "FY2026",
+      "HorizonType": "Annual",
+      "StartDate": "2026-01-01",
+      "EndDate": "2026-12-31",
+      "Status": "Active",
+      "Description": "Year 2 acceleration: Protected Appellation Registry, World Cheese Congress growth, and Marketplace & Referrals launch."
+    },
+    "primaryKey": {
+      "ID": "53511DE4-D2D7-592D-B675-345A344C1C9E"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "8B701136-0D34-5D9D-AA70-6C8897122000",
+      "Name": "FY2027 Annual Operating Plan",
+      "Code": "FY2027",
+      "HorizonType": "Annual",
+      "StartDate": "2027-01-01",
+      "EndDate": "2027-12-31",
+      "Status": "Planning",
+      "Description": "Year 3 global expansion across European and Pacific chapters."
+    },
+    "primaryKey": {
+      "ID": "AF4B231C-3FAA-5AE5-9186-DC1473A368F5"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "12B7647F-CB23-5A9A-AC97-81BE8504602B",
+      "Name": "2025 Q4",
+      "Code": "2025-Q4",
+      "HorizonType": "Quarter",
+      "StartDate": "2025-10-01",
+      "EndDate": "2025-12-31",
+      "Status": "Completed",
+      "Description": "Q4 2025 renewal drive and Board election closeout."
+    },
+    "primaryKey": {
+      "ID": "87142458-04B2-5F41-B2B7-A1B697CA7D3C"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "Name": "2026 Q1",
+      "Code": "2026-Q1",
+      "HorizonType": "Quarter",
+      "StartDate": "2026-01-01",
+      "EndDate": "2026-03-31",
+      "Status": "Completed",
+      "Description": "Q1 2026 winter standards ballots and early Congress sponsor sales."
+    },
+    "primaryKey": {
+      "ID": "5CD7A756-875C-5E4F-8283-C25F4B852E1D"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "Name": "2026 Q2",
+      "Code": "2026-Q2",
+      "HorizonType": "Quarter",
+      "StartDate": "2026-04-01",
+      "EndDate": "2026-06-30",
+      "Status": "Completed",
+      "Description": "Q2 2026 CCP exam cohort and Artisan Marketplace soft launch."
+    },
+    "primaryKey": {
+      "ID": "BC85E6BA-00C9-5B35-9481-D93ADF2A377C"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "Name": "2026 Q3",
+      "Code": "2026-Q3",
+      "HorizonType": "Quarter",
+      "StartDate": "2026-07-01",
+      "EndDate": "2026-09-30",
+      "Status": "Completed",
+      "Description": "Q3 2026 World Cheese Congress execution and Referrals network onboarding."
+    },
+    "primaryKey": {
+      "ID": "1825BF20-4A63-5771-B946-8242703DF0EA"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "Name": "2026 Q4",
+      "Code": "2026-Q4",
+      "HorizonType": "Quarter",
+      "StartDate": "2026-10-01",
+      "EndDate": "2026-12-31",
+      "Status": "Active",
+      "Description": "Q4 2026 Bylaw referendum, Board elections, 2027 sponsor renewals, and annual member retention sprint."
+    },
+    "primaryKey": {
+      "ID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E"
+    }
+  },
+  {
+    "fields": {
+      "ParentID": "AF4B231C-3FAA-5AE5-9186-DC1473A368F5",
+      "Name": "2027 Q1",
+      "Code": "2027-Q1",
+      "HorizonType": "Quarter",
+      "StartDate": "2027-01-01",
+      "EndDate": "2027-03-31",
+      "Status": "Planning",
+      "Description": "Q1 2027 host-city venue kickoff and new committee term onboarding."
+    },
+    "primaryKey": {
+      "ID": "4628EF90-DAB9-5BA0-A860-9DB4549C162D"
+    }
+  }
+]
