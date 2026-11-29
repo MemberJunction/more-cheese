@@ -1,0 +1,278 @@
+{
+  "SchemaVersion": "1.0",
+  "DeckID": "C10F0002-1CF0-451D-A002-000000000002",
+  "Title": "Q4 2026 Executive Board Financial, Endowment & Strategic Plan Review",
+  "Subtitle": "ICF Executive Board of Directors & Finance, Audit & Endowment Committee",
+  "AspectRatio": "16:9",
+  "Theme": {
+    "ThemeID": "brand-custom",
+    "Name": "ICF Boardroom Navy & Amber",
+    "PrimaryColor": "#1E3A5F",
+    "AccentColor": "#D97706",
+    "BackgroundColor": "#FFFFFF",
+    "SurfaceColor": "#F8FAFC",
+    "TextColor": "#0F172A",
+    "MutedTextColor": "#475569",
+    "HeadingFont": "Inter, system-ui, sans-serif",
+    "BodyFont": "Inter, system-ui, sans-serif",
+    "BrandSeedSource": "ICF Executive Board Governance Theme"
+  },
+  "Master": {
+    "HeaderText": "ICF Executive Board · Q4 2026 Statutory Review",
+    "FooterText": "Board Confidential · Finance, Audit & Endowment Committee Packet",
+    "ShowSlideNumbers": true,
+    "ShowDate": true,
+    "OrganizationName": "International Cheese Federation"
+  },
+  "Slides": [
+    {
+      "SlideID": "slide-1",
+      "SlideNumber": 1,
+      "Layout": "Title",
+      "Title": "Q4 2026 Financial, Endowment & Strategic Plan Review",
+      "Subtitle": "FY2026 Year-End Forecast, FY2027 Operating Budget Approval & Endowment Policy Check",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Board Packet Header",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Statutory Board Session — October 2026\n- **Presenters:** Marguerite Ashdown (CEO), Claire Dubois (Executive Director), Desmond Oyelaran (VP, Membership)\n- **Companion Workbook:** *FY2026–2027 ICF Consolidated Operating Budget, Chapter Dues & Endowment Reserve Model* (`MJ Sheets`)\n- **Board Action Items:** 3 formal resolutions requiring majority vote (Slide 10)"
+        }
+      ],
+      "SpeakerNotes": "Good morning Board members. All revenue, chapter dues, and endowment figures in this briefing reconcile to the cent with the Finance Committee FY2026–2027 Consolidated Budget workbook shared in the Board Space.",
+      "Transition": "fade",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-2",
+      "SlideNumber": 2,
+      "Layout": "BigNumber",
+      "Title": "FY2026 Financial Performance Snapshot",
+      "Subtitle": "Strong surplus driven by record World Cheese Cup entries and 93.4% member renewal",
+      "Regions": [
+        {
+          "RegionID": "kpi-1",
+          "Label": "FY2026 Total Revenue",
+          "Kind": "big-number",
+          "MarkdownContent": "Revenue outperformed budget by $320K across events and certification.",
+          "BigNumberValue": "$6.84M",
+          "BigNumberLabel": "FY2026 Projected Total Operating Revenue",
+          "BigNumberDelta": "+4.9% vs. $6.52M Budget"
+        },
+        {
+          "RegionID": "kpi-2",
+          "Label": "Operating Surplus",
+          "Kind": "big-number",
+          "MarkdownContent": "Strong operating discipline funds FY2027 grant programs without debt.",
+          "BigNumberValue": "+$465K",
+          "BigNumberLabel": "FY2026 Net Operating Surplus (6.8% Margin)",
+          "BigNumberDelta": "+$185K ahead of Board target"
+        },
+        {
+          "RegionID": "kpi-3",
+          "Label": "Endowment & Reserve Corpus",
+          "Kind": "big-number",
+          "MarkdownContent": "Exceeds the 12-month Board reserve floor by $3.9M.",
+          "BigNumberValue": "$11.42M",
+          "BigNumberLabel": "Endowment & Operating Reserve Balance",
+          "BigNumberDelta": "18.2 Months Operating Coverage"
+        },
+        {
+          "RegionID": "kpi-4",
+          "Label": "Member Net Retention",
+          "Kind": "big-number",
+          "MarkdownContent": "Record retention supported by Standards & Marketplace value.",
+          "BigNumberValue": "104.2%",
+          "BigNumberLabel": "Net Revenue Retention (NRR) Across 14 Chapters",
+          "BigNumberDelta": "93.4% Logo Renewal · +10.8% Tier Upgrade"
+        }
+      ],
+      "SpeakerNotes": "Draw attention to 18.2 months of reserve coverage and 104.2% Net Revenue Retention. Even with 2026 inflation on conference venues, operating margin expanded 190 bps above plan.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-3",
+      "SlideNumber": 3,
+      "Layout": "TwoColumn",
+      "Title": "Revenue Diversification: Reducing Dues Concentration",
+      "Subtitle": "Membership dues now represent 42% of revenue as Events, Certification & Marketplace scale",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "FY2026 Revenue Mix ($6.84M)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Five Balanced Revenue Engines\n- **Chapter & Member Dues:** `$2.88M` (`42.1%` · `+6.2% YoY`)\n- **Annual Conference & World Cheese Cup:** `$1.74M` (`25.4%` · record `3,480` entries)\n- **Standards Certification & Lab Audits:** `$0.96M` (`14.0%` · `+18.5% YoY`)\n- **Master Affineur Academy & Courses:** `$0.68M` (`9.9%` · `+14.1% YoY`)\n- **ICF Global Marketplace & Sponsorships:** `$0.58M` (`8.5%` · fastest growing at `+42% YoY`)"
+        },
+        {
+          "RegionID": "right",
+          "Label": "FY2027 Budgeted Trajectory ($7.65M)",
+          "Kind": "callout",
+          "MarkdownContent": "### +11.8% Planned Growth Without Dues Hike\n- **Zero Base Dues Increase** for Tier-1 Micro-Creameries (`< 15,000 kg/yr`) in FY2027\n- **Marketplace Take-Rate & Sponsorships** expand to `$1.04M` (`+79% YoY`)\n- **`ICF-STD-101 v2.0` Accreditation Fees** add `+$240K` high-margin recurring compliance revenue\n- **Target Operating Surplus:** `+$510K` (`6.7%` margin) after funding `$320K` Circular Grants",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Emphasize the strategic decision to freeze Tier-1 micro-creamery dues in FY2027. Our diversification into Marketplace commissions, corporate sponsorships, and standards certification lets us protect our smallest farmstead members.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-4",
+      "SlideNumber": 4,
+      "Layout": "TwoColumn",
+      "Title": "Chapter Dues Health & Regional Performance",
+      "Subtitle": "All 14 chapters hit >= 90% dues collection; Asia-Pacific & Midwest lead net adds",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Top Performing Chapters (FY2026)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Growth & Retention Leaders\n- **Wisconsin & Midwest Chapters:** `$612K` dues (`96.2%` renewal · host momentum)\n- **France & Alpine Chapters:** `$584K` dues (`95.4%` renewal · 41 new fruitière signups)\n- **Italy & Mediterranean:** `$418K` dues (`94.1%` renewal · DOP export advisory demand)\n- **Japan & Oceania:** `$264K` dues (`+21.4% YoY` member expansion — highest globally)"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Chapters Requiring Support",
+          "Kind": "callout",
+          "MarkdownContent": "### Targeted FY2027 Retention Interventions\n- **British Isles Chapter (`89.8%` renewal):** Post-border export friction pressured 14 small cheesemakers -> deploying `$35K` customs-compliance clinic subsidy\n- **Hardship Dues Program Sunset Audit:** 28 creameries used the 2025 hardship waiver; **24 (85.7%)** returned to full paid dues in FY2026 — validating the counter-cyclical relief policy",
+          "CalloutTone": "WARNING"
+        }
+      ],
+      "SpeakerNotes": "Highlight the 85.7% graduation rate from the 2025 Hardship Dues Program — that is proof that counter-cyclical member support preserves long-term lifetime value.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-5",
+      "SlideNumber": 5,
+      "Layout": "Comparison",
+      "Title": "FY2026 vs. FY2027 Program Expense Allocation",
+      "Subtitle": "Shifting spend toward science, apprenticeships, and digital provenance infrastructure",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "FY2026 Actual/Est. ($6.38M)",
+          "Kind": "callout",
+          "MarkdownContent": "### Baseline Program Investment\n- **Standards & Food Safety Research:** `$1.18M` (`18.5%` — 38-creamery study peak)\n- **Events & World Cheese Cup Ops:** `$1.56M` (`24.5%` — Madison venue & 286 judges)\n- **Education & Apprenticeships:** `$0.89M` (`14.0%` — 44 fellows)\n- **Member Services & Chapter Rebates:** `$1.32M` (`20.7%`)\n- **Technology, Platform & G&A:** `$1.43M` (`22.4%` — `11.2%` pure G&A ratio)",
+          "CalloutTone": "NOTE"
+        },
+        {
+          "RegionID": "right",
+          "Label": "FY2027 Proposed Budget ($7.14M)",
+          "Kind": "callout",
+          "MarkdownContent": "### Strategic Reinvestment (+11.9%)\n- **Standards & Global Regulatory Dossiers:** `$1.34M` (`18.8%` — FDA/EFSA/CFIA filings)\n- **2027 World Cheese Congress Ops:** `$1.68M` (`23.5%`)\n- **Apprenticeships (120 Fellows) & Circular Grants:** `$1.38M` (`19.3%` · **+55% YoY**)\n- **Marketplace & Traceability Platform:** `$1.31M` (`18.3%`)\n- **G&A Overhead Discipline:** `$1.43M` (`20.0%` — **flat G&A dollars**, down to `9.9%` ratio)",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Point out that G&A dollars remain completely flat year-over-year while Education, Apprenticeships, and Circular Creamery Grants surge +55%. Every incremental budget dollar goes directly into mission-facing member programs.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-6",
+      "SlideNumber": 6,
+      "Layout": "TwoColumn",
+      "Title": "Endowment & Investment Reserve Stewardship",
+      "Subtitle": "IPS compliance verified; 4.25% spending rule funds scholarships and safety labs in perpetuity",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Portfolio Allocation ($11.42M)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Asset Mix vs. Investment Policy Statement\n- **Global Equities (ESG Screened):** `$5.71M` (`50.0%` vs. `50%` target · `+11.4% YTD`)\n- **Investment-Grade Fixed Income:** `$3.43M` (`30.0%` vs. `30%` target · `4.6%` yield)\n- **Treasury Bills & Operating Liquidity:** `$1.60M` (`14.0%` vs. `15%` target · `4.8%` yield)\n- **Agricultural CDFI Mission Notes:** `$0.68M` (`6.0%` vs. `5%` target · funds creamery buyouts)"
+        },
+        {
+          "RegionID": "right",
+          "Label": "FY2027 Draw & Guardrails",
+          "Kind": "callout",
+          "MarkdownContent": "### Prudent Endowment Draw Policy\n- **12-Quarter Trailing Corpus Average:** `$10.35M`\n- **Approved 4.25% Spending Draw:** **`$440,000`** earmarked exclusively for:\n  - `$220K` Master Affineur Apprenticeship stipends\n  - `$140K` Chapter Aw/Microbiology Lab equipment\n  - `$80K` Farmstead Climate & Biogas matching grants\n- **Stress Test:** Corpus stays `> 14.5 months` coverage under a `-20%` equity drawdown",
+          "CalloutTone": "IMPORTANT"
+        }
+      ],
+      "SpeakerNotes": "Walk through the IPS compliance check from the Finance & Audit Committee. Note that our 6% allocation to Agricultural CDFI Mission Notes earned 5.25% fixed interest while directly backstopping three cooperative creamery buyouts in 2026.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-7",
+      "SlideNumber": 7,
+      "Layout": "TitleAndBody",
+      "Title": "Enterprise Risk Register & Audit Readiness",
+      "Subtitle": "Clean FY2025 unqualified audit; four top enterprise risks actively mitigated for FY2027",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Risk Matrix & Mitigations",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Top 4 Board-Monitored Risks\n- **1. Transatlantic Retaliatory Tariffs (`High Impact`):** Could depress EU AOP member exports by 16–26% -> *Mitigation:* Joint artisan TRQ carve-out advocacy + Shared Reefer Pool lowering freight by `$0.71/kg`\n- **2. Raw-Milk Food Safety Incident (`High Impact`):** A single unvalidated lot could trigger regulatory backlash -> *Mitigation:* Mandatory `ICF-STD-101 v2.0` Tier-1 PCR for high-moisture styles + rapid crisis-response retainer\n- **3. Venue & FX Volatility for 2027 World Cheese Congress (`Medium`):** EUR/USD swings -> *Mitigation:* 65% of EUR venue commitments hedged via 12-month forward contracts at `1.095`\n- **4. Member Data & Voting Integrity (`Low Residual`):** Online standards & officer ballots -> *Mitigation:* Auditable MJ Voting roll verification + Election Inspector governance logs"
+        }
+      ],
+      "SpeakerNotes": "Confirm that our external auditor (Vanguard Cooperative Assurance LLP) issued an unmodified clean opinion for FY2025 with zero material weaknesses, and Q3 2026 interim testing passed with no exceptions.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-8",
+      "SlideNumber": 8,
+      "Layout": "TwoColumn",
+      "Title": "Strategic Plan Scorecard: 2026 Progress vs. Targets",
+      "Subtitle": "7 of 8 FY2026 OKRs met or exceeded; Traceability Pilot moves into commercial v2",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Completed & Exceeded Objectives",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Green Status (7 / 8 OKRs)\n- **38-Creamery Raw-Milk Study:** 114 lots completed (`100%` target)\n- **`ICF-STD-202` Cut-Wedge Standard:** Adopted by 112 retail chains (`+40%` vs. goal)\n- **World Cheese Cup Scale:** 3,480 entries, `3.11` judge SD (`<= 3.50` target)\n- **Master Affineur Cohort:** 44 fellows, `91%` milestone completion\n- **Member NRR:** `104.2%` vs. `101.0%` plan"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Watch Item & Remediation",
+          "Kind": "callout",
+          "MarkdownContent": "### Amber Status (1 / 8 OKRs)\n- **ICF Digital Traceability Pilot:** 19 of 25 target creameries live on QR lot certificates by Oct 2026 (delay due to ERP label-printer firmware at 6 European caves)\n- **Remediation:** Lightweight mobile-web QR batch printer shipped Sept 2026; remaining 6 creameries scheduled live by **Nov 30, 2026**",
+          "CalloutTone": "WARNING"
+        }
+      ],
+      "SpeakerNotes": "Be transparent about the one amber OKR — the Traceability Pilot hit 19/25 creameries on schedule and will reach 25/25 by end of November thanks to the new mobile label-printer bridge.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-9",
+      "SlideNumber": 9,
+      "Layout": "Quote",
+      "Title": "Governance Principle for FY2027",
+      "Subtitle": "Message from the Chair of the Finance, Audit & Endowment Committee",
+      "Regions": [
+        {
+          "RegionID": "quote",
+          "Label": "Governance Statement",
+          "Kind": "quote",
+          "MarkdownContent": "\"Our balance sheet exists to absorb volatility so independent creameries do not have to. Keeping 18 months of reserves while deploying `$440K` of endowment yield into science, apprenticeships, and circular engineering is how a 21st-century federation earns member trust.\"",
+          "QuoteAttribution": "Marguerite Ashdown, Chief Executive Officer, International Cheese Federation"
+        }
+      ],
+      "SpeakerNotes": "Reiterate that our financial strength is an active shield for small producers, not idle capital.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-10",
+      "SlideNumber": 10,
+      "Layout": "TitleAndBody",
+      "Title": "Board Resolutions Requested Today",
+      "Subtitle": "Three formal governance motions for Q4 2026 Statutory Minutes",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Motions for Board Vote",
+          "Kind": "callout",
+          "MarkdownContent": "### Formal Resolutions (Roll-Call Vote)\n- **Resolution 2026-14 — FY2027 Operating Budget:** Approve the consolidated FY2027 budget of **$7.65M revenue / $7.14M expenses / +$510K target surplus**, freezing Tier-1 micro-creamery dues.\n- **Resolution 2026-15 — Endowment Draw & Mission Allocation:** Authorize the FY2027 `4.25%` spending draw (**$440,000**) and raise the Agricultural CDFI Succession Guarantee cap from `5%` to **`8%` of corpus** (`$910K` ICF anchor commitment toward the `$4.5M` partner fund).\n- **Resolution 2026-16 — `ICF-STD-101 v2.0` Member Ballot:** Certify the Standards Committee scientific dossier and open the 30-day binding member ratification vote.",
+          "CalloutTone": "IMPORTANT"
+        }
+      ],
+      "SpeakerNotes": "Open the floor for questions on Resolutions 2026-14, 2026-15, and 2026-16 before calling the roll. Remind directors that executive session with the external audit partner follows immediately after adjournment.",
+      "Transition": "slide",
+      "Hidden": false
+    }
+  ],
+  "UpdatedAt": "2026-10-15T14:00:00.000Z"
+}

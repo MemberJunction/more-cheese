@@ -1,0 +1,192 @@
+[
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "FY2026–2027 ICF Consolidated Operating Budget, Chapter Dues & Endowment Reserve Model",
+      "Description": "4-tab interactive financial model (Executive Summary, Chapter Dues, Program Expenses, Endowment Reserve) with 96 live cross-sheet formulas and 4 Range Charts.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Excel Spreadsheet",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "FY2026–2027 ICF Consolidated Operating Budget, Chapter Dues & Endowment Reserve Model",
+            "Description": "4-tab interactive financial model (Executive Summary, Chapter Dues, Program Expenses, Endowment Reserve) with 96 live cross-sheet formulas and 4 Range Charts.",
+            "Content": "@file:sheets/fy2026-2027-icf-consolidated-budget.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.workbook+json",
+            "FileName": "fy2026-2027-icf-consolidated-budget.mjsheet.json",
+            "ContentHash": "a899f68ff222e2102854b7f30713274dd42e576abd8ceb91785888edf10a7ccb",
+            "ContentSizeBytes": "142165",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0003-1CF0-454E-B001-000000000001"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0003-1CF0-454E-A001-000000000001"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Farmstead Creamery Unit Economics, Yield & Whey Margin Calculator",
+      "Description": "4-tab creamery P&L and circular engineering model (Portfolio Margin, Cheese Yield Matrix, Whey & Biogas, Cave Overhead) with 89 live formulas and 3 Range Charts.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Excel Spreadsheet",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "Farmstead Creamery Unit Economics, Yield & Whey Margin Calculator",
+            "Description": "4-tab creamery P&L and circular engineering model (Portfolio Margin, Cheese Yield Matrix, Whey & Biogas, Cave Overhead) with 89 live formulas and 3 Range Charts.",
+            "Content": "@file:sheets/farmstead-creamery-unit-economics.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.workbook+json",
+            "FileName": "farmstead-creamery-unit-economics.mjsheet.json",
+            "ContentHash": "ab3a54b21bf8fc6a4b2bcf2462410572f1840b6cd7d1e5b7dda0b6ee94fba9ee",
+            "ContentSizeBytes": "118271",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0003-1CF0-454E-B002-000000000002"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0003-1CF0-454E-A002-000000000002"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "World Cheese Cup 2026 Flight Scoring, Category Tallies & Medal Standings",
+      "Description": "4-tab championship scoring ledger (Medal Standings, Alpine & Hard Flights, Bloomy & Washed Flights, Judge Calibration) with 83 live formulas, automatic medal tiers, and spread alerts.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Excel Spreadsheet",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "World Cheese Cup 2026 Flight Scoring, Category Tallies & Medal Standings",
+            "Description": "4-tab championship scoring ledger (Medal Standings, Alpine & Hard Flights, Bloomy & Washed Flights, Judge Calibration) with 83 live formulas, automatic medal tiers, and spread alerts.",
+            "Content": "@file:sheets/world-cheese-cup-2026-scoring.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.workbook+json",
+            "FileName": "world-cheese-cup-2026-scoring.mjsheet.json",
+            "ContentHash": "07e7ce5b8f16a181b511797ea7ca01463e39df8ba9fb6493b2dd234c1ed06fd4",
+            "ContentSizeBytes": "168486",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0003-1CF0-454E-B003-000000000003"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0003-1CF0-454E-A003-000000000003"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "38-Creamery Raw-Milk Aging Validation Dataset (60-Day pH, Aw & Temp Logs)",
+      "Description": "4-tab ICF-STD-101 v2.0 scientific validation dataset (Cohort Summary, 60-Day Kinetics, Pathogen Log-Reduction, Cave Compliance) with 58 live formulas and automated pathway gates.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Excel Spreadsheet",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "38-Creamery Raw-Milk Aging Validation Dataset (60-Day pH, Aw & Temp Logs)",
+            "Description": "4-tab ICF-STD-101 v2.0 scientific validation dataset (Cohort Summary, 60-Day Kinetics, Pathogen Log-Reduction, Cave Compliance) with 58 live formulas and automated pathway gates.",
+            "Content": "@file:sheets/raw-milk-aging-validation-dataset-2026.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.workbook+json",
+            "FileName": "raw-milk-aging-validation-dataset-2026.mjsheet.json",
+            "ContentHash": "fd9f03f974e998d860a2affcfde29eb3e3415dd469f1b4ce1b55aaf973ac0c6f",
+            "ContentSizeBytes": "139822",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0003-1CF0-454E-B004-000000000004"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0003-1CF0-454E-A004-000000000004"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF Global Membership Cohort Retention, Renewal & Sponsorship Pipeline Tracker",
+      "Description": "4-tab commercial and membership operations workbook (Executive KPIs, Cohort Retention, Chapter Renewals, Sponsorship Pipeline) with 64 live formulas, SUMIF rollups, and 3 Range Charts.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Excel Spreadsheet",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF Global Membership Cohort Retention, Renewal & Sponsorship Pipeline Tracker",
+            "Description": "4-tab commercial and membership operations workbook (Executive KPIs, Cohort Retention, Chapter Renewals, Sponsorship Pipeline) with 64 live formulas, SUMIF rollups, and 3 Range Charts.",
+            "Content": "@file:sheets/icf-membership-retention-sponsorship-tracker.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.workbook+json",
+            "FileName": "icf-membership-retention-sponsorship-tracker.mjsheet.json",
+            "ContentHash": "8255fb54e96ebf5221373063a3912c55e4d48e5dfc8516566ff87dfea5ec7e6b",
+            "ContentSizeBytes": "148153",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0003-1CF0-454E-B005-000000000005"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0003-1CF0-454E-A005-000000000005"
+    }
+  }
+]

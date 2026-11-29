@@ -1,0 +1,192 @@
+[
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF 2026 Annual Conference Keynote — The Future of Artisan Cheese",
+      "Description": "10-slide Madison plenary keynote deck in ICF Midnight Cellar & Harvest Gold theme covering the $71.8B market, top-quartile unit economics, ICF-STD-101 v2.0, circular creameries, and generational succession.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Presentation",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF 2026 Annual Conference Keynote — The Future of Artisan Cheese",
+            "Description": "10-slide Madison plenary keynote deck in ICF Midnight Cellar & Harvest Gold theme covering the $71.8B market, top-quartile unit economics, ICF-STD-101 v2.0, circular creameries, and generational succession.",
+            "Content": "@file:slides/icf-2026-annual-conference-keynote.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.presentation+json",
+            "FileName": "icf-2026-annual-conference-keynote.mjdeck.json",
+            "ContentHash": "6755f9f0b7c218427e78b0af94ce7e72ed33ac2c2e6ce00cae3b1f4a93d2b7a3",
+            "ContentSizeBytes": "17109",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0002-1CF0-451D-B001-000000000001"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0002-1CF0-451D-A001-000000000001"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Q4 2026 Executive Board Financial, Endowment & Strategic Plan Review",
+      "Description": "10-slide statutory Board presentation detailing FY2026 $6.84M revenue forecast, FY2027 $7.65M operating budget, $11.42M endowment IPS stewardship, enterprise risk register, and formal voting resolutions.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Presentation",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "Q4 2026 Executive Board Financial, Endowment & Strategic Plan Review",
+            "Description": "10-slide statutory Board presentation detailing FY2026 $6.84M revenue forecast, FY2027 $7.65M operating budget, $11.42M endowment IPS stewardship, enterprise risk register, and formal voting resolutions.",
+            "Content": "@file:slides/q4-2026-executive-board-review.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.presentation+json",
+            "FileName": "q4-2026-executive-board-review.mjdeck.json",
+            "ContentHash": "41238022d74e38e9170a17d64d9039eb09142595f4558457600d95e5cec6b57a",
+            "ContentSizeBytes": "17042",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0002-1CF0-451D-B002-000000000002"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0002-1CF0-451D-A002-000000000002"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "World Cheese Cup 2026 — Judge & Steward Sensory Calibration Masterclass",
+      "Description": "9-slide championship calibration masterclass covering the 100-point rubric, 5-vial GC-MS aroma spike clinic, terroir vs. defect boundaries, split-wheel anchoring, and Grand Jury escalation.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Presentation",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "World Cheese Cup 2026 — Judge & Steward Sensory Calibration Masterclass",
+            "Description": "9-slide championship calibration masterclass covering the 100-point rubric, 5-vial GC-MS aroma spike clinic, terroir vs. defect boundaries, split-wheel anchoring, and Grand Jury escalation.",
+            "Content": "@file:slides/world-cheese-cup-2026-judge-calibration.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.presentation+json",
+            "FileName": "world-cheese-cup-2026-judge-calibration.mjdeck.json",
+            "ContentHash": "e8a143dcc26f0c1abef62c8ac1e809aec3443759997ba3e857ee2f1ecb7a5e5a",
+            "ContentSizeBytes": "16117",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0002-1CF0-451D-B003-000000000003"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0002-1CF0-451D-A003-000000000003"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF-STD-101 v2.0 Scientific Briefing — 60-Day Raw-Milk Aging Equivalence",
+      "Description": "9-slide technical scientific dossier presenting 38-creamery Aw/pH hurdle kinetics, the Cold-Dormancy Paradox, three compliance pathways, and the 2026–2028 regulatory ratification timeline.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Presentation",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF-STD-101 v2.0 Scientific Briefing — 60-Day Raw-Milk Aging Equivalence",
+            "Description": "9-slide technical scientific dossier presenting 38-creamery Aw/pH hurdle kinetics, the Cold-Dormancy Paradox, three compliance pathways, and the 2026–2028 regulatory ratification timeline.",
+            "Content": "@file:slides/icf-std-101-v2-scientific-briefing.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.presentation+json",
+            "FileName": "icf-std-101-v2-scientific-briefing.mjdeck.json",
+            "ContentHash": "7cf2b566baa41221abc87fe03db6496d20b418b4133ef71a1fc8d33d0de6c5ea",
+            "ContentSizeBytes": "15334",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0002-1CF0-451D-B004-000000000004"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0002-1CF0-451D-A004-000000000004"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "FY2027 ICF Commercial & Marketplace Growth Strategy",
+      "Description": "9-slide commercial strategy deck detailing the $16.5M ICF Global B2B Marketplace ramp, $1.18M partner sponsorship pipeline, Sonar-driven member retention, and cooperative group purchasing.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Presentation",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "FY2027 ICF Commercial & Marketplace Growth Strategy",
+            "Description": "9-slide commercial strategy deck detailing the $16.5M ICF Global B2B Marketplace ramp, $1.18M partner sponsorship pipeline, Sonar-driven member retention, and cooperative group purchasing.",
+            "Content": "@file:slides/fy2027-commercial-marketplace-strategy.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.presentation+json",
+            "FileName": "fy2027-commercial-marketplace-strategy.mjdeck.json",
+            "ContentHash": "ffc6ed62b5d43543df48e6e38c1cc817307e83cfad7024f9ad68ea9eab822a6a",
+            "ContentSizeBytes": "15125",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0002-1CF0-451D-B005-000000000005"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0002-1CF0-451D-A005-000000000005"
+    }
+  }
+]

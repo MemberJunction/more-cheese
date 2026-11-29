@@ -1,0 +1,3957 @@
+{
+  "WorkbookID": "C10F0003-1CF0-454E-A002-000000000002",
+  "Title": "Farmstead Creamery Unit Economics, Yield & Whey Margin Calculator",
+  "ActiveSheetID": "sheet-1",
+  "Worksheets": [
+    {
+      "SheetID": "sheet-1",
+      "Name": "Portfolio Margin",
+      "Rows": [
+        {
+          "RowID": "sheet-1-row-1",
+          "Index": 1,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-2",
+          "Index": 2,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-3",
+          "Index": 3,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-4",
+          "Index": 4,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-5",
+          "Index": 5,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-6",
+          "Index": 6,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-7",
+          "Index": 7,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-8",
+          "Index": 8,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-9",
+          "Index": 9,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-10",
+          "Index": 10,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-11",
+          "Index": 11,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-12",
+          "Index": 12,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-13",
+          "Index": 13,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-14",
+          "Index": 14,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-15",
+          "Index": 15,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-16",
+          "Index": 16,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-17",
+          "Index": 17,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-1-row-18",
+          "Index": 18,
+          "Height": 24,
+          "Hidden": false
+        }
+      ],
+      "Columns": [
+        {
+          "ColumnID": "sheet-1-col-A",
+          "Index": 1,
+          "Letter": "A",
+          "Width": 28,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-1-col-B",
+          "Index": 2,
+          "Letter": "B",
+          "Width": 12,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-1-col-C",
+          "Index": 3,
+          "Letter": "C",
+          "Width": 15,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-1-col-D",
+          "Index": 4,
+          "Letter": "D",
+          "Width": 15,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-1-col-E",
+          "Index": 5,
+          "Letter": "E",
+          "Width": 15,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-1-col-F",
+          "Index": 6,
+          "Letter": "F",
+          "Width": 13,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-1-col-G",
+          "Index": 7,
+          "Letter": "G",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-1-col-H",
+          "Index": 8,
+          "Letter": "H",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-1-col-I",
+          "Index": 9,
+          "Letter": "I",
+          "Width": 14,
+          "Hidden": false
+        }
+      ],
+      "Cells": {
+        "A1": {
+          "RowID": "sheet-1-row-1",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A1",
+          "RawValue": "Cheese SKU",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Cheese SKU",
+          "DisplayValue": "Cheese SKU",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "left"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B1": {
+          "RowID": "sheet-1-row-1",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B1",
+          "RawValue": "Sellable kg",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Sellable kg",
+          "DisplayValue": "Sellable kg",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C1": {
+          "RowID": "sheet-1-row-1",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C1",
+          "RawValue": "Gross Revenue",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Gross Revenue",
+          "DisplayValue": "Gross Revenue",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D1": {
+          "RowID": "sheet-1-row-1",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D1",
+          "RawValue": "Landed Cost",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Landed Cost",
+          "DisplayValue": "Landed Cost",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E1": {
+          "RowID": "sheet-1-row-1",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E1",
+          "RawValue": "Gross Profit",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Gross Profit",
+          "DisplayValue": "Gross Profit",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F1": {
+          "RowID": "sheet-1-row-1",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F1",
+          "RawValue": "Gross Margin",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Gross Margin",
+          "DisplayValue": "Gross Margin",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G1": {
+          "RowID": "sheet-1-row-1",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G1",
+          "RawValue": "Margin Health",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Margin Health",
+          "DisplayValue": "Margin Health",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A2": {
+          "RowID": "sheet-1-row-2",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A2",
+          "RawValue": "Alpine Reserve 14-Mo (Cow)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Alpine Reserve 14-Mo (Cow)",
+          "DisplayValue": "Alpine Reserve 14-Mo (Cow)",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B2": {
+          "RowID": "sheet-1-row-2",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B2",
+          "RawValue": null,
+          "Formula": "='Cheese Yield Matrix'!E2",
+          "FormulaStable": "=@SHEET_CELL(sheet-2,sheet-2-row-2,sheet-2-col-E)",
+          "ComputedValue": 15523,
+          "DisplayValue": "15,523",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C2": {
+          "RowID": "sheet-1-row-2",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C2",
+          "RawValue": null,
+          "Formula": "=B2*'Cheese Yield Matrix'!G2",
+          "FormulaStable": "=@CELL(sheet-1-row-2,sheet-1-col-B)*@SHEET_CELL(sheet-2,sheet-2-row-2,sheet-2-col-G)",
+          "ComputedValue": 488974.5,
+          "DisplayValue": "$488,974.50",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D2": {
+          "RowID": "sheet-1-row-2",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D2",
+          "RawValue": null,
+          "Formula": "=B2*('Cheese Yield Matrix'!F2+'Cave Overhead'!$C$7)",
+          "FormulaStable": "=@CELL(sheet-1-row-2,sheet-1-col-B)*(@SHEET_CELL(sheet-2,sheet-2-row-2,sheet-2-col-F)+@SHEET_CELL(sheet-4,$sheet-4-row-7,$sheet-4-col-C))",
+          "ComputedValue": 271186.81,
+          "DisplayValue": "$271,186.81",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E2": {
+          "RowID": "sheet-1-row-2",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E2",
+          "RawValue": null,
+          "Formula": "=C2-D2",
+          "FormulaStable": "=@CELL(sheet-1-row-2,sheet-1-col-C)-@CELL(sheet-1-row-2,sheet-1-col-D)",
+          "ComputedValue": 217787.69,
+          "DisplayValue": "$217,787.69",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F2": {
+          "RowID": "sheet-1-row-2",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F2",
+          "RawValue": null,
+          "Formula": "=E2/C2",
+          "FormulaStable": "=@CELL(sheet-1-row-2,sheet-1-col-E)/@CELL(sheet-1-row-2,sheet-1-col-C)",
+          "ComputedValue": 0.4453968253968254,
+          "DisplayValue": "44.5%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G2": {
+          "RowID": "sheet-1-row-2",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G2",
+          "RawValue": null,
+          "Formula": "=IF(F2>=0.38,\"Strong\",\"Optimize\")",
+          "FormulaStable": "=IF(@CELL(sheet-1-row-2,sheet-1-col-F)>=0.38,\"Strong\",\"Optimize\")",
+          "ComputedValue": "Strong",
+          "DisplayValue": "Strong",
+          "Style": {
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A3": {
+          "RowID": "sheet-1-row-3",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A3",
+          "RawValue": "Aged Farmstead Gouda 10-Mo",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Aged Farmstead Gouda 10-Mo",
+          "DisplayValue": "Aged Farmstead Gouda 10-Mo",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B3": {
+          "RowID": "sheet-1-row-3",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B3",
+          "RawValue": null,
+          "Formula": "='Cheese Yield Matrix'!E3",
+          "FormulaStable": "=@SHEET_CELL(sheet-2,sheet-2-row-3,sheet-2-col-E)",
+          "ComputedValue": 13250,
+          "DisplayValue": "13,250",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C3": {
+          "RowID": "sheet-1-row-3",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C3",
+          "RawValue": null,
+          "Formula": "=B3*'Cheese Yield Matrix'!G3",
+          "FormulaStable": "=@CELL(sheet-1-row-3,sheet-1-col-B)*@SHEET_CELL(sheet-2,sheet-2-row-3,sheet-2-col-G)",
+          "ComputedValue": 355100,
+          "DisplayValue": "$355,100.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D3": {
+          "RowID": "sheet-1-row-3",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D3",
+          "RawValue": null,
+          "Formula": "=B3*('Cheese Yield Matrix'!F3+'Cave Overhead'!$C$7)",
+          "FormulaStable": "=@CELL(sheet-1-row-3,sheet-1-col-B)*(@SHEET_CELL(sheet-2,sheet-2-row-3,sheet-2-col-F)+@SHEET_CELL(sheet-4,$sheet-4-row-7,$sheet-4-col-C))",
+          "ComputedValue": 221142.49999999997,
+          "DisplayValue": "$221,142.50",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E3": {
+          "RowID": "sheet-1-row-3",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E3",
+          "RawValue": null,
+          "Formula": "=C3-D3",
+          "FormulaStable": "=@CELL(sheet-1-row-3,sheet-1-col-C)-@CELL(sheet-1-row-3,sheet-1-col-D)",
+          "ComputedValue": 133957.50000000003,
+          "DisplayValue": "$133,957.50",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F3": {
+          "RowID": "sheet-1-row-3",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F3",
+          "RawValue": null,
+          "Formula": "=E3/C3",
+          "FormulaStable": "=@CELL(sheet-1-row-3,sheet-1-col-E)/@CELL(sheet-1-row-3,sheet-1-col-C)",
+          "ComputedValue": 0.37723880597014936,
+          "DisplayValue": "37.7%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G3": {
+          "RowID": "sheet-1-row-3",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G3",
+          "RawValue": null,
+          "Formula": "=IF(F3>=0.38,\"Strong\",\"Optimize\")",
+          "FormulaStable": "=IF(@CELL(sheet-1-row-3,sheet-1-col-F)>=0.38,\"Strong\",\"Optimize\")",
+          "ComputedValue": "Optimize",
+          "DisplayValue": "Optimize",
+          "Style": {
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A4": {
+          "RowID": "sheet-1-row-4",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A4",
+          "RawValue": "Natural-Rind Tomme 4-Mo",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Natural-Rind Tomme 4-Mo",
+          "DisplayValue": "Natural-Rind Tomme 4-Mo",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B4": {
+          "RowID": "sheet-1-row-4",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B4",
+          "RawValue": null,
+          "Formula": "='Cheese Yield Matrix'!E4",
+          "FormulaStable": "=@SHEET_CELL(sheet-2,sheet-2-row-4,sheet-2-col-E)",
+          "ComputedValue": 9527,
+          "DisplayValue": "9,527",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C4": {
+          "RowID": "sheet-1-row-4",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C4",
+          "RawValue": null,
+          "Formula": "=B4*'Cheese Yield Matrix'!G4",
+          "FormulaStable": "=@CELL(sheet-1-row-4,sheet-1-col-B)*@SHEET_CELL(sheet-2,sheet-2-row-4,sheet-2-col-G)",
+          "ComputedValue": 232458.8,
+          "DisplayValue": "$232,458.80",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D4": {
+          "RowID": "sheet-1-row-4",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D4",
+          "RawValue": null,
+          "Formula": "=B4*('Cheese Yield Matrix'!F4+'Cave Overhead'!$C$7)",
+          "FormulaStable": "=@CELL(sheet-1-row-4,sheet-1-col-B)*(@SHEET_CELL(sheet-2,sheet-2-row-4,sheet-2-col-F)+@SHEET_CELL(sheet-4,$sheet-4-row-7,$sheet-4-col-C))",
+          "ComputedValue": 154718.48,
+          "DisplayValue": "$154,718.48",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E4": {
+          "RowID": "sheet-1-row-4",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E4",
+          "RawValue": null,
+          "Formula": "=C4-D4",
+          "FormulaStable": "=@CELL(sheet-1-row-4,sheet-1-col-C)-@CELL(sheet-1-row-4,sheet-1-col-D)",
+          "ComputedValue": 77740.31999999998,
+          "DisplayValue": "$77,740.32",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F4": {
+          "RowID": "sheet-1-row-4",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F4",
+          "RawValue": null,
+          "Formula": "=E4/C4",
+          "FormulaStable": "=@CELL(sheet-1-row-4,sheet-1-col-E)/@CELL(sheet-1-row-4,sheet-1-col-C)",
+          "ComputedValue": 0.3344262295081966,
+          "DisplayValue": "33.4%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G4": {
+          "RowID": "sheet-1-row-4",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G4",
+          "RawValue": null,
+          "Formula": "=IF(F4>=0.38,\"Strong\",\"Optimize\")",
+          "FormulaStable": "=IF(@CELL(sheet-1-row-4,sheet-1-col-F)>=0.38,\"Strong\",\"Optimize\")",
+          "ComputedValue": "Optimize",
+          "DisplayValue": "Optimize",
+          "Style": {
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A5": {
+          "RowID": "sheet-1-row-5",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A5",
+          "RawValue": "Washed-Rind Cave Soft 45d",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Washed-Rind Cave Soft 45d",
+          "DisplayValue": "Washed-Rind Cave Soft 45d",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B5": {
+          "RowID": "sheet-1-row-5",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B5",
+          "RawValue": null,
+          "Formula": "='Cheese Yield Matrix'!E5",
+          "FormulaStable": "=@SHEET_CELL(sheet-2,sheet-2-row-5,sheet-2-col-E)",
+          "ComputedValue": 5922,
+          "DisplayValue": "5,922",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C5": {
+          "RowID": "sheet-1-row-5",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C5",
+          "RawValue": null,
+          "Formula": "=B5*'Cheese Yield Matrix'!G5",
+          "FormulaStable": "=@CELL(sheet-1-row-5,sheet-1-col-B)*@SHEET_CELL(sheet-2,sheet-2-row-5,sheet-2-col-G)",
+          "ComputedValue": 171145.8,
+          "DisplayValue": "$171,145.80",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D5": {
+          "RowID": "sheet-1-row-5",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D5",
+          "RawValue": null,
+          "Formula": "=B5*('Cheese Yield Matrix'!F5+'Cave Overhead'!$C$7)",
+          "FormulaStable": "=@CELL(sheet-1-row-5,sheet-1-col-B)*(@SHEET_CELL(sheet-2,sheet-2-row-5,sheet-2-col-F)+@SHEET_CELL(sheet-4,$sheet-4-row-7,$sheet-4-col-C))",
+          "ComputedValue": 89303.76,
+          "DisplayValue": "$89,303.76",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E5": {
+          "RowID": "sheet-1-row-5",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E5",
+          "RawValue": null,
+          "Formula": "=C5-D5",
+          "FormulaStable": "=@CELL(sheet-1-row-5,sheet-1-col-C)-@CELL(sheet-1-row-5,sheet-1-col-D)",
+          "ComputedValue": 81842.04,
+          "DisplayValue": "$81,842.04",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F5": {
+          "RowID": "sheet-1-row-5",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F5",
+          "RawValue": null,
+          "Formula": "=E5/C5",
+          "FormulaStable": "=@CELL(sheet-1-row-5,sheet-1-col-E)/@CELL(sheet-1-row-5,sheet-1-col-C)",
+          "ComputedValue": 0.4782006920415225,
+          "DisplayValue": "47.8%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G5": {
+          "RowID": "sheet-1-row-5",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G5",
+          "RawValue": null,
+          "Formula": "=IF(F5>=0.38,\"Strong\",\"Optimize\")",
+          "FormulaStable": "=IF(@CELL(sheet-1-row-5,sheet-1-col-F)>=0.38,\"Strong\",\"Optimize\")",
+          "ComputedValue": "Strong",
+          "DisplayValue": "Strong",
+          "Style": {
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A6": {
+          "RowID": "sheet-1-row-6",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A6",
+          "RawValue": "Bloomy-Rind Meadow Wheel 35d",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Bloomy-Rind Meadow Wheel 35d",
+          "DisplayValue": "Bloomy-Rind Meadow Wheel 35d",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B6": {
+          "RowID": "sheet-1-row-6",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B6",
+          "RawValue": null,
+          "Formula": "='Cheese Yield Matrix'!E6",
+          "FormulaStable": "=@SHEET_CELL(sheet-2,sheet-2-row-6,sheet-2-col-E)",
+          "ComputedValue": 4589,
+          "DisplayValue": "4,589",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C6": {
+          "RowID": "sheet-1-row-6",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C6",
+          "RawValue": null,
+          "Formula": "=B6*'Cheese Yield Matrix'!G6",
+          "FormulaStable": "=@CELL(sheet-1-row-6,sheet-1-col-B)*@SHEET_CELL(sheet-2,sheet-2-row-6,sheet-2-col-G)",
+          "ComputedValue": 126197.5,
+          "DisplayValue": "$126,197.50",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D6": {
+          "RowID": "sheet-1-row-6",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D6",
+          "RawValue": null,
+          "Formula": "=B6*('Cheese Yield Matrix'!F6+'Cave Overhead'!$C$7)",
+          "FormulaStable": "=@CELL(sheet-1-row-6,sheet-1-col-B)*(@SHEET_CELL(sheet-2,sheet-2-row-6,sheet-2-col-F)+@SHEET_CELL(sheet-4,$sheet-4-row-7,$sheet-4-col-C))",
+          "ComputedValue": 66356.94,
+          "DisplayValue": "$66,356.94",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E6": {
+          "RowID": "sheet-1-row-6",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E6",
+          "RawValue": null,
+          "Formula": "=C6-D6",
+          "FormulaStable": "=@CELL(sheet-1-row-6,sheet-1-col-C)-@CELL(sheet-1-row-6,sheet-1-col-D)",
+          "ComputedValue": 59840.56,
+          "DisplayValue": "$59,840.56",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F6": {
+          "RowID": "sheet-1-row-6",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F6",
+          "RawValue": null,
+          "Formula": "=E6/C6",
+          "FormulaStable": "=@CELL(sheet-1-row-6,sheet-1-col-E)/@CELL(sheet-1-row-6,sheet-1-col-C)",
+          "ComputedValue": 0.47418181818181815,
+          "DisplayValue": "47.4%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G6": {
+          "RowID": "sheet-1-row-6",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G6",
+          "RawValue": null,
+          "Formula": "=IF(F6>=0.38,\"Strong\",\"Optimize\")",
+          "FormulaStable": "=IF(@CELL(sheet-1-row-6,sheet-1-col-F)>=0.38,\"Strong\",\"Optimize\")",
+          "ComputedValue": "Strong",
+          "DisplayValue": "Strong",
+          "Style": {
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A7": {
+          "RowID": "sheet-1-row-7",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A7",
+          "RawValue": "Cheese Portfolio Subtotal",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Cheese Portfolio Subtotal",
+          "DisplayValue": "Cheese Portfolio Subtotal",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B7": {
+          "RowID": "sheet-1-row-7",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B7",
+          "RawValue": null,
+          "Formula": "=SUM(B2:B6)",
+          "FormulaStable": "=SUM(@RANGE(sheet-1-row-2,sheet-1-col-B,sheet-1-row-6,sheet-1-col-B))",
+          "ComputedValue": 48811,
+          "DisplayValue": "48,811",
+          "Style": {
+            "FormatType": "integer",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C7": {
+          "RowID": "sheet-1-row-7",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C7",
+          "RawValue": null,
+          "Formula": "=SUM(C2:C6)",
+          "FormulaStable": "=SUM(@RANGE(sheet-1-row-2,sheet-1-col-C,sheet-1-row-6,sheet-1-col-C))",
+          "ComputedValue": 1373876.6,
+          "DisplayValue": "$1,373,876.60",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D7": {
+          "RowID": "sheet-1-row-7",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D7",
+          "RawValue": null,
+          "Formula": "=SUM(D2:D6)",
+          "FormulaStable": "=SUM(@RANGE(sheet-1-row-2,sheet-1-col-D,sheet-1-row-6,sheet-1-col-D))",
+          "ComputedValue": 802708.49,
+          "DisplayValue": "$802,708.49",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E7": {
+          "RowID": "sheet-1-row-7",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E7",
+          "RawValue": null,
+          "Formula": "=SUM(E2:E6)",
+          "FormulaStable": "=SUM(@RANGE(sheet-1-row-2,sheet-1-col-E,sheet-1-row-6,sheet-1-col-E))",
+          "ComputedValue": 571168.11,
+          "DisplayValue": "$571,168.11",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F7": {
+          "RowID": "sheet-1-row-7",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F7",
+          "RawValue": null,
+          "Formula": "=E7/C7",
+          "FormulaStable": "=@CELL(sheet-1-row-7,sheet-1-col-E)/@CELL(sheet-1-row-7,sheet-1-col-C)",
+          "ComputedValue": 0.41573465186029074,
+          "DisplayValue": "41.6%",
+          "Style": {
+            "FormatType": "percent",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G7": {
+          "RowID": "sheet-1-row-7",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G7",
+          "RawValue": "Core Cheese",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Core Cheese",
+          "DisplayValue": "Core Cheese",
+          "Style": {
+            "HorizontalAlign": "center",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A8": {
+          "RowID": "sheet-1-row-8",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A8",
+          "RawValue": "Plus: Circular Whey & Heat Credit",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Plus: Circular Whey & Heat Credit",
+          "DisplayValue": "Plus: Circular Whey & Heat Credit",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B8": {
+          "RowID": "sheet-1-row-8",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B8",
+          "RawValue": 0,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 0,
+          "DisplayValue": "0",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C8": {
+          "RowID": "sheet-1-row-8",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C8",
+          "RawValue": null,
+          "Formula": "='Whey & Biogas'!C6",
+          "FormulaStable": "=@SHEET_CELL(sheet-3,sheet-3-row-6,sheet-3-col-C)",
+          "ComputedValue": 123517,
+          "DisplayValue": "$123,517.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D8": {
+          "RowID": "sheet-1-row-8",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D8",
+          "RawValue": null,
+          "Formula": "='Whey & Biogas'!D6",
+          "FormulaStable": "=@SHEET_CELL(sheet-3,sheet-3-row-6,sheet-3-col-D)",
+          "ComputedValue": 45417,
+          "DisplayValue": "$45,417.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E8": {
+          "RowID": "sheet-1-row-8",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E8",
+          "RawValue": null,
+          "Formula": "='Whey & Biogas'!E6",
+          "FormulaStable": "=@SHEET_CELL(sheet-3,sheet-3-row-6,sheet-3-col-E)",
+          "ComputedValue": 78100,
+          "DisplayValue": "$78,100.00",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F8": {
+          "RowID": "sheet-1-row-8",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F8",
+          "RawValue": null,
+          "Formula": "=E8/C8",
+          "FormulaStable": "=@CELL(sheet-1-row-8,sheet-1-col-E)/@CELL(sheet-1-row-8,sheet-1-col-C)",
+          "ComputedValue": 0.6323016264967576,
+          "DisplayValue": "63.2%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G8": {
+          "RowID": "sheet-1-row-8",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G8",
+          "RawValue": "+$1.60/kg Lift",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "+$1.60/kg Lift",
+          "DisplayValue": "+$1.60/kg Lift",
+          "Style": {
+            "HorizontalAlign": "center",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A9": {
+          "RowID": "sheet-1-row-9",
+          "ColumnID": "sheet-1-col-A",
+          "Address": "A9",
+          "RawValue": "Total Circular Creamery EBITDA",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Total Circular Creamery EBITDA",
+          "DisplayValue": "Total Circular Creamery EBITDA",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B9": {
+          "RowID": "sheet-1-row-9",
+          "ColumnID": "sheet-1-col-B",
+          "Address": "B9",
+          "RawValue": null,
+          "Formula": "=B7",
+          "FormulaStable": "=@CELL(sheet-1-row-7,sheet-1-col-B)",
+          "ComputedValue": 48811,
+          "DisplayValue": "48,811",
+          "Style": {
+            "FormatType": "integer",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C9": {
+          "RowID": "sheet-1-row-9",
+          "ColumnID": "sheet-1-col-C",
+          "Address": "C9",
+          "RawValue": null,
+          "Formula": "=C7+C8",
+          "FormulaStable": "=@CELL(sheet-1-row-7,sheet-1-col-C)+@CELL(sheet-1-row-8,sheet-1-col-C)",
+          "ComputedValue": 1497393.6,
+          "DisplayValue": "$1,497,393.60",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D9": {
+          "RowID": "sheet-1-row-9",
+          "ColumnID": "sheet-1-col-D",
+          "Address": "D9",
+          "RawValue": null,
+          "Formula": "=D7+D8",
+          "FormulaStable": "=@CELL(sheet-1-row-7,sheet-1-col-D)+@CELL(sheet-1-row-8,sheet-1-col-D)",
+          "ComputedValue": 848125.49,
+          "DisplayValue": "$848,125.49",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E9": {
+          "RowID": "sheet-1-row-9",
+          "ColumnID": "sheet-1-col-E",
+          "Address": "E9",
+          "RawValue": null,
+          "Formula": "=E7+E8",
+          "FormulaStable": "=@CELL(sheet-1-row-7,sheet-1-col-E)+@CELL(sheet-1-row-8,sheet-1-col-E)",
+          "ComputedValue": 649268.11,
+          "DisplayValue": "$649,268.11",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F9": {
+          "RowID": "sheet-1-row-9",
+          "ColumnID": "sheet-1-col-F",
+          "Address": "F9",
+          "RawValue": null,
+          "Formula": "=E9/C9",
+          "FormulaStable": "=@CELL(sheet-1-row-9,sheet-1-col-E)/@CELL(sheet-1-row-9,sheet-1-col-C)",
+          "ComputedValue": 0.43359882799018235,
+          "DisplayValue": "43.4%",
+          "Style": {
+            "FormatType": "percent",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G9": {
+          "RowID": "sheet-1-row-9",
+          "ColumnID": "sheet-1-col-G",
+          "Address": "G9",
+          "RawValue": null,
+          "Formula": "=IF(F9>=0.40,\"Top Quartile\",\"Mid Tier\")",
+          "FormulaStable": "=IF(@CELL(sheet-1-row-9,sheet-1-col-F)>=0.40,\"Top Quartile\",\"Mid Tier\")",
+          "ComputedValue": "Top Quartile",
+          "DisplayValue": "Top Quartile",
+          "Style": {
+            "HorizontalAlign": "center",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        }
+      },
+      "FrozenRows": 1,
+      "FrozenColumns": 0,
+      "SortSpec": null,
+      "FilterSpecs": [],
+      "ValidationRules": [],
+      "ConditionalFormats": [
+        {
+          "RuleID": "cf-unit-1",
+          "Range": "F2:F9",
+          "Operator": "gt",
+          "Value1": 0.38,
+          "HighlightTone": "success"
+        }
+      ],
+      "LiveTables": [],
+      "Charts": [
+        {
+          "ChartID": "chart-sku-margin",
+          "Title": "Annual Sellable Output by Cheese SKU (kg)",
+          "ChartType": "bar",
+          "SourceRange": "A1:B6",
+          "PositionCell": "A11",
+          "ShowLegend": true,
+          "SheetID": "sheet-1"
+        }
+      ],
+      "EmbeddedArtifacts": [],
+      "ProtectedRanges": []
+    },
+    {
+      "SheetID": "sheet-2",
+      "Name": "Cheese Yield Matrix",
+      "Rows": [
+        {
+          "RowID": "sheet-2-row-1",
+          "Index": 1,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-2",
+          "Index": 2,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-3",
+          "Index": 3,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-4",
+          "Index": 4,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-5",
+          "Index": 5,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-6",
+          "Index": 6,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-7",
+          "Index": 7,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-8",
+          "Index": 8,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-9",
+          "Index": 9,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-10",
+          "Index": 10,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-11",
+          "Index": 11,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-12",
+          "Index": 12,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-13",
+          "Index": 13,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-14",
+          "Index": 14,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-15",
+          "Index": 15,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-16",
+          "Index": 16,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-17",
+          "Index": 17,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-2-row-18",
+          "Index": 18,
+          "Height": 24,
+          "Hidden": false
+        }
+      ],
+      "Columns": [
+        {
+          "ColumnID": "sheet-2-col-A",
+          "Index": 1,
+          "Letter": "A",
+          "Width": 28,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-2-col-B",
+          "Index": 2,
+          "Letter": "B",
+          "Width": 13,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-2-col-C",
+          "Index": 3,
+          "Letter": "C",
+          "Width": 12,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-2-col-D",
+          "Index": 4,
+          "Letter": "D",
+          "Width": 13,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-2-col-E",
+          "Index": 5,
+          "Letter": "E",
+          "Width": 13,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-2-col-F",
+          "Index": 6,
+          "Letter": "F",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-2-col-G",
+          "Index": 7,
+          "Letter": "G",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-2-col-H",
+          "Index": 8,
+          "Letter": "H",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-2-col-I",
+          "Index": 9,
+          "Letter": "I",
+          "Width": 14,
+          "Hidden": false
+        }
+      ],
+      "Cells": {
+        "A1": {
+          "RowID": "sheet-2-row-1",
+          "ColumnID": "sheet-2-col-A",
+          "Address": "A1",
+          "RawValue": "Cheese SKU",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Cheese SKU",
+          "DisplayValue": "Cheese SKU",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "left"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B1": {
+          "RowID": "sheet-2-row-1",
+          "ColumnID": "sheet-2-col-B",
+          "Address": "B1",
+          "RawValue": "Annual Milk (L)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Annual Milk (L)",
+          "DisplayValue": "Annual Milk (L)",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C1": {
+          "RowID": "sheet-2-row-1",
+          "ColumnID": "sheet-2-col-C",
+          "Address": "C1",
+          "RawValue": "Yield (kg/100L)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Yield (kg/100L)",
+          "DisplayValue": "Yield (kg/100L)",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D1": {
+          "RowID": "sheet-2-row-1",
+          "ColumnID": "sheet-2-col-D",
+          "Address": "D1",
+          "RawValue": "Shrinkage %",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Shrinkage %",
+          "DisplayValue": "Shrinkage %",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E1": {
+          "RowID": "sheet-2-row-1",
+          "ColumnID": "sheet-2-col-E",
+          "Address": "E1",
+          "RawValue": "Sellable kg",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Sellable kg",
+          "DisplayValue": "Sellable kg",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F1": {
+          "RowID": "sheet-2-row-1",
+          "ColumnID": "sheet-2-col-F",
+          "Address": "F1",
+          "RawValue": "Milk Cost/kg",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Milk Cost/kg",
+          "DisplayValue": "Milk Cost/kg",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G1": {
+          "RowID": "sheet-2-row-1",
+          "ColumnID": "sheet-2-col-G",
+          "Address": "G1",
+          "RawValue": "Wholesale $/kg",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Wholesale $/kg",
+          "DisplayValue": "Wholesale $/kg",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A2": {
+          "RowID": "sheet-2-row-2",
+          "ColumnID": "sheet-2-col-A",
+          "Address": "A2",
+          "RawValue": "Alpine Reserve 14-Mo (Cow)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Alpine Reserve 14-Mo (Cow)",
+          "DisplayValue": "Alpine Reserve 14-Mo (Cow)",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B2": {
+          "RowID": "sheet-2-row-2",
+          "ColumnID": "sheet-2-col-B",
+          "Address": "B2",
+          "RawValue": 180000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 180000,
+          "DisplayValue": "180,000",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C2": {
+          "RowID": "sheet-2-row-2",
+          "ColumnID": "sheet-2-col-C",
+          "Address": "C2",
+          "RawValue": 9.8,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 9.8,
+          "DisplayValue": "9.80",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D2": {
+          "RowID": "sheet-2-row-2",
+          "ColumnID": "sheet-2-col-D",
+          "Address": "D2",
+          "RawValue": 0.12,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 0.12,
+          "DisplayValue": "12.0%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E2": {
+          "RowID": "sheet-2-row-2",
+          "ColumnID": "sheet-2-col-E",
+          "Address": "E2",
+          "RawValue": null,
+          "Formula": "=ROUND(B2/100*C2*(1-D2),0)",
+          "FormulaStable": "=ROUND(@CELL(sheet-2-row-2,sheet-2-col-B)/100*@CELL(sheet-2-row-2,sheet-2-col-C)*(1-@CELL(sheet-2-row-2,sheet-2-col-D)),0)",
+          "ComputedValue": 15523,
+          "DisplayValue": "15,523",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F2": {
+          "RowID": "sheet-2-row-2",
+          "ColumnID": "sheet-2-col-F",
+          "Address": "F2",
+          "RawValue": null,
+          "Formula": "=ROUND((B2*0.76)/E2,2)",
+          "FormulaStable": "=ROUND((@CELL(sheet-2-row-2,sheet-2-col-B)*0.76)/@CELL(sheet-2-row-2,sheet-2-col-E),2)",
+          "ComputedValue": 8.81,
+          "DisplayValue": "$8.81",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G2": {
+          "RowID": "sheet-2-row-2",
+          "ColumnID": "sheet-2-col-G",
+          "Address": "G2",
+          "RawValue": 31.5,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 31.5,
+          "DisplayValue": "$31.50",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A3": {
+          "RowID": "sheet-2-row-3",
+          "ColumnID": "sheet-2-col-A",
+          "Address": "A3",
+          "RawValue": "Aged Farmstead Gouda 10-Mo",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Aged Farmstead Gouda 10-Mo",
+          "DisplayValue": "Aged Farmstead Gouda 10-Mo",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B3": {
+          "RowID": "sheet-2-row-3",
+          "ColumnID": "sheet-2-col-B",
+          "Address": "B3",
+          "RawValue": 140000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 140000,
+          "DisplayValue": "140,000",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C3": {
+          "RowID": "sheet-2-row-3",
+          "ColumnID": "sheet-2-col-C",
+          "Address": "C3",
+          "RawValue": 10.4,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 10.4,
+          "DisplayValue": "10.40",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D3": {
+          "RowID": "sheet-2-row-3",
+          "ColumnID": "sheet-2-col-D",
+          "Address": "D3",
+          "RawValue": 0.09,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 0.09,
+          "DisplayValue": "9.0%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E3": {
+          "RowID": "sheet-2-row-3",
+          "ColumnID": "sheet-2-col-E",
+          "Address": "E3",
+          "RawValue": null,
+          "Formula": "=ROUND(B3/100*C3*(1-D3),0)",
+          "FormulaStable": "=ROUND(@CELL(sheet-2-row-3,sheet-2-col-B)/100*@CELL(sheet-2-row-3,sheet-2-col-C)*(1-@CELL(sheet-2-row-3,sheet-2-col-D)),0)",
+          "ComputedValue": 13250,
+          "DisplayValue": "13,250",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F3": {
+          "RowID": "sheet-2-row-3",
+          "ColumnID": "sheet-2-col-F",
+          "Address": "F3",
+          "RawValue": null,
+          "Formula": "=ROUND((B3*0.76)/E3,2)",
+          "FormulaStable": "=ROUND((@CELL(sheet-2-row-3,sheet-2-col-B)*0.76)/@CELL(sheet-2-row-3,sheet-2-col-E),2)",
+          "ComputedValue": 8.03,
+          "DisplayValue": "$8.03",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G3": {
+          "RowID": "sheet-2-row-3",
+          "ColumnID": "sheet-2-col-G",
+          "Address": "G3",
+          "RawValue": 26.8,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 26.8,
+          "DisplayValue": "$26.80",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A4": {
+          "RowID": "sheet-2-row-4",
+          "ColumnID": "sheet-2-col-A",
+          "Address": "A4",
+          "RawValue": "Natural-Rind Tomme 4-Mo",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Natural-Rind Tomme 4-Mo",
+          "DisplayValue": "Natural-Rind Tomme 4-Mo",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B4": {
+          "RowID": "sheet-2-row-4",
+          "ColumnID": "sheet-2-col-B",
+          "Address": "B4",
+          "RawValue": 95000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 95000,
+          "DisplayValue": "95,000",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C4": {
+          "RowID": "sheet-2-row-4",
+          "ColumnID": "sheet-2-col-C",
+          "Address": "C4",
+          "RawValue": 10.9,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 10.9,
+          "DisplayValue": "10.90",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D4": {
+          "RowID": "sheet-2-row-4",
+          "ColumnID": "sheet-2-col-D",
+          "Address": "D4",
+          "RawValue": 0.08,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 0.08,
+          "DisplayValue": "8.0%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E4": {
+          "RowID": "sheet-2-row-4",
+          "ColumnID": "sheet-2-col-E",
+          "Address": "E4",
+          "RawValue": null,
+          "Formula": "=ROUND(B4/100*C4*(1-D4),0)",
+          "FormulaStable": "=ROUND(@CELL(sheet-2-row-4,sheet-2-col-B)/100*@CELL(sheet-2-row-4,sheet-2-col-C)*(1-@CELL(sheet-2-row-4,sheet-2-col-D)),0)",
+          "ComputedValue": 9527,
+          "DisplayValue": "9,527",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F4": {
+          "RowID": "sheet-2-row-4",
+          "ColumnID": "sheet-2-col-F",
+          "Address": "F4",
+          "RawValue": null,
+          "Formula": "=ROUND((B4*0.76)/E4,2)",
+          "FormulaStable": "=ROUND((@CELL(sheet-2-row-4,sheet-2-col-B)*0.76)/@CELL(sheet-2-row-4,sheet-2-col-E),2)",
+          "ComputedValue": 7.58,
+          "DisplayValue": "$7.58",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G4": {
+          "RowID": "sheet-2-row-4",
+          "ColumnID": "sheet-2-col-G",
+          "Address": "G4",
+          "RawValue": 24.4,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 24.4,
+          "DisplayValue": "$24.40",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A5": {
+          "RowID": "sheet-2-row-5",
+          "ColumnID": "sheet-2-col-A",
+          "Address": "A5",
+          "RawValue": "Washed-Rind Cave Soft 45d",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Washed-Rind Cave Soft 45d",
+          "DisplayValue": "Washed-Rind Cave Soft 45d",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B5": {
+          "RowID": "sheet-2-row-5",
+          "ColumnID": "sheet-2-col-B",
+          "Address": "B5",
+          "RawValue": 50000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 50000,
+          "DisplayValue": "50,000",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C5": {
+          "RowID": "sheet-2-row-5",
+          "ColumnID": "sheet-2-col-C",
+          "Address": "C5",
+          "RawValue": 12.6,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 12.6,
+          "DisplayValue": "12.60",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D5": {
+          "RowID": "sheet-2-row-5",
+          "ColumnID": "sheet-2-col-D",
+          "Address": "D5",
+          "RawValue": 0.06,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 0.06,
+          "DisplayValue": "6.0%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E5": {
+          "RowID": "sheet-2-row-5",
+          "ColumnID": "sheet-2-col-E",
+          "Address": "E5",
+          "RawValue": null,
+          "Formula": "=ROUND(B5/100*C5*(1-D5),0)",
+          "FormulaStable": "=ROUND(@CELL(sheet-2-row-5,sheet-2-col-B)/100*@CELL(sheet-2-row-5,sheet-2-col-C)*(1-@CELL(sheet-2-row-5,sheet-2-col-D)),0)",
+          "ComputedValue": 5922,
+          "DisplayValue": "5,922",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F5": {
+          "RowID": "sheet-2-row-5",
+          "ColumnID": "sheet-2-col-F",
+          "Address": "F5",
+          "RawValue": null,
+          "Formula": "=ROUND((B5*0.76)/E5,2)",
+          "FormulaStable": "=ROUND((@CELL(sheet-2-row-5,sheet-2-col-B)*0.76)/@CELL(sheet-2-row-5,sheet-2-col-E),2)",
+          "ComputedValue": 6.42,
+          "DisplayValue": "$6.42",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G5": {
+          "RowID": "sheet-2-row-5",
+          "ColumnID": "sheet-2-col-G",
+          "Address": "G5",
+          "RawValue": 28.9,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 28.9,
+          "DisplayValue": "$28.90",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A6": {
+          "RowID": "sheet-2-row-6",
+          "ColumnID": "sheet-2-col-A",
+          "Address": "A6",
+          "RawValue": "Bloomy-Rind Meadow Wheel 35d",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Bloomy-Rind Meadow Wheel 35d",
+          "DisplayValue": "Bloomy-Rind Meadow Wheel 35d",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B6": {
+          "RowID": "sheet-2-row-6",
+          "ColumnID": "sheet-2-col-B",
+          "Address": "B6",
+          "RawValue": 35000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 35000,
+          "DisplayValue": "35,000",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C6": {
+          "RowID": "sheet-2-row-6",
+          "ColumnID": "sheet-2-col-C",
+          "Address": "C6",
+          "RawValue": 13.8,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 13.8,
+          "DisplayValue": "13.80",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D6": {
+          "RowID": "sheet-2-row-6",
+          "ColumnID": "sheet-2-col-D",
+          "Address": "D6",
+          "RawValue": 0.05,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 0.05,
+          "DisplayValue": "5.0%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E6": {
+          "RowID": "sheet-2-row-6",
+          "ColumnID": "sheet-2-col-E",
+          "Address": "E6",
+          "RawValue": null,
+          "Formula": "=ROUND(B6/100*C6*(1-D6),0)",
+          "FormulaStable": "=ROUND(@CELL(sheet-2-row-6,sheet-2-col-B)/100*@CELL(sheet-2-row-6,sheet-2-col-C)*(1-@CELL(sheet-2-row-6,sheet-2-col-D)),0)",
+          "ComputedValue": 4589,
+          "DisplayValue": "4,589",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F6": {
+          "RowID": "sheet-2-row-6",
+          "ColumnID": "sheet-2-col-F",
+          "Address": "F6",
+          "RawValue": null,
+          "Formula": "=ROUND((B6*0.76)/E6,2)",
+          "FormulaStable": "=ROUND((@CELL(sheet-2-row-6,sheet-2-col-B)*0.76)/@CELL(sheet-2-row-6,sheet-2-col-E),2)",
+          "ComputedValue": 5.8,
+          "DisplayValue": "$5.80",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G6": {
+          "RowID": "sheet-2-row-6",
+          "ColumnID": "sheet-2-col-G",
+          "Address": "G6",
+          "RawValue": 27.5,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 27.5,
+          "DisplayValue": "$27.50",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A7": {
+          "RowID": "sheet-2-row-7",
+          "ColumnID": "sheet-2-col-A",
+          "Address": "A7",
+          "RawValue": "Total / Portfolio Average",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Total / Portfolio Average",
+          "DisplayValue": "Total / Portfolio Average",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B7": {
+          "RowID": "sheet-2-row-7",
+          "ColumnID": "sheet-2-col-B",
+          "Address": "B7",
+          "RawValue": null,
+          "Formula": "=SUM(B2:B6)",
+          "FormulaStable": "=SUM(@RANGE(sheet-2-row-2,sheet-2-col-B,sheet-2-row-6,sheet-2-col-B))",
+          "ComputedValue": 500000,
+          "DisplayValue": "500,000",
+          "Style": {
+            "FormatType": "integer",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C7": {
+          "RowID": "sheet-2-row-7",
+          "ColumnID": "sheet-2-col-C",
+          "Address": "C7",
+          "RawValue": null,
+          "Formula": "=AVERAGE(C2:C6)",
+          "FormulaStable": "=AVERAGE(@RANGE(sheet-2-row-2,sheet-2-col-C,sheet-2-row-6,sheet-2-col-C))",
+          "ComputedValue": 11.5,
+          "DisplayValue": "11.50",
+          "Style": {
+            "FormatType": "number",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D7": {
+          "RowID": "sheet-2-row-7",
+          "ColumnID": "sheet-2-col-D",
+          "Address": "D7",
+          "RawValue": null,
+          "Formula": "=AVERAGE(D2:D6)",
+          "FormulaStable": "=AVERAGE(@RANGE(sheet-2-row-2,sheet-2-col-D,sheet-2-row-6,sheet-2-col-D))",
+          "ComputedValue": 0.07999999999999999,
+          "DisplayValue": "8.0%",
+          "Style": {
+            "FormatType": "percent",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E7": {
+          "RowID": "sheet-2-row-7",
+          "ColumnID": "sheet-2-col-E",
+          "Address": "E7",
+          "RawValue": null,
+          "Formula": "=SUM(E2:E6)",
+          "FormulaStable": "=SUM(@RANGE(sheet-2-row-2,sheet-2-col-E,sheet-2-row-6,sheet-2-col-E))",
+          "ComputedValue": 48811,
+          "DisplayValue": "48,811",
+          "Style": {
+            "FormatType": "integer",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F7": {
+          "RowID": "sheet-2-row-7",
+          "ColumnID": "sheet-2-col-F",
+          "Address": "F7",
+          "RawValue": null,
+          "Formula": "=AVERAGE(F2:F6)",
+          "FormulaStable": "=AVERAGE(@RANGE(sheet-2-row-2,sheet-2-col-F,sheet-2-row-6,sheet-2-col-F))",
+          "ComputedValue": 7.328,
+          "DisplayValue": "$7.33",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "G7": {
+          "RowID": "sheet-2-row-7",
+          "ColumnID": "sheet-2-col-G",
+          "Address": "G7",
+          "RawValue": null,
+          "Formula": "=AVERAGE(G2:G6)",
+          "FormulaStable": "=AVERAGE(@RANGE(sheet-2-row-2,sheet-2-col-G,sheet-2-row-6,sheet-2-col-G))",
+          "ComputedValue": 27.82,
+          "DisplayValue": "$27.82",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        }
+      },
+      "FrozenRows": 1,
+      "FrozenColumns": 0,
+      "SortSpec": null,
+      "FilterSpecs": [],
+      "ValidationRules": [],
+      "ConditionalFormats": [],
+      "LiveTables": [],
+      "Charts": [
+        {
+          "ChartID": "chart-yield-kg",
+          "Title": "Annual Raw Milk Allocation by Cheese SKU (Liters)",
+          "ChartType": "bar",
+          "SourceRange": "A1:B6",
+          "PositionCell": "A9",
+          "ShowLegend": false,
+          "SheetID": "sheet-2"
+        }
+      ],
+      "EmbeddedArtifacts": [],
+      "ProtectedRanges": []
+    },
+    {
+      "SheetID": "sheet-3",
+      "Name": "Whey & Biogas",
+      "Rows": [
+        {
+          "RowID": "sheet-3-row-1",
+          "Index": 1,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-2",
+          "Index": 2,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-3",
+          "Index": 3,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-4",
+          "Index": 4,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-5",
+          "Index": 5,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-6",
+          "Index": 6,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-7",
+          "Index": 7,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-8",
+          "Index": 8,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-9",
+          "Index": 9,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-10",
+          "Index": 10,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-11",
+          "Index": 11,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-12",
+          "Index": 12,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-13",
+          "Index": 13,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-14",
+          "Index": 14,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-15",
+          "Index": 15,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-16",
+          "Index": 16,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-17",
+          "Index": 17,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-3-row-18",
+          "Index": 18,
+          "Height": 24,
+          "Hidden": false
+        }
+      ],
+      "Columns": [
+        {
+          "ColumnID": "sheet-3-col-A",
+          "Index": 1,
+          "Letter": "A",
+          "Width": 30,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-3-col-B",
+          "Index": 2,
+          "Letter": "B",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-3-col-C",
+          "Index": 3,
+          "Letter": "C",
+          "Width": 15,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-3-col-D",
+          "Index": 4,
+          "Letter": "D",
+          "Width": 15,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-3-col-E",
+          "Index": 5,
+          "Letter": "E",
+          "Width": 15,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-3-col-F",
+          "Index": 6,
+          "Letter": "F",
+          "Width": 13,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-3-col-G",
+          "Index": 7,
+          "Letter": "G",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-3-col-H",
+          "Index": 8,
+          "Letter": "H",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-3-col-I",
+          "Index": 9,
+          "Letter": "I",
+          "Width": 14,
+          "Hidden": false
+        }
+      ],
+      "Cells": {
+        "A1": {
+          "RowID": "sheet-3-row-1",
+          "ColumnID": "sheet-3-col-A",
+          "Address": "A1",
+          "RawValue": "Circular Stream",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Circular Stream",
+          "DisplayValue": "Circular Stream",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "left"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B1": {
+          "RowID": "sheet-3-row-1",
+          "ColumnID": "sheet-3-col-B",
+          "Address": "B1",
+          "RawValue": "Annual Volume",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Annual Volume",
+          "DisplayValue": "Annual Volume",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C1": {
+          "RowID": "sheet-3-row-1",
+          "ColumnID": "sheet-3-col-C",
+          "Address": "C1",
+          "RawValue": "Gross Revenue",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Gross Revenue",
+          "DisplayValue": "Gross Revenue",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D1": {
+          "RowID": "sheet-3-row-1",
+          "ColumnID": "sheet-3-col-D",
+          "Address": "D1",
+          "RawValue": "Direct Cost",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Direct Cost",
+          "DisplayValue": "Direct Cost",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E1": {
+          "RowID": "sheet-3-row-1",
+          "ColumnID": "sheet-3-col-E",
+          "Address": "E1",
+          "RawValue": "Net EBITDA",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Net EBITDA",
+          "DisplayValue": "Net EBITDA",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F1": {
+          "RowID": "sheet-3-row-1",
+          "ColumnID": "sheet-3-col-F",
+          "Address": "F1",
+          "RawValue": "Simple Payback",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Simple Payback",
+          "DisplayValue": "Simple Payback",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A2": {
+          "RowID": "sheet-3-row-2",
+          "ColumnID": "sheet-3-col-A",
+          "Address": "A2",
+          "RawValue": "Cultured Whey Butter (kg)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Cultured Whey Butter (kg)",
+          "DisplayValue": "Cultured Whey Butter (kg)",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B2": {
+          "RowID": "sheet-3-row-2",
+          "ColumnID": "sheet-3-col-B",
+          "Address": "B2",
+          "RawValue": 1750,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 1750,
+          "DisplayValue": "1,750",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C2": {
+          "RowID": "sheet-3-row-2",
+          "ColumnID": "sheet-3-col-C",
+          "Address": "C2",
+          "RawValue": null,
+          "Formula": "=B2*19.5",
+          "FormulaStable": "=@CELL(sheet-3-row-2,sheet-3-col-B)*19.5",
+          "ComputedValue": 34125,
+          "DisplayValue": "$34,125.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D2": {
+          "RowID": "sheet-3-row-2",
+          "ColumnID": "sheet-3-col-D",
+          "Address": "D2",
+          "RawValue": 11200,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 11200,
+          "DisplayValue": "$11,200.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E2": {
+          "RowID": "sheet-3-row-2",
+          "ColumnID": "sheet-3-col-E",
+          "Address": "E2",
+          "RawValue": null,
+          "Formula": "=C2-D2",
+          "FormulaStable": "=@CELL(sheet-3-row-2,sheet-3-col-C)-@CELL(sheet-3-row-2,sheet-3-col-D)",
+          "ComputedValue": 22925,
+          "DisplayValue": "$22,925.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F2": {
+          "RowID": "sheet-3-row-2",
+          "ColumnID": "sheet-3-col-F",
+          "Address": "F2",
+          "RawValue": null,
+          "Formula": "=ROUND(32000/E2,1)",
+          "FormulaStable": "=ROUND(32000/@CELL(sheet-3-row-2,sheet-3-col-E),1)",
+          "ComputedValue": 1.4,
+          "DisplayValue": "1.40",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A3": {
+          "RowID": "sheet-3-row-3",
+          "ColumnID": "sheet-3-col-A",
+          "Address": "A3",
+          "RawValue": "Artisan Ricotta / Sérac (kg)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Artisan Ricotta / Sérac (kg)",
+          "DisplayValue": "Artisan Ricotta / Sérac (kg)",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B3": {
+          "RowID": "sheet-3-row-3",
+          "ColumnID": "sheet-3-col-B",
+          "Address": "B3",
+          "RawValue": 5040,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 5040,
+          "DisplayValue": "5,040",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C3": {
+          "RowID": "sheet-3-row-3",
+          "ColumnID": "sheet-3-col-C",
+          "Address": "C3",
+          "RawValue": null,
+          "Formula": "=B3*9.8",
+          "FormulaStable": "=@CELL(sheet-3-row-3,sheet-3-col-B)*9.8",
+          "ComputedValue": 49392,
+          "DisplayValue": "$49,392.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D3": {
+          "RowID": "sheet-3-row-3",
+          "ColumnID": "sheet-3-col-D",
+          "Address": "D3",
+          "RawValue": 25517,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 25517,
+          "DisplayValue": "$25,517.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E3": {
+          "RowID": "sheet-3-row-3",
+          "ColumnID": "sheet-3-col-E",
+          "Address": "E3",
+          "RawValue": null,
+          "Formula": "=C3-D3",
+          "FormulaStable": "=@CELL(sheet-3-row-3,sheet-3-col-C)-@CELL(sheet-3-row-3,sheet-3-col-D)",
+          "ComputedValue": 23875,
+          "DisplayValue": "$23,875.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F3": {
+          "RowID": "sheet-3-row-3",
+          "ColumnID": "sheet-3-col-F",
+          "Address": "F3",
+          "RawValue": null,
+          "Formula": "=ROUND(32000/E3,1)",
+          "FormulaStable": "=ROUND(32000/@CELL(sheet-3-row-3,sheet-3-col-E),1)",
+          "ComputedValue": 1.3,
+          "DisplayValue": "1.30",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A4": {
+          "RowID": "sheet-3-row-4",
+          "ColumnID": "sheet-3-col-A",
+          "Address": "A4",
+          "RawValue": "Chiller Heat Recovery (kWh-th)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Chiller Heat Recovery (kWh-th)",
+          "DisplayValue": "Chiller Heat Recovery (kWh-th)",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B4": {
+          "RowID": "sheet-3-row-4",
+          "ColumnID": "sheet-3-col-B",
+          "Address": "B4",
+          "RawValue": 98000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 98000,
+          "DisplayValue": "98,000",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C4": {
+          "RowID": "sheet-3-row-4",
+          "ColumnID": "sheet-3-col-C",
+          "Address": "C4",
+          "RawValue": 13400,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 13400,
+          "DisplayValue": "$13,400.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D4": {
+          "RowID": "sheet-3-row-4",
+          "ColumnID": "sheet-3-col-D",
+          "Address": "D4",
+          "RawValue": 1500,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 1500,
+          "DisplayValue": "$1,500.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E4": {
+          "RowID": "sheet-3-row-4",
+          "ColumnID": "sheet-3-col-E",
+          "Address": "E4",
+          "RawValue": null,
+          "Formula": "=C4-D4",
+          "FormulaStable": "=@CELL(sheet-3-row-4,sheet-3-col-C)-@CELL(sheet-3-row-4,sheet-3-col-D)",
+          "ComputedValue": 11900,
+          "DisplayValue": "$11,900.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F4": {
+          "RowID": "sheet-3-row-4",
+          "ColumnID": "sheet-3-col-F",
+          "Address": "F4",
+          "RawValue": null,
+          "Formula": "=ROUND(28500/E4,1)",
+          "FormulaStable": "=ROUND(28500/@CELL(sheet-3-row-4,sheet-3-col-E),1)",
+          "ComputedValue": 2.4,
+          "DisplayValue": "2.40",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A5": {
+          "RowID": "sheet-3-row-5",
+          "ColumnID": "sheet-3-col-A",
+          "Address": "A5",
+          "RawValue": "Mobile RO Whey Concentrate (L)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Mobile RO Whey Concentrate (L)",
+          "DisplayValue": "Mobile RO Whey Concentrate (L)",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B5": {
+          "RowID": "sheet-3-row-5",
+          "ColumnID": "sheet-3-col-B",
+          "Address": "B5",
+          "RawValue": 280000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 280000,
+          "DisplayValue": "280,000",
+          "Style": {
+            "FormatType": "integer"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C5": {
+          "RowID": "sheet-3-row-5",
+          "ColumnID": "sheet-3-col-C",
+          "Address": "C5",
+          "RawValue": 26600,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 26600,
+          "DisplayValue": "$26,600.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D5": {
+          "RowID": "sheet-3-row-5",
+          "ColumnID": "sheet-3-col-D",
+          "Address": "D5",
+          "RawValue": 7200,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 7200,
+          "DisplayValue": "$7,200.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E5": {
+          "RowID": "sheet-3-row-5",
+          "ColumnID": "sheet-3-col-E",
+          "Address": "E5",
+          "RawValue": null,
+          "Formula": "=C5-D5",
+          "FormulaStable": "=@CELL(sheet-3-row-5,sheet-3-col-C)-@CELL(sheet-3-row-5,sheet-3-col-D)",
+          "ComputedValue": 19400,
+          "DisplayValue": "$19,400.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F5": {
+          "RowID": "sheet-3-row-5",
+          "ColumnID": "sheet-3-col-F",
+          "Address": "F5",
+          "RawValue": null,
+          "Formula": "=ROUND(18000/E5,1)",
+          "FormulaStable": "=ROUND(18000/@CELL(sheet-3-row-5,sheet-3-col-E),1)",
+          "ComputedValue": 0.9,
+          "DisplayValue": "0.90",
+          "Style": {
+            "FormatType": "number"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A6": {
+          "RowID": "sheet-3-row-6",
+          "ColumnID": "sheet-3-col-A",
+          "Address": "A6",
+          "RawValue": "Total Circular Margin Lift",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Total Circular Margin Lift",
+          "DisplayValue": "Total Circular Margin Lift",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B6": {
+          "RowID": "sheet-3-row-6",
+          "ColumnID": "sheet-3-col-B",
+          "Address": "B6",
+          "RawValue": null,
+          "Formula": "=SUM(B2:B5)",
+          "FormulaStable": "=SUM(@RANGE(sheet-3-row-2,sheet-3-col-B,sheet-3-row-5,sheet-3-col-B))",
+          "ComputedValue": 384790,
+          "DisplayValue": "384,790",
+          "Style": {
+            "FormatType": "integer",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C6": {
+          "RowID": "sheet-3-row-6",
+          "ColumnID": "sheet-3-col-C",
+          "Address": "C6",
+          "RawValue": null,
+          "Formula": "=SUM(C2:C5)",
+          "FormulaStable": "=SUM(@RANGE(sheet-3-row-2,sheet-3-col-C,sheet-3-row-5,sheet-3-col-C))",
+          "ComputedValue": 123517,
+          "DisplayValue": "$123,517.00",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D6": {
+          "RowID": "sheet-3-row-6",
+          "ColumnID": "sheet-3-col-D",
+          "Address": "D6",
+          "RawValue": null,
+          "Formula": "=SUM(D2:D5)",
+          "FormulaStable": "=SUM(@RANGE(sheet-3-row-2,sheet-3-col-D,sheet-3-row-5,sheet-3-col-D))",
+          "ComputedValue": 45417,
+          "DisplayValue": "$45,417.00",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "E6": {
+          "RowID": "sheet-3-row-6",
+          "ColumnID": "sheet-3-col-E",
+          "Address": "E6",
+          "RawValue": null,
+          "Formula": "=SUM(E2:E5)",
+          "FormulaStable": "=SUM(@RANGE(sheet-3-row-2,sheet-3-col-E,sheet-3-row-5,sheet-3-col-E))",
+          "ComputedValue": 78100,
+          "DisplayValue": "$78,100.00",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "F6": {
+          "RowID": "sheet-3-row-6",
+          "ColumnID": "sheet-3-col-F",
+          "Address": "F6",
+          "RawValue": null,
+          "Formula": "=ROUND(110500/E6,1)",
+          "FormulaStable": "=ROUND(110500/@CELL(sheet-3-row-6,sheet-3-col-E),1)",
+          "ComputedValue": 1.4,
+          "DisplayValue": "1.40",
+          "Style": {
+            "FormatType": "number",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        }
+      },
+      "FrozenRows": 1,
+      "FrozenColumns": 0,
+      "SortSpec": null,
+      "FilterSpecs": [],
+      "ValidationRules": [],
+      "ConditionalFormats": [],
+      "LiveTables": [],
+      "Charts": [
+        {
+          "ChartID": "chart-whey-ebitda",
+          "Title": "Circular Creamery Annual Stream Volume",
+          "ChartType": "bar",
+          "SourceRange": "A1:B5",
+          "PositionCell": "A9",
+          "ShowLegend": true,
+          "SheetID": "sheet-3"
+        }
+      ],
+      "EmbeddedArtifacts": [],
+      "ProtectedRanges": []
+    },
+    {
+      "SheetID": "sheet-4",
+      "Name": "Cave Overhead",
+      "Rows": [
+        {
+          "RowID": "sheet-4-row-1",
+          "Index": 1,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-2",
+          "Index": 2,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-3",
+          "Index": 3,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-4",
+          "Index": 4,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-5",
+          "Index": 5,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-6",
+          "Index": 6,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-7",
+          "Index": 7,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-8",
+          "Index": 8,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-9",
+          "Index": 9,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-10",
+          "Index": 10,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-11",
+          "Index": 11,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-12",
+          "Index": 12,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-13",
+          "Index": 13,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-14",
+          "Index": 14,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-15",
+          "Index": 15,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-16",
+          "Index": 16,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-17",
+          "Index": 17,
+          "Height": 24,
+          "Hidden": false
+        },
+        {
+          "RowID": "sheet-4-row-18",
+          "Index": 18,
+          "Height": 24,
+          "Hidden": false
+        }
+      ],
+      "Columns": [
+        {
+          "ColumnID": "sheet-4-col-A",
+          "Index": 1,
+          "Letter": "A",
+          "Width": 30,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-4-col-B",
+          "Index": 2,
+          "Letter": "B",
+          "Width": 15,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-4-col-C",
+          "Index": 3,
+          "Letter": "C",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-4-col-D",
+          "Index": 4,
+          "Letter": "D",
+          "Width": 15,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-4-col-E",
+          "Index": 5,
+          "Letter": "E",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-4-col-F",
+          "Index": 6,
+          "Letter": "F",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-4-col-G",
+          "Index": 7,
+          "Letter": "G",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-4-col-H",
+          "Index": 8,
+          "Letter": "H",
+          "Width": 14,
+          "Hidden": false
+        },
+        {
+          "ColumnID": "sheet-4-col-I",
+          "Index": 9,
+          "Letter": "I",
+          "Width": 14,
+          "Hidden": false
+        }
+      ],
+      "Cells": {
+        "A1": {
+          "RowID": "sheet-4-row-1",
+          "ColumnID": "sheet-4-col-A",
+          "Address": "A1",
+          "RawValue": "Annual Overhead Line",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Annual Overhead Line",
+          "DisplayValue": "Annual Overhead Line",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "left"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B1": {
+          "RowID": "sheet-4-row-1",
+          "ColumnID": "sheet-4-col-B",
+          "Address": "B1",
+          "RawValue": "Annual Spend ($)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Annual Spend ($)",
+          "DisplayValue": "Annual Spend ($)",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C1": {
+          "RowID": "sheet-4-row-1",
+          "ColumnID": "sheet-4-col-C",
+          "Address": "C1",
+          "RawValue": "Per Sellable kg",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Per Sellable kg",
+          "DisplayValue": "Per Sellable kg",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D1": {
+          "RowID": "sheet-4-row-1",
+          "ColumnID": "sheet-4-col-D",
+          "Address": "D1",
+          "RawValue": "Share of Overhead",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Share of Overhead",
+          "DisplayValue": "Share of Overhead",
+          "Style": {
+            "Bold": true,
+            "HorizontalAlign": "center"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A2": {
+          "RowID": "sheet-4-row-2",
+          "ColumnID": "sheet-4-col-A",
+          "Address": "A2",
+          "RawValue": "Cheesemaker & Cave Labor",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Cheesemaker & Cave Labor",
+          "DisplayValue": "Cheesemaker & Cave Labor",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B2": {
+          "RowID": "sheet-4-row-2",
+          "ColumnID": "sheet-4-col-B",
+          "Address": "B2",
+          "RawValue": 224000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 224000,
+          "DisplayValue": "$224,000.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C2": {
+          "RowID": "sheet-4-row-2",
+          "ColumnID": "sheet-4-col-C",
+          "Address": "C2",
+          "RawValue": null,
+          "Formula": "=ROUND(B2/'Cheese Yield Matrix'!$E$7,2)",
+          "FormulaStable": "=ROUND(@CELL(sheet-4-row-2,sheet-4-col-B)/@SHEET_CELL(sheet-2,$sheet-2-row-7,$sheet-2-col-E),2)",
+          "ComputedValue": 4.59,
+          "DisplayValue": "$4.59",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D2": {
+          "RowID": "sheet-4-row-2",
+          "ColumnID": "sheet-4-col-D",
+          "Address": "D2",
+          "RawValue": null,
+          "Formula": "=B2/$B$7",
+          "FormulaStable": "=@CELL(sheet-4-row-2,sheet-4-col-B)/@CELL($sheet-4-row-7,$sheet-4-col-B)",
+          "ComputedValue": 0.5301775147928994,
+          "DisplayValue": "53.0%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A3": {
+          "RowID": "sheet-4-row-3",
+          "ColumnID": "sheet-4-col-A",
+          "Address": "A3",
+          "RawValue": "Refrigeration & Boiler Utilities",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Refrigeration & Boiler Utilities",
+          "DisplayValue": "Refrigeration & Boiler Utilities",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B3": {
+          "RowID": "sheet-4-row-3",
+          "ColumnID": "sheet-4-col-B",
+          "Address": "B3",
+          "RawValue": 68500,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 68500,
+          "DisplayValue": "$68,500.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C3": {
+          "RowID": "sheet-4-row-3",
+          "ColumnID": "sheet-4-col-C",
+          "Address": "C3",
+          "RawValue": null,
+          "Formula": "=ROUND(B3/'Cheese Yield Matrix'!$E$7,2)",
+          "FormulaStable": "=ROUND(@CELL(sheet-4-row-3,sheet-4-col-B)/@SHEET_CELL(sheet-2,$sheet-2-row-7,$sheet-2-col-E),2)",
+          "ComputedValue": 1.4,
+          "DisplayValue": "$1.40",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D3": {
+          "RowID": "sheet-4-row-3",
+          "ColumnID": "sheet-4-col-D",
+          "Address": "D3",
+          "RawValue": null,
+          "Formula": "=B3/$B$7",
+          "FormulaStable": "=@CELL(sheet-4-row-3,sheet-4-col-B)/@CELL($sheet-4-row-7,$sheet-4-col-B)",
+          "ComputedValue": 0.1621301775147929,
+          "DisplayValue": "16.2%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A4": {
+          "RowID": "sheet-4-row-4",
+          "ColumnID": "sheet-4-col-A",
+          "Address": "A4",
+          "RawValue": "Cultures, Rennet & Wrap (Co-op)",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Cultures, Rennet & Wrap (Co-op)",
+          "DisplayValue": "Cultures, Rennet & Wrap (Co-op)",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B4": {
+          "RowID": "sheet-4-row-4",
+          "ColumnID": "sheet-4-col-B",
+          "Address": "B4",
+          "RawValue": 61200,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 61200,
+          "DisplayValue": "$61,200.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C4": {
+          "RowID": "sheet-4-row-4",
+          "ColumnID": "sheet-4-col-C",
+          "Address": "C4",
+          "RawValue": null,
+          "Formula": "=ROUND(B4/'Cheese Yield Matrix'!$E$7,2)",
+          "FormulaStable": "=ROUND(@CELL(sheet-4-row-4,sheet-4-col-B)/@SHEET_CELL(sheet-2,$sheet-2-row-7,$sheet-2-col-E),2)",
+          "ComputedValue": 1.25,
+          "DisplayValue": "$1.25",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D4": {
+          "RowID": "sheet-4-row-4",
+          "ColumnID": "sheet-4-col-D",
+          "Address": "D4",
+          "RawValue": null,
+          "Formula": "=B4/$B$7",
+          "FormulaStable": "=@CELL(sheet-4-row-4,sheet-4-col-B)/@CELL($sheet-4-row-7,$sheet-4-col-B)",
+          "ComputedValue": 0.14485207100591715,
+          "DisplayValue": "14.5%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A5": {
+          "RowID": "sheet-4-row-5",
+          "ColumnID": "sheet-4-col-A",
+          "Address": "A5",
+          "RawValue": "Cave Depreciation & Insurance",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Cave Depreciation & Insurance",
+          "DisplayValue": "Cave Depreciation & Insurance",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B5": {
+          "RowID": "sheet-4-row-5",
+          "ColumnID": "sheet-4-col-B",
+          "Address": "B5",
+          "RawValue": 54000,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 54000,
+          "DisplayValue": "$54,000.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C5": {
+          "RowID": "sheet-4-row-5",
+          "ColumnID": "sheet-4-col-C",
+          "Address": "C5",
+          "RawValue": null,
+          "Formula": "=ROUND(B5/'Cheese Yield Matrix'!$E$7,2)",
+          "FormulaStable": "=ROUND(@CELL(sheet-4-row-5,sheet-4-col-B)/@SHEET_CELL(sheet-2,$sheet-2-row-7,$sheet-2-col-E),2)",
+          "ComputedValue": 1.11,
+          "DisplayValue": "$1.11",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D5": {
+          "RowID": "sheet-4-row-5",
+          "ColumnID": "sheet-4-col-D",
+          "Address": "D5",
+          "RawValue": null,
+          "Formula": "=B5/$B$7",
+          "FormulaStable": "=@CELL(sheet-4-row-5,sheet-4-col-B)/@CELL($sheet-4-row-7,$sheet-4-col-B)",
+          "ComputedValue": 0.12781065088757396,
+          "DisplayValue": "12.8%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A6": {
+          "RowID": "sheet-4-row-6",
+          "ColumnID": "sheet-4-col-A",
+          "Address": "A6",
+          "RawValue": "Lab Testing & ICF-STD-101 Audits",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Lab Testing & ICF-STD-101 Audits",
+          "DisplayValue": "Lab Testing & ICF-STD-101 Audits",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B6": {
+          "RowID": "sheet-4-row-6",
+          "ColumnID": "sheet-4-col-B",
+          "Address": "B6",
+          "RawValue": 14800,
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": 14800,
+          "DisplayValue": "$14,800.00",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C6": {
+          "RowID": "sheet-4-row-6",
+          "ColumnID": "sheet-4-col-C",
+          "Address": "C6",
+          "RawValue": null,
+          "Formula": "=ROUND(B6/'Cheese Yield Matrix'!$E$7,2)",
+          "FormulaStable": "=ROUND(@CELL(sheet-4-row-6,sheet-4-col-B)/@SHEET_CELL(sheet-2,$sheet-2-row-7,$sheet-2-col-E),2)",
+          "ComputedValue": 0.3,
+          "DisplayValue": "$0.30",
+          "Style": {
+            "FormatType": "currency"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D6": {
+          "RowID": "sheet-4-row-6",
+          "ColumnID": "sheet-4-col-D",
+          "Address": "D6",
+          "RawValue": null,
+          "Formula": "=B6/$B$7",
+          "FormulaStable": "=@CELL(sheet-4-row-6,sheet-4-col-B)/@CELL($sheet-4-row-7,$sheet-4-col-B)",
+          "ComputedValue": 0.03502958579881657,
+          "DisplayValue": "3.5%",
+          "Style": {
+            "FormatType": "percent"
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "A7": {
+          "RowID": "sheet-4-row-7",
+          "ColumnID": "sheet-4-col-A",
+          "Address": "A7",
+          "RawValue": "Total Annual Plant Overhead",
+          "Formula": null,
+          "FormulaStable": null,
+          "ComputedValue": "Total Annual Plant Overhead",
+          "DisplayValue": "Total Annual Plant Overhead",
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "B7": {
+          "RowID": "sheet-4-row-7",
+          "ColumnID": "sheet-4-col-B",
+          "Address": "B7",
+          "RawValue": null,
+          "Formula": "=SUM(B2:B6)",
+          "FormulaStable": "=SUM(@RANGE(sheet-4-row-2,sheet-4-col-B,sheet-4-row-6,sheet-4-col-B))",
+          "ComputedValue": 422500,
+          "DisplayValue": "$422,500.00",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "C7": {
+          "RowID": "sheet-4-row-7",
+          "ColumnID": "sheet-4-col-C",
+          "Address": "C7",
+          "RawValue": null,
+          "Formula": "=ROUND(B7/'Cheese Yield Matrix'!$E$7,2)",
+          "FormulaStable": "=ROUND(@CELL(sheet-4-row-7,sheet-4-col-B)/@SHEET_CELL(sheet-2,$sheet-2-row-7,$sheet-2-col-E),2)",
+          "ComputedValue": 8.66,
+          "DisplayValue": "$8.66",
+          "Style": {
+            "FormatType": "currency",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        },
+        "D7": {
+          "RowID": "sheet-4-row-7",
+          "ColumnID": "sheet-4-col-D",
+          "Address": "D7",
+          "RawValue": null,
+          "Formula": "=SUM(D2:D6)",
+          "FormulaStable": "=SUM(@RANGE(sheet-4-row-2,sheet-4-col-D,sheet-4-row-6,sheet-4-col-D))",
+          "ComputedValue": 0.9999999999999999,
+          "DisplayValue": "100.0%",
+          "Style": {
+            "FormatType": "percent",
+            "Bold": true
+          },
+          "Note": null,
+          "SpilledFrom": null,
+          "LiveTableID": null,
+          "AiInputHash": null,
+          "ValidationError": null
+        }
+      },
+      "FrozenRows": 1,
+      "FrozenColumns": 0,
+      "SortSpec": null,
+      "FilterSpecs": [],
+      "ValidationRules": [],
+      "ConditionalFormats": [],
+      "LiveTables": [],
+      "Charts": [],
+      "EmbeddedArtifacts": [],
+      "ProtectedRanges": []
+    }
+  ],
+  "NamedRanges": [],
+  "CreatedAt": "2026-11-29T17:50:19.392Z",
+  "UpdatedAt": "2026-11-29T17:50:19.425Z"
+}

@@ -1,0 +1,252 @@
+{
+  "SchemaVersion": "1.0",
+  "DeckID": "C10F0002-1CF0-451D-A004-000000000004",
+  "Title": "ICF-STD-101 v2.0 Scientific Briefing — 60-Day Raw-Milk Aging Equivalence",
+  "Subtitle": "Technical Dossier for Regulatory Authorities, Food Safety Auditors & Member Ballot",
+  "AspectRatio": "16:9",
+  "Theme": {
+    "ThemeID": "brand-custom",
+    "Name": "ICF Scientific Clinical Teal & Slate",
+    "PrimaryColor": "#0F766E",
+    "AccentColor": "#0284C7",
+    "BackgroundColor": "#FFFFFF",
+    "SurfaceColor": "#F0FDFA",
+    "TextColor": "#0F172A",
+    "MutedTextColor": "#334155",
+    "HeadingFont": "Inter, system-ui, sans-serif",
+    "BodyFont": "Inter, system-ui, sans-serif",
+    "BrandSeedSource": "ICF Standards & Microbiology Science Theme"
+  },
+  "Master": {
+    "HeaderText": "ICF-STD-101 v2.0 · Raw-Milk Hurdle Equivalence Briefing",
+    "FooterText": "ICF Standards Committee & Raw-Milk Aging Rule Task Force · Public Scientific Record",
+    "ShowSlideNumbers": true,
+    "ShowDate": true,
+    "OrganizationName": "International Cheese Federation"
+  },
+  "Slides": [
+    {
+      "SlideID": "slide-1",
+      "SlideNumber": 1,
+      "Layout": "Title",
+      "Title": "ICF-STD-101 v2.0 Scientific Briefing",
+      "Subtitle": "From Calendar-Only 60-Day Rules to Empirical Multi-Hurdle Pathogen Equivalence",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Scientific Briefing Metadata",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Regulatory & Member Ballot Technical Briefing\n- **Authored by:** Dr. Matteo Conti (Microbiology Lead), Priya Nair (Process Engineering), Hendrik van Dijk (Cellar Validation), Lars Mikkelsen (Chair, Standards Committee)\n- **Evidence Base:** 38-Creamery Global Cohort · 114 Production Lots · 4,560 Assay Checkpoints\n- **Companion Artifacts:** *2026 Global Raw-Milk Ripening Study* (`MJ Docs`) & *38-Creamery Validation Dataset* (`MJ Sheets`)"
+        }
+      ],
+      "SpeakerNotes": "This scientific briefing presents the empirical foundation for ICF-STD-101 v2.0 ahead of our Q4 2026 member ratification ballot and Q1 2027 regulatory submissions to FDA, CFIA, EFSA, and FSANZ.",
+      "Transition": "fade",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-2",
+      "SlideNumber": 2,
+      "Layout": "Comparison",
+      "Title": "Why the 1949 60-Day Calendar Rule Falls Short Today",
+      "Subtitle": "Calendar holding time is simultaneously too strict for hard pressed styles and too loose for soft styles",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Legacy 60-Day Statutory Rule",
+          "Kind": "callout",
+          "MarkdownContent": "### Single-Variable Proxy (`>= 60d @ >= 1.7°C`)\n- Explains only **`31.2%`** of pathogen inactivation variance ($R^2 = 0.312$)\n- **Over-penalizes** cooked-pressed & washed-curd styles that clear `>= 5.4 log` by Day 40–45\n- **Under-protects** high-moisture soft cheeses (`Aw > 0.96`) whose surface pH rebounds above `6.4` during aging\n- Incentivizes sub-`6°C` cold storage that ironically induces *Listeria* dormancy",
+          "CalloutTone": "WARNING"
+        },
+        {
+          "RegionID": "right",
+          "Label": "ICF-STD-101 v2.0 Hurdle Equivalence",
+          "Kind": "callout",
+          "MarkdownContent": "### Risk-Stratified 4-Hurdle Model\n- Explains **`88.4%`** of inactivation variance ($R^2 = 0.884, p < 0.0001$)\n- Couples **Day-1 Acidification (`pH <= 5.25`)**, **Salt-in-Moisture (`S/M >= 3.8%`)**, **Water Activity (`Aw <= 0.935–0.945`)**, and **Native LAB Competitive Flora (`>= 10⁸ CFU/g`)**\n- Enforces **Tier-1 Bulk-Tank PCR** where moisture/pH cannot guarantee `5-log` die-off\n- Predicted consumer illness risk: **`< 1.2 × 10⁻⁹` per serving**",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Frame ICF-STD-101 v2.0 clearly: this is NOT deregulation — it is STRONGER food safety where risk is high (high-moisture soft cheeses) and SMARTER, science-based flexibility where hurdle kinetics are proven (hard and semi-firm pressed cheeses).",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-3",
+      "SlideNumber": 3,
+      "Layout": "BigNumber",
+      "Title": "38-Creamery Global Validation Cohort Scope",
+      "Subtitle": "Split-curd commercial telemetry paired with BSL-2 laboratory challenge trials",
+      "Regions": [
+        {
+          "RegionID": "kpi-1",
+          "Label": "Participating Creameries",
+          "Kind": "big-number",
+          "MarkdownContent": "Spans Alpine Europe, US Midwest/NE/West, Italy, Benelux, UK & Japan.",
+          "BigNumberValue": "38",
+          "BigNumberLabel": "Stratified Creameries Across 14 ICF Chapters",
+          "BigNumberDelta": "4 Milk Species · 5 Cave Architectures"
+        },
+        {
+          "RegionID": "kpi-2",
+          "Label": "Paired Assay Checkpoints",
+          "Kind": "big-number",
+          "MarkdownContent": "Every lot sampled at Days 0, 1, 7, 14, 30, 45, 60, and 90.",
+          "BigNumberValue": "4,560",
+          "BigNumberLabel": "pH, Aw, S/M%, Temp & Surrogate Assays",
+          "BigNumberDelta": "114 Commercial Production Lots"
+        },
+        {
+          "RegionID": "kpi-3",
+          "Label": "Model Predictive Power",
+          "Kind": "big-number",
+          "MarkdownContent": "Weibull & Cox hurdle regression verified across 3 BSL-2 partner labs.",
+          "BigNumberValue": "88.4%",
+          "BigNumberLabel": "Pathogen Decay Variance Explained (R²)",
+          "BigNumberDelta": "vs. 31.2% for aging days alone"
+        },
+        {
+          "RegionID": "kpi-4",
+          "Label": "First-Pass Compliance",
+          "Kind": "big-number",
+          "MarkdownContent": "Automated telemetry caught all 8 humidity/pH anomalies before release.",
+          "BigNumberValue": "93.0%",
+          "BigNumberLabel": "Lots Meeting Envelope Without Intervention",
+          "BigNumberDelta": "8/114 flagged & remediated in real time"
+        }
+      ],
+      "SpeakerNotes": "Reassure regulators that ZERO virulent pathogens ever entered a commercial creamery — all challenge inoculations used split curds in BSL-2 labs at Annecy, Madison, and Wageningen.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-4",
+      "SlideNumber": 4,
+      "Layout": "TwoColumn",
+      "Title": "Validated Log-Reduction by Cheese Archetype",
+      "Subtitle": "Target equivalence threshold: >= 5.0 log₁₀ CFU/g vegetative pathogen reduction",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Pressed & Semi-Firm Archetypes (PASS)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Exceeding 5.0-Log Equivalence\n- **Alpine Cooked-Pressed (`53.5°C` cook, Day-30 `Aw 0.931`):**\n  Day-45 *L. mono* **`-5.82 log`** · Day-60 **`-6.64 log`** · *E. coli* **`-6.91 log`**\n- **Aged Gouda / Washed-Curd (`38.5°C`, Day-30 `Aw 0.938`):**\n  Day-45 *L. mono* **`-5.34 log`** · Day-60 **`-6.18 log`** · *E. coli* **`-6.45 log`**\n- **Natural-Rind Tomme (`36.0°C`, Day-30 `Aw 0.944`):**\n  Day-45 *L. mono* `-4.96 log` · Day-60 **`-5.74 log`** · *E. coli* **`-6.02 log`**"
+        },
+        {
+          "RegionID": "right",
+          "Label": "High-Moisture Soft Archetypes (UPSTREAM GATE)",
+          "Kind": "callout",
+          "MarkdownContent": "### Why Aging Alone Cannot Protect Soft Cheeses\n- **Washed-Rind Semi-Soft (`Aw 0.953`):** Day-60 *L. mono* `-4.52 log` (sub-5.0 due to rind deacidification)\n- **Bloomy-Rind Soft (`Aw 0.968`):** Day-60 *L. mono* `-2.41 log` (surface pH climbs to `7.15`)\n- **Mandatory `ICF-STD-101 v2.0` Rule:** Soft raw-milk styles MUST execute **Pathway C** (Bulk-Tank PCR negative + Zone 1–3 environmental swabs + validated competitive rind flora)",
+          "CalloutTone": "WARNING"
+        }
+      ],
+      "SpeakerNotes": "Point regulators directly to the clear quantitative separation between pressed styles (Aw <= 0.938) and high-moisture surface-ripened styles (Aw >= 0.953).",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-5",
+      "SlideNumber": 5,
+      "Layout": "TwoColumn",
+      "Title": "The Cold-Dormancy Paradox in Ripening Caves",
+      "Subtitle": "Why traditional 11–12.5 °C maturation is microbiologically safer than 4–6 °C cold rooms",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Microbiological Mechanism",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Metabolic Exhaustion vs. Cryo-Dormancy\n- Below **`6.0 °C`**, *L. monocytogenes* enters protective stationary dormancy, slowing die-off by **`34%`**\n- At **`11.0 – 12.5 °C`** (`85–88% RH`), active *Lactococcus* / *Lactobacillus* guilds continuously generate organic acids and bacteriocins while moisture loss accelerates osmotic stress\n- **Result:** Traditional cave temperatures deliver **both richer flavor proteolysis AND 34% faster pathogen clearance**"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Anomaly Telemetry Proof (8 Flagged Lots)",
+          "Kind": "callout",
+          "MarkdownContent": "### Real-Time Early Warning Caught 100% of Drifts\n- **4 Summer Humidity Spikes (`> 94% RH > 96h`):** Stalled Day-30 `Aw` at `0.952`; desiccant staging restored clearance by Day 48\n- **2 Bacteriophage Slow-Acid Lots (`Day-1 pH 5.58`):** Flagged prior to brining; diverted to 120-day cave hold (`-6.4 log` verified)\n- **2 Bloomy Surface-pH Rebounds:** Confirmed Pathway C necessity",
+          "CalloutTone": "NOTE"
+        }
+      ],
+      "SpeakerNotes": "The Cold-Dormancy Paradox is our single most cited finding among food safety inspectors. Under the old 1.7 °C floor, cautious makers actually slowed pathogen death by chilling caves too cold.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-6",
+      "SlideNumber": 6,
+      "Layout": "TitleAndBody",
+      "Title": "The Three-Pathway ICF-STD-101 v2.0 Architecture",
+      "Subtitle": "Clear, auditable compliance pathways matched to cheese water activity and acidification",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Three Risk-Stratified Compliance Pathways",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Universal Prerequisite: Raw Milk Bulk-Tank `TBC <= 50,000 CFU/mL` & `SCC <= 250,000 cells/mL`\n- **Pathway A — 45-Day Hurdle Equivalence (Alpine, Aged Gouda, Hard Pressed):** Requires Day-1 core `pH <= 5.25`, Day-30 `Aw <= 0.935`, `S/M >= 4.0%`, continuous `10.5–13.0°C` cave telemetry, and 1x annual lab audit\n- **Pathway B — 60-Day Standard + Hurdle Log (Natural-Rind Tomme, Semi-Firm):** Requires Day-1 `pH <= 5.30`, Day-30 `Aw <= 0.945`, `S/M >= 3.8%`, and verified 60-day thermal/humidity ledger\n- **Pathway C — Upstream Pathogen Control (Washed-Rind Soft, Bloomy-Rind):** Mandatory per-lot Raw-Milk PCR screen (negative *L. mono*, *STEC*, *Salmonella*), weekly Zone 1–3 environmental swabs, and validated competitive surface culture"
+        }
+      ],
+      "SpeakerNotes": "Walk through the three pathways carefully. Notice how every single threshold is measurable, objective, and verifiable during a 20-minute inspector audit.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-7",
+      "SlideNumber": 7,
+      "Layout": "TwoColumn",
+      "Title": "Small-Creamery Accessibility & Economic Impact",
+      "Subtitle": "Science-grade compliance engineered for sub-15,000 kg farmstead budgets",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Low-Cost Telemetry Kit ($1,840)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Field-Tested at 6 Micro-Creameries\n- **Bluetooth Spear pH Meter:** `$490` (daily 2-point buffer calibration)\n- **2x Cellular Cave Temp/RH Loggers:** `$350` (15-min cloud upload to ICF Ledger)\n- **Chapter-Shared Chilled-Mirror Aw Analyzer:** `$1,000` co-op share (`< $18/sample` monthly verification)\n- **Annual Calibration & Proficiency:** `$420/yr` via ICF Chapter Hubs"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Federation-Wide Working-Capital Gain",
+          "Kind": "callout",
+          "MarkdownContent": "### Quantified Payback (< 4.5 Months)\n- **`$18.4M` Working-Capital Released** across eligible pressed farmstead creameries via Pathway A (`-16.5` avg. cave hold days)\n- **`-11.2%` Cellar Cooling Electricity** from higher cave inventory turns\n- **`-62%` FDA/CFIA Customs Exam Holds** when shipments carry digital `ICF-STD-101 v2.0` QR dossiers",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Small creameries often fear new standards mean expensive lab fees. Showing the $1,840 kit cost and 4.5-month payback immediately wins over micro-farmstead voters.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-8",
+      "SlideNumber": 8,
+      "Layout": "Quote",
+      "Title": "Microbiological Rigor Meets Living Craft",
+      "Subtitle": "Perspective from our Lead Microbiologist",
+      "Regions": [
+        {
+          "RegionID": "quote",
+          "Label": "Science Leadership Quote",
+          "Kind": "quote",
+          "MarkdownContent": "\"We do not ask regulators to take raw-milk safety on faith. We hand them 4,560 paired physicochemical and BSL-2 challenge measurements proving that a well-acidified, properly salted Alpine curd is one of the most hostile environments for vegetative pathogens in all of food science.\"",
+          "QuoteAttribution": "Dr. Matteo Conti, Director of Food Safety & Microbiology, ICF Alpine Chapter"
+        }
+      ],
+      "SpeakerNotes": "This quote captures the spirit of our Codex and FDA/EFSA technical submissions.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-9",
+      "SlideNumber": 9,
+      "Layout": "TitleAndBody",
+      "Title": "Ratification & International Recognition Timeline",
+      "Subtitle": "From ICF Member Ballot to Bilateral Mutual-Recognition Agreements (2026–2028)",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Regulatory Execution Roadmap",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Four-Stage Global Adoption Plan\n- **Nov 2026 — ICF Binding Member Ballot:** 30-day electronic vote via MJ Voting (`Election Inspector` audited) for Standards Committee ratification\n- **Q1 2027 — Regulatory Dossier Filing:** Submit harmonized QMRA & Weibull dataset to **US FDA CFSAN**, **CFIA**, **EFSA BIOHAZ**, and **FSANZ**\n- **Q2 2027 — Chapter Calibration Hub Rollout:** Equip all 14 ICF chapters with shared chilled-mirror $a_w$ units and publish open QR certificate API\n- **2027–2028 — Pilot Mutual-Recognition Corridor:** Launch bilateral EU–Canada–US pre-cleared `ICF-STD-101 v2.0` express customs lane for certified farmstead exporters"
+        }
+      ],
+      "SpeakerNotes": "Thank the Standards Committee, the 38 participating creameries, and our three BSL-2 university lab partners. Open for technical Q&A.",
+      "Transition": "slide",
+      "Hidden": false
+    }
+  ],
+  "UpdatedAt": "2026-10-15T14:00:00.000Z"
+}
