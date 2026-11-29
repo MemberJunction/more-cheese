@@ -394,6 +394,16 @@ export async function load(opts) {
             ResultsTiming: e.resultsTiming,
             ResultsAudience: e.resultsAudience,
         }, systemCtx), `create ${e.key}`).ElectionID;
+        // C4 Committees: link Motion.VotingElectionID for any election anchored to a Committees: Motions record
+        for (const anchor of e.anchors) {
+            if (anchor.entity === 'Committees: Motions' && anchor.recordId) {
+                const motion = await md.GetEntityObject('Committees: Motions', system);
+                if (await motion.Load(anchor.recordId)) {
+                    motion.VotingElectionID = electionId;
+                    await motion.Save();
+                }
+            }
+        }
         const roll = [...e.roll, ...(e.presenter && seated && !e.roll.some((r) => r.person === seated) ? [{ person: seated, class: e.presenter.class ?? undefined }] : [])];
         unwrap(await voting.VoterRollEngine.Instance.AmendRoll({ ElectionID: electionId, Add: roll.map((r) => ({ PersonID: r.person, VotingClass: r.class, Weight: r.weight })) }, systemCtx), `roll of ${e.key}`);
         const marks = { started };

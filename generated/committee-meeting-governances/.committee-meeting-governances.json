@@ -1,0 +1,5204 @@
+[
+  {
+    "fields": {
+      "MeetingID": "68B23DF5-9385-5325-A345-0C1E1C55BAA4",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-01-12T17:00:00Z",
+      "AdjournedAt": "2015-01-12T19:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2015-01-12T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "E1CFE8CF-CBEB-5AC4-8D6B-23973BF23BD1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "FB265F55-4821-5AFC-9EF1-7425A4E3AFAC",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-04-15T16:30:00Z",
+      "AdjournedAt": "2015-04-15T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-04-15T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "0C361F42-1BDF-5104-AF4B-FFB20F4ABE03"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B3576D73-55F2-5D7E-8C82-4EB8843EF82A",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-07-06T16:00:00Z",
+      "AdjournedAt": "2015-07-06T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-07-06T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "18458528-F414-560E-85F1-3D186404A4E0"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "333BBE05-4A0C-5ACD-B16B-D26C2A8EFEF4",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2015-10-12T16:15:00Z",
+      "AdjournedAt": "2015-10-12T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2015-10-12T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "9862F45A-1F06-5054-979D-A8CFBC1402B9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5573B421-C6D1-512A-BBE1-5E4876CE056E",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2016-01-13T16:00:00Z",
+      "AdjournedAt": "2016-01-13T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2016-01-13T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "2FEA02DF-0391-5C0A-815B-04CA07E64DC6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6F66D029-E3BF-5091-B72D-503E06A5BC36",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2016-04-20T16:30:00Z",
+      "AdjournedAt": "2016-04-20T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2016-04-20T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "596A76FD-35EE-5851-9E9E-7D4701AEA1BC"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F14EB250-A7BA-529A-9327-A864D0823DA9",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-07-04T16:15:00Z",
+      "AdjournedAt": "2016-07-04T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2016-07-04T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "A9B8BC20-640C-5C6E-B45F-9A5F5763F13C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F4B3E893-57DF-53C9-BF80-9402B0030E84",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-10-10T17:00:00Z",
+      "AdjournedAt": "2016-10-10T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-10-10T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "BBB0F9A8-6D39-54D2-B25E-1AE41FD22B3B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7C58FBBF-8A44-581D-9696-50275C04F78A",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2017-01-13T17:30:00Z",
+      "AdjournedAt": "2017-01-13T19:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-01-13T17:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "4899E375-B966-5293-A81C-D299D17CDB59"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F4E79BAF-102B-5EFF-89D2-B473E452998A",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-04-17T16:00:00Z",
+      "AdjournedAt": "2017-04-17T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-04-17T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "09745585-C35D-5E81-AAE3-7E5A0B0DB6CA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E321C8A7-AE37-5CA7-AEC3-CDE09DFEF589",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2017-07-06T17:00:00Z",
+      "AdjournedAt": "2017-07-06T19:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-07-06T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "2764F7C4-03FF-5EAA-A92D-0EA7CE3EB6FE"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B2A2D902-E4FC-59E0-AB00-6B559FEED12B",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-10-09T16:00:00Z",
+      "AdjournedAt": "2017-10-09T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-10-09T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B95013F1-ED6A-52BA-9403-82C2D8429CF8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4F1BDDE2-4BFD-58ED-BCE8-E4C2E547D1ED",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-01-10T17:00:00Z",
+      "AdjournedAt": "2018-01-10T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2018-01-10T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "E0F50814-0833-56A6-A943-BE06006B60EB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D07F5B7B-5286-5CCA-BFD3-41AF17552338",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-04-20T17:00:00Z",
+      "AdjournedAt": "2018-04-20T18:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2018-04-20T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "4796A13D-D459-5EC7-8206-7119C10F9ACB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DF33F8A8-4F29-523A-B737-8DE1D6ABF64A",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2018-07-05T17:00:00Z",
+      "AdjournedAt": "2018-07-05T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-07-05T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6EFE2987-A9CE-513C-8509-1F78C66B9E10"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "AF76EF15-E226-5F24-8FAD-527F89B35EAF",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-10-10T16:00:00Z",
+      "AdjournedAt": "2018-10-10T17:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2018-10-10T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "2B68CDB2-F61D-572B-932A-421B4F67C1BA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B0AF12A3-EAA0-5AC3-9E57-D874FC08675F",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2019-01-09T17:00:00Z",
+      "AdjournedAt": "2019-01-09T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-01-09T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "92D2F025-4CF6-5866-B348-476D2C47DCBD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "EC97E661-09C6-5DA9-AC5E-2D6DE4371D8B",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2019-04-17T16:00:00Z",
+      "AdjournedAt": "2019-04-17T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-04-17T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "CADE5774-115A-529A-84C1-E505D0DE882F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9ABE4FA6-0C5C-5892-87C4-D6658545391B",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-07-05T16:00:00Z",
+      "AdjournedAt": "2019-07-05T17:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2019-07-05T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "979B1744-E16A-5DA1-9095-C9776978351C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "16357E74-6BDE-5F37-B9A1-A70A4767E079",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-10-14T16:30:00Z",
+      "AdjournedAt": "2019-10-14T18:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2019-10-14T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "C01804BC-40F4-56CD-8A2F-4D6290238808"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9DB062A6-FBD4-5A02-B445-13B2D8E70333",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2020-01-13T17:00:00Z",
+      "AdjournedAt": "2020-01-13T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.77,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2020-01-13T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "DD1B2763-9F30-5072-9151-688BCA2713DC"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3588E7CE-3EBB-5E90-92A6-9CDFB29E1271",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-04-20T16:00:00Z",
+      "AdjournedAt": "2020-04-20T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2020-04-20T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "07C8984C-3868-53D1-A8CC-0B886A61AEFF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E23D7D3C-3DFB-5471-8B65-9EF73D620C93",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2020-07-06T16:30:00Z",
+      "AdjournedAt": "2020-07-06T18:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2020-07-06T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "54A75767-A11C-5602-BC9E-97A70DBCE714"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "39182A82-F812-512E-8FC4-5DD32F12EA8C",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-10-13T17:00:00Z",
+      "AdjournedAt": "2020-10-13T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-10-13T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "DAC6E49A-42BC-514A-BD17-DCAE860D8E23"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "AA674F0E-ACA8-53A6-8F20-478DD3BFD59B",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-01-11T16:30:00Z",
+      "AdjournedAt": "2021-01-11T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-01-11T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "06BC903E-5BB4-564F-B043-9096455A341F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6B3AFDA3-D86C-5953-87C2-86A9A5BF18D6",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-04-19T16:15:00Z",
+      "AdjournedAt": "2021-04-19T18:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2021-04-19T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "7F7684C0-B0BD-5474-A3E3-FB9E543B9115"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "EB0C5021-4354-5D25-80BA-DCD0CC690278",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-07-06T17:15:00Z",
+      "AdjournedAt": "2021-07-06T18:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-07-06T17:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "CF5C5422-3836-5C59-B313-16DD606CCB78"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "26794B71-5D3E-5C8B-A423-1603C8BE9204",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-10-08T17:00:00Z",
+      "AdjournedAt": "2021-10-08T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-10-08T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "AE1FD253-0E45-59CE-B17B-5ED9950EAC99"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "064D075E-9BDE-5767-9116-7B42C04E2C80",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2022-01-10T16:30:00Z",
+      "AdjournedAt": "2022-01-10T18:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2022-01-10T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "8150FE9E-A552-5500-BA4D-1970099EE9A3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "09F3A69C-8C49-5D0F-B662-8D10E69CD80C",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-04-15T17:15:00Z",
+      "AdjournedAt": "2022-04-15T18:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2022-04-15T17:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "8070C0A0-5BF4-589B-985F-0A713A372FFE"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BE0A6560-DD0E-51A5-A221-BFC051C31429",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-07-06T16:15:00Z",
+      "AdjournedAt": "2022-07-06T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-07-06T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "6CCAA762-DC6B-5313-AAB4-D649B9B45622"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E70182B2-717F-5D33-AB44-2234182ADF39",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-10-12T16:15:00Z",
+      "AdjournedAt": "2022-10-12T17:15:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-10-12T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "09D174A1-B3CF-5BCA-807A-5407C1CFBA26"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C6E77642-2F3C-5521-9291-FF642B2B5F01",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-01-09T17:00:00Z",
+      "AdjournedAt": "2023-01-09T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3631,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-01-09T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "F94FE7A0-4117-5BA9-85EC-DC77834CC41A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2205DA8A-82EE-5780-95A3-069E98489D46",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-04-17T17:30:00Z",
+      "AdjournedAt": "2023-04-17T19:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.1508,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2023-04-17T17:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "D1EDC26D-8878-5179-835D-F5C797364DB1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E3D36619-7CDD-5396-91AB-82190FF25232",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-07-05T17:30:00Z",
+      "AdjournedAt": "2023-07-05T18:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3631,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-07-05T17:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "D88CA524-7C27-5215-8FD8-927B8D1E1405"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "00A2211A-3E03-50A7-BBC0-AB33579C1CA0",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-10-11T17:00:00Z",
+      "AdjournedAt": "2023-10-11T19:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.2215,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-10-11T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6CE93338-D4C5-5202-AD13-1C0B834D1464"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DEE8221E-DFBA-51D1-9C55-1E6B6A8CFF6A",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-01-09T16:30:00Z",
+      "AdjournedAt": "2024-01-09T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3631,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-01-09T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "92E4B738-67C8-5181-B9B6-5A9235AC6808"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CCF73D9F-1DDC-572B-9A1E-FCF3534AE18B",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-04-22T17:15:00Z",
+      "AdjournedAt": "2024-04-22T18:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4338,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2024-04-22T17:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "D7EF055F-1655-5DF5-B474-98ABF01B91D5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9037DDDF-6319-5699-A225-E4BDDA301740",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-07-03T16:30:00Z",
+      "AdjournedAt": "2024-07-03T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2024-07-03T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "93F4C971-6603-5DA9-86DE-F7C8F5CD786F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "53173069-AF31-57F6-917A-3E2619AACCF0",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-10-14T16:00:00Z",
+      "AdjournedAt": "2024-10-14T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3631,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-10-14T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "BFDD46E1-AA74-53A5-998E-8A689CAE43E3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "79DD652D-9C81-5311-976B-DAE20B887243",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-01-13T16:30:00Z",
+      "AdjournedAt": "2025-01-13T18:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-01-13T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "62629FF1-CBFF-56C9-8B0E-D26DD0400B8C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DF8E67BC-1792-5616-9961-5BC16C926693",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-04-21T16:15:00Z",
+      "AdjournedAt": "2025-04-21T18:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-04-21T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "804CFBE7-6A41-5B15-8CA8-A368BCAE94A8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E8744BF8-0ACF-5319-BDDA-409BBB901632",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-07-03T17:00:00Z",
+      "AdjournedAt": "2025-07-03T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-07-03T17:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6EA1CC91-9D69-5C9C-9AE1-551841D26BF1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F32C77F7-DBA0-5113-AD9A-2F116A654193",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-10-13T16:15:00Z",
+      "AdjournedAt": "2025-10-13T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-10-13T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "F543AD7E-C86A-508F-AFA4-8430B4F33876"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "57BAF384-2209-5C53-99C5-6D291C62E223",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-01-09T16:15:00Z",
+      "AdjournedAt": "2026-01-09T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-01-09T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "245FEBBD-5CF4-5E2F-946E-EB8EE4430C54"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A871C0EF-45C6-5CE4-8C02-B8EA1D028505",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-04-15T16:30:00Z",
+      "AdjournedAt": "2026-04-15T17:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-04-15T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "E54F579B-D7B3-544D-95CE-015B10E1EACF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D7D07425-1556-5401-9106-CAEEF3960377",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-07-02T16:30:00Z",
+      "AdjournedAt": "2026-07-02T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.1413,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2026-07-02T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "40F6E81E-47D0-53A5-9EF7-4A18F2ABC27A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2E8BCEF2-393B-50CC-987F-A5409B346DCE",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "009BAA7B-9FA9-5F20-AE88-AE674D7DD6AB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "425A3558-FA5C-562C-981C-81DFBEF6E293",
+      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "EF3DAECD-2198-52DE-9B1A-1536376D7E41"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "1316822B-4AA3-5372-AE42-DCB307D384F5",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2015-01-05T15:15:00Z",
+      "AdjournedAt": "2015-01-05T16:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2015-01-05T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "54D36B52-0F0D-5779-BA29-7351C982EBB5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E0EEA36D-5555-56C0-99BC-61A230DFA2EE",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-04-13T15:30:00Z",
+      "AdjournedAt": "2015-04-13T17:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-04-13T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "C8190073-2FAB-5081-8B7A-B1342D9D5920"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "03CA1CCC-502D-50D7-931B-60AE76777D47",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-07-15T15:00:00Z",
+      "AdjournedAt": "2015-07-15T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2015-07-15T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "A4C7D822-E8C1-5F96-8154-1ED9ED385B59"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2AE474A0-212E-5D3E-81BD-8862411F34EC",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-10-05T14:00:00Z",
+      "AdjournedAt": "2015-10-05T15:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-10-05T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "AF9D7C71-BDFE-5779-848D-FB758B0E6F70"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5F542F01-248D-5191-BAF8-EA6E5EAE2F5F",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2016-01-06T14:00:00Z",
+      "AdjournedAt": "2016-01-06T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2016-01-06T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "1043350F-C8C4-5EC4-BAE9-9D43F56D549D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "99E7652A-980A-505E-9BC7-34C16EB3FFF6",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-04-08T14:30:00Z",
+      "AdjournedAt": "2016-04-08T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2016-04-08T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "2DA11988-8CBF-5476-AD0D-E19051E58345"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2233376B-7DC9-5E9F-8170-0E9134F781D6",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-07-18T15:00:00Z",
+      "AdjournedAt": "2016-07-18T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-07-18T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "964EC8E1-724D-5D78-A9A0-DDD8E2958A5C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8DCA101C-BB36-5AD2-A0CE-ABC593F97E55",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-10-03T14:00:00Z",
+      "AdjournedAt": "2016-10-03T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-10-03T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B11BC7D5-8FE2-5C09-98C6-9CBF692B01AC"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CA0EFE04-B766-5EEF-A4FA-DE7209B4D55F",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-01-05T15:30:00Z",
+      "AdjournedAt": "2017-01-05T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-01-05T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "4F42A275-B740-51A5-B83B-7FB204175711"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C65CA62A-5C53-5CE4-939B-133C93E70A92",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-04-12T15:00:00Z",
+      "AdjournedAt": "2017-04-12T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-04-12T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "2314B4D6-E989-5113-963F-B904F722C344"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DDACD724-61BC-543C-9FF2-BE96931C1F20",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-07-19T15:15:00Z",
+      "AdjournedAt": "2017-07-19T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-07-19T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "7B709162-BC34-59B9-A546-BD0EB868A1C5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "95125DD2-600F-5667-89FF-9F450A626399",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-10-05T14:30:00Z",
+      "AdjournedAt": "2017-10-05T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-10-05T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "0BFAE1AC-FC80-59CF-AEB3-C5C0288834D9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "11BF82C3-4FF7-594D-8E9C-9766BE7479F9",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2018-01-04T15:30:00Z",
+      "AdjournedAt": "2018-01-04T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.632,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2018-01-04T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "DA941CD0-D2DC-514F-9C5C-8AA69133495A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3202ABCE-EE38-500F-B184-8F0EC8EC27F6",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-04-09T15:00:00Z",
+      "AdjournedAt": "2018-04-09T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-04-09T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "07D227D4-9CFF-517B-AF2C-B1730E6DDBF3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8C7CF8E4-16A2-5C1F-A55D-A81113EE1513",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-07-17T15:00:00Z",
+      "AdjournedAt": "2018-07-17T17:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-07-17T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "45962183-03EF-54B6-AD92-7EA56D8E712A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "72239EF8-A911-5E33-9902-A0A5B22ADCB1",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-10-04T15:30:00Z",
+      "AdjournedAt": "2018-10-04T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-10-04T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "EB0C184B-EE9F-56AC-9D54-B58512EE24B4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "AF2E0D94-C41B-5065-ABD7-CB6693990026",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-01-01T15:00:00Z",
+      "AdjournedAt": "2019-01-01T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2019-01-01T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "430D4318-EFAC-5C4E-BC45-7FA5FE47A9CA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F95FB550-3B4A-558A-A12E-E1CC06BAFB80",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-04-11T15:30:00Z",
+      "AdjournedAt": "2019-04-11T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2019-04-11T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "9C75564D-E50F-5675-9CB2-93C4C0C0BDA6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "471844F2-1D9A-5144-A08D-A92B14737A69",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-07-16T15:00:00Z",
+      "AdjournedAt": "2019-07-16T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-07-16T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "C4EFE613-0A37-58AB-A36E-A45C686137AC"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F58781E2-7688-5C09-8515-1DB663A1F73A",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-10-03T15:15:00Z",
+      "AdjournedAt": "2019-10-03T16:15:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-10-03T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "A5B18671-F423-512F-9B4B-505515DF5212"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B0E63980-F368-539A-ADB6-093218DC398F",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-01-01T14:15:00Z",
+      "AdjournedAt": "2020-01-01T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2020-01-01T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "29286208-32C1-59F2-A0B2-70DFF801E8BF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "1BE70B63-3DA9-5D81-B1D1-CAD4D90DE2EB",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-04-09T14:30:00Z",
+      "AdjournedAt": "2020-04-09T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2020-04-09T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "6DF6A027-5AC8-5F46-9716-0952B4A4B76A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E7D0D21F-AB27-5D02-961C-6F1F6BF56186",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-07-20T15:15:00Z",
+      "AdjournedAt": "2020-07-20T16:15:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-07-20T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "EB5FEB26-D253-53B7-A3BE-C9581AE35958"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "656A685D-2ADC-50EA-BA83-C47120DCD55A",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-10-05T14:15:00Z",
+      "AdjournedAt": "2020-10-05T15:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2020-10-05T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "9D0C1130-A7A2-5BB7-BB2F-5FC0422E70A2"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B6CDEDD3-D880-5E51-865E-3EC332F679D9",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 5,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-01-05T15:30:00Z",
+      "AdjournedAt": "2021-01-05T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-01-05T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "C4EE3EBB-A8FB-56B9-907F-319AC4F0C2B7"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7B633929-1908-5D05-9F72-EEAC2A1CB2A8",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 5,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-04-09T15:00:00Z",
+      "AdjournedAt": "2021-04-09T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2021-04-09T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "DD52C730-C9D6-5551-A575-9CFA945CC2C0"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6ABC8DD3-88C4-5B9B-B1AE-E2EA0F60A359",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 5,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-07-19T15:30:00Z",
+      "AdjournedAt": "2021-07-19T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2021-07-19T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "D5320E6C-D306-572C-98DD-CD890DBBC5FF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "370523AA-71E9-5F3C-883B-8509C6DBEB4A",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 5,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-10-04T15:00:00Z",
+      "AdjournedAt": "2021-10-04T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-10-04T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "0D66D44E-3AC8-5C0A-8BB7-9D1FC95E73EB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "0B77E1FB-E6A3-50FF-8E8A-C56CB3B0480C",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 5,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-01-04T14:15:00Z",
+      "AdjournedAt": "2022-01-04T15:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-01-04T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "2FA6E063-927E-5C78-B0A8-B411AF6BC45F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2C3D979C-ECF6-5FAD-A8D0-6B408C7F52F2",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 5,
+      "QuorumMet": false,
+      "CallToOrderAt": "2022-04-08T14:15:00Z",
+      "AdjournedAt": "2022-04-08T15:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.632,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2022-04-08T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "7D80AB15-7A24-5240-88CB-44567BA7F9BB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C7996F15-66CC-5F97-BE28-12D92D3702A0",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 5,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-07-18T15:00:00Z",
+      "AdjournedAt": "2022-07-18T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-07-18T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B9FC0893-7C4B-59E4-A005-FD514702ACB2"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "141D0519-91F5-5114-A9DF-3367FBFCC093",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 5,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-10-03T15:15:00Z",
+      "AdjournedAt": "2022-10-03T16:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2022-10-03T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "F287C43D-BB87-5EF5-839F-ECAE2FE229FE"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A6981890-CB0C-5941-BB07-FDE1586C8162",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-01-06T14:30:00Z",
+      "AdjournedAt": "2023-01-06T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-01-06T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "CABEDD88-5078-5CA0-8826-EBDA9245AE7F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "45122C0E-C53B-5578-A218-9CFB5220807D",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-04-10T14:15:00Z",
+      "AdjournedAt": "2023-04-10T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2023-04-10T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "9AF2DBAD-ACB1-5D78-87EC-6335893129F2"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7AB98031-2235-5C4D-8074-75AD9F7C0589",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-07-17T15:00:00Z",
+      "AdjournedAt": "2023-07-17T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2023-07-17T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "63D0EBCC-0B3F-5759-9994-3B93206BD706"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B17F3ED7-6FB5-5456-9EE6-1B936075A151",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-10-05T15:30:00Z",
+      "AdjournedAt": "2023-10-05T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-10-05T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "93B9D4C5-4A41-5F99-81AF-0A026682B0E6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "93E5A03D-6717-589A-9EB2-CA52AB8CE885",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-01-02T14:00:00Z",
+      "AdjournedAt": "2024-01-02T15:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.2027,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-01-02T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "A2C32D3E-BE7F-58EB-AFE1-E489896D307C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2184A628-62CD-52C9-BAED-F426DE80452F",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-04-12T15:00:00Z",
+      "AdjournedAt": "2024-04-12T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2024-04-12T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "711A59AD-E837-50EC-BA35-FFF37A24DF4C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3B51C612-4EA1-5D78-B826-269015AAE555",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-07-18T15:15:00Z",
+      "AdjournedAt": "2024-07-18T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-07-18T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "6519DBD4-A317-542C-9AEF-C6198B337FEA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C942C8BA-5B55-52C3-807C-DF3CD14F8A44",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-10-07T14:00:00Z",
+      "AdjournedAt": "2024-10-07T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-10-07T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "985D73C4-41C9-50BD-B9EF-6CC4494EFDC7"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "71547360-C70E-5253-84FF-5F701F325B57",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-01-06T15:00:00Z",
+      "AdjournedAt": "2025-01-06T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4047,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2025-01-06T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "A47CFA0D-3EBD-5427-8E15-57400430BAF3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "20DA3F8F-F450-581F-B176-84CD098E1D51",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-04-09T15:00:00Z",
+      "AdjournedAt": "2025-04-09T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.1882,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2025-04-09T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "810B6A02-3B59-5FDC-AB61-58BB132C2B48"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "157A8A0D-6349-52EA-8F32-A66AB314466A",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-07-17T14:00:00Z",
+      "AdjournedAt": "2025-07-17T15:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.4588,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2025-07-17T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "DCD56198-7482-5E87-A6B7-4BA188AEF5EA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "74A5ADD6-25E6-5DE0-A506-8A3FD60080E4",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-10-06T14:30:00Z",
+      "AdjournedAt": "2025-10-06T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4047,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2025-10-06T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "5CD5BFAA-49C3-54F5-98B4-8453D659C252"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "50933ED9-C690-5C79-B2E5-7A65FC2462F5",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-01-05T15:00:00Z",
+      "AdjournedAt": "2026-01-05T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4047,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2026-01-05T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "5D8D95C8-602A-598F-8A1F-5E2820466F98"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "53663FFD-251D-55CF-8613-E36150F308AF",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-04-13T15:00:00Z",
+      "AdjournedAt": "2026-04-13T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3506,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-04-13T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "86BF068A-4F92-53C9-8E1E-1DC9B6446205"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F0C82A59-A036-5313-9E10-FD055001EA25",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-07-16T15:00:00Z",
+      "AdjournedAt": "2026-07-16T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4588,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2026-07-16T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "EBC80B71-685D-537B-AEAD-2B099000CFD0"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "0644A719-6A52-5A5B-A8D1-7F91F0956CB1",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B5EE96D1-3644-566C-8AD3-DEEECAA010F8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DDA2697A-DB17-5BAA-91A5-F6579E8C5DF4",
+      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "55225CC4-221E-5150-9B8C-F2C08B782858"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "588CA335-5A60-5B40-B9DC-19509ED73764",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2015-01-19T14:30:00Z",
+      "AdjournedAt": "2015-01-19T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2015-01-19T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "B6C87C1A-753C-5E13-AD11-10C822ED9996"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "370B5147-09B8-5CBE-8AAC-B602A59A0BA6",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-04-02T14:00:00Z",
+      "AdjournedAt": "2015-04-02T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2015-04-02T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "93D2902A-4631-53A6-B864-3119FBD15390"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "0D997793-2979-5FC8-832E-B73A6FA8F4D2",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-07-10T14:00:00Z",
+      "AdjournedAt": "2015-07-10T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-07-10T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "03F635A1-E861-530A-867E-82A60AB7581D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "117B027B-1EB2-5D49-BFAB-8CA987A0B77B",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2015-10-16T15:00:00Z",
+      "AdjournedAt": "2015-10-16T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2015-10-16T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "66F385EC-C380-5F34-8598-ED215A75C584"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "95DC8C65-AEBB-52F7-9754-C6A8B354C760",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-01-19T14:00:00Z",
+      "AdjournedAt": "2016-01-19T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-01-19T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "85656D1F-EBBA-5E81-B769-7B4E2A5ECA11"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9C705D1A-B421-54EB-86D0-F2521D48A3E5",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-04-04T15:00:00Z",
+      "AdjournedAt": "2016-04-04T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-04-04T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "DA775810-BA01-5B55-B74C-D0742C66E8DD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "49DD1021-58CA-525F-8B33-BA333758D9FC",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2016-07-11T15:00:00Z",
+      "AdjournedAt": "2016-07-11T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2016-07-11T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "5E712A4C-AB07-5C7E-9EFE-ADF65C7E96F4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "03A2067F-04ED-506D-86D7-1B742D5A9B7C",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2016-10-19T14:00:00Z",
+      "AdjournedAt": "2016-10-19T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2016-10-19T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "CEA00EB7-8CA3-52CD-A53B-CD916BC6AFB6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D268FEA0-7CC4-5E81-A3D6-EC3489861997",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2017-01-16T14:15:00Z",
+      "AdjournedAt": "2017-01-16T15:15:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-01-16T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "7BDED60A-3199-599D-A2E2-65063D5A0B90"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "075EB12D-2BE6-5DEC-866C-771EE9B01BB3",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2017-04-03T14:15:00Z",
+      "AdjournedAt": "2017-04-03T15:15:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-04-03T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "C48EA7DB-D945-53FE-9289-498BFC17C89E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7F1D2D6E-0616-5444-8C4B-20F54CBE5D3A",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2017-07-13T15:00:00Z",
+      "AdjournedAt": "2017-07-13T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-07-13T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "3B7D621F-6004-5996-9396-50B2B532A672"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D18CAC4C-6E35-5917-B7F3-2CF3EDE9B097",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-10-20T15:00:00Z",
+      "AdjournedAt": "2017-10-20T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "738979D9-EF63-5798-AD6C-06F4090BB0B1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B25B83B6-0C55-5A3A-BCD7-BEFFB70A17FD",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2018-01-22T15:00:00Z",
+      "AdjournedAt": "2018-01-22T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2018-01-22T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "7B649CCA-4B73-5391-B0B0-C2F00861C2B5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4333417D-6150-55DB-A759-8DB3F48E05C1",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2018-04-06T15:15:00Z",
+      "AdjournedAt": "2018-04-06T16:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-04-06T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "4245EDD9-B838-5985-829D-521DDC1C78FE"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B209DEAD-CB8B-5772-B06B-FC43F3F0A2F5",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-07-09T14:30:00Z",
+      "AdjournedAt": "2018-07-09T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2018-07-09T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "1ECED382-9835-5206-A40C-68D6E66A0E54"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2EFF8749-2AC3-5C5C-A2E9-43C72688F407",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2018-10-16T15:30:00Z",
+      "AdjournedAt": "2018-10-16T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-10-16T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "B02B6F28-B914-5102-A5CC-D982D0363221"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "385C4095-F1F4-5CB0-A8BE-CC469B24190F",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-01-21T15:00:00Z",
+      "AdjournedAt": "2019-01-21T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2019-01-21T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "54E720F3-B0BE-5714-8E9F-ED4993CDAED6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5E8D284A-CD86-5341-AB47-54579A136768",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-04-01T14:00:00Z",
+      "AdjournedAt": "2019-04-01T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2019-04-01T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "17EFEA01-2297-52E2-9192-D175A8A321D0"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8BF1A0DC-F046-5782-AC6D-A4A416B3D9F6",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2019-07-11T14:00:00Z",
+      "AdjournedAt": "2019-07-11T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-07-11T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "5BA80280-B43F-5251-B878-019E9B73245D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DA8DD229-3ADF-54CB-830B-EE79E5E637F0",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2019-10-15T14:30:00Z",
+      "AdjournedAt": "2019-10-15T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-10-15T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "4E014776-D8B7-5A62-8728-59050290054E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BE8E8C85-7A66-5E4B-B8F5-36F83A15A790",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-01-20T15:00:00Z",
+      "AdjournedAt": "2020-01-20T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-01-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "1C1BED65-648C-5133-A433-78F9187B24F2"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "ED97401C-D5BF-56EA-9663-B3294FC2A804",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2020-04-06T14:30:00Z",
+      "AdjournedAt": "2020-04-06T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2020-04-06T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "9760B401-E40C-5B4A-A359-FB9DFE451BFA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4D90EA9B-3C4F-58EE-BDC4-8582B8596BA2",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-07-09T15:30:00Z",
+      "AdjournedAt": "2020-07-09T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-07-09T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "97AE4F39-621C-5466-9BBB-F5B330695243"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5BD6EB77-CAF4-599C-8EA0-0944C8AA3868",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2020-10-19T15:00:00Z",
+      "AdjournedAt": "2020-10-19T17:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2020-10-19T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "8D0AF6BB-2E35-5844-A359-41B7672892C3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A04BB2B4-23FA-5C3F-88E1-5E28F539205B",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-01-18T14:30:00Z",
+      "AdjournedAt": "2021-01-18T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2021-01-18T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "A0F25371-DB71-5B2E-86EA-55C0FF85DE30"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C89B8F1A-EE8A-59AC-B33A-801409AEED58",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2021-04-05T15:15:00Z",
+      "AdjournedAt": "2021-04-05T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2021-04-05T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "DF162C77-2A4F-57B3-A1CC-5B19C58EECF9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8B41FC7F-EA98-5833-B623-95BDE00DD977",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2021-07-12T14:15:00Z",
+      "AdjournedAt": "2021-07-12T15:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.77,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2021-07-12T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "686AFA27-317D-5BDD-BA9C-9730E036D75A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "26F398AF-BABE-543E-853C-122194FBB13C",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-10-19T15:00:00Z",
+      "AdjournedAt": "2021-10-19T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-10-19T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "91BF5927-C3CB-597B-8B1B-9F37F7E818DD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "59A259EB-771D-509F-B878-6F0F4CB6F0A4",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-01-17T15:15:00Z",
+      "AdjournedAt": "2022-01-17T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-01-17T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "35AAB815-C1E8-5F09-9A2E-DAEDCFD4ACDC"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7687966D-77B6-5B28-9817-91261BD5EEA8",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-04-04T15:00:00Z",
+      "AdjournedAt": "2022-04-04T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2022-04-04T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "25780A9E-58A5-51A2-B220-38A473441DFA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "1DF999DA-FDD5-58AB-ADB1-5F41C3CB934E",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-07-11T14:30:00Z",
+      "AdjournedAt": "2022-07-11T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-07-11T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "FF5AE571-7C82-52AA-B7ED-93157E2FBCCF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "882A7931-D2A9-5D49-B440-37D35BCBD572",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2022-10-20T14:00:00Z",
+      "AdjournedAt": "2022-10-20T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2022-10-20T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "1CD329DB-692A-5CAE-916F-E60AD1682C73"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8C3AA3DC-F612-5793-8D35-47CAE58FCBF3",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 6,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-01-19T14:00:00Z",
+      "AdjournedAt": "2023-01-19T15:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.4982,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2023-01-19T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "941A08D1-A3C1-5434-9F1D-B23EFF7F664B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BA0A0B4C-475C-56C2-B27E-E2674D64F7FC",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 6,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-04-03T14:15:00Z",
+      "AdjournedAt": "2023-04-03T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3309,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-04-03T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "3DFF4956-868A-5647-944D-5B66CADCF5BF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "16D27DEB-A921-5939-85C6-C955C28042EB",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 6,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-07-10T14:30:00Z",
+      "AdjournedAt": "2023-07-10T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3309,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-07-10T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "EA116975-9F4D-5954-81DB-4A63F1593286"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "32BD4B6D-FC34-5EFD-B29C-A2203C759C12",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 6,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-10-17T14:30:00Z",
+      "AdjournedAt": "2023-10-17T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3309,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-10-17T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "4A488404-8795-5414-82E2-4FB29141539D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "816EB2C2-5287-50F6-9E6D-270D4A470689",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 6,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-01-19T15:00:00Z",
+      "AdjournedAt": "2024-01-19T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4145,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2024-01-19T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "350AAF17-6D36-50D4-A6AD-85909C6C0A1E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "617EA42D-189E-55D6-ADC1-C88130FEEBBD",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 6,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-04-02T14:00:00Z",
+      "AdjournedAt": "2024-04-02T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.1636,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2024-04-02T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "293AEC1F-C9C8-551A-B587-B038C0E8CE2E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8F0F9282-296A-58A5-8E3D-81D483121A31",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 6,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-07-12T15:00:00Z",
+      "AdjournedAt": "2024-07-12T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2024-07-12T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "E9D2BE68-66E2-52D3-9E5E-F4F869DEC7DD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D3EADECE-97CB-5A58-B71C-CEBFC831CE1C",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 6,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-10-18T14:15:00Z",
+      "AdjournedAt": "2024-10-18T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4145,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2024-10-18T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "9B3AE654-5DBE-5000-AF7B-0E57286EEBC9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C70FEC6F-3436-52B0-A39A-3684F77BEDC8",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-01-20T15:30:00Z",
+      "AdjournedAt": "2025-01-20T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.299,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-01-20T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "3228D606-969E-5716-9294-431A59CCE123"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3489225C-C844-5963-865E-0F5A14A90DC4",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-04-07T15:30:00Z",
+      "AdjournedAt": "2025-04-07T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.299,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-04-07T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "240869B2-CB05-5E8D-90C2-8BFA9C1378AA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "EC5F1D59-E41F-56C2-880D-14D473946DFE",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-07-10T14:00:00Z",
+      "AdjournedAt": "2025-07-10T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-07-10T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D2323ECC-20AE-5ACC-8132-85365AA2E716"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F832C47D-7DFD-572C-AF1D-B0A82271F3EC",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-10-20T15:00:00Z",
+      "AdjournedAt": "2025-10-20T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2552,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "430CE99A-9730-545A-A85D-F16F57A540B6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "311C592E-75BB-523B-9091-4ADA316121F0",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-01-19T15:00:00Z",
+      "AdjournedAt": "2026-01-19T17:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-01-19T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6AFE3B6C-1C2E-5504-BDC4-C79806CB623C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "EFC23CA0-D6BA-5FAA-9FDB-A3A88A8FA0FC",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-04-03T15:00:00Z",
+      "AdjournedAt": "2026-04-03T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-04-03T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D992B572-8181-5DDF-8BA7-025D312D66E8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "18A872C5-9BB1-572A-842C-6A3C61359C3D",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-07-10T14:00:00Z",
+      "AdjournedAt": "2026-07-10T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.5181,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2026-07-10T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "A55227D7-1F28-50E4-BB25-A5332232DDE6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "472141CA-7D44-5CB4-A598-9E9BDD7B40A2",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "42B35337-9598-5812-8D85-D275CFDD72BD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "78E70BD0-014B-5898-970D-9C6F32BA1DFD",
+      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "F6297661-D7B4-57E3-B1DD-19E953D4A5AF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "906288B3-7E51-50B2-9420-C8A37E32D266",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2015-01-01T13:00:00Z",
+      "AdjournedAt": "2015-01-01T14:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2015-01-01T13:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "BA591BD1-A64B-56C9-B0F2-67213DA6E502"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5E2208CA-EC8B-5BD4-B257-39F8F6A65629",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-04-09T13:15:00Z",
+      "AdjournedAt": "2015-04-09T14:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2015-04-09T13:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "EAC0F24D-A7F4-5EEF-871C-19B5205CE51D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "79CA78E8-E4B2-5DAE-BA95-56763EBAEFC3",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2015-07-20T14:00:00Z",
+      "AdjournedAt": "2015-07-20T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2015-07-20T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "A7B7334A-3C01-5E78-8424-6C711D084CB2"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8FFBFBA2-D098-5DBE-B846-DC90630B9D47",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-10-05T14:30:00Z",
+      "AdjournedAt": "2015-10-05T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2015-10-05T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "B8011B44-D0AA-50F5-80DE-9B33D7F2567D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A6A36673-5D79-5869-BC68-537ABE8ABC53",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-01-06T13:00:00Z",
+      "AdjournedAt": "2016-01-06T14:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2016-01-06T13:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D38AC83B-5D53-50C2-B6DF-A720D23DB50A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "ADD62FB1-F8E9-5168-AA0F-2D5AA0ECAF17",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2016-04-11T14:15:00Z",
+      "AdjournedAt": "2016-04-11T15:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2016-04-11T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "C62C0472-549E-5010-ADF5-8581177499C9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9F61B0C2-6E39-5270-8A96-DC9C420216D7",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-07-15T14:30:00Z",
+      "AdjournedAt": "2016-07-15T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2016-07-15T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "E0DDBDDA-D3E2-5EF2-9227-24EB6E677169"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F5D2F524-7574-5BE0-8448-EA60920A1FF1",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2016-10-03T14:30:00Z",
+      "AdjournedAt": "2016-10-03T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2016-10-03T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "B5E3CECE-9F2B-5627-8579-869E629FC8C4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DB6C495C-6A26-56BD-9849-240092D1709F",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-01-05T14:00:00Z",
+      "AdjournedAt": "2017-01-05T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-01-05T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "1EF51F2B-CA35-5A96-A943-B83E7F3A99AD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4571B1F3-31E5-56BE-9AB1-1CE948895EAD",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2017-04-10T13:30:00Z",
+      "AdjournedAt": "2017-04-10T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.77,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2017-04-10T13:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "B624B0B0-338B-5B98-9E11-D636C1BF8043"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CB1AD1E3-7830-5DC5-A827-66CC187C5DCD",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-07-17T13:30:00Z",
+      "AdjournedAt": "2017-07-17T14:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-07-17T13:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "ABBBB563-CCB8-5661-8AAA-9910C692EBB9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "23F418A7-C4BC-5F60-ABF7-85E8E84A7E04",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-10-03T13:15:00Z",
+      "AdjournedAt": "2017-10-03T15:15:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-10-03T13:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "F8B8C1AE-A445-5ACC-886B-6FB1BA2CB927"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DFE6149B-D11A-53DC-BA04-EAD7D8E8B7A2",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-01-05T13:30:00Z",
+      "AdjournedAt": "2018-01-05T14:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-01-05T13:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "E098A74C-EDA4-552E-9F0B-92E41A365EEB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BC9BD1A1-B35C-5204-AC8A-A593A1DD312C",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-04-12T14:15:00Z",
+      "AdjournedAt": "2018-04-12T15:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2018-04-12T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "D28B9511-C4EB-5A7B-990C-38C555F66F38"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "EEC92668-E279-5185-989A-373ABE7918FF",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-07-16T14:30:00Z",
+      "AdjournedAt": "2018-07-16T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-07-16T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "B82D8002-C4D7-5911-9921-CF294732172F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9D6628AA-DE8F-5637-941F-81ED67E23E19",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-10-03T13:00:00Z",
+      "AdjournedAt": "2018-10-03T14:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-10-03T13:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "A195E520-CFB8-5A59-8EAE-17C2E88DA2ED"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BAA91CC6-418D-5384-AC72-F9F4126BC477",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-01-03T13:30:00Z",
+      "AdjournedAt": "2019-01-03T14:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2019-01-03T13:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "7FE91AB6-395C-50A4-A490-E95B0E62A4EB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "78B9F6DE-E15B-540A-8DC4-D26DD7BE9DFF",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-04-11T14:00:00Z",
+      "AdjournedAt": "2019-04-11T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-04-11T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6E09654E-996E-588A-8B0D-12DAEFEADE5E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DF466A15-3A8B-5255-B632-808EDF348771",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-07-16T14:00:00Z",
+      "AdjournedAt": "2019-07-16T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2019-07-16T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "3F7407DD-E48D-5DB6-8216-29E3D8C1D854"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6D742E50-DCAD-55B7-B429-D2E179F81805",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-10-07T14:00:00Z",
+      "AdjournedAt": "2019-10-07T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-10-07T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B4C57435-A1C1-5B45-A9BD-D5E0B086B0F5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "80239F0C-A5C0-5AFF-B249-9126DF4078DD",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-01-06T14:30:00Z",
+      "AdjournedAt": "2020-01-06T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-01-06T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "0FB1C3D8-D859-5BCC-86AF-CF863DFA6254"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B81DC63A-9F7D-55F0-BA6E-1A40CA235D1F",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-04-13T13:30:00Z",
+      "AdjournedAt": "2020-04-13T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-04-13T13:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "F0C646C3-250F-5879-B4BE-E221316A1EF8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9170EA59-C80E-5180-B7D2-6DC014F35E8C",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-07-20T13:00:00Z",
+      "AdjournedAt": "2020-07-20T14:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2020-07-20T13:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "27332CFC-8BE3-5631-9AC8-A940E5DEA776"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9F015932-6794-5C86-BF7C-7DD7E5A8A346",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-10-02T14:00:00Z",
+      "AdjournedAt": "2020-10-02T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2020-10-02T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6BA498CC-C859-5415-A3BB-D2CBA45C7A1D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "1AC90005-B7BC-5765-A313-0BD48C762A26",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-01-06T14:00:00Z",
+      "AdjournedAt": "2021-01-06T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2114,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-01-06T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "3FE68D47-AD50-59D2-8847-567152F49FFC"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5E57DEC2-EC06-5E73-82A3-2A338CA931BA",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-04-12T13:15:00Z",
+      "AdjournedAt": "2021-04-12T15:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-04-12T13:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "008C9354-67A7-5654-8F23-BABF80909570"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E5B04F91-5DE2-5BA9-8260-48913A0697D3",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-07-15T14:00:00Z",
+      "AdjournedAt": "2021-07-15T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2021-07-15T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D70B73E0-4BAF-5E30-B006-C7EB7133F0F9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E608CB5E-3E77-5AF7-93D0-AD8294EEF40E",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-10-04T13:15:00Z",
+      "AdjournedAt": "2021-10-04T14:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4743,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2021-10-04T13:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "F5125F65-A71E-5F16-8CE8-1C92908919B4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E809DCA6-85FD-5C2E-A42A-543CBD1EA2BF",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-01-06T13:00:00Z",
+      "AdjournedAt": "2022-01-06T14:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2114,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-01-06T13:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6E2BB20B-3CCB-5457-8C58-38DF35F9C5C7"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "FF5B72E7-5172-594A-9F61-F062F991FD74",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-04-11T14:00:00Z",
+      "AdjournedAt": "2022-04-11T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-04-11T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "44EA2E31-3406-57E7-902E-DF1C42DDA445"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "FFB38AFB-9F9A-5B85-824D-7117724318DF",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-07-18T14:15:00Z",
+      "AdjournedAt": "2022-07-18T15:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2114,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-07-18T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "1206F633-2CCE-554C-B33F-AFA068AC6AC7"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7F0379F9-A141-50E1-BCCC-B79556417879",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 4,
+      "QuorumMet": false,
+      "CallToOrderAt": "2022-10-03T14:30:00Z",
+      "AdjournedAt": "2022-10-03T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.7371,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2022-10-03T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "8D44E58D-9A71-5452-AE7F-02A885CD60DD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5767F534-210C-5763-BF72-399618FA2108",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-01-04T13:00:00Z",
+      "AdjournedAt": "2023-01-04T14:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2771,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-01-04T13:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "7390DF64-6D27-5401-8393-00F9669D78BF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "77D17D30-9021-50FC-BC4D-9BD7DA8D1084",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-04-12T14:15:00Z",
+      "AdjournedAt": "2023-04-12T16:15:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.2114,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-04-12T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "084E4E18-F513-5A9B-9191-9E75527F6C49"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "322A35CF-F9DD-512D-8286-C396AD7F7A5C",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-07-20T14:15:00Z",
+      "AdjournedAt": "2023-07-20T15:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-07-20T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "B1F73058-9DB7-5396-A786-B5E202D11343"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9225472E-A8E0-50FF-BCF7-AFBFC05858A9",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-10-04T14:00:00Z",
+      "AdjournedAt": "2023-10-04T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-10-04T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "94A54224-7E5D-5904-BCB0-9B6ADC50A96D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B3A25E0B-6CBB-5B46-8715-057E610C29CE",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-01-04T14:30:00Z",
+      "AdjournedAt": "2024-01-04T15:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2114,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-01-04T14:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "4CB208F6-47AD-5B12-858F-036A7405B6AE"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F4403D1B-C19D-56F9-8D2F-C42B8FAC2EC5",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-04-09T14:00:00Z",
+      "AdjournedAt": "2024-04-09T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2771,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-04-09T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "40DE7752-443E-5CC7-BF80-9C0CE270CCD5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C32BB4BF-1181-540D-8A97-05FE35DDE4D4",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-07-15T13:00:00Z",
+      "AdjournedAt": "2024-07-15T14:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2114,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-07-15T13:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "5A752F88-891F-5C7C-9EB2-EFBF4AB7F5D1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "0C1E37D7-0E40-504F-9BDE-17655AB700AD",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 7,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-10-01T14:00:00Z",
+      "AdjournedAt": "2024-10-01T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4086,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2024-10-01T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "AA349054-51EC-5C1A-91E2-C413B6741B07"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3088E728-55BE-5C90-B06D-32A772A4E3EC",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-01-02T14:00:00Z",
+      "AdjournedAt": "2025-01-02T15:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4145,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2025-01-02T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "1955C2CA-7A02-5337-A535-A74DB1BD396E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7D2B55C0-530D-556D-8F7F-75D8FA6D5835",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-04-14T13:15:00Z",
+      "AdjournedAt": "2025-04-14T14:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2891,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-04-14T13:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "32F0E401-C257-5E7B-9A51-61EA3A45BA95"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "576B2DA7-23EE-5A64-AEC9-2CFD84EE76BF",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-07-15T14:15:00Z",
+      "AdjournedAt": "2025-07-15T15:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2891,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-07-15T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "9AEE1CFD-32F8-58C1-82E7-C976BA628C71"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "ED36592C-BB9B-5BAB-AAC4-DC688FB2D3C4",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-10-03T13:00:00Z",
+      "AdjournedAt": "2025-10-03T14:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2055,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-10-03T13:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "11C6A438-004C-52DD-9BE3-23B4E773C00B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8798E837-A300-5B7F-A3CF-C19A8C70AEA2",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-01-01T13:15:00Z",
+      "AdjournedAt": "2026-01-01T14:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2055,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-01-01T13:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "9CA497DD-B5B7-563E-8B67-E2884CDD9242"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5B88F5EB-6F9F-51A3-A2BB-57AFA6960059",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-04-09T14:00:00Z",
+      "AdjournedAt": "2026-04-09T16:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3309,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-04-09T14:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "8390ABF5-31A7-5CCF-A9D5-397D332B24BD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "43DB466E-F422-5F6C-AF2A-05CFE920D83A",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 11,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-07-17T14:15:00Z",
+      "AdjournedAt": "2026-07-17T15:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2055,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-07-17T14:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "AF3B906C-DDA8-5C46-9739-2243402D2192"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3A8160C3-2E75-585B-8228-06F5076769E0",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "A447A471-489E-57D3-9E36-A70E3E6A4E48"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D7723891-0FD6-509F-957F-3143A66FF3D8",
+      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "FCCFBAD6-5642-505E-9E89-0BBABAFD61D4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C5944A6B-AD80-51E5-9EB4-1F9AE73AFB7B",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-01-02T16:15:00Z",
+      "AdjournedAt": "2015-01-02T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-01-02T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "DF1F36C3-B132-51B1-861B-CD0FFFB075F6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B2579DB8-1CA7-5BDB-B1C9-C944ED40A5A7",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-04-13T15:00:00Z",
+      "AdjournedAt": "2015-04-13T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.82,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2015-04-13T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "9C450292-2C6E-5861-89FD-898F34DBB8CD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DCD9ACB0-0E06-5790-B2E8-5020A3C985B0",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2015-07-20T16:30:00Z",
+      "AdjournedAt": "2015-07-20T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2015-07-20T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "03D6DD27-2638-504D-AEF6-7F365DDC063A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2DE5D149-3F8A-5474-9B08-4111B355C956",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2015-10-05T15:15:00Z",
+      "AdjournedAt": "2015-10-05T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2015-10-05T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "D0F62D3E-2DEF-521A-9B88-81BBA597998F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B43CE703-0421-5012-9689-977DB07727DF",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-01-05T15:00:00Z",
+      "AdjournedAt": "2016-01-05T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-01-05T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B347163E-3E4F-58B9-85F5-483188F2D3BA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6AA2EC19-C88F-5E6B-840D-084470A020E3",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-04-12T16:00:00Z",
+      "AdjournedAt": "2016-04-12T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-04-12T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "66D0DCAF-2C1B-596D-8674-4EA68EBCC0B5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4C8A7796-3098-52B2-8230-98B9CE242F5B",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-07-18T16:00:00Z",
+      "AdjournedAt": "2016-07-18T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-07-18T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "5B3E6175-FB82-5EAE-8205-EF81D5E464FA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3580658C-058B-5E6A-AD0E-84F78F20DCBA",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2016-10-04T16:00:00Z",
+      "AdjournedAt": "2016-10-04T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2016-10-04T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "77863EBA-68C7-50A0-954F-01EB0B34DEA9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D4EBC36D-F161-54C0-85B2-76CF6540EC10",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-01-05T15:00:00Z",
+      "AdjournedAt": "2017-01-05T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2017-01-05T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "C4EA2268-1F22-51FF-A8D8-3DE8D9B2D20E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C05BF89D-25D9-5EE3-A0F1-7913FF0519E6",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-04-10T16:30:00Z",
+      "AdjournedAt": "2017-04-10T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-04-10T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "C263E89B-36FA-5DB4-9688-0BCB34F476C6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "60136C4A-4B3E-51E1-92E9-7D723865E9CE",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-07-19T15:30:00Z",
+      "AdjournedAt": "2017-07-19T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-07-19T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "EB040342-1805-584C-A87A-9E220F6FA869"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "553ECEE1-D5B0-5F59-B137-DB301E3E0DAB",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-10-06T16:00:00Z",
+      "AdjournedAt": "2017-10-06T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-10-06T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "898AD2FF-CD73-5E9D-AA05-2269A4140958"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "76C1DF0B-93F5-539C-A8B5-93218DC3C155",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-01-03T16:30:00Z",
+      "AdjournedAt": "2018-01-03T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-01-03T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "A3704DD3-0FF1-5703-B2AE-7A3388E2BDDB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "AE7626B0-9A84-5677-BFBC-496A3318C546",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-04-13T16:00:00Z",
+      "AdjournedAt": "2018-04-13T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2018-04-13T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "3653D512-C742-5B03-949D-7688A66C43D8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BA235B39-6256-5035-AB45-5BE69F3E3665",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-07-19T16:15:00Z",
+      "AdjournedAt": "2018-07-19T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2018-07-19T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "26A50D7C-3D38-5873-979A-43BDECCA7F02"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B6F4A7C1-0588-563A-886E-722C707D41A6",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-10-02T15:15:00Z",
+      "AdjournedAt": "2018-10-02T16:15:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-10-02T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "9ECF8EBA-8F58-5836-BA09-8542D70ED453"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "46A3DCF0-1F94-5B6A-B8F0-80788EF7699F",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-01-07T15:00:00Z",
+      "AdjournedAt": "2019-01-07T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-01-07T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "28B559B1-4690-5849-95B7-3A8C5AD4A0DD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B7760FD2-6E85-5135-A89B-3A7A08240E1E",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-04-11T16:30:00Z",
+      "AdjournedAt": "2019-04-11T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2019-04-11T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "1AB7A0EA-361A-5446-9E94-F97138861216"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4265C509-16CF-5C65-9E2F-D99ACF9C596B",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2019-07-18T16:15:00Z",
+      "AdjournedAt": "2019-07-18T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.632,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2019-07-18T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "20CB16AC-B1A0-5FF8-B2FE-7275663FCFB8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "31DB177D-9BDD-5ABD-8546-0821AEC835CA",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-10-07T15:00:00Z",
+      "AdjournedAt": "2019-10-07T17:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2019-10-07T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "9520CB01-F354-5C84-9353-BAFCC59A9E4E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "FF3D085D-CD2F-5183-825E-F08E98169B58",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-01-06T16:15:00Z",
+      "AdjournedAt": "2020-01-06T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-01-06T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "BE4A90C8-68EC-5150-8935-0989E739334F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "43A20FF6-A7AB-5F82-A7BF-45922555194B",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-04-09T15:15:00Z",
+      "AdjournedAt": "2020-04-09T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2020-04-09T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "C4B56211-FB86-598C-838A-233B9A79D317"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A388F4F2-2AB0-56E2-887A-931C6EF7E198",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-07-15T15:00:00Z",
+      "AdjournedAt": "2020-07-15T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-07-15T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "34831F63-5CDA-52CB-BFD9-27CEB3A77743"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "291C7748-D6D4-55D2-838A-D59A618C176A",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-10-05T15:00:00Z",
+      "AdjournedAt": "2020-10-05T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-10-05T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6DAF2E0B-E7D8-52E6-B9A3-A33B3C8A7980"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "DE4065A0-21D2-57B4-9D0D-FF8977D1D3F2",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-01-04T16:00:00Z",
+      "AdjournedAt": "2021-01-04T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2021-01-04T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "BB3EDFDF-763C-5906-9910-80CC83346638"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A6BCE334-6AE9-5D39-8921-8B11748779D0",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-04-08T15:30:00Z",
+      "AdjournedAt": "2021-04-08T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.54,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2021-04-08T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "A280E6B8-8189-5270-8484-C58278401BCA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2F6532AE-F77E-533C-97DD-5AA24252554B",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-07-20T16:30:00Z",
+      "AdjournedAt": "2021-07-20T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-07-20T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "1D5B45F8-C208-52CA-B682-3C7367A8724F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "49D2FDA2-401A-5F74-B970-7D5ABF6BC116",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-10-04T16:00:00Z",
+      "AdjournedAt": "2021-10-04T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-10-04T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "05AA9C90-D5E4-5091-A757-9602B03E902E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C66B09D0-9E7C-57ED-BA74-4F688DF057CE",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-01-04T15:00:00Z",
+      "AdjournedAt": "2022-01-04T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-01-04T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "087B0095-A6C0-5D60-A5FE-6D57D4C94529"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A571BD58-7D9C-561F-9FD8-9028EC75F9A3",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-04-13T15:00:00Z",
+      "AdjournedAt": "2022-04-13T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-04-13T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "5CAB4221-4215-5E82-B1CD-16AD4C513B03"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "ECD561E6-CF8D-5B15-9552-FBD0A4942532",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2022-07-18T15:30:00Z",
+      "AdjournedAt": "2022-07-18T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.82,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2022-07-18T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "CF49B9F3-30BB-5BE6-A86C-6692C234A58D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "7735B878-8A61-5590-8A2D-7D5BF0BD29A5",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-10-03T15:00:00Z",
+      "AdjournedAt": "2022-10-03T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-10-03T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "2E8E4F01-45E2-560E-A87E-E38D4D97919A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CDD9B05F-5319-516D-8061-4E6461C97F2E",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-01-03T15:30:00Z",
+      "AdjournedAt": "2023-01-03T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-01-03T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "199E310C-88D8-511E-934C-F1053668921C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B9B71397-2321-5CC5-9DCA-F24244A97F3E",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-04-10T15:00:00Z",
+      "AdjournedAt": "2023-04-10T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2023-04-10T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "8CFE90D6-B9B8-5866-B6FF-29513911D8BD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D53C869D-B1F4-55D9-A800-E3B95018E1C7",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-07-18T16:00:00Z",
+      "AdjournedAt": "2023-07-18T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4743,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2023-07-18T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "FD802B73-0E2F-5AEA-BDFB-37C5A772F56C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4E225AA8-088C-5D6A-A3AC-A243B3682ADA",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-10-03T15:00:00Z",
+      "AdjournedAt": "2023-10-03T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-10-03T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6046D79F-472F-5DBB-A1CA-34657B394C92"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "B36156C1-E02C-5ED0-97DE-97626E12544D",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-01-03T15:15:00Z",
+      "AdjournedAt": "2024-01-03T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2024-01-03T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "CC398632-8178-5D3A-8905-F6623E1CD268"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4EFCFAAE-F45D-5C6D-B612-39A78F3490B8",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-04-10T15:15:00Z",
+      "AdjournedAt": "2024-04-10T16:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4743,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2024-04-10T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "C4F32D0B-7E37-51C3-BF0B-A6BD3F26EE8D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "740F01F9-04A4-5594-93AF-4A014A23E855",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-07-18T15:00:00Z",
+      "AdjournedAt": "2024-07-18T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3429,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-07-18T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D2A515EC-2A78-507B-B91F-F1B5AD4D881A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "35BB76BD-EA58-51C2-8B9B-CEE6FD9EA681",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-10-02T15:30:00Z",
+      "AdjournedAt": "2024-10-02T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2114,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-10-02T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "8D757FA9-E765-50FC-9F22-483B84407FA6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CA253A0F-78A9-5FDA-94BB-571BCC43E0B2",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-01-01T15:00:00Z",
+      "AdjournedAt": "2025-01-01T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-01-01T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "966B9982-6430-5D6F-9437-10F5AD3A78F5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E447B50A-DC45-5EF3-A4C4-F2FE7227F045",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-04-08T16:00:00Z",
+      "AdjournedAt": "2025-04-08T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2025-04-08T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "AFB4C6EB-60A5-54A2-81EE-E070CF7DA20A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "EB1CBD15-227E-5425-9444-6C7931ED29E2",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-07-16T16:15:00Z",
+      "AdjournedAt": "2025-07-16T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.448,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2025-07-16T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "453BFFD9-283D-515A-A2E8-982296F48DF9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6DB18C31-5D86-505B-B06A-C02BD1415A10",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 8,
+      "QuorumMet": false,
+      "CallToOrderAt": "2025-10-01T16:15:00Z",
+      "AdjournedAt": "2025-10-01T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.5707,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2025-10-01T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "2F67CFB1-89E7-5B9B-B895-C06AD42A3BB6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CD15187F-4FA0-5976-AAD5-546C585EDB8B",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-01-01T15:00:00Z",
+      "AdjournedAt": "2026-01-01T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2026-01-01T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "8F5011B0-D60A-5E5B-8865-B245EDA14DA3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D9F2D33F-EE66-5E1F-B2A4-D373F1F93763",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-04-13T15:15:00Z",
+      "AdjournedAt": "2026-04-13T16:45:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-04-13T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "AB2EE943-E0F0-5FA7-9409-151CB1F077BD"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "5BF36EA9-C0F7-5C9C-A566-3305C1869ACC",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-07-15T15:00:00Z",
+      "AdjournedAt": "2026-07-15T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.5093,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2026-07-15T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "05CEBDD2-F94C-5B8F-9C58-E928EAAF3904"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2EF38F9C-3218-5694-A5ED-E26050E4D69C",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "CA1CEAE3-7496-5CD1-9E2D-CB26C337C939"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A2B8DC07-7C7A-593B-94B5-3DA73880582A",
+      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "ABF538AC-D4F0-5BCF-893A-CA1CEB912A83"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D66B3490-6565-53A6-B6A9-978EA3558741",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-01-12T16:30:00Z",
+      "AdjournedAt": "2015-01-12T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-01-12T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "D7C7D79C-7686-56D8-A7A7-C924B138AC1B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "0834B76C-CA62-51BA-8B71-35C02B2A675A",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-04-15T16:30:00Z",
+      "AdjournedAt": "2015-04-15T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-04-15T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "C91ACBD7-9BD4-5369-ACC6-16ED5E34E48F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "615ABBAE-EA04-5CC8-8943-B81257E75EC9",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-07-06T15:00:00Z",
+      "AdjournedAt": "2015-07-06T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-07-06T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6996B6CE-5D2C-5E84-A37C-5B93A869C6BA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "1F5A2DB8-13B9-52AF-B959-D3FC23AE0234",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2015-10-12T16:00:00Z",
+      "AdjournedAt": "2015-10-12T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2015-10-12T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "02900715-6CE6-5118-85D1-3FB3317BB9F1"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "A5DA7A95-2CAC-5803-9D4D-13D67AA54A22",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-01-11T15:30:00Z",
+      "AdjournedAt": "2016-01-11T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-01-11T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "80A8D80C-BAEF-5AC6-9823-8042DF978030"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9EBC7081-0850-5E01-B299-FE43EB108F67",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-04-19T15:00:00Z",
+      "AdjournedAt": "2016-04-19T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-04-19T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "CA84BB4D-2B89-5B5D-A8F3-18CEEF1AB1D3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F63E1EC5-6FDA-5B32-9BE3-C52B87B05372",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-07-06T16:30:00Z",
+      "AdjournedAt": "2016-07-06T18:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-07-06T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "086C6914-03D2-5971-9B3F-0B88C2869576"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "67ECC5A7-AF84-5A54-9C38-C65D26C7CA73",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2016-10-13T15:30:00Z",
+      "AdjournedAt": "2016-10-13T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2016-10-13T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "E6627B18-C96A-5460-9764-B14DF8553BCF"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6375FE52-B5D1-5D8E-9163-E9D537447A28",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2017-01-09T16:30:00Z",
+      "AdjournedAt": "2017-01-09T18:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2017-01-09T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "95DFC730-81B4-576E-B5F2-91B83E5EBFC3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D0209144-025E-5A47-9652-2768B5FCF8EB",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-04-19T16:15:00Z",
+      "AdjournedAt": "2017-04-19T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-04-19T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "A227BAF1-F707-57CB-A5E2-188D81A69E50"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2F039ADA-ED6B-51B4-975D-8F5B5419C043",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2017-07-05T16:15:00Z",
+      "AdjournedAt": "2017-07-05T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2017-07-05T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "754E3011-6AE1-5CF4-ADAD-C76904E16582"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "781BB44E-AA45-5FD0-BC70-7932EC8C7FF1",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2017-10-09T15:00:00Z",
+      "AdjournedAt": "2017-10-09T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2017-10-09T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "F526D1AA-EC7D-56B3-ABAB-2C7AE816A3B8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CA6A4433-B7D6-5AB2-AD53-DAFD37CB278D",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-01-11T16:15:00Z",
+      "AdjournedAt": "2018-01-11T18:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2018-01-11T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "0BAA03E5-42C9-5344-B001-0C0B7BB90891"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "F4C97489-B4C9-5891-9E53-42DDFAFEEB50",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2018-04-16T16:30:00Z",
+      "AdjournedAt": "2018-04-16T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-04-16T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "085DC5AB-8E95-5D08-A431-E2F9451BFA4C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "141D781C-25C7-523A-97DF-97D5CA3A56A6",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2018-07-05T15:00:00Z",
+      "AdjournedAt": "2018-07-05T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2018-07-05T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "7636CF65-5A08-5BC1-BEE1-9C4C3A9DE1B8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "AD1480D1-85AB-55D9-93ED-E334AEC7E530",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2018-10-09T16:30:00Z",
+      "AdjournedAt": "2018-10-09T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2018-10-09T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "356DB8A9-2E3A-5799-981B-D1C145A1DD9D"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3D3D3AB1-AA8D-5756-AA15-882BB08A33E4",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-01-10T16:15:00Z",
+      "AdjournedAt": "2019-01-10T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2019-01-10T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "245ED56A-90DF-5B9D-A51C-781733AC57C2"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4219C581-20F0-5F6F-A97C-906EE537EED4",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-04-17T15:30:00Z",
+      "AdjournedAt": "2019-04-17T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2019-04-17T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "9110249D-651B-5899-AD2D-4FC9168AD947"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "39A8B8C1-B0C6-50E7-A0EA-DD7D6A77A8EE",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2019-07-01T16:15:00Z",
+      "AdjournedAt": "2019-07-01T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2019-07-01T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "CDD1A056-AE8D-5A65-AF5F-10BC6E968159"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3D9026E8-C830-5079-A7DE-7B0BB3B8E8AA",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2019-10-08T16:15:00Z",
+      "AdjournedAt": "2019-10-08T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2019-10-08T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "2BB9BF23-158A-5CEF-986E-266C7672E896"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C986CD48-2E60-57A0-9926-F62549EDDE93",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2020-01-09T16:30:00Z",
+      "AdjournedAt": "2020-01-09T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2020-01-09T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "C5649ADD-80C6-527F-9D89-C0DD114B1693"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4A4EDB3C-E143-53D3-B6F0-78855FEC90AC",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2020-04-16T15:00:00Z",
+      "AdjournedAt": "2020-04-16T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-04-16T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "DB35B4BE-476A-5AFC-9B70-0AAAB3B08295"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "0819843E-C0A8-5F3B-884E-FEF3CF964262",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2020-07-01T16:15:00Z",
+      "AdjournedAt": "2020-07-01T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2020-07-01T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "4CCF5349-EA8D-5BE1-B07B-90963F396036"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BD084C98-B925-579E-8FBA-0E35E823CC23",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2020-10-13T15:00:00Z",
+      "AdjournedAt": "2020-10-13T16:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2020-10-13T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "897184F8-43AF-5365-BE17-F9514F9B12F0"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "19C74951-D240-53C5-9698-22BD7650F89B",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-01-11T15:30:00Z",
+      "AdjournedAt": "2021-01-11T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-01-11T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "CEF407E5-9FEE-544B-BDDE-43151EDFB378"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "16B22896-3264-5715-A912-00AAB8AA4A86",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-04-19T15:30:00Z",
+      "AdjournedAt": "2021-04-19T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-04-19T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "8FC3F196-C52D-50C5-AB82-80F02B41E64A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C7B85608-4B3B-5739-894A-F6AC212D43BD",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-07-01T16:15:00Z",
+      "AdjournedAt": "2021-07-01T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-07-01T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "11B8A049-BDEE-5EE6-8565-B2FB3A89E373"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "25E574E2-D5EE-5AC8-AE5D-662A4FB12EA1",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2021-10-11T16:00:00Z",
+      "AdjournedAt": "2021-10-11T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2021-10-11T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "CB268C65-F3E2-5246-9353-3A64FBC9F6C8"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C5928FB3-55CD-5B7C-AF13-9592E9254059",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-01-10T15:30:00Z",
+      "AdjournedAt": "2022-01-10T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-01-10T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "D65975EC-A004-5C9F-AC26-A44459FDE3E6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "076A3B6B-15F7-5381-AC6D-54D39FC32FE9",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-04-18T15:00:00Z",
+      "AdjournedAt": "2022-04-18T16:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3867,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-04-18T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "78DB3EB0-8CD6-5B75-AB96-870C693C9884"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9DF85DC0-F1B8-5CBF-A6B2-705043E0CACC",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": false,
+      "CallToOrderAt": "2022-07-05T15:00:00Z",
+      "AdjournedAt": "2022-07-05T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.6933,
+      "PredictedQuorumRiskBand": "Critical",
+      "PredictedQuorumRiskScoredAt": "2022-07-05T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B7C43C36-61EA-5D5E-B91A-E4852C823147"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "55CA6679-B6BF-557E-BD8C-A66DDAF808AD",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2022-10-11T16:00:00Z",
+      "AdjournedAt": "2022-10-11T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2333,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2022-10-11T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "6D7443B3-4C21-5783-882B-85F7E3076F26"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "4F1C5D78-0FE1-5303-8755-AE815478468F",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-01-13T15:00:00Z",
+      "AdjournedAt": "2023-01-13T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-01-13T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "686FF813-6F0E-514F-BBC6-38EEDB39B2A6"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8BC6A922-522F-5CBE-A801-73E06A75E0C8",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-04-17T15:00:00Z",
+      "AdjournedAt": "2023-04-17T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-04-17T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "F5DA8C15-3B63-56ED-ABE6-4352B211DE95"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CC74BAEA-BA94-5136-B49B-535C91B64D6F",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-07-06T16:15:00Z",
+      "AdjournedAt": "2023-07-06T17:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2027,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-07-06T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "CF43C35C-1EE7-5021-BAC9-A9E98F0A778F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9D98F0AA-7338-53B8-9D56-743AF88D80D1",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2023-10-12T15:30:00Z",
+      "AdjournedAt": "2023-10-12T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2023-10-12T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "BC8E3AEC-DF93-5401-9796-E152E4D65B84"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E4985F01-8143-5B17-B574-483366371589",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-01-15T15:00:00Z",
+      "AdjournedAt": "2024-01-15T16:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-01-15T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "22BBE118-7A5C-5778-99E7-4F32EC6BDBF5"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "9D64275D-A1E9-5BB5-91E6-B66BEE202BF8",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-04-16T16:15:00Z",
+      "AdjournedAt": "2024-04-16T17:45:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-04-16T16:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "193ECA6E-0584-5071-A16A-AC6F32ADB0D2"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2F2762FB-22D3-5DAD-973B-A68DC2A08D2D",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-07-08T16:00:00Z",
+      "AdjournedAt": "2024-07-08T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.264,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-07-08T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D07B22D4-2AC4-5B24-8FCE-415E125C630A"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8520DD96-3C47-5619-85E9-A011F18DB9A9",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 8,
+      "QuorumMet": true,
+      "CallToOrderAt": "2024-10-14T16:00:00Z",
+      "AdjournedAt": "2024-10-14T17:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.3253,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2024-10-14T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "E2609870-00EE-5CEE-BB95-92B633EA43BB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "CD9EB6D2-9F2C-5548-BAA3-2CDE59933B20",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-01-13T16:00:00Z",
+      "AdjournedAt": "2025-01-13T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3506,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-01-13T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "3D5AF68F-263C-568A-BE2E-403F56E8782C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "2E70BCE3-8691-5C29-91B6-B60425C7D4D4",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-04-21T15:30:00Z",
+      "AdjournedAt": "2025-04-21T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2965,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-04-21T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "E44667D0-2E90-56F5-84C3-3BD065A1772E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "BB79E900-BD8C-535B-A2ED-ACAA7C3C83B7",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-07-03T16:30:00Z",
+      "AdjournedAt": "2025-07-03T18:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.3506,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-07-03T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "2016D9A0-7762-5BE4-AE69-2DC0F5B4C91C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C5520F5F-D6DE-54CE-A536-72F80D70D0D0",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-10-08T15:00:00Z",
+      "AdjournedAt": "2025-10-08T16:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.2424,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2025-10-08T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "284FFFEC-8191-5CA5-9E03-45B388EB914C"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "FCD1FCA7-012C-5217-8D8F-88AAF24014F6",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-01-09T16:30:00Z",
+      "AdjournedAt": "2026-01-09T18:00:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.4047,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2026-01-09T16:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "A641016B-C09A-5ACC-B210-E1334559B8B3"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "81934060-2910-5B3F-A680-4263BBC91FFA",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-04-15T15:30:00Z",
+      "AdjournedAt": "2026-04-15T17:00:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4588,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2026-04-15T15:30:00Z"
+    },
+    "primaryKey": {
+      "ID": "70E87E16-E3F7-520E-A534-8934B29BCE25"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "E94DA471-DF73-5E4F-8476-25D7EF40E5E6",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 9,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-07-06T15:15:00Z",
+      "AdjournedAt": "2026-07-06T16:15:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.4047,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2026-07-06T15:15:00Z"
+    },
+    "primaryKey": {
+      "ID": "44E7178A-C452-5CD4-9FE6-8422A49EF4AC"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3158EA8D-6A96-501F-AF4B-F65BB5C5FF22",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "4CD6226D-5616-5EA7-A706-EF3F01ADB5FB"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "016FBD30-86C8-5705-A192-3A857C0A87C0",
+      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.31,
+      "PredictedQuorumRiskBand": "Medium",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D5A27DE5-AC8C-5669-8A52-C6A8CD6CD61E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "600180E3-DFEE-5EEC-B7BA-AD41D12249AF",
+      "CommitteeID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-02-18T16:00:00Z",
+      "AdjournedAt": "2025-02-18T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2025-02-18T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "53646AE7-E8E5-5008-B694-4F67016D034F"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "88F41DB5-8444-50E0-AC88-039FC8A45109",
+      "CommitteeID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-08-19T16:00:00Z",
+      "AdjournedAt": "2025-08-19T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2025-08-19T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "1F22F33F-ACBF-5180-996A-1A99A2858FC7"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "8075BDCB-71DC-59BB-9E95-1775B91F225B",
+      "CommitteeID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "QuorumRequired": 3,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-05-14T16:00:00Z",
+      "AdjournedAt": "2026-05-14T17:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2026-05-14T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "73E7E0ED-D1AF-5B39-B972-E680871F7B35"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "10852B6E-EDF2-588A-A9BC-4C6EF2D7F3A6",
+      "CommitteeID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "QuorumRequired": 3,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.18,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "629A722C-9F0E-5CCA-953C-11D50270F24B"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "6F7BB500-AC05-5FA6-B1F2-C7F18E51BE51",
+      "CommitteeID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-02-18T16:00:00Z",
+      "AdjournedAt": "2025-02-18T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2025-02-18T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "44827133-321C-59FA-92EA-A246D73BB7C4"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "565DFBA1-BF89-51B2-84BC-9B472A9AF904",
+      "CommitteeID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-08-19T16:00:00Z",
+      "AdjournedAt": "2025-08-19T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2025-08-19T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "615BBBA7-373D-53FC-8050-933463915EDA"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "AAC88785-3BC8-5BF5-9CFD-61CCD95D949B",
+      "CommitteeID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-05-14T16:00:00Z",
+      "AdjournedAt": "2026-05-14T17:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2026-05-14T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B1052A5A-3383-52F9-B211-EF451AA3D65E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "C6DEFCD8-6361-50CC-A35C-9DBDE3110FDF",
+      "CommitteeID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "QuorumRequired": 4,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.44,
+      "PredictedQuorumRiskBand": "High",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B34EB11E-963A-580D-A5C6-FADC948B2D6E"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "132DBF0E-B843-5F76-9BE5-67B3E350926F",
+      "CommitteeID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-02-18T16:00:00Z",
+      "AdjournedAt": "2025-02-18T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2025-02-18T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "F09194BA-8CB8-514D-9C9D-F97575E2CC26"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "D2A11C64-C7FD-51AA-96DE-37CC86E82208",
+      "CommitteeID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2025-08-19T16:00:00Z",
+      "AdjournedAt": "2025-08-19T17:30:00Z",
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2025-08-19T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "3DA8A5FA-60EE-54BD-AC06-CB390E2AC0A9"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "3D900BE5-45D0-5F79-992D-A23A1E386868",
+      "CommitteeID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "QuorumRequired": 4,
+      "QuorumMet": true,
+      "CallToOrderAt": "2026-05-14T16:00:00Z",
+      "AdjournedAt": "2026-05-14T17:30:00Z",
+      "HasExecutiveSession": true,
+      "PredictedQuorumRiskProbability": 0.08,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2026-05-14T16:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "B550CCA1-102C-54D7-A02D-AC1A07FEDC15"
+    }
+  },
+  {
+    "fields": {
+      "MeetingID": "039D4DE8-FCE2-5FD5-866F-6C2A2AE42903",
+      "CommitteeID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "QuorumRequired": 4,
+      "QuorumMet": null,
+      "CallToOrderAt": null,
+      "AdjournedAt": null,
+      "HasExecutiveSession": false,
+      "PredictedQuorumRiskProbability": 0.18,
+      "PredictedQuorumRiskBand": "Low",
+      "PredictedQuorumRiskScoredAt": "2026-10-31T12:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "5A43BFDF-470E-5B56-9586-F7FB60C4F616"
+    }
+  }
+]

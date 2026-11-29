@@ -330,9 +330,25 @@ function applyReportedActionItemsPass() {
   const tasksPath = path.join(generatedDir, 'tasks', '.tasks.json');
   const read = (rel) => JSON.parse(fs.readFileSync(path.join(generatedDir, rel), 'utf8'));
   const tasks = JSON.parse(fs.readFileSync(tasksPath, 'utf8'));
+  const govByMeeting = new Map(
+    read('committee-meeting-governances/.committee-meeting-governances.json').map((g) => [
+      String(g.fields.MeetingID).toUpperCase(),
+      g.fields.CommitteeID,
+    ])
+  );
+  const meetings = read('meetings/.meetings.json')
+    .filter((m) => govByMeeting.has(String(m.primaryKey.ID).toUpperCase()))
+    .map((m) => ({
+      primaryKey: m.primaryKey,
+      fields: {
+        ...m.fields,
+        CommitteeID: govByMeeting.get(String(m.primaryKey.ID).toUpperCase()),
+        StartDateTime: m.fields.StartsAt,
+      },
+    }));
   const stats = closeReportedActionItems({
     tasks,
-    meetings: read('committee-meetings/.committee-meetings.json'),
+    meetings,
     committees: read('committees/.committees.json'),
   });
   // The tasks file carries no trailing newline.

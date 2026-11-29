@@ -1,0 +1,326 @@
+[
+  {
+    "fields": {
+      "ElectionID": "B26E3462-9688-5B01-84A9-4E0F22B100A7",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "A835ED68-6F9B-51D8-8813-5D590B75CD3F",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "63DF1788-62AA-53F5-A982-110B2C5FE5B5"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "B26E3462-9688-5B01-84A9-4E0F22B100A7",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "87C4D917-2E5C-513D-9E6D-2160953E2334"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "14F47B6C-B0CA-59E5-9AC2-1A9EA2C84314",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "E6C737F9-9C99-5B73-BEE8-172DCF555447",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "364116CC-3C92-5BDA-9D3E-B617AB359125"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "14F47B6C-B0CA-59E5-9AC2-1A9EA2C84314",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "6222823C-AA5B-5E4E-8BA5-F408CD38CD3B"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "716A3ABA-70CD-5182-86B3-AA8FD07CF014",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "F6B759F8-FE9B-5873-B064-B0CC6A99BFB8",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "E8DACD8C-34C3-5428-A169-28B63178BEB1"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "716A3ABA-70CD-5182-86B3-AA8FD07CF014",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "27F93281-D4C3-586B-BE56-64E33E5663B3"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "EDCBB4A3-E584-5B33-9266-7A2C9BC596D6",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "7ECEB69A-4300-5574-B2CD-513AE8527D66",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "58C3A93C-D6E0-5C64-87E7-525710CA415D"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "EDCBB4A3-E584-5B33-9266-7A2C9BC596D6",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "FD91EF64-19E1-50C2-84F9-14930A5022B3"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "7EDAF3B2-2050-5601-B5CF-E4A5E58C127C",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "8988A6E0-693A-5F9A-A050-EEFD95A02A7B",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "0E901B1E-27C0-595D-BF71-E8771204B446"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "7EDAF3B2-2050-5601-B5CF-E4A5E58C127C",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "20A8931C-6516-54A7-92D7-000E27CDD107"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "66065901-0198-596F-BA87-2C5129D38AC2",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "5206BB4D-9A30-5826-A781-FA37E3F5F1F7",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "E18AADDC-B539-5049-95FD-AFC51BB15CF5"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "66065901-0198-596F-BA87-2C5129D38AC2",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "92290F91-DCD7-5F14-950D-8CCF2D82FB98"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "DC7683FB-ABA9-53F7-8D6B-230A42874834",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "3A4C3B9F-8FB8-565F-8152-67383458DDBB",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "6854D003-B30B-59FE-99D7-445EFE43C6F5"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "DC7683FB-ABA9-53F7-8D6B-230A42874834",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "D4D0E5DB-3241-5902-8543-06574F2198AA"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "C7C1532B-EA87-5D18-B3B8-3F2AA61DCB69",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "C18BD3B1-63C6-5C36-8F17-2AF10ABF9822",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "D43E8679-97DC-5C02-8D42-43E52E85E631"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "C7C1532B-EA87-5D18-B3B8-3F2AA61DCB69",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "97029FD9-D4A1-5D61-BEF9-F822239A2EE9"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "5B33D612-E114-50E3-884B-1950A0AC9248",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "2F453C07-F65E-55F1-BBAA-0E4A6449311A",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "BBA87010-3C44-52F9-AAA6-70EAC2B0A209"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "5B33D612-E114-50E3-884B-1950A0AC9248",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "5A549EFF-052B-53BE-ABFD-4CD2A4D2EE00"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "391ECABD-D5CA-5CD6-8126-C972F5927704",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "B6AD463A-6C48-5389-A9C7-700E5A6B0EF1",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "DD06240C-A7CE-5B44-845A-BF0C254C9323"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "391ECABD-D5CA-5CD6-8126-C972F5927704",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "34307E4A-5DC5-5B5B-8C70-DE0C8C15B669"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "0A45DD91-C1E2-51EA-9F44-08F6799F1991",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "0A6BF9C8-73E9-5DF5-880B-0795AAC72039",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "88B035AA-A650-52B7-8A30-E39405ACBE90"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "0A45DD91-C1E2-51EA-9F44-08F6799F1991",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "AC91DD98-8C89-5130-BA94-B3C236AB23FC"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "4006A60E-8A97-54B5-96D9-E2179C3A52CC",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Motions",
+      "RecordID": "7C9058A0-A0D2-59CA-8227-5499163854EF",
+      "Role": "Motion",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "D9415E95-0B1D-5458-88C9-4EE64F1443AF"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "4006A60E-8A97-54B5-96D9-E2179C3A52CC",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Role": "Committee",
+      "IsPrimary": false
+    },
+    "primaryKey": {
+      "ID": "DDD7A153-4B35-52B5-9BB5-AE7A54A9CE91"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "E450AC79-6FA1-5747-8816-83C2AA8D3FC4",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Role": "Committee",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "A59D394A-EE1B-5A08-B35D-74C61262E1DD"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "B687B837-F9C6-5E94-AC01-7BE381AFEFA3",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Role": "Committee",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "4F2DEF97-52A0-5787-814C-FB4BF959F946"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "3E37CE78-6E27-55F1-BF1A-C3A78AA79054",
+      "EntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "RecordID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Role": "Committee",
+      "IsPrimary": true
+    },
+    "primaryKey": {
+      "ID": "9B9D2835-A6F5-5136-881F-27B2D1FFA0B6"
+    }
+  }
+]

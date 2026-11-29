@@ -36,10 +36,15 @@ unset NODE_OPTIONS
 mkdir -p $LOGS
 CLI=$WS/MJ/packages/MJCLI/bin/run.js
 
-# The apps in install order, each repo:schema. Collaboration builds on Common and Tasks; voting on Common.
+# The apps in install order, each repo:schema.
+# Committees (C4 v6.3) depends on Common, Tasks, Collaboration, and Voting;
+# Sales depends on Common, Tasks, Accounting, Orders, and Contracts;
+# Planning & Referrals depend on Common and Tasks; Marketplace depends on Common and Orders.
 APPS=(common:__mj_BizAppsCommon tasks:__mj_BizAppsTasks accounting:__mj_BizAppsAccounting orders:__mj_BizAppsOrders
-      committees:__mj_BizAppsCommittees forms:__mj_BizAppsForms issues:__mj_BizAppsIssues sonar:__mj_BizAppsSonar
-      secure-messaging:__mj_BizAppsSecureMessaging collaboration:__mj_BizAppsCollaboration voting:__mj_BizAppsVoting)
+      collaboration:__mj_BizAppsCollaboration voting:__mj_BizAppsVoting committees:__mj_BizAppsCommittees
+      forms:__mj_BizAppsForms community:__mj_BizAppsCommunity issues:__mj_BizAppsIssues sonar:__mj_BizAppsSonar
+      secure-messaging:__mj_BizAppsSecureMessaging contracts:__mj_BizAppsContracts planning:__mj_BizAppsPlanning
+      sales:__mj_BizAppsSales marketplace:__mj_BizAppsMarketplace referrals:__mj_BizAppsReferrals)
 # bizapps-issues' .mj-sync.json leaves its predictive-scoring folders out of directoryOrder, so a push takes them
 # alphabetically and saves the scoring binding before the ML model it names (an FK failure that rolls back the whole
 # push). The demo doesn't use Issues' predictive scoring, so those folders stay out until Issues orders them.
@@ -122,6 +127,8 @@ if due data; then
   # A push stamps a sync block on every record it saves, in the folder it pushed from, so push copies and leave the
   # repo's trees untouched.
   rm -rf $LOGS/push && mkdir -p $LOGS/push && cp -R $REPO/generated $REPO/config $LOGS/push/
+  # Marketplace listings require Administrator actor when pushed by System (listing-entity-server.ts).
+  SQL "INSERT __mj.UserRole (ID, UserID, RoleID) SELECT NEWID(), 'ECAFCCEC-6A37-EF11-86D4-000D3A4E707E', r.ID FROM __mj.Role r WHERE r.Name='Marketplace Administrator' AND NOT EXISTS (SELECT 1 FROM __mj.UserRole ur WHERE ur.UserID='ECAFCCEC-6A37-EF11-86D4-000D3A4E707E' AND ur.RoleID=r.ID);"
   NODE_OPTIONS=--max-old-space-size=16384 push $LOGS/push/generated generated --exclude=orders,payments; ok $? "generated/ push" data
   # Sonar stays as the release seed left it: the seed publishes the engagement model, Sonar locks a published model's
   # factors and bands, and config/ has re-tuned the bands since. A release seed made from a fresh database carries

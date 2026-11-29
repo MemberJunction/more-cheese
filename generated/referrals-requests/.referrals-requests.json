@@ -1,0 +1,362 @@
+[
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-001",
+      "SeekerName": "Iris Almeida",
+      "SeekerEmail": "giulia.almeida.100449@grunewaldfarmstead.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "E543CFE7-6721-5BFA-A896-2A25D310BB73",
+      "PracticeAreaID": "55C4E33F-2844-5545-B581-FA75273A68BB",
+      "JurisdictionID": "2095E996-D0EF-5BF5-9E18-33692114EA05",
+      "ReferralTierID": "8A981077-B55C-5154-9768-B47780BA3618",
+      "MatterTitle": "Northeast Specialty Distributor for 12-Month Clothbound Cheddar",
+      "MatterSummary": "Vermont farmstead creamery producing 1,400 lbs/month seeks regional specialty cheese distributor covering Boston and NYC cut-and-wrap counters.",
+      "UrgencyLevel": "Standard",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Completed",
+      "AssignedProfessionalID": "977AB52E-921D-50D1-9444-AC60283D3401",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-04-05T14:00:00Z",
+      "AcceptedAt": "2026-04-05T21:30:00Z",
+      "CompletedAt": "2026-05-18T16:00:00Z",
+      "SourceChannel": "ProReferral",
+      "ReferringProfessionalID": "62D77461-45CC-559C-8AD6-D987E01C41FD",
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "BA2ED343-4B97-55F4-8523-BFA06E849A21"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-002",
+      "SeekerName": "Fiona Lindqvist",
+      "SeekerEmail": "heidi.lindqvist.100452@bluebarn.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "5577DD32-74FF-5743-AA70-B5B636CCA531",
+      "PracticeAreaID": "3A808F7C-3303-5BB6-B7A8-738624B69EF8",
+      "JurisdictionID": "611AA4E5-69F1-5066-A1E6-B59F2519FA76",
+      "ReferralTierID": "502ED239-DFAE-5460-ABCA-170FFB29F9E0",
+      "MatterTitle": "Emergency 38F Consolidated LTL Reefer Replacement (Portland to SF)",
+      "MatterSummary": "Carrier breakdown left two pallets of bloomy-rind chevre awaiting chilled transit before holiday retail delivery.",
+      "UrgencyLevel": "Urgent",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Completed",
+      "AssignedProfessionalID": "9C084314-9EAA-5E75-A219-0DD01CFA472D",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-04-05T14:00:00Z",
+      "AcceptedAt": "2026-04-05T21:30:00Z",
+      "CompletedAt": "2026-05-18T16:00:00Z",
+      "SourceChannel": "SeekerIntake",
+      "ReferringProfessionalID": null,
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "9DAB5623-0562-540D-8C5B-AD6BCCD765CE"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-003",
+      "SeekerName": "Ines Abreu",
+      "SeekerEmail": "carlotta.abreu.100453@homestead.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "C5441EE4-2325-595E-855E-F7AD0853E2F4",
+      "PracticeAreaID": "0D29CDD4-C7EB-5C31-A305-513E17653119",
+      "JurisdictionID": "AE50CBCC-F27E-5B32-A0F4-B9FE9657C9FA",
+      "ReferralTierID": "502ED239-DFAE-5460-ABCA-170FFB29F9E0",
+      "MatterTitle": "ISO-17025 Zone 2 Environmental Listeria Swab Panel & Fast Turnaround",
+      "MatterSummary": "Artisan washed-rind facility needs 48-hour PCR environmental swab confirmation following drain renovation.",
+      "UrgencyLevel": "High",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Completed",
+      "AssignedProfessionalID": "CB1D6A56-C319-58A8-98F1-7FC9F987D7D6",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-05-05T14:00:00Z",
+      "AcceptedAt": "2026-05-05T21:30:00Z",
+      "CompletedAt": "2026-06-18T16:00:00Z",
+      "SourceChannel": "ProReferral",
+      "ReferringProfessionalID": "FC1A8C29-55AD-5A29-9891-F2254F4AAAA8",
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "74A2D94B-839A-53AC-A9C9-DFDB5265BFE4"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-004",
+      "SeekerName": "Greta Suzuki",
+      "SeekerEmail": "ayumi.suzuki.100456@mailhaven.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "997880E4-6606-5BDC-8439-3C3EE498B072",
+      "PracticeAreaID": "B0B6AC79-49E3-5634-91F5-E91694CAA16D",
+      "JurisdictionID": "2BC61D3F-0624-5B68-82FE-0B7D20AFCD7B",
+      "ReferralTierID": "8A981077-B55C-5154-9768-B47780BA3618",
+      "MatterTitle": "Master Affineur Cave Airflow & Geotrichum Slip-Skin Audit",
+      "MatterSummary": "Northern California goat dairy seeing excess rind moisture in cave #2 at 92% RH; requesting 2-day on-site affinage audit.",
+      "UrgencyLevel": "Standard",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Completed",
+      "AssignedProfessionalID": "62D77461-45CC-559C-8AD6-D987E01C41FD",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-05-05T14:00:00Z",
+      "AcceptedAt": "2026-05-05T21:30:00Z",
+      "CompletedAt": "2026-06-18T16:00:00Z",
+      "SourceChannel": "SeekerIntake",
+      "ReferringProfessionalID": null,
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "3F076657-E3C3-579B-88F0-631F8B52B6C0"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-005",
+      "SeekerName": "Sigrid Ellison",
+      "SeekerEmail": "margot.ellison.100460@fallowfendairy.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "8694F4E6-B573-5585-B938-BFDB33806F45",
+      "PracticeAreaID": "0D148C29-F033-504D-A713-5CD57E972779",
+      "JurisdictionID": "2095E996-D0EF-5BF5-9E18-33692114EA05",
+      "ReferralTierID": "8A981077-B55C-5154-9768-B47780BA3618",
+      "MatterTitle": "Pre-FDA Inspection Preventive Controls Plan Review",
+      "MatterSummary": "Farmstead sheep creamery expanding into wholesale accounts needs PCQI sign-off on updated allergen and pathogen hazard analysis.",
+      "UrgencyLevel": "High",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Completed",
+      "AssignedProfessionalID": "046E7E6E-B9E8-5864-AA66-2534A4B8D718",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-06-05T14:00:00Z",
+      "AcceptedAt": "2026-06-05T21:30:00Z",
+      "CompletedAt": "2026-07-18T16:00:00Z",
+      "SourceChannel": "ProReferral",
+      "ReferringProfessionalID": "AA220D74-BE04-5AB7-89C4-16076F758858",
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "4C7F5F27-9E05-5B29-AAB7-F9571CCC1442"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-006",
+      "SeekerName": "Oskar Kaur",
+      "SeekerEmail": "cole.kaur.100464@pellegrinifarmstead.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "B2A96F41-7951-521B-9BB3-0DC721E2260B",
+      "PracticeAreaID": "B393144F-8D6B-5F5E-B996-DD351C36496C",
+      "JurisdictionID": "87B91F6C-1E73-533E-A087-19A8D508E91B",
+      "ReferralTierID": "8A981077-B55C-5154-9768-B47780BA3618",
+      "MatterTitle": "60-Day Raw-Milk Comté & Tomme US Customs Brokerage Setup",
+      "MatterSummary": "Rhone-Alpes cooperative exporting seasonal alpine wheels for World Cheese Congress tasting and US specialty retail.",
+      "UrgencyLevel": "Standard",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Completed",
+      "AssignedProfessionalID": "FC1A8C29-55AD-5A29-9891-F2254F4AAAA8",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-06-05T14:00:00Z",
+      "AcceptedAt": "2026-06-05T21:30:00Z",
+      "CompletedAt": "2026-07-18T16:00:00Z",
+      "SourceChannel": "SeekerIntake",
+      "ReferringProfessionalID": null,
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "7CFDA64F-F45A-5AB4-B1A1-CC1AE51E8DA2"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-007",
+      "SeekerName": "Oleg Agarwal",
+      "SeekerEmail": "manish.agarwal.100467@bramblewickfarm.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "9FA53977-456E-5345-A7E5-035669684E0D",
+      "PracticeAreaID": "55C4E33F-2844-5545-B581-FA75273A68BB",
+      "JurisdictionID": "AE50CBCC-F27E-5B32-A0F4-B9FE9657C9FA",
+      "ReferralTierID": "8A981077-B55C-5154-9768-B47780BA3618",
+      "MatterTitle": "Midwest Fine-Dining & Cheese Shop Distribution Partner",
+      "MatterSummary": "Award-winning driftless alpine producer seeking Chicago and Minneapolis specialty foodservice placement.",
+      "UrgencyLevel": "Standard",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "InProgress",
+      "AssignedProfessionalID": "977AB52E-921D-50D1-9444-AC60283D3401",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-07-05T14:00:00Z",
+      "AcceptedAt": "2026-07-05T21:30:00Z",
+      "CompletedAt": null,
+      "SourceChannel": "ProReferral",
+      "ReferringProfessionalID": "4738F948-37A7-5436-BFEE-B093D19B1435",
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "7B5B965E-69EE-503A-AB57-A1D9D4AE6259"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-008",
+      "SeekerName": "Megan Ostley",
+      "SeekerEmail": "charlotte.ostley.100468@novacekculturesco.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "A5F227F4-FF21-5F60-B21D-59C33D7E9BEC",
+      "PracticeAreaID": "3A808F7C-3303-5BB6-B7A8-738624B69EF8",
+      "JurisdictionID": "2095E996-D0EF-5BF5-9E18-33692114EA05",
+      "ReferralTierID": "502ED239-DFAE-5460-ABCA-170FFB29F9E0",
+      "MatterTitle": "Weekly Consolidated Chilled Freight Share (Vermont to Mid-Atlantic)",
+      "MatterSummary": "Three neighboring creameries pooling weekly 6-pallet chilled loads to cut cold-chain freight costs by 28%.",
+      "UrgencyLevel": "High",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "InProgress",
+      "AssignedProfessionalID": "9C084314-9EAA-5E75-A219-0DD01CFA472D",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-07-05T14:00:00Z",
+      "AcceptedAt": "2026-07-05T21:30:00Z",
+      "CompletedAt": null,
+      "SourceChannel": "SeekerIntake",
+      "ReferringProfessionalID": null,
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "2CE1AFFF-B3EB-576A-899E-B2689F181F4C"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-009",
+      "SeekerName": "Javier Castillo",
+      "SeekerEmail": "marco.castillo.100470@ashbyscheeseshop.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "6A2CD410-4E99-5474-9FB4-C5227ED7474D",
+      "PracticeAreaID": "0D29CDD4-C7EB-5C31-A305-513E17653119",
+      "JurisdictionID": "611AA4E5-69F1-5066-A1E6-B59F2519FA76",
+      "ReferralTierID": "8A981077-B55C-5154-9768-B47780BA3618",
+      "MatterTitle": "Water Activity & Shelf-Life Validation for New Washed-Rind Wheel",
+      "MatterSummary": "Need accredited aw and pH decay curves over 90 days for retail grocery buyer onboarding.",
+      "UrgencyLevel": "Standard",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Accepted",
+      "AssignedProfessionalID": "CB1D6A56-C319-58A8-98F1-7FC9F987D7D6",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-08-05T14:00:00Z",
+      "AcceptedAt": "2026-08-05T21:30:00Z",
+      "CompletedAt": null,
+      "SourceChannel": "ProReferral",
+      "ReferringProfessionalID": "62DA8C52-8C54-504A-AC76-A26AF474D1A2",
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "B9EE01A3-11F2-5E3D-BEFB-BFAA15603563"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-010",
+      "SeekerName": "Chinelo Redfern",
+      "SeekerEmail": "margot.redfern.100476@bluebarn.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "6898D978-9AC3-5C5E-AD3A-1552CF5A6EE8",
+      "PracticeAreaID": "B0B6AC79-49E3-5634-91F5-E91694CAA16D",
+      "JurisdictionID": "EE5C33D4-8E7B-5157-A3E5-1FC9454F6369",
+      "ReferralTierID": "884EEAB6-6B4C-5748-9E05-E7A48ADA5AE5",
+      "MatterTitle": "Copper-Kettle Scalding Curve Mentoring for First-Year Mountain Dairy",
+      "MatterSummary": "Emerging farmstead seeking pro-bono master affineur guidance on pasture-to-hay seasonal curd moisture adjustment.",
+      "UrgencyLevel": "Low",
+      "BudgetRange": "Pro Bono",
+      "PreferredLanguage": "English",
+      "RequiresProBono": true,
+      "Status": "Accepted",
+      "AssignedProfessionalID": "62D77461-45CC-559C-8AD6-D987E01C41FD",
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-08-05T14:00:00Z",
+      "AcceptedAt": "2026-08-05T21:30:00Z",
+      "CompletedAt": null,
+      "SourceChannel": "SeekerIntake",
+      "ReferringProfessionalID": null,
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "00CF8F45-A60C-5284-BCA0-23407F787D2E"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-011",
+      "SeekerName": "Rasmus Mercier",
+      "SeekerEmail": "damien.mercier.100477@kilnbrookfarm.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "EB2FB48B-A035-5394-AE08-A29B69428A46",
+      "PracticeAreaID": "B393144F-8D6B-5F5E-B996-DD351C36496C",
+      "JurisdictionID": "2775809D-E965-5328-AB01-118193686B69",
+      "ReferralTierID": "8A981077-B55C-5154-9768-B47780BA3618",
+      "MatterTitle": "DOP Pecorino Cold Air-Freight & Prior Notice Filing",
+      "MatterSummary": "Italian consortium member preparing Q4 holiday air shipment into East Coast specialty importers.",
+      "UrgencyLevel": "Standard",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Routed",
+      "AssignedProfessionalID": null,
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-09-05T14:00:00Z",
+      "AcceptedAt": null,
+      "CompletedAt": null,
+      "SourceChannel": "ProReferral",
+      "ReferringProfessionalID": "F4E3F011-F0E4-5ACC-8051-8C26A3DE575F",
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "62A2FF8C-3CE7-5A5F-A795-C38F07709556"
+    }
+  },
+  {
+    "fields": {
+      "RequestNumber": "ICF-REF-2026-012",
+      "SeekerName": "Freya Ashworth",
+      "SeekerEmail": "ashley.ashworth.100479@quillpost.example",
+      "SeekerCompany": "ICF Member Creamery",
+      "SeekerPersonID": "9053A0C3-0534-5ECB-A548-57FDFC94AD75",
+      "PracticeAreaID": "0D148C29-F033-504D-A713-5CD57E972779",
+      "JurisdictionID": "4393459E-3CD3-5CB0-A205-D8F7E413552B",
+      "ReferralTierID": "8A981077-B55C-5154-9768-B47780BA3618",
+      "MatterTitle": "Cross-Border CFIA & FDA Foreign Supplier Verification (FSVP) Audit",
+      "MatterSummary": "Quebec artisan creamery onboarding US specialty distributors requires FSVP documentation alignment.",
+      "UrgencyLevel": "High",
+      "BudgetRange": "$2,500–$15,000",
+      "PreferredLanguage": "English",
+      "RequiresProBono": false,
+      "Status": "Routed",
+      "AssignedProfessionalID": null,
+      "CurrentCascadeStep": 1,
+      "SubmittedAt": "2026-09-05T14:00:00Z",
+      "AcceptedAt": null,
+      "CompletedAt": null,
+      "SourceChannel": "SeekerIntake",
+      "ReferringProfessionalID": null,
+      "EscalationLevel": 0
+    },
+    "primaryKey": {
+      "ID": "0E4C9DB1-236F-5948-9E16-4B670D656DFF"
+    }
+  }
+]

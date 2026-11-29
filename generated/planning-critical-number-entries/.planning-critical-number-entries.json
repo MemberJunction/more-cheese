@@ -1,0 +1,902 @@
+[
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "Value": 2010,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "6A925846-715F-5B8B-B3C7-F75133B13C68"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "Value": 2048,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "A7C952B9-4D08-54BA-80DC-CC6C576B4CA9"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "Value": 2095,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "08E48D5D-BF1B-5E71-BFC9-15D5C03DD69C"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "Value": 2140,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "54893826-70FD-5EC7-9F38-376AC52E791E"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "Value": 2188,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "1B6AA345-912C-5310-8B7F-5364A6BFE73A"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "Value": 2237,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "CE7EC129-0B25-548F-A4F4-88B846B0FEDD"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "Value": 79.4,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "EB446E6C-4E74-55F2-AF44-A605B3ECAE06"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "Value": 80.8,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "AED35B90-420E-527C-BF4E-97D570895951"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "Value": 81.9,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "DEF846B4-05B3-599B-8ABD-0B4894B09BA1"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "Value": 83.1,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "897A4546-955D-5E82-A003-3D264B5EEB40"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "Value": 84,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "E75B1DE1-EE4F-594D-A59A-B6D5BB0A6E82"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "Value": 84.6,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "07B3D5C4-D21C-51D2-9858-7A89330B3867",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "F9795D1D-8541-5795-B2E6-4AE009A25C04"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "Value": 185,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "458FA4BF-3AB0-5D31-929A-34E196291B76"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "Value": 232,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "D2ADCDBA-7767-5A86-909B-970101E7B5B9"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "Value": 288,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "C2047022-0A2B-5E21-8B0B-D5E96056C46B"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "Value": 340,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "733E6AA9-B5E0-589E-9956-9B02A0BF6113"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "Value": 381,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "76D10184-8E2B-5443-82F4-F54D9DF3D33D"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "Value": 412,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "9DE343E8-A72A-558A-9FC3-F7110F73B75D",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "F0BB2CA4-BF15-5F8A-9347-B8761C06088A"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "Value": 740,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "C58A912A-A19D-5C5C-988C-397DBEEF250C"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "Value": 865,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "591584A0-95D9-5C89-8F54-0A137FA91113"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "Value": 975,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "322153F7-B446-5AFF-A7B2-469F81BC1575"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "Value": 1060,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "48DEDEE8-6F82-565C-84B5-587E21030428"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "Value": 1135,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "269BD1F2-EED5-55BC-84B5-75536F313024"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "Value": 1180,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "3F2BF186-0D93-547F-9BE5-772ECC95E5F7"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "Value": 315000,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "B4CEDE17-D5B9-5DBF-8608-4E22AA1659AD"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "Value": 368000,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "2D0AB81C-B865-52B4-BD3F-C635CA4FC668"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "Value": 425000,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "8EA52791-FBFA-5DA9-89A4-A59B5982372C"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "Value": 472000,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "E8E790C1-8CDB-5EA4-9B0B-D93201AF86FF"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "Value": 518000,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "2886C5A6-3A92-5E55-8805-7BBADA11C097"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "Value": 545000,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "0D2B1994-E693-5F50-8B9C-0336EC93E5C6",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "64B9FF15-E83D-5E44-8EC5-C083BA645739"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "Value": 86,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "A221C25F-CDA3-5EBE-BF79-8316675FF260"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "Value": 88.5,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "D21CC78A-7BA7-559F-9ED0-016B7D8BC27D"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "Value": 90.2,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "EBB25FCF-C276-5385-95EE-7C30966481C3"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "Value": 91.5,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "9DA984F9-FB9A-5EF3-BEE0-4913CC91EF8D"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "Value": 92.4,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "304CAF09-E221-5EE2-84D3-824C667F1F08"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "Value": 93.2,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "AACAAB2D-1AAB-5111-846F-62DC08C18880"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "Value": 54,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "12534264-DBB8-5ACA-BB0F-DC51429B77FF"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "Value": 58.2,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "0A8A269C-8BD2-58CB-A4DB-EDEE6C3C03A6"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "Value": 61.5,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "CB115107-794C-5101-9525-C15D8A08C555"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "Value": 64,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "8D657812-4589-578D-BCC5-129B473F2062"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "Value": 66.8,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "4F44E192-3A5B-5D6C-9BBE-FC929B7818F9"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "Value": 68.5,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "CE30C8A8-EDED-518B-94C9-AB8C190AE16D"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "Value": 8,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "58B88D2D-EDD2-5813-90AF-CE50F324BB6B"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "Value": 12,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "BEBEE565-213D-568E-80B1-534E0EDC1223"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "Value": 16,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "BA62CB91-5F42-5269-AC20-5BBFE8F37550"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "Value": 20,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "9BD44EB7-E9C1-5573-8954-0AF802ABEE10"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "Value": 24,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "DEC549D5-D91B-5879-B614-EC99E88E0CFE"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "Value": 28,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "66F3B60D-6222-50BB-95DB-2E11F1C1C7F5",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "439799F1-090E-5292-9B61-A60E39135273"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "Value": 28.5,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "1D0FED47-F850-561A-9CFB-649953199664",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "617F4C14-C73F-59DF-8A66-BBCCA42F13DF"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "Value": 24,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "1D0FED47-F850-561A-9CFB-649953199664",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "5DF61F85-E417-5A13-A03E-564CC30915C8"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "Value": 21.2,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "1D0FED47-F850-561A-9CFB-649953199664",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "8E0026EA-24D7-5E82-99DF-BEA14AF68D1F"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "Value": 18.4,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "1D0FED47-F850-561A-9CFB-649953199664",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "C997CDE0-5E26-5615-BC5E-D0EF15860E38"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "Value": 15.8,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "1D0FED47-F850-561A-9CFB-649953199664",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "D3ED3DD9-2F82-5F02-B40A-B6633D00873D"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "Value": 14.5,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "1D0FED47-F850-561A-9CFB-649953199664",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "16CE8118-ECAB-5996-9FB0-D7A8EDE49FB1"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "Value": 58,
+      "IsOverride": false,
+      "Notes": "Verified 2026-05 ICF scorecard reading.",
+      "RecordedAt": "2026-05-31T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "7FBBD978-0C8A-52DF-8597-19F3749C0C88"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "Value": 63.5,
+      "IsOverride": false,
+      "Notes": "Verified 2026-06 ICF scorecard reading.",
+      "RecordedAt": "2026-06-30T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Red"
+    },
+    "primaryKey": {
+      "ID": "655214BB-09B8-54B1-9311-CC2997E9B216"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "Value": 69,
+      "IsOverride": false,
+      "Notes": "Verified 2026-07 ICF scorecard reading.",
+      "RecordedAt": "2026-07-31T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "1B0248CA-D169-5283-8C74-F9AEE1EE6947"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "Value": 73.2,
+      "IsOverride": false,
+      "Notes": "Verified 2026-08 ICF scorecard reading.",
+      "RecordedAt": "2026-08-31T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "6F614510-F95A-5522-BB5B-A1DD7AE54EBC"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "Value": 77.5,
+      "IsOverride": false,
+      "Notes": "Verified 2026-09 ICF scorecard reading.",
+      "RecordedAt": "2026-09-30T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Yellow"
+    },
+    "primaryKey": {
+      "ID": "82E518CC-FC54-5DE8-A407-AABAF6F16324"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "Value": 81,
+      "IsOverride": false,
+      "Notes": "Verified 2026-10 ICF scorecard reading.",
+      "RecordedAt": "2026-10-31T18:00:00Z",
+      "RecordedByPersonID": "77DA4FA9-8A69-5051-82D2-D4B49335EC6B",
+      "SourceType": "Manual",
+      "TierAtEntry": "Green"
+    },
+    "primaryKey": {
+      "ID": "A4C9EC5A-00BD-53D3-B64C-B7B0B49ADF08"
+    }
+  }
+]

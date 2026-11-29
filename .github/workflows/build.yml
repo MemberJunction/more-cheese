@@ -56,6 +56,8 @@ jobs:
         uses: ./.github/actions/ci-install
         with:
           published-install: npm ci
+          app-client-id: ${{ vars.APP_CLIENT_ID }}
+          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
       - name: Nothing may push to main or next
         run: npm run lint:release-pushes

@@ -1,0 +1,12 @@
+{
+  "entity": "MJ_BizApps_Tasks: Meetings",
+  "filePattern": "**/.*.json",
+  "overrides": [
+    {
+      "folder": "meetings-open",
+      "fields": [
+        "Status"
+      ]
+    }
+  ]
+}

@@ -1,12 +1,22 @@
 [
   {
     "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": null,
       "Name": "Standards Committee",
+      "Description": "Aging, labeling, and raw-milk production standards for member producers.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-03-01T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "TypeID": "97B1E92D-DBF0-5A37-BC04-963E511C198D",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/standards-committee",
       "MissionStatement": "Aging, labeling, and raw-milk production standards for member producers.",
       "Status": "Active",
-      "IsPublic": true,
-      "FormationDate": "2015-03-01"
+      "IsPublic": true
     },
     "primaryKey": {
       "ID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6"
@@ -14,12 +24,22 @@
   },
   {
     "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": null,
       "Name": "Food Safety Committee",
+      "Description": "FSMA compliance guidance, recall readiness, and the quarterly food-safety webinar series.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2014-06-01T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "TypeID": "D079B344-B897-57D0-94CB-927CF6E825AF",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/food-safety-committee",
       "MissionStatement": "FSMA compliance guidance, recall readiness, and the quarterly food-safety webinar series.",
       "Status": "Active",
-      "IsPublic": true,
-      "FormationDate": "2014-06-01"
+      "IsPublic": true
     },
     "primaryKey": {
       "ID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39"
@@ -27,12 +47,22 @@
   },
   {
     "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": null,
       "Name": "Education Committee",
+      "Description": "Course catalog, certification pathways, and the conference workshop program.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2016-01-15T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "TypeID": "D079B344-B897-57D0-94CB-927CF6E825AF",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/education-committee",
       "MissionStatement": "Course catalog, certification pathways, and the conference workshop program.",
       "Status": "Active",
-      "IsPublic": true,
-      "FormationDate": "2016-01-15"
+      "IsPublic": true
     },
     "primaryKey": {
       "ID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7"
@@ -40,12 +70,22 @@
   },
   {
     "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": null,
       "Name": "Awards & Competition Committee",
+      "Description": "Judging protocol, category definitions, and stewardship of the annual cheese competition.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "TypeID": "D079B344-B897-57D0-94CB-927CF6E825AF",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/awards-and-competition-committee",
       "MissionStatement": "Judging protocol, category definitions, and stewardship of the annual cheese competition.",
       "Status": "Active",
-      "IsPublic": true,
-      "FormationDate": "2015-01-01"
+      "IsPublic": true
     },
     "primaryKey": {
       "ID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E"
@@ -53,12 +93,22 @@
   },
   {
     "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": null,
       "Name": "Events Committee",
+      "Description": "Annual conference program, regional workshops, and the webinar calendar.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2016-09-01T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "TypeID": "D079B344-B897-57D0-94CB-927CF6E825AF",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/events-committee",
       "MissionStatement": "Annual conference program, regional workshops, and the webinar calendar.",
       "Status": "Active",
-      "IsPublic": true,
-      "FormationDate": "2016-09-01"
+      "IsPublic": true
     },
     "primaryKey": {
       "ID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842"
@@ -66,15 +116,94 @@
   },
   {
     "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": null,
       "Name": "Membership & Outreach Committee",
+      "Description": "Recruitment, retention programs, and chapter development.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2017-09-01T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "TypeID": "D079B344-B897-57D0-94CB-927CF6E825AF",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/membership-and-outreach-committee",
       "MissionStatement": "Recruitment, retention programs, and chapter development.",
       "Status": "Active",
-      "IsPublic": true,
-      "FormationDate": "2017-09-01"
+      "IsPublic": true
     },
     "primaryKey": {
       "ID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Name": "Raw-Milk Affineur Subcommittee",
+      "Description": "Subcommittee of the Standards Committee establishing 60-day aging microclimate guidelines, natural-rind flora documentation, and cave humidity telemetry standards.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-15T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
+      "TypeID": "97B1E92D-DBF0-5A37-BC04-963E511C198D",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/raw-milk-affineur-subcommittee",
+      "MissionStatement": "Define science-backed raw-milk aging parameters and protected appellation guidance for artisan affineurs.",
+      "Status": "Active",
+      "IsPublic": true
+    },
+    "primaryKey": {
+      "ID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Name": "FSMA Recall Readiness Subcommittee",
+      "Description": "Subcommittee of the Food Safety Committee coordinating quarterly mock trace-back drills, environmental Listeria swab protocols, and rapid member alert templates.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-02-01T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
+      "TypeID": "D079B344-B897-57D0-94CB-927CF6E825AF",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/fsma-recall-readiness-subcommittee",
+      "MissionStatement": "Ensure every ICF creamery maintains audit-ready trace-back and pathogen control response plans.",
+      "Status": "Active",
+      "IsPublic": true
+    },
+    "primaryKey": {
+      "ID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Name": "World Cheese Judging Panel Subcommittee",
+      "Description": "Subcommittee of the Awards & Competition Committee calibrating blind sensory scorecards, steward training, and Best-in-Show judging panels.",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": false,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-20T00:00:00Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
+      "TypeID": "D079B344-B897-57D0-94CB-927CF6E825AF",
+      "OrganizationID": null,
+      "CharterDocumentURL": "https://internationalcheese.org/charters/world-cheese-judging-panel-subcommittee",
+      "MissionStatement": "Steward transparent, calibrated sensory evaluation across all World Cheese Championship categories.",
+      "Status": "Active",
+      "IsPublic": true
+    },
+    "primaryKey": {
+      "ID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470"
     }
   }
 ]

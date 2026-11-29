@@ -172,7 +172,18 @@ for (const [entityName, entityCfg] of Object.entries(domain.entities)) {
   }
 
   // V1: For EVERY domain entity, assert declared fields are a subset of keys present across EVERY record in EVERY file of the directory (R4-2)
-  const metaDirEntry = entityNameToMetaDir.get(entityCfg.entityName);
+  // Prefer the entity's declared outputDirectory under generated/ when it has a .mj-sync.json (handles lifecycle-pass directories and shared entities like MJ: Artifacts cleanly).
+  let metaDirEntry = null;
+  if (entityCfg.outputDirectory) {
+    const directPath = path.join(rootDir, 'generated', entityCfg.outputDirectory);
+    const directSync = path.join(directPath, '.mj-sync.json');
+    if (fs.existsSync(directSync)) {
+      metaDirEntry = { dirName: entityCfg.outputDirectory, dirPath: directPath, syncConfig: JSON.parse(fs.readFileSync(directSync, 'utf8')) };
+    }
+  }
+  if (!metaDirEntry) {
+    metaDirEntry = entityNameToMetaDir.get(entityCfg.entityName);
+  }
   if (!metaDirEntry) {
     fail(`Entity '${entityName}' (${entityCfg.entityName}) does not match any data directory via .mj-sync.json`);
   }

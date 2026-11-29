@@ -18,6 +18,12 @@
       "expectedCount": 16875,
       "removed": "2026-10-09",
       "reason": "MoreCheese: Events / Event Registrations entities retired by V202609201450__v1.2.x__Retire_Events_Entities.sql (event data now lives on MJ_BizApps_Orders Event Products / Event Order Lines); the generated/ folder was left behind and its push failed on the missing entity."
+    },
+    {
+      "directory": "committee-meetings",
+      "expectedCount": 3769,
+      "removed": "2026-11-29",
+      "reason": "Committees v6.3 C4 retired standalone Committees: Meetings, Agenda Items, Attendances, and Votes tables; meetings now live on MJ_BizApps_Tasks: Meetings (preserving all 294 Meeting UUIDs) + Committees: Meeting Governances + Committees: Minutes + Committees: Motions + MJ_BizApps_Voting: Elections."
     }
   ],
   "removals": [

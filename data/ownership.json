@@ -91,11 +91,6 @@
       "classification": "frozen",
       "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation)"
     },
-    "committee-meetings": {
-      "tier": "generated",
-      "classification": "loom",
-      "reason": "Synthetic world model entity governed and validated by Loom domain config"
-    },
     "committee-memberships": {
       "tier": "generated",
       "classification": "loom",
@@ -490,6 +485,376 @@
       "tier": "config",
       "classification": "config",
       "reason": "Knowledge Hub item↔tag assignments (1,425) with weights, produced by the tagging pipeline."
+    },
+    "meetings": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "meeting-agenda-items": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "meeting-attendees": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "meeting-links": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "meeting-notes": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "committee-meeting-governances": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "committee-minute-artifacts": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "committee-minutes": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "committee-space-items": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "committee-motions": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "voting-elections": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "voting-contests": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "voting-contest-options": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "voting-eligible-voters": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "voting-election-anchors": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-periods": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-plans": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-foundation-items": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-swot-items": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-org-seats": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-org-seat-assignments": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-critical-numbers": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-critical-number-targets": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-critical-number-entries": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-priority-tasks": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-priority-key-results": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-huddles": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-huddle-participants": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-huddle-sessions": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "planning-huddle-stucks": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-pipelines": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-pipeline-companies": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-pipeline-stages": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-accounts": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-contacts": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "contracts": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "contract-orders": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-deals": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-deal-contact-roles": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-deal-payment-schedules": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-deal-stage-events": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "sales-forecast-snapshots": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-listing-types": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-type-pricing-modes": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-type-contact-modes": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-categories": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-seller-trusts": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-listings": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-inquiries": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-inquiry-messages": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "marketplace-listing-watches": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-practice-areas": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-jurisdictions": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-tiers": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-profiles": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-profile-practice-areas": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-profile-jurisdictions": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-profile-credentials": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-requests": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-assignments": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-outcomes": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-feedbacks": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "referrals-reciprocity-snapshots": {
+      "tier": "generated",
+      "classification": "loom",
+      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+    },
+    "committee-terms-2015": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2015-close": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2017": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2017-close": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2019": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2019-close": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2021": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2021-close": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2023": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "committee-terms-2023-close": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — C4 Collaboration Space lifecycle open/close bootstrap pass for historical Committee Terms"
+    },
+    "meetings-open": {
+      "tier": "generated",
+      "classification": "frozen",
+      "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — Tasks Meeting lifecycle bootstrap pass creating InProgress meetings before agenda items; finalized to Completed by meetings"
     }
   }
 }

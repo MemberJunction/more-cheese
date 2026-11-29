@@ -1,0 +1,422 @@
+[
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 1850,
+      "YellowThreshold": 2050,
+      "GreenTarget": 2200,
+      "StretchTarget": 2450,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "79B415E5-7307-5FBF-B0AB-550F5F46CF5F"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 1850,
+      "YellowThreshold": 2050,
+      "GreenTarget": 2200,
+      "StretchTarget": 2450,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "D1654CC8-76AC-5FC6-99D5-202044430750"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F4F35D90-2FD9-59E2-8243-30AC37AD31E6",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 1850,
+      "YellowThreshold": 2050,
+      "GreenTarget": 2200,
+      "StretchTarget": 2450,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "10AC4E13-3220-570A-A65C-7DE49CECCF01"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 75,
+      "YellowThreshold": 80,
+      "GreenTarget": 84,
+      "StretchTarget": 89,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "3F70E80C-F08A-536F-826E-C577AEB23606"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 75,
+      "YellowThreshold": 80,
+      "GreenTarget": 84,
+      "StretchTarget": 89,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "888D0179-3B3A-5AED-AE4D-4EB0C6157A22"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "A56E1DEA-AEE9-5553-AE4C-9A69E07B610E",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 75,
+      "YellowThreshold": 80,
+      "GreenTarget": 84,
+      "StretchTarget": 89,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "86EE5ED3-18F1-54BD-8A07-741C68262BD1"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 250,
+      "YellowThreshold": 320,
+      "GreenTarget": 390,
+      "StretchTarget": 460,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "74AE804C-945A-5FF7-AF53-0082DA5DCD66"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 250,
+      "YellowThreshold": 320,
+      "GreenTarget": 390,
+      "StretchTarget": 460,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "87BB606F-B76D-51A0-9CE5-4D05C3549799"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "3F0573F2-620D-557B-A403-8C58833FFB30",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 250,
+      "YellowThreshold": 320,
+      "GreenTarget": 390,
+      "StretchTarget": 460,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "52ACFF60-CE9E-58FA-80A4-CB90A4C49B33"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 800,
+      "YellowThreshold": 980,
+      "GreenTarget": 1120,
+      "StretchTarget": 1300,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "276B8B6E-295E-5617-B9A8-E4D70DE3D3FB"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 800,
+      "YellowThreshold": 980,
+      "GreenTarget": 1120,
+      "StretchTarget": 1300,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "B48E2176-5AA5-53DB-91EB-F23ED313CB02"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "66AB6A79-4F93-5C4C-9474-DB8A230B94D8",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 800,
+      "YellowThreshold": 980,
+      "GreenTarget": 1120,
+      "StretchTarget": 1300,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "1CC3D365-E1FD-5BE9-B80E-F2A56D0D5322"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 280000,
+      "YellowThreshold": 380000,
+      "GreenTarget": 480000,
+      "StretchTarget": 620000,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "C34C5BFD-259D-501A-B7CF-4660DBADF994"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 280000,
+      "YellowThreshold": 380000,
+      "GreenTarget": 480000,
+      "StretchTarget": 620000,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "5DD5FFCE-32CF-5E4F-9233-39FF801A20E3"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "5B808B16-D7CD-56A9-9D79-60F929D8883C",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 280000,
+      "YellowThreshold": 380000,
+      "GreenTarget": 480000,
+      "StretchTarget": 620000,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "D7985332-2697-5DAD-B67D-DE6A00E0B4D3"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 75,
+      "YellowThreshold": 84,
+      "GreenTarget": 90,
+      "StretchTarget": 96,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "E9C9364B-5918-5A06-90EC-ADF70F4E2755"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 75,
+      "YellowThreshold": 84,
+      "GreenTarget": 90,
+      "StretchTarget": 96,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "9A1698FC-D42C-5D25-A425-903A41F27903"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "F542E9D2-3CF5-5E7D-9413-792B71B39785",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 75,
+      "YellowThreshold": 84,
+      "GreenTarget": 90,
+      "StretchTarget": 96,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "822C6820-DD99-5329-90B0-D5FAA964FB9F"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 45,
+      "YellowThreshold": 55,
+      "GreenTarget": 65,
+      "StretchTarget": 75,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "DD297453-4239-5BBD-8255-1FF8B640894D"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 45,
+      "YellowThreshold": 55,
+      "GreenTarget": 65,
+      "StretchTarget": 75,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "A6F1DE85-2465-537A-B7C7-14D05B2B7612"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "FA15A345-4261-5D16-8229-FC6AF8DC68ED",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 45,
+      "YellowThreshold": 55,
+      "GreenTarget": 65,
+      "StretchTarget": 75,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "853CE731-581E-54C1-8ECD-E7969679214D"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 12,
+      "YellowThreshold": 18,
+      "GreenTarget": 24,
+      "StretchTarget": 35,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "D9884870-E1E4-564B-829A-EE42415F1627"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 12,
+      "YellowThreshold": 18,
+      "GreenTarget": 24,
+      "StretchTarget": 35,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "58B16711-6EAB-5B87-9C22-C145906262ED"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "BEC4CD39-5E24-53FD-92E2-AD68EA947179",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 12,
+      "YellowThreshold": 18,
+      "GreenTarget": 24,
+      "StretchTarget": 35,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "92673903-2E5A-5F34-84E7-784F73DCEEFB"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 36,
+      "YellowThreshold": 24,
+      "GreenTarget": 16,
+      "StretchTarget": 10,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "BCFFEABC-8DB8-520E-97DC-0168A7F77CD3"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 36,
+      "YellowThreshold": 24,
+      "GreenTarget": 16,
+      "StretchTarget": 10,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "BF63969F-5677-5BA6-B8DC-F4216DA26022"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "367A4490-E5BD-5A46-BC28-A65DB159D248",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 36,
+      "YellowThreshold": 24,
+      "GreenTarget": 16,
+      "StretchTarget": 10,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "30D0884C-D1C2-5DF6-9A45-45635834BC06"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "PlanningPeriodID": "53511DE4-D2D7-592D-B675-345A344C1C9E",
+      "RedThreshold": 50,
+      "YellowThreshold": 65,
+      "GreenTarget": 78,
+      "StretchTarget": 90,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "EDC15D6F-5D80-51B7-BAD1-A8F3C01C28C3"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "PlanningPeriodID": "1825BF20-4A63-5771-B946-8242703DF0EA",
+      "RedThreshold": 50,
+      "YellowThreshold": 65,
+      "GreenTarget": 78,
+      "StretchTarget": 90,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "6F3BD5DA-76AC-51EA-9D34-8C6644ABF5BE"
+    }
+  },
+  {
+    "fields": {
+      "CriticalNumberID": "60CAE64F-DDBC-5BA2-99A8-75CD7A040783",
+      "PlanningPeriodID": "9B7F5F42-DF46-591F-9EFB-3EB5F530FC5E",
+      "RedThreshold": 50,
+      "YellowThreshold": 65,
+      "GreenTarget": 78,
+      "StretchTarget": 90,
+      "TolerancePercent": 5
+    },
+    "primaryKey": {
+      "ID": "E3B54377-A61B-5D95-9EEF-A36720D762E0"
+    }
+  }
+]

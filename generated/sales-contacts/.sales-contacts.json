@@ -1,0 +1,218 @@
+[
+  {
+    "fields": {
+      "FirstName": "Lukas",
+      "LastName": "Brenner",
+      "Title": "VP Commercial Partnerships",
+      "Email": "l.brenner@alpinevat.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Event",
+      "Seniority": "Executive",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Camille",
+      "LastName": "Delacroix",
+      "Title": "Director of Technical Alliances",
+      "Email": "c.delacroix@normandieculture.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Partner",
+      "Seniority": "Director",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "ABA4D9FC-9BC5-5FE0-8BBE-DD7E145BB478"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Marcus",
+      "LastName": "Vandenberg",
+      "Title": "SVP Specialty Food Freight",
+      "Email": "m.vandenberg@glacierchain.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Referral",
+      "Seniority": "Executive",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "BC1476AB-877F-50ED-96BC-3FF807B06310"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Priya",
+      "LastName": "Subramanian",
+      "Title": "Head of Industry Marketing",
+      "Email": "p.subramanian@cheddarvault.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Website",
+      "Seniority": "Director",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "80642866-8314-572D-B0E4-7131F211EE5B"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Matteo",
+      "LastName": "Ferretti",
+      "Title": "Export Trade Director",
+      "Email": "m.ferretti@valtellinawax.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Event",
+      "Seniority": "Director",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "AB267CD0-09C0-502F-98DB-62FC9C708950"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Hannah",
+      "LastName": "Aldridge",
+      "Title": "Managing Partner",
+      "Email": "h.aldridge@vtcopper.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Existing Customer",
+      "Seniority": "Executive",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "36715B1D-EBFD-5AF4-878B-A9667170B7E6"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Stefan",
+      "LastName": "Keller",
+      "Title": "Global Brand Director",
+      "Email": "s.keller@helvetiarennet.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Opportunity",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Economic Buyer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Outbound",
+      "Seniority": "Director",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "3F50CC55-D5EE-55E8-B96F-92EBC9398A08"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Tessa",
+      "LastName": "Callahan",
+      "Title": "VP Sustainability Sales",
+      "Email": "t.callahan@pacificecopack.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Opportunity",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Event",
+      "Seniority": "Executive",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "634B6B56-B3F5-5E04-B1CF-BD22A5FCEAA0"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Dieter",
+      "LastName": "Hoffmann",
+      "Title": "North America Sales Lead",
+      "Email": "d.hoffmann@bavariapress.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Opportunity",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Technical Buyer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Referral",
+      "Seniority": "Director",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D91077BA-DA40-5668-BC54-AE3D54FBF1E5"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Dr. Miriam",
+      "LastName": "Okafor",
+      "Title": "VP Food Safety Partnerships",
+      "Email": "m.okafor@lactolab.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Customer",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Champion",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Partner",
+      "Seniority": "Executive",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D050D583-F231-5231-B009-3D46C4074C93"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Claire",
+      "LastName": "Beauchamp",
+      "Title": "Commercial Director",
+      "Email": "c.beauchamp@savoieboards.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=SQL",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Influencer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Website",
+      "Seniority": "Director",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "A8D1BB3A-2A99-5F88-85FB-D5C26758C6A1"
+    }
+  },
+  {
+    "fields": {
+      "FirstName": "Owen",
+      "LastName": "Kowalski",
+      "Title": "Director of Dairy Solutions",
+      "Email": "o.kowalski@heartlandbrine.example",
+      "Status": "Active",
+      "LifecycleStageTypeID": "@lookup:MJ_BizApps_Sales: Lifecycle Stage Types.Name=Opportunity",
+      "BuyingRoleTypeID": "@lookup:MJ_BizApps_Sales: Buying Role Types.Name=Technical Buyer",
+      "LeadSourceTypeID": "@lookup:MJ_BizApps_Sales: Lead Source Types.Name=Outbound",
+      "Seniority": "Director",
+      "OptedOutOfOutreach": false,
+      "LastEngagedAt": "2026-10-20T15:00:00Z"
+    },
+    "primaryKey": {
+      "ID": "D574D3A1-B698-5E70-A304-A693255343D6"
+    }
+  }
+]

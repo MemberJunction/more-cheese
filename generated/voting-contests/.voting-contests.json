@@ -1,0 +1,506 @@
+[
+  {
+    "fields": {
+      "ElectionID": "B26E3462-9688-5B01-84A9-4E0F22B100A7",
+      "Name": "Adopt ICF 60-Day Cave Humidity & Microflora Monitoring Standard v2.1",
+      "Description": "Roll-call electronic vote of Raw-Milk Affineur Subcommittee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "96FE1F1E-B4E1-5A92-B6F2-072B52283107"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "14F47B6C-B0CA-59E5-9AC2-1A9EA2C84314",
+      "Name": "Ratify Winter Cave Affinage Temperature Tolerance Addendum (Between-Meeting E-Ballot)",
+      "Description": "Roll-call electronic vote of Raw-Milk Affineur Subcommittee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "268CB733-CA3E-5B86-B243-06B5C1669028"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "716A3ABA-70CD-5182-86B3-AA8FD07CF014",
+      "Name": "Approve Q4 2026 Multi-State Mock Trace-Back Drill Protocol",
+      "Description": "Roll-call electronic vote of FSMA Recall Readiness Subcommittee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "0CDC0876-D73D-54A7-8C61-0FC263635FD7"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "EDCBB4A3-E584-5B33-9266-7A2C9BC596D6",
+      "Name": "Authorize Emergency Environmental Swab Lab Co-Op Discount Pool (Between-Meeting E-Ballot)",
+      "Description": "Roll-call electronic vote of FSMA Recall Readiness Subcommittee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "7B7C8A3F-5593-55E4-871D-4C02C5D6FD3D"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "7EDAF3B2-2050-5601-B5CF-E4A5E58C127C",
+      "Name": "Update 2026 World Cheese Championship Affineur Rind Scoring Weight",
+      "Description": "Roll-call electronic vote of World Cheese Judging Panel Subcommittee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "62E365CA-0A67-5BCC-AD2D-B77451092DF4"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "66065901-0198-596F-BA87-2C5129D38AC2",
+      "Name": "Confirm Blind Steward Calibration Rubric for 2026 Finals (Between-Meeting E-Ballot)",
+      "Description": "Roll-call electronic vote of World Cheese Judging Panel Subcommittee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "2E21EA77-6C60-5B47-92FF-BC1268D336C0"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "DC7683FB-ABA9-53F7-8D6B-230A42874834",
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Roll-call electronic vote of Standards Committee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "242A2D59-6B0F-5410-9E0D-0BDCA6435DED"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "C7C1532B-EA87-5D18-B3B8-3F2AA61DCB69",
+      "Name": "Endorse the proposed program changes",
+      "Description": "Roll-call electronic vote of Food Safety Committee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "AB91CD49-7D97-535D-887A-8EB9B5825EA5"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "5B33D612-E114-50E3-884B-1950A0AC9248",
+      "Name": "Endorse the proposed program changes",
+      "Description": "Roll-call electronic vote of Education Committee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "4E97FA5A-B6DB-5E50-B4B0-BB20B4391294"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "391ECABD-D5CA-5CD6-8126-C972F5927704",
+      "Name": "Adopt the revised charter language",
+      "Description": "Roll-call electronic vote of Awards & Competition Committee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "9E9BB17E-5E7B-5AB5-A33F-FFE1D4107949"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "0A45DD91-C1E2-51EA-9F44-08F6799F1991",
+      "Name": "Adopt the updated meeting cadence",
+      "Description": "Roll-call electronic vote of Events Committee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "5D8A4696-C239-50BD-908D-111E5388F90B"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "4006A60E-8A97-54B5-96D9-E2179C3A52CC",
+      "Name": "Publish the draft guidance document",
+      "Description": "Roll-call electronic vote of Membership & Outreach Committee voting members.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Motion",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "AD1BD998-50F2-565A-A403-091095FEEBA5"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "E450AC79-6FA1-5747-8816-83C2AA8D3FC4",
+      "Name": "Committee Chair (2027–28)",
+      "Description": "Select one candidate for Chair.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=irv",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "4FCC8FBF-83A9-5F0D-A4BD-AB198AF92EF4"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "E450AC79-6FA1-5747-8816-83C2AA8D3FC4",
+      "Name": "Committee Vice Chair (2027–28)",
+      "Description": "Select one candidate for Vice Chair.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=plurality",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 2,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "C81D9909-861A-5CB3-BDD4-1731E41441DE"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "B687B837-F9C6-5E94-AC01-7BE381AFEFA3",
+      "Name": "Committee Chair (2027–28)",
+      "Description": "Select one candidate for Chair.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=irv",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "A719FED0-8FD4-54A3-AA24-16C57C68EA2B"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "B687B837-F9C6-5E94-AC01-7BE381AFEFA3",
+      "Name": "Committee Vice Chair (2027–28)",
+      "Description": "Select one candidate for Vice Chair.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=plurality",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 2,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "BA42DCCC-9821-5D8F-8B77-954B0D2327C3"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "3E37CE78-6E27-55F1-BF1A-C3A78AA79054",
+      "Name": "Committee Chair (2027–28)",
+      "Description": "Select one candidate for Chair.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=irv",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "BAB7866E-EB79-57B0-A90A-03BAD0BD0104"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "3E37CE78-6E27-55F1-BF1A-C3A78AA79054",
+      "Name": "Committee Vice Chair (2027–28)",
+      "Description": "Select one candidate for Vice Chair.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=plurality",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 2,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "7227BAC4-A7F1-5BB9-AC7E-96FCAF6AC0FD"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "1D80205E-C062-5670-909A-51E8914D7FB3",
+      "Name": "ICF Board of Directors (3 Seats — 2027–2029 Class)",
+      "Description": "Rank candidates in order of preference. Three directors elected via Single Transferable Vote.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=stv",
+      "Seats": 3,
+      "MaxSelections": 6,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "2EE3EFA9-A749-5F9C-93D5-97BDD8688714"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "A6DBF5AB-6B24-5D63-8BA4-A10ADE280ED4",
+      "Name": "Amendment I: Establish ICF Protected Appellation & Heritage Seal Registry",
+      "Description": "Requires two-thirds approval of votes cast to amend Article IV of the ICF Bylaws.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "D3649973-FBF5-5059-969F-4EF787E5CE47"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "A6DBF5AB-6B24-5D63-8BA4-A10ADE280ED4",
+      "Name": "Amendment II: Micro-Farmstead Hardship & Emerging Creamery Dues Tier",
+      "Description": "Creates a permanent 40% dues reduction tier for single-herd farmsteads in their first three years.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 2,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "880742D2-59A6-5DF8-8F32-D4FD8531E96F"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "6FC12BC8-5C6E-5724-B113-94E3346FE93C",
+      "Name": "Select 2027 World Cheese Championship Host City",
+      "Description": "Rank up to four finalist cities in order of preference.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=irv",
+      "Seats": 1,
+      "MaxSelections": 4,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "90F4EC55-9C41-55BB-B335-097307DEFA1D"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "2D83946F-D17D-5998-8B9D-D7B7879B1942",
+      "Name": "2026 Member Choice Best-in-Show (Select up to 3)",
+      "Description": "Approve up to three Super Gold finalist wheels.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=approval",
+      "Seats": 1,
+      "MaxSelections": 3,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "3A89546E-6B64-56AA-82C0-3327779D9FD9"
+    }
+  },
+  {
+    "fields": {
+      "ElectionID": "2383C3E8-0437-51FC-A451-0D5F7E9D2819",
+      "Name": "Ratify ICF Cold-Chain Sustainability Charter (2027–2030)",
+      "Description": "Simple majority of votes cast ratifies the voluntary industry charter.",
+      "TallyMethodID": "@lookup:MJ_BizApps_Voting: Tally Methods.Code=majority",
+      "Seats": 1,
+      "MaxSelections": 1,
+      "MinSelections": 0,
+      "AllowAbstain": true,
+      "AllowWriteIn": false,
+      "Sequence": 1,
+      "Kind": "Question",
+      "Threshold": "Majority",
+      "ThresholdBasis": "VotesCast",
+      "TieBreakMethod": "Administrator"
+    },
+    "primaryKey": {
+      "ID": "2795A360-D935-5839-BC03-BF696D8EDFB6"
+    }
+  }
+]

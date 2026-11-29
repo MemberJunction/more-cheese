@@ -1,0 +1,104 @@
+[
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Name": "2023–24 Term",
+      "Description": "Standards Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "D165F1D8-9472-5028-82BA-8D9024A83FFA"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Name": "2023–24 Term",
+      "Description": "Food Safety Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "A493F3CA-2E6D-5C56-8C6C-2424C2B2E683"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Name": "2023–24 Term",
+      "Description": "Education Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "86EA82F2-30B6-5DA3-A5F0-CC16CFED5A1A"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Name": "2023–24 Term",
+      "Description": "Awards & Competition Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "F8BCE894-F0FA-59B0-8403-85CE2E4C8C7C"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Name": "2023–24 Term",
+      "Description": "Events Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "9D10D313-C851-56EA-9F20-B8F109A1B257"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Name": "2023–24 Term",
+      "Description": "Membership & Outreach Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "C3D1DE49-E420-5A83-BF41-B3D18D3BCA37"
+    }
+  }
+]

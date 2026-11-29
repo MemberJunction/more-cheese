@@ -233,7 +233,7 @@
     },
     "fields": {
       "ScoreModelID": "AD4FA626-F6FE-4341-9216-4CF711B9FB92",
-      "RelatedEntityID": "@lookup:MJ: Entities.Name=Committees: Attendances",
+      "RelatedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Tasks: Meeting Attendees",
       "Alias": "meetingAttendance",
       "RelationshipPath": "[]",
       "JoinType": "Left"
@@ -245,11 +245,11 @@
     },
     "fields": {
       "ScoreModelID": "AD4FA626-F6FE-4341-9216-4CF711B9FB92",
-      "RelatedEntityID": "@lookup:MJ: Entities.Name=Committees: Votes",
+      "RelatedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Voting: Participations",
       "Alias": "votes",
-      "RelationshipPath": "[{\"fk\":\"MembershipID\",\"entity\":\"Committees: Memberships\"}]",
+      "RelationshipPath": "[]",
       "JoinType": "Left",
-      "Description": "Votes reach the person through the committee membership that cast them."
+      "Description": "Ballot participations link directly to the person who voted."
     }
   },
   {

@@ -1,10 +1,17 @@
 [
   {
     "fields": {
-      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
       "Name": "2015–16 Term",
-      "StartDate": "2015-01-01",
-      "EndDate": "2016-12-31",
+      "Description": "Standards Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "ClosedAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -13,10 +20,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
       "Name": "2017–18 Term",
-      "StartDate": "2017-01-01",
-      "EndDate": "2018-12-31",
+      "Description": "Standards Committee — 2017–18 Term (2017-01-01 to 2018-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2017-01-01T00:00:00Z",
+      "PlannedCloseAt": "2018-12-31T23:59:59Z",
+      "ClosedAt": "2018-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -25,10 +39,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
       "Name": "2019–20 Term",
-      "StartDate": "2019-01-01",
-      "EndDate": "2020-12-31",
+      "Description": "Standards Committee — 2019–20 Term (2019-01-01 to 2020-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2019-01-01T00:00:00Z",
+      "PlannedCloseAt": "2020-12-31T23:59:59Z",
+      "ClosedAt": "2020-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -37,10 +58,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
       "Name": "2021–22 Term",
-      "StartDate": "2021-01-01",
-      "EndDate": "2022-12-31",
+      "Description": "Standards Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "ClosedAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -49,10 +77,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
       "Name": "2023–24 Term",
-      "StartDate": "2023-01-01",
-      "EndDate": "2024-12-31",
+      "Description": "Standards Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "ClosedAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -61,10 +96,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
       "Name": "2025–26 Term",
-      "StartDate": "2025-01-01",
-      "EndDate": "2026-12-31",
+      "Description": "Standards Committee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "Status": "Active"
     },
     "primaryKey": {
@@ -73,10 +115,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
       "Name": "2015–16 Term",
-      "StartDate": "2015-01-01",
-      "EndDate": "2016-12-31",
+      "Description": "Food Safety Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "ClosedAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -85,10 +134,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
       "Name": "2017–18 Term",
-      "StartDate": "2017-01-01",
-      "EndDate": "2018-12-31",
+      "Description": "Food Safety Committee — 2017–18 Term (2017-01-01 to 2018-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2017-01-01T00:00:00Z",
+      "PlannedCloseAt": "2018-12-31T23:59:59Z",
+      "ClosedAt": "2018-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -97,10 +153,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
       "Name": "2019–20 Term",
-      "StartDate": "2019-01-01",
-      "EndDate": "2020-12-31",
+      "Description": "Food Safety Committee — 2019–20 Term (2019-01-01 to 2020-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2019-01-01T00:00:00Z",
+      "PlannedCloseAt": "2020-12-31T23:59:59Z",
+      "ClosedAt": "2020-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -109,10 +172,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
       "Name": "2021–22 Term",
-      "StartDate": "2021-01-01",
-      "EndDate": "2022-12-31",
+      "Description": "Food Safety Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "ClosedAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -121,10 +191,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
       "Name": "2023–24 Term",
-      "StartDate": "2023-01-01",
-      "EndDate": "2024-12-31",
+      "Description": "Food Safety Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "ClosedAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -133,10 +210,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
       "Name": "2025–26 Term",
-      "StartDate": "2025-01-01",
-      "EndDate": "2026-12-31",
+      "Description": "Food Safety Committee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "Status": "Active"
     },
     "primaryKey": {
@@ -145,10 +229,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
       "Name": "2015–16 Term",
-      "StartDate": "2015-01-01",
-      "EndDate": "2016-12-31",
+      "Description": "Education Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "ClosedAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -157,10 +248,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
       "Name": "2017–18 Term",
-      "StartDate": "2017-01-01",
-      "EndDate": "2018-12-31",
+      "Description": "Education Committee — 2017–18 Term (2017-01-01 to 2018-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2017-01-01T00:00:00Z",
+      "PlannedCloseAt": "2018-12-31T23:59:59Z",
+      "ClosedAt": "2018-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -169,10 +267,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
       "Name": "2019–20 Term",
-      "StartDate": "2019-01-01",
-      "EndDate": "2020-12-31",
+      "Description": "Education Committee — 2019–20 Term (2019-01-01 to 2020-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2019-01-01T00:00:00Z",
+      "PlannedCloseAt": "2020-12-31T23:59:59Z",
+      "ClosedAt": "2020-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -181,10 +286,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
       "Name": "2021–22 Term",
-      "StartDate": "2021-01-01",
-      "EndDate": "2022-12-31",
+      "Description": "Education Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "ClosedAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -193,10 +305,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
       "Name": "2023–24 Term",
-      "StartDate": "2023-01-01",
-      "EndDate": "2024-12-31",
+      "Description": "Education Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "ClosedAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -205,10 +324,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
       "Name": "2025–26 Term",
-      "StartDate": "2025-01-01",
-      "EndDate": "2026-12-31",
+      "Description": "Education Committee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "Status": "Active"
     },
     "primaryKey": {
@@ -217,10 +343,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
       "Name": "2015–16 Term",
-      "StartDate": "2015-01-01",
-      "EndDate": "2016-12-31",
+      "Description": "Awards & Competition Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "ClosedAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -229,10 +362,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
       "Name": "2017–18 Term",
-      "StartDate": "2017-01-01",
-      "EndDate": "2018-12-31",
+      "Description": "Awards & Competition Committee — 2017–18 Term (2017-01-01 to 2018-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2017-01-01T00:00:00Z",
+      "PlannedCloseAt": "2018-12-31T23:59:59Z",
+      "ClosedAt": "2018-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -241,10 +381,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
       "Name": "2019–20 Term",
-      "StartDate": "2019-01-01",
-      "EndDate": "2020-12-31",
+      "Description": "Awards & Competition Committee — 2019–20 Term (2019-01-01 to 2020-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2019-01-01T00:00:00Z",
+      "PlannedCloseAt": "2020-12-31T23:59:59Z",
+      "ClosedAt": "2020-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -253,10 +400,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
       "Name": "2021–22 Term",
-      "StartDate": "2021-01-01",
-      "EndDate": "2022-12-31",
+      "Description": "Awards & Competition Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "ClosedAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -265,10 +419,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
       "Name": "2023–24 Term",
-      "StartDate": "2023-01-01",
-      "EndDate": "2024-12-31",
+      "Description": "Awards & Competition Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "ClosedAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -277,10 +438,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
       "Name": "2025–26 Term",
-      "StartDate": "2025-01-01",
-      "EndDate": "2026-12-31",
+      "Description": "Awards & Competition Committee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "Status": "Active"
     },
     "primaryKey": {
@@ -289,10 +457,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
       "Name": "2015–16 Term",
-      "StartDate": "2015-01-01",
-      "EndDate": "2016-12-31",
+      "Description": "Events Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "ClosedAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -301,10 +476,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
       "Name": "2017–18 Term",
-      "StartDate": "2017-01-01",
-      "EndDate": "2018-12-31",
+      "Description": "Events Committee — 2017–18 Term (2017-01-01 to 2018-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2017-01-01T00:00:00Z",
+      "PlannedCloseAt": "2018-12-31T23:59:59Z",
+      "ClosedAt": "2018-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -313,10 +495,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
       "Name": "2019–20 Term",
-      "StartDate": "2019-01-01",
-      "EndDate": "2020-12-31",
+      "Description": "Events Committee — 2019–20 Term (2019-01-01 to 2020-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2019-01-01T00:00:00Z",
+      "PlannedCloseAt": "2020-12-31T23:59:59Z",
+      "ClosedAt": "2020-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -325,10 +514,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
       "Name": "2021–22 Term",
-      "StartDate": "2021-01-01",
-      "EndDate": "2022-12-31",
+      "Description": "Events Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "ClosedAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -337,10 +533,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
       "Name": "2023–24 Term",
-      "StartDate": "2023-01-01",
-      "EndDate": "2024-12-31",
+      "Description": "Events Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "ClosedAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -349,10 +552,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
       "Name": "2025–26 Term",
-      "StartDate": "2025-01-01",
-      "EndDate": "2026-12-31",
+      "Description": "Events Committee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "Status": "Active"
     },
     "primaryKey": {
@@ -361,10 +571,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
       "Name": "2017–18 Term",
-      "StartDate": "2017-01-01",
-      "EndDate": "2018-12-31",
+      "Description": "Membership & Outreach Committee — 2017–18 Term (2017-01-01 to 2018-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2017-01-01T00:00:00Z",
+      "PlannedCloseAt": "2018-12-31T23:59:59Z",
+      "ClosedAt": "2018-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -373,10 +590,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
       "Name": "2019–20 Term",
-      "StartDate": "2019-01-01",
-      "EndDate": "2020-12-31",
+      "Description": "Membership & Outreach Committee — 2019–20 Term (2019-01-01 to 2020-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2019-01-01T00:00:00Z",
+      "PlannedCloseAt": "2020-12-31T23:59:59Z",
+      "ClosedAt": "2020-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -385,10 +609,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
       "Name": "2021–22 Term",
-      "StartDate": "2021-01-01",
-      "EndDate": "2022-12-31",
+      "Description": "Membership & Outreach Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "ClosedAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -397,10 +628,17 @@
   },
   {
     "fields": {
-      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
       "Name": "2023–24 Term",
-      "StartDate": "2023-01-01",
-      "EndDate": "2024-12-31",
+      "Description": "Membership & Outreach Committee — 2023–24 Term (2023-01-01 to 2024-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2023-01-01T00:00:00Z",
+      "PlannedCloseAt": "2024-12-31T23:59:59Z",
+      "ClosedAt": "2024-12-31T23:59:59Z",
+      "AllowParentAssignees": true,
       "Status": "Completed"
     },
     "primaryKey": {
@@ -409,14 +647,78 @@
   },
   {
     "fields": {
-      "CommitteeID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
       "Name": "2025–26 Term",
-      "StartDate": "2025-01-01",
-      "EndDate": "2026-12-31",
+      "Description": "Membership & Outreach Committee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
       "Status": "Active"
     },
     "primaryKey": {
       "ID": "861EBDAB-5708-53DE-8502-5E61A8884106"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+      "Name": "2025–26 Term",
+      "Description": "Raw-Milk Affineur Subcommittee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "4E624152-7652-55CE-B81D-C4ABA7E1DDC7"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "8A3B4365-C29B-5AE7-8144-AC35896CD6B3",
+      "Name": "2025–26 Term",
+      "Description": "FSMA Recall Readiness Subcommittee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "A326DAF0-4520-5088-A594-B7B1A685B7ED"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "D59F765E-DC6F-55CA-B1D0-8E79B5FA6470",
+      "Name": "2025–26 Term",
+      "Description": "World Cheese Judging Panel Subcommittee — 2025–26 Term (2025-01-01 to 2026-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2025-01-01T00:00:00Z",
+      "PlannedCloseAt": "2026-12-31T23:59:59Z",
+      "ClosedAt": null,
+      "AllowParentAssignees": true,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "88B9A5C0-0B40-561A-ACF3-6A8438571E22"
     }
   }
 ]

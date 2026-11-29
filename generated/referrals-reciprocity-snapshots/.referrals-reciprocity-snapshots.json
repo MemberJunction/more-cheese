@@ -1,0 +1,362 @@
+[
+  {
+    "fields": {
+      "ProfessionalProfileID": "977AB52E-921D-50D1-9444-AC60283D3401",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 2,
+      "ReferralsReceived": 3,
+      "ReferralsAccepted": 3,
+      "ReferralsResolved": 2,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 7,
+      "ReciprocityIndex": 0.75,
+      "AttributedFeeTotal": 4500
+    },
+    "primaryKey": {
+      "ID": "1D555746-356B-502C-B904-1CB07BD50919"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "9C084314-9EAA-5E75-A219-0DD01CFA472D",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 3,
+      "ReferralsReceived": 4,
+      "ReferralsAccepted": 4,
+      "ReferralsResolved": 3,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 8.2,
+      "ReciprocityIndex": 0.83,
+      "AttributedFeeTotal": 6300
+    },
+    "primaryKey": {
+      "ID": "DB09F7D8-44EE-507F-967E-4615DF02B3DD"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "CB1D6A56-C319-58A8-98F1-7FC9F987D7D6",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 4,
+      "ReferralsReceived": 5,
+      "ReferralsAccepted": 5,
+      "ReferralsResolved": 4,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 9.4,
+      "ReciprocityIndex": 0.91,
+      "AttributedFeeTotal": 8100
+    },
+    "primaryKey": {
+      "ID": "C6838351-B14A-53AF-9A8C-5F68474B57F7"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "62D77461-45CC-559C-8AD6-D987E01C41FD",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 5,
+      "ReferralsReceived": 6,
+      "ReferralsAccepted": 6,
+      "ReferralsResolved": 5,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 10.6,
+      "ReciprocityIndex": 0.99,
+      "AttributedFeeTotal": 9900
+    },
+    "primaryKey": {
+      "ID": "DAF6E09E-665D-5189-BB6C-E21C179F3C60"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "046E7E6E-B9E8-5864-AA66-2534A4B8D718",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 6,
+      "ReferralsReceived": 7,
+      "ReferralsAccepted": 7,
+      "ReferralsResolved": 6,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 11.8,
+      "ReciprocityIndex": 1.07,
+      "AttributedFeeTotal": 11700
+    },
+    "primaryKey": {
+      "ID": "1A5716E3-1897-52E7-B95C-C1022A7414CD"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "FC1A8C29-55AD-5A29-9891-F2254F4AAAA8",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 2,
+      "ReferralsReceived": 8,
+      "ReferralsAccepted": 3,
+      "ReferralsResolved": 2,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 13,
+      "ReciprocityIndex": 0.75,
+      "AttributedFeeTotal": 13500
+    },
+    "primaryKey": {
+      "ID": "6AC467B8-DE77-5FD2-8374-33FA8F4378E5"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "488A5E8D-4DA4-570B-B7CA-CDD975517DA7",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 3,
+      "ReferralsReceived": 3,
+      "ReferralsAccepted": 4,
+      "ReferralsResolved": 3,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 14.2,
+      "ReciprocityIndex": 0.83,
+      "AttributedFeeTotal": 4500
+    },
+    "primaryKey": {
+      "ID": "58830346-B199-56FF-ADF8-6424C0389C3C"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "AA220D74-BE04-5AB7-89C4-16076F758858",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 4,
+      "ReferralsReceived": 4,
+      "ReferralsAccepted": 5,
+      "ReferralsResolved": 4,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 15.4,
+      "ReciprocityIndex": 0.91,
+      "AttributedFeeTotal": 6300
+    },
+    "primaryKey": {
+      "ID": "70CB98EC-1E48-5EE7-8F01-861C6FC9A5B8"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "A80C83AF-3F2E-5866-977E-2D784093CE27",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 5,
+      "ReferralsReceived": 5,
+      "ReferralsAccepted": 6,
+      "ReferralsResolved": 5,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 7,
+      "ReciprocityIndex": 0.99,
+      "AttributedFeeTotal": 8100
+    },
+    "primaryKey": {
+      "ID": "6E44311B-EAF4-539F-A457-8B5270B957CB"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "4738F948-37A7-5436-BFEE-B093D19B1435",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 6,
+      "ReferralsReceived": 6,
+      "ReferralsAccepted": 7,
+      "ReferralsResolved": 6,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 8.2,
+      "ReciprocityIndex": 1.07,
+      "AttributedFeeTotal": 9900
+    },
+    "primaryKey": {
+      "ID": "EEFA7BD1-2809-515D-9516-421E2645D440"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "83BA1444-25E2-58CB-BD04-3F453F13BC01",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 2,
+      "ReferralsReceived": 7,
+      "ReferralsAccepted": 3,
+      "ReferralsResolved": 2,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 9.4,
+      "ReciprocityIndex": 0.75,
+      "AttributedFeeTotal": 11700
+    },
+    "primaryKey": {
+      "ID": "3B00BDDC-B2D0-5AAD-A1D9-CD8D81CB1062"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "62DA8C52-8C54-504A-AC76-A26AF474D1A2",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 3,
+      "ReferralsReceived": 8,
+      "ReferralsAccepted": 4,
+      "ReferralsResolved": 3,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 10.6,
+      "ReciprocityIndex": 0.83,
+      "AttributedFeeTotal": 13500
+    },
+    "primaryKey": {
+      "ID": "E7FFED17-B0D4-5394-BFBC-63B1AC7B8EF1"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "62B5B94C-ACF4-5177-BBC1-91DBA054E9F8",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 4,
+      "ReferralsReceived": 3,
+      "ReferralsAccepted": 5,
+      "ReferralsResolved": 4,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 11.8,
+      "ReciprocityIndex": 0.91,
+      "AttributedFeeTotal": 4500
+    },
+    "primaryKey": {
+      "ID": "F08DDED7-B4A8-5C8C-B7F9-46E7C2128357"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "F4E3F011-F0E4-5ACC-8051-8C26A3DE575F",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 5,
+      "ReferralsReceived": 4,
+      "ReferralsAccepted": 6,
+      "ReferralsResolved": 5,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 13,
+      "ReciprocityIndex": 0.99,
+      "AttributedFeeTotal": 6300
+    },
+    "primaryKey": {
+      "ID": "97E0D3C4-7708-57E8-BA10-B6F996B723B7"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "64CF3E4E-B858-5EA2-BE53-7960B66A45F2",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 6,
+      "ReferralsReceived": 5,
+      "ReferralsAccepted": 7,
+      "ReferralsResolved": 6,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 14.2,
+      "ReciprocityIndex": 1.07,
+      "AttributedFeeTotal": 8100
+    },
+    "primaryKey": {
+      "ID": "A77F7E97-FC56-5255-B71F-A37756D68A2A"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "D55E0FF8-B5CE-5636-8660-00EDDA6D0801",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 2,
+      "ReferralsReceived": 6,
+      "ReferralsAccepted": 3,
+      "ReferralsResolved": 2,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 15.4,
+      "ReciprocityIndex": 0.75,
+      "AttributedFeeTotal": 9900
+    },
+    "primaryKey": {
+      "ID": "C8838785-3E8A-5C1B-8E05-C3A79F3C5111"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "26D3D389-5640-5351-A402-261D72EA46BF",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 3,
+      "ReferralsReceived": 7,
+      "ReferralsAccepted": 4,
+      "ReferralsResolved": 3,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 7,
+      "ReciprocityIndex": 0.83,
+      "AttributedFeeTotal": 11700
+    },
+    "primaryKey": {
+      "ID": "1BB90908-3CA5-5C36-9153-E3F0001D4B21"
+    }
+  },
+  {
+    "fields": {
+      "ProfessionalProfileID": "8FA50937-836A-5FE3-A884-C13F82BB6934",
+      "ComputedAt": "2026-10-31T12:00:00Z",
+      "PeriodStart": "2026-01-01",
+      "PeriodEnd": "2026-10-31",
+      "ReferralsSent": 4,
+      "ReferralsReceived": 8,
+      "ReferralsAccepted": 5,
+      "ReferralsResolved": 4,
+      "SLABreachCount": 0,
+      "AcceptanceRate": 0.92,
+      "MedianResponseHours": 8.2,
+      "ReciprocityIndex": 0.91,
+      "AttributedFeeTotal": 13500
+    },
+    "primaryKey": {
+      "ID": "BC0D3C75-67DF-5719-A4B0-7E53E69C3FD7"
+    }
+  }
+]

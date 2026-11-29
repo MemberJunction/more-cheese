@@ -32,14 +32,36 @@
       "schema": "__mj_BizAppsCommon",
       "pack": "core",
       "outputDirectory": "activities",
-      "businessKey": ["Title", "StartedAt"],
+      "businessKey": [
+        "Title",
+        "StartedAt"
+      ],
       "fields": {
-        "ID": { "name": "ID", "type": "uuid", "isPrimaryKey": true },
-        "ActivityTypeID": { "name": "ActivityTypeID", "type": "string" },
-        "StartedAt": { "name": "StartedAt", "type": "date" },
-        "Title": { "name": "Title", "type": "string" },
-        "Direction": { "name": "Direction", "type": "string" },
-        "Status": { "name": "Status", "type": "string" }
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ActivityTypeID": {
+          "name": "ActivityTypeID",
+          "type": "string"
+        },
+        "StartedAt": {
+          "name": "StartedAt",
+          "type": "date"
+        },
+        "Title": {
+          "name": "Title",
+          "type": "string"
+        },
+        "Direction": {
+          "name": "Direction",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        }
       },
       "foreignKeys": {},
       "isImmutable": false
@@ -51,16 +73,38 @@
       "schema": "__mj_BizAppsCommon",
       "pack": "core",
       "outputDirectory": "activity-links",
-      "businessKey": ["ActivityID", "RecordID"],
+      "businessKey": [
+        "ActivityID",
+        "RecordID"
+      ],
       "fields": {
-        "ID": { "name": "ID", "type": "uuid", "isPrimaryKey": true },
-        "ActivityID": { "name": "ActivityID", "type": "uuid" },
-        "Role": { "name": "Role", "type": "string" },
-        "EntityID": { "name": "EntityID", "type": "string" },
-        "RecordID": { "name": "RecordID", "type": "string" }
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ActivityID": {
+          "name": "ActivityID",
+          "type": "uuid"
+        },
+        "Role": {
+          "name": "Role",
+          "type": "string"
+        },
+        "EntityID": {
+          "name": "EntityID",
+          "type": "string"
+        },
+        "RecordID": {
+          "name": "RecordID",
+          "type": "string"
+        }
       },
       "foreignKeys": {
-        "ActivityID": { "targetEntity": "Activity", "targetField": "ID" }
+        "ActivityID": {
+          "targetEntity": "Activity",
+          "targetField": "ID"
+        }
       },
       "isImmutable": false
     },
@@ -180,16 +224,36 @@
             "conditionalOn": "Gender",
             "distributions": {
               "Female": {
-                "values": ["Ms.", "Mrs.", "Dr."],
-                "weights": [0.75, 0.20, 0.05]
+                "values": [
+                  "Ms.",
+                  "Mrs.",
+                  "Dr."
+                ],
+                "weights": [
+                  0.75,
+                  0.2,
+                  0.05
+                ]
               },
               "Male": {
-                "values": ["Mr.", "Dr."],
-                "weights": [0.95, 0.05]
+                "values": [
+                  "Mr.",
+                  "Dr."
+                ],
+                "weights": [
+                  0.95,
+                  0.05
+                ]
               },
               "Non-binary": {
-                "values": ["Mx.", "Dr."],
-                "weights": [0.95, 0.05]
+                "values": [
+                  "Mx.",
+                  "Dr."
+                ],
+                "weights": [
+                  0.95,
+                  0.05
+                ]
               }
             }
           }
@@ -576,7 +640,7 @@
     "CommitteeMembership": {
       "name": "CommitteeMembership",
       "entityName": "Committees: Memberships",
-      "targetTable": "Member",
+      "targetTable": "Membership",
       "schema": "__mj_BizAppsCommittees",
       "pack": "community",
       "outputDirectory": "committee-memberships",
@@ -614,20 +678,21 @@
         "Status": {
           "name": "Status",
           "type": "string"
+        },
+        "RenewalIntent": {
+          "name": "RenewalIntent",
+          "type": "string",
+          "nullable": true
         }
       },
       "foreignKeys": {
         "PersonID": {
-          "fieldName": "PersonID",
           "targetEntity": "Person",
-          "targetField": "ID",
-          "cardinality": "many-to-one"
+          "targetField": "ID"
         },
         "TermID": {
-          "fieldName": "TermID",
           "targetEntity": "CommitteeTerm",
-          "targetField": "ID",
-          "cardinality": "many-to-one"
+          "targetField": "ID"
         }
       },
       "isImmutable": false
@@ -736,185 +801,6 @@
       "foreignKeys": {},
       "isImmutable": false
     },
-    "CommitteeAgendaItem": {
-      "name": "CommitteeAgendaItem",
-      "entityName": "Committees: Agenda Items",
-      "targetTable": "AgendaItem",
-      "schema": "__mj_BizAppsCommittees",
-      "pack": "community",
-      "outputDirectory": "committee-agenda-items",
-      "businessKey": [
-        "MeetingID",
-        "Sequence"
-      ],
-      "fields": {
-        "ID": {
-          "name": "ID",
-          "type": "uuid",
-          "isPrimaryKey": true
-        },
-        "MeetingID": {
-          "name": "MeetingID",
-          "type": "uuid"
-        },
-        "Sequence": {
-          "name": "Sequence",
-          "type": "number"
-        },
-        "Name": {
-          "name": "Name",
-          "type": "string"
-        },
-        "PresenterPersonID": {
-          "name": "PresenterPersonID",
-          "type": "uuid"
-        },
-        "DurationMinutes": {
-          "name": "DurationMinutes",
-          "type": "number"
-        },
-        "ItemType": {
-          "name": "ItemType",
-          "type": "string"
-        },
-        "Status": {
-          "name": "Status",
-          "type": "string"
-        }
-      },
-      "foreignKeys": {
-        "MeetingID": {
-          "targetEntity": "CommitteeMeeting",
-          "targetField": "ID"
-        },
-        "PresenterPersonID": {
-          "targetEntity": "Person",
-          "targetField": "ID"
-        }
-      },
-      "isImmutable": false
-    },
-    "CommitteeAttendance": {
-      "name": "CommitteeAttendance",
-      "entityName": "Committees: Attendances",
-      "targetTable": "Attendance",
-      "schema": "__mj_BizAppsCommittees",
-      "pack": "community",
-      "outputDirectory": "committee-attendance",
-      "businessKey": [
-        "MeetingID",
-        "PersonID"
-      ],
-      "fields": {
-        "ID": {
-          "name": "ID",
-          "type": "uuid",
-          "isPrimaryKey": true
-        },
-        "MeetingID": {
-          "name": "MeetingID",
-          "type": "uuid"
-        },
-        "PersonID": {
-          "name": "PersonID",
-          "type": "uuid"
-        },
-        "AttendanceStatus": {
-          "name": "AttendanceStatus",
-          "type": "string"
-        }
-      },
-      "foreignKeys": {
-        "MeetingID": {
-          "targetEntity": "CommitteeMeeting",
-          "targetField": "ID"
-        },
-        "PersonID": {
-          "targetEntity": "Person",
-          "targetField": "ID"
-        }
-      },
-      "isImmutable": false
-    },
-    "CommitteeMeeting": {
-      "name": "CommitteeMeeting",
-      "entityName": "Committees: Meetings",
-      "targetTable": "Meeting",
-      "schema": "__mj_BizAppsCommittees",
-      "pack": "community",
-      "outputDirectory": "committee-meetings",
-      "businessKey": [
-        "CommitteeID",
-        "Name",
-        "StartDateTime"
-      ],
-      "fields": {
-        "ID": {
-          "name": "ID",
-          "type": "uuid",
-          "isPrimaryKey": true
-        },
-        "CommitteeID": {
-          "name": "CommitteeID",
-          "type": "uuid"
-        },
-        "Name": {
-          "name": "Name",
-          "type": "string"
-        },
-        "StartDateTime": {
-          "name": "StartDateTime",
-          "type": "date"
-        },
-        "EndDateTime": {
-          "name": "EndDateTime",
-          "type": "date"
-        },
-        "TimeZone": {
-          "name": "TimeZone",
-          "type": "string"
-        },
-        "LocationType": {
-          "name": "LocationType",
-          "type": "string"
-        },
-        "LocationText": {
-          "name": "LocationText",
-          "type": "string",
-          "nullable": true
-        },
-        "Status": {
-          "name": "Status",
-          "type": "string"
-        }
-      },
-      "foreignKeys": {
-        "CommitteeID": {
-          "targetEntity": "Committee",
-          "targetField": "ID"
-        }
-      },
-      "composition": {
-        "collections": {
-          "AgendaItems": {
-            "entity": "CommitteeAgendaItem",
-            "foreignKey": "MeetingID",
-            "mode": "upsert"
-          },
-          "Attendance": {
-            "entity": "CommitteeAttendance",
-            "foreignKey": "MeetingID",
-            "mode": "upsert"
-          },
-          "Motions": {
-            "entity": "CommitteeMotion",
-            "foreignKey": "MeetingID",
-            "mode": "upsert"
-          }
-        }
-      },
-      "isImmutable": false
-    },
     "CommitteeMotion": {
       "name": "CommitteeMotion",
       "entityName": "Committees: Motions",
@@ -923,8 +809,8 @@
       "pack": "community",
       "outputDirectory": "committee-motions",
       "businessKey": [
-        "MeetingID",
-        "Sequence"
+        "CommitteeID",
+        "Name"
       ],
       "fields": {
         "ID": {
@@ -934,10 +820,16 @@
         },
         "MeetingID": {
           "name": "MeetingID",
-          "type": "uuid"
+          "type": "uuid",
+          "nullable": true
         },
         "AgendaItemID": {
           "name": "AgendaItemID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "CommitteeID": {
+          "name": "CommitteeID",
           "type": "uuid"
         },
         "Sequence": {
@@ -946,6 +838,10 @@
         },
         "Name": {
           "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
           "type": "string"
         },
         "MovedByMembershipID": {
@@ -960,30 +856,19 @@
           "name": "Result",
           "type": "string"
         },
+        "VotingElectionID": {
+          "name": "VotingElectionID",
+          "type": "uuid",
+          "nullable": true
+        },
         "ResultSummary": {
-          "name": "ResultSummary",
+          "name": "ResultNotes",
           "type": "string"
-        },
-        "YesCount": {
-          "name": "YesCount",
-          "type": "number"
-        },
-        "NoCount": {
-          "name": "NoCount",
-          "type": "number"
-        },
-        "AbstainCount": {
-          "name": "AbstainCount",
-          "type": "number"
         }
       },
       "foreignKeys": {
-        "MeetingID": {
-          "targetEntity": "CommitteeMeeting",
-          "targetField": "ID"
-        },
-        "AgendaItemID": {
-          "targetEntity": "CommitteeAgendaItem",
+        "CommitteeID": {
+          "targetEntity": "Committee",
           "targetField": "ID"
         },
         "MovedByMembershipID": {
@@ -993,15 +878,6 @@
         "SecondedByMembershipID": {
           "targetEntity": "CommitteeMembership",
           "targetField": "ID"
-        }
-      },
-      "composition": {
-        "collections": {
-          "Votes": {
-            "entity": "CommitteeVote",
-            "foreignKey": "MotionID",
-            "mode": "upsert"
-          }
         }
       },
       "isImmutable": false
@@ -1014,7 +890,7 @@
       "pack": "community",
       "outputDirectory": "committee-terms",
       "businessKey": [
-        "CommitteeID",
+        "ParentID",
         "Name"
       ],
       "fields": {
@@ -1023,21 +899,50 @@
           "type": "uuid",
           "isPrimaryKey": true
         },
-        "CommitteeID": {
-          "name": "CommitteeID",
+        "SpaceTypeID": {
+          "name": "SpaceTypeID",
+          "type": "string"
+        },
+        "ParentID": {
+          "name": "ParentID",
           "type": "uuid"
         },
         "Name": {
           "name": "Name",
           "type": "string"
         },
-        "StartDate": {
-          "name": "StartDate",
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "OwnerID": {
+          "name": "OwnerID",
+          "type": "string"
+        },
+        "InheritsMembership": {
+          "name": "InheritsMembership",
+          "type": "boolean"
+        },
+        "AgentRetrieval": {
+          "name": "AgentRetrieval",
+          "type": "string"
+        },
+        "StartedAt": {
+          "name": "StartedAt",
           "type": "date"
         },
-        "EndDate": {
-          "name": "EndDate",
+        "PlannedCloseAt": {
+          "name": "PlannedCloseAt",
           "type": "date"
+        },
+        "ClosedAt": {
+          "name": "ClosedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "AllowParentAssignees": {
+          "name": "AllowParentAssignees",
+          "type": "boolean"
         },
         "Status": {
           "name": "Status",
@@ -1045,50 +950,8 @@
         }
       },
       "foreignKeys": {
-        "CommitteeID": {
+        "ParentID": {
           "targetEntity": "Committee",
-          "targetField": "ID"
-        }
-      },
-      "isImmutable": false
-    },
-    "CommitteeVote": {
-      "name": "CommitteeVote",
-      "entityName": "Committees: Votes",
-      "targetTable": "Vote",
-      "schema": "__mj_BizAppsCommittees",
-      "pack": "community",
-      "outputDirectory": "committee-votes",
-      "businessKey": [
-        "MotionID",
-        "MembershipID"
-      ],
-      "fields": {
-        "ID": {
-          "name": "ID",
-          "type": "uuid",
-          "isPrimaryKey": true
-        },
-        "MotionID": {
-          "name": "MotionID",
-          "type": "uuid"
-        },
-        "MembershipID": {
-          "name": "MembershipID",
-          "type": "uuid"
-        },
-        "VoteValue": {
-          "name": "VoteValue",
-          "type": "string"
-        }
-      },
-      "foreignKeys": {
-        "MotionID": {
-          "targetEntity": "CommitteeMotion",
-          "targetField": "ID"
-        },
-        "MembershipID": {
-          "targetEntity": "CommitteeMembership",
           "targetField": "ID"
         }
       },
@@ -1110,13 +973,60 @@
           "type": "uuid",
           "isPrimaryKey": true
         },
+        "SpaceTypeID": {
+          "name": "SpaceTypeID",
+          "type": "string"
+        },
+        "ParentID": {
+          "name": "ParentID",
+          "type": "uuid",
+          "nullable": true
+        },
         "Name": {
           "name": "Name",
           "type": "string"
         },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "OwnerID": {
+          "name": "OwnerID",
+          "type": "string"
+        },
+        "InheritsMembership": {
+          "name": "InheritsMembership",
+          "type": "boolean"
+        },
+        "AgentRetrieval": {
+          "name": "AgentRetrieval",
+          "type": "string"
+        },
+        "StartedAt": {
+          "name": "StartedAt",
+          "type": "date"
+        },
+        "ClosedAt": {
+          "name": "ClosedAt",
+          "type": "string",
+          "nullable": true
+        },
+        "AllowParentAssignees": {
+          "name": "AllowParentAssignees",
+          "type": "boolean"
+        },
         "TypeID": {
           "name": "TypeID",
           "type": "uuid"
+        },
+        "OrganizationID": {
+          "name": "OrganizationID",
+          "type": "string",
+          "nullable": true
+        },
+        "CharterDocumentURL": {
+          "name": "CharterDocumentURL",
+          "type": "string"
         },
         "MissionStatement": {
           "name": "MissionStatement",
@@ -1129,10 +1039,6 @@
         "IsPublic": {
           "name": "IsPublic",
           "type": "boolean"
-        },
-        "FormationDate": {
-          "name": "FormationDate",
-          "type": "date"
         }
       },
       "foreignKeys": {},
@@ -1737,16 +1643,36 @@
             "conditionalOn": "parent.Gender",
             "distributions": {
               "Female": {
-                "values": ["she/her", "they/them"],
-                "weights": [0.96, 0.04]
+                "values": [
+                  "she/her",
+                  "they/them"
+                ],
+                "weights": [
+                  0.96,
+                  0.04
+                ]
               },
               "Male": {
-                "values": ["he/him", "they/them"],
-                "weights": [0.96, 0.04]
+                "values": [
+                  "he/him",
+                  "they/them"
+                ],
+                "weights": [
+                  0.96,
+                  0.04
+                ]
               },
               "Non-binary": {
-                "values": ["they/them", "she/they", "he/they"],
-                "weights": [0.85, 0.08, 0.07]
+                "values": [
+                  "they/them",
+                  "she/they",
+                  "he/they"
+                ],
+                "weights": [
+                  0.85,
+                  0.08,
+                  0.07
+                ]
               }
             }
           }
@@ -2586,6 +2512,4283 @@
         }
       },
       "isImmutable": false
+    },
+    "Meeting": {
+      "name": "Meeting",
+      "entityName": "MJ_BizApps_Tasks: Meetings",
+      "targetTable": "Meeting",
+      "schema": "__mj_BizAppsTasks",
+      "pack": "community",
+      "outputDirectory": "meetings",
+      "businessKey": [
+        "Name",
+        "StartsAt"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "StartsAt": {
+          "name": "StartsAt",
+          "type": "date"
+        },
+        "EndsAt": {
+          "name": "EndsAt",
+          "type": "date"
+        },
+        "TimeZone": {
+          "name": "TimeZone",
+          "type": "string"
+        },
+        "LocationType": {
+          "name": "LocationType",
+          "type": "string"
+        },
+        "Location": {
+          "name": "Location",
+          "type": "string"
+        },
+        "OrganizerPersonID": {
+          "name": "OrganizerPersonID",
+          "type": "uuid"
+        },
+        "Visibility": {
+          "name": "Visibility",
+          "type": "string"
+        },
+        "ActualStartedAt": {
+          "name": "ActualStartedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "ActualEndedAt": {
+          "name": "ActualEndedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "CreatedByPersonID": {
+          "name": "CreatedByPersonID",
+          "type": "uuid"
+        }
+      },
+      "foreignKeys": {
+        "OrganizerPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MeetingAgendaItem": {
+      "name": "MeetingAgendaItem",
+      "entityName": "MJ_BizApps_Tasks: Meeting Agenda Items",
+      "targetTable": "MeetingAgendaItem",
+      "schema": "__mj_BizAppsTasks",
+      "pack": "community",
+      "outputDirectory": "meeting-agenda-items",
+      "businessKey": [
+        "MeetingID",
+        "Sequence"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "MeetingID": {
+          "name": "MeetingID",
+          "type": "uuid"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "TypeID": {
+          "name": "TypeID",
+          "type": "string"
+        },
+        "PresenterPersonID": {
+          "name": "PresenterPersonID",
+          "type": "uuid"
+        },
+        "DurationMinutes": {
+          "name": "DurationMinutes",
+          "type": "number"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "MeetingID": {
+          "targetEntity": "Meeting",
+          "targetField": "ID"
+        },
+        "PresenterPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MeetingAttendee": {
+      "name": "MeetingAttendee",
+      "entityName": "MJ_BizApps_Tasks: Meeting Attendees",
+      "targetTable": "MeetingAttendee",
+      "schema": "__mj_BizAppsTasks",
+      "pack": "community",
+      "outputDirectory": "meeting-attendees",
+      "businessKey": [
+        "MeetingID",
+        "PersonID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "MeetingID": {
+          "name": "MeetingID",
+          "type": "uuid"
+        },
+        "PersonID": {
+          "name": "PersonID",
+          "type": "uuid"
+        },
+        "Role": {
+          "name": "Role",
+          "type": "string"
+        },
+        "ResponseStatus": {
+          "name": "ResponseStatus",
+          "type": "string"
+        },
+        "AttendanceStatus": {
+          "name": "AttendanceStatus",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "MeetingID": {
+          "targetEntity": "Meeting",
+          "targetField": "ID"
+        },
+        "PersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MeetingLink": {
+      "name": "MeetingLink",
+      "entityName": "MJ_BizApps_Tasks: Meeting Links",
+      "targetTable": "MeetingLink",
+      "schema": "__mj_BizAppsTasks",
+      "pack": "community",
+      "outputDirectory": "meeting-links",
+      "businessKey": [
+        "MeetingID",
+        "RecordID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "MeetingID": {
+          "name": "MeetingID",
+          "type": "uuid"
+        },
+        "EntityID": {
+          "name": "EntityID",
+          "type": "string"
+        },
+        "RecordID": {
+          "name": "RecordID",
+          "type": "uuid"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "MeetingID": {
+          "targetEntity": "Meeting",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MeetingNote": {
+      "name": "MeetingNote",
+      "entityName": "MJ_BizApps_Tasks: Meeting Notes",
+      "targetTable": "MeetingNote",
+      "schema": "__mj_BizAppsTasks",
+      "pack": "community",
+      "outputDirectory": "meeting-notes",
+      "businessKey": [
+        "MeetingID",
+        "Title"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "MeetingID": {
+          "name": "MeetingID",
+          "type": "uuid"
+        },
+        "Kind": {
+          "name": "Kind",
+          "type": "string"
+        },
+        "Title": {
+          "name": "Title",
+          "type": "string"
+        },
+        "Body": {
+          "name": "Body",
+          "type": "string"
+        },
+        "Source": {
+          "name": "Source",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "AuthorPersonID": {
+          "name": "AuthorPersonID",
+          "type": "uuid"
+        }
+      },
+      "foreignKeys": {
+        "MeetingID": {
+          "targetEntity": "Meeting",
+          "targetField": "ID"
+        },
+        "AuthorPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MeetingGovernance": {
+      "name": "MeetingGovernance",
+      "entityName": "Committees: Meeting Governances",
+      "targetTable": "MeetingGovernance",
+      "schema": "__mj_BizAppsCommittees",
+      "pack": "community",
+      "outputDirectory": "committee-meeting-governances",
+      "businessKey": [
+        "MeetingID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "MeetingID": {
+          "name": "MeetingID",
+          "type": "uuid"
+        },
+        "CommitteeID": {
+          "name": "CommitteeID",
+          "type": "uuid"
+        },
+        "QuorumRequired": {
+          "name": "QuorumRequired",
+          "type": "number"
+        },
+        "QuorumMet": {
+          "name": "QuorumMet",
+          "type": "boolean",
+          "nullable": true
+        },
+        "CallToOrderAt": {
+          "name": "CallToOrderAt",
+          "type": "date",
+          "nullable": true
+        },
+        "AdjournedAt": {
+          "name": "AdjournedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "HasExecutiveSession": {
+          "name": "HasExecutiveSession",
+          "type": "boolean"
+        },
+        "PredictedQuorumRiskProbability": {
+          "name": "PredictedQuorumRiskProbability",
+          "type": "number"
+        },
+        "PredictedQuorumRiskBand": {
+          "name": "PredictedQuorumRiskBand",
+          "type": "string"
+        },
+        "PredictedQuorumRiskScoredAt": {
+          "name": "PredictedQuorumRiskScoredAt",
+          "type": "date"
+        }
+      },
+      "foreignKeys": {
+        "MeetingID": {
+          "targetEntity": "Meeting",
+          "targetField": "ID"
+        },
+        "CommitteeID": {
+          "targetEntity": "Committee",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "CommitteeMinuteArtifact": {
+      "name": "CommitteeMinuteArtifact",
+      "entityName": "MJ: Artifacts",
+      "targetTable": "Artifact",
+      "schema": "__mj",
+      "pack": "community",
+      "outputDirectory": "committee-minute-artifacts",
+      "businessKey": [
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "EnvironmentID": {
+          "name": "EnvironmentID",
+          "type": "string"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "TypeID": {
+          "name": "TypeID",
+          "type": "string"
+        },
+        "UserID": {
+          "name": "UserID",
+          "type": "string"
+        },
+        "Visibility": {
+          "name": "Visibility",
+          "type": "string"
+        },
+        "SkipEmbeddings": {
+          "name": "SkipEmbeddings",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "CommitteeMinute": {
+      "name": "CommitteeMinute",
+      "entityName": "Committees: Minutes",
+      "targetTable": "Minute",
+      "schema": "__mj_BizAppsCommittees",
+      "pack": "community",
+      "outputDirectory": "committee-minutes",
+      "businessKey": [
+        "MeetingID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "MeetingID": {
+          "name": "MeetingID",
+          "type": "uuid"
+        },
+        "Content": {
+          "name": "Content",
+          "type": "string"
+        },
+        "ApprovalStatus": {
+          "name": "ApprovalStatus",
+          "type": "string"
+        },
+        "ApprovedAt": {
+          "name": "ApprovedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "ApprovedByMeetingID": {
+          "name": "ApprovedByMeetingID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "Notes": {
+          "name": "Notes",
+          "type": "string"
+        },
+        "MJArtifactID": {
+          "name": "MJArtifactID",
+          "type": "uuid"
+        },
+        "ApprovedArtifactVersionID": {
+          "name": "ApprovedArtifactVersionID",
+          "type": "uuid",
+          "nullable": true
+        }
+      },
+      "foreignKeys": {
+        "MeetingID": {
+          "targetEntity": "Meeting",
+          "targetField": "ID"
+        },
+        "MJArtifactID": {
+          "targetEntity": "CommitteeMinuteArtifact",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "CommitteeSpaceItem": {
+      "name": "CommitteeSpaceItem",
+      "entityName": "MJ_BizApps_Collaboration: Space Items",
+      "targetTable": "SpaceItem",
+      "schema": "__mj_BizAppsCollaboration",
+      "pack": "community",
+      "outputDirectory": "committee-space-items",
+      "businessKey": [
+        "SpaceID",
+        "RecordID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "SpaceID": {
+          "name": "SpaceID",
+          "type": "uuid"
+        },
+        "EntityID": {
+          "name": "EntityID",
+          "type": "string"
+        },
+        "RecordID": {
+          "name": "RecordID",
+          "type": "uuid"
+        },
+        "Band": {
+          "name": "Band",
+          "type": "string"
+        },
+        "PromotedAt": {
+          "name": "PromotedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "PromotedByUserID": {
+          "name": "PromotedByUserID",
+          "type": "string",
+          "nullable": true
+        },
+        "Folder": {
+          "name": "Folder",
+          "type": "string"
+        },
+        "ArtifactVersionID": {
+          "name": "ArtifactVersionID",
+          "type": "uuid",
+          "nullable": true
+        }
+      },
+      "foreignKeys": {
+        "SpaceID": {
+          "targetEntity": "Committee",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "VotingElection": {
+      "name": "VotingElection",
+      "entityName": "MJ_BizApps_Voting: Elections",
+      "targetTable": "Election",
+      "schema": "__mj_BizAppsVoting",
+      "pack": "community",
+      "outputDirectory": "voting-elections",
+      "businessKey": [
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "ElectionTypeID": {
+          "name": "ElectionTypeID",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "SecrecyMode": {
+          "name": "SecrecyMode",
+          "type": "string"
+        },
+        "AssuranceTier": {
+          "type": "string",
+          "enum": [
+            "Standard",
+            "HighAssurance",
+            "Verifiable"
+          ]
+        },
+        "ResultsTiming": {
+          "type": "string",
+          "enum": [
+            "AdministratorsOnly",
+            "AfterClose",
+            "AfterVoting",
+            "Live"
+          ]
+        },
+        "ResultsAudience": {
+          "type": "string",
+          "enum": [
+            "Administrators",
+            "Eligible",
+            "HostMembers",
+            "Public",
+            "Voters"
+          ]
+        },
+        "AllowRevote": {
+          "name": "AllowRevote",
+          "type": "boolean"
+        },
+        "OpensAt": {
+          "name": "OpensAt",
+          "type": "date"
+        },
+        "ClosesAt": {
+          "name": "ClosesAt",
+          "type": "date"
+        },
+        "TimeZone": {
+          "name": "TimeZone",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "VotingContest": {
+      "name": "VotingContest",
+      "entityName": "MJ_BizApps_Voting: Contests",
+      "targetTable": "Contest",
+      "schema": "__mj_BizAppsVoting",
+      "pack": "community",
+      "outputDirectory": "voting-contests",
+      "businessKey": [
+        "ElectionID",
+        "Sequence"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ElectionID": {
+          "name": "ElectionID",
+          "type": "uuid"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "TallyMethodID": {
+          "name": "TallyMethodID",
+          "type": "string"
+        },
+        "Seats": {
+          "name": "Seats",
+          "type": "number"
+        },
+        "MaxSelections": {
+          "name": "MaxSelections",
+          "type": "number"
+        },
+        "MinSelections": {
+          "name": "MinSelections",
+          "type": "number"
+        },
+        "AllowAbstain": {
+          "name": "AllowAbstain",
+          "type": "boolean"
+        },
+        "AllowWriteIn": {
+          "name": "AllowWriteIn",
+          "type": "boolean"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        },
+        "Kind": {
+          "type": "string",
+          "enum": [
+            "Amendment",
+            "Motion",
+            "Office",
+            "Question",
+            "StandardsItem"
+          ]
+        },
+        "Threshold": {
+          "type": "string",
+          "enum": [
+            "Custom",
+            "Majority",
+            "None",
+            "ThreeFifths",
+            "ThreeQuarters",
+            "TwoThirds",
+            "Unanimous"
+          ]
+        },
+        "ThresholdBasis": {
+          "type": "string",
+          "enum": [
+            "Eligible",
+            "VotesCast"
+          ]
+        },
+        "TieBreakMethod": {
+          "type": "string",
+          "enum": [
+            "Administrator",
+            "Lot"
+          ]
+        }
+      },
+      "foreignKeys": {
+        "ElectionID": {
+          "targetEntity": "VotingElection",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "VotingContestOption": {
+      "name": "VotingContestOption",
+      "entityName": "MJ_BizApps_Voting: Contest Options",
+      "targetTable": "ContestOption",
+      "schema": "__mj_BizAppsVoting",
+      "pack": "community",
+      "outputDirectory": "voting-contest-options",
+      "businessKey": [
+        "ContestID",
+        "Sequence"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ContestID": {
+          "name": "ContestID",
+          "type": "uuid"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        },
+        "Label": {
+          "name": "Name",
+          "type": "string"
+        },
+        "CandidatePersonID": {
+          "name": "PersonID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "IsWriteIn": {
+          "type": "boolean"
+        },
+        "Status": {
+          "type": "string",
+          "enum": [
+            "Active",
+            "Withdrawn"
+          ]
+        }
+      },
+      "foreignKeys": {
+        "ContestID": {
+          "targetEntity": "VotingContest",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "VotingEligibleVoter": {
+      "name": "VotingEligibleVoter",
+      "entityName": "MJ_BizApps_Voting: Eligible Voters",
+      "targetTable": "EligibleVoter",
+      "schema": "__mj_BizAppsVoting",
+      "pack": "community",
+      "outputDirectory": "voting-eligible-voters",
+      "businessKey": [
+        "ElectionID",
+        "PersonID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ElectionID": {
+          "name": "ElectionID",
+          "type": "uuid"
+        },
+        "PersonID": {
+          "name": "PersonID",
+          "type": "uuid"
+        },
+        "Weight": {
+          "name": "Weight",
+          "type": "number"
+        },
+        "Status": {
+          "type": "string",
+          "enum": [
+            "Challenged",
+            "Eligible",
+            "Removed"
+          ]
+        },
+        "VotingClass": {
+          "name": "VoterClass",
+          "type": "string"
+        },
+        "AddedAfterFreeze": {
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "ElectionID": {
+          "targetEntity": "VotingElection",
+          "targetField": "ID"
+        },
+        "PersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "VotingElectionAnchor": {
+      "name": "VotingElectionAnchor",
+      "entityName": "MJ_BizApps_Voting: Election Anchors",
+      "targetTable": "ElectionAnchor",
+      "schema": "__mj_BizAppsVoting",
+      "pack": "community",
+      "outputDirectory": "voting-election-anchors",
+      "businessKey": [
+        "ElectionID",
+        "RecordID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ElectionID": {
+          "name": "ElectionID",
+          "type": "uuid"
+        },
+        "EntityID": {
+          "name": "EntityID",
+          "type": "string"
+        },
+        "RecordID": {
+          "name": "RecordID",
+          "type": "uuid"
+        },
+        "Role": {
+          "name": "Role",
+          "type": "string"
+        },
+        "IsPrimary": {
+          "name": "IsPrimary",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "ElectionID": {
+          "targetEntity": "VotingElection",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanningPeriod": {
+      "name": "PlanningPeriod",
+      "entityName": "MJ_BizApps_Planning: Planning Periods",
+      "targetTable": "PlanningPeriod",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-periods",
+      "businessKey": [
+        "Code"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ParentID": {
+          "name": "ParentID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Code": {
+          "name": "Code",
+          "type": "string"
+        },
+        "HorizonType": {
+          "name": "HorizonType",
+          "type": "string"
+        },
+        "StartDate": {
+          "name": "StartDate",
+          "type": "date"
+        },
+        "EndDate": {
+          "name": "EndDate",
+          "type": "date"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "PlanningPlan": {
+      "name": "PlanningPlan",
+      "entityName": "MJ_BizApps_Planning: Plans",
+      "targetTable": "Plan",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-plans",
+      "businessKey": [
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "OrganizationName": {
+          "name": "OrganizationName",
+          "type": "string"
+        },
+        "CorePurpose": {
+          "name": "CorePurpose",
+          "type": "string"
+        },
+        "LongTermGoalTitle": {
+          "name": "LongTermGoalTitle",
+          "type": "string"
+        },
+        "LongTermGoalTargetYear": {
+          "name": "LongTermGoalTargetYear",
+          "type": "number"
+        },
+        "LongTermGoalDescription": {
+          "name": "LongTermGoalDescription",
+          "type": "string"
+        },
+        "SandboxTargetMarket": {
+          "name": "SandboxTargetMarket",
+          "type": "string"
+        },
+        "ActivePlanningPeriodID": {
+          "name": "ActivePlanningPeriodID",
+          "type": "uuid"
+        },
+        "OwnerPersonID": {
+          "name": "OwnerPersonID",
+          "type": "uuid"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "OrganizationID": {
+          "name": "OrganizationID",
+          "type": "uuid"
+        }
+      },
+      "foreignKeys": {
+        "ActivePlanningPeriodID": {
+          "targetEntity": "PlanningPeriod",
+          "targetField": "ID"
+        },
+        "OwnerPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        },
+        "OrganizationID": {
+          "targetEntity": "Organization",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanFoundationItem": {
+      "name": "PlanFoundationItem",
+      "entityName": "MJ_BizApps_Planning: Plan Foundation Items",
+      "targetTable": "PlanFoundationItem",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-foundation-items",
+      "businessKey": [
+        "PlanID",
+        "Sequence"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PlanID": {
+          "name": "PlanID",
+          "type": "uuid"
+        },
+        "ItemType": {
+          "name": "ItemType",
+          "type": "string"
+        },
+        "Title": {
+          "name": "Title",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "KpiMetricSummary": {
+          "name": "KpiMetricSummary",
+          "type": "string",
+          "nullable": true
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "PlanID": {
+          "targetEntity": "PlanningPlan",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanSwotItem": {
+      "name": "PlanSwotItem",
+      "entityName": "MJ_BizApps_Planning: Plan Swot Items",
+      "targetTable": "PlanSwotItem",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-swot-items",
+      "businessKey": [
+        "PlanID",
+        "Title"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PlanID": {
+          "name": "PlanID",
+          "type": "uuid"
+        },
+        "PlanningPeriodID": {
+          "name": "PlanningPeriodID",
+          "type": "uuid"
+        },
+        "Quadrant": {
+          "name": "Quadrant",
+          "type": "string"
+        },
+        "Title": {
+          "name": "Title",
+          "type": "string"
+        },
+        "Details": {
+          "name": "Details",
+          "type": "string"
+        },
+        "AuthorPersonID": {
+          "name": "AuthorPersonID",
+          "type": "uuid"
+        },
+        "Votes": {
+          "name": "Votes",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "PlanID": {
+          "targetEntity": "PlanningPlan",
+          "targetField": "ID"
+        },
+        "PlanningPeriodID": {
+          "targetEntity": "PlanningPeriod",
+          "targetField": "ID"
+        },
+        "AuthorPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanningOrgSeat": {
+      "name": "PlanningOrgSeat",
+      "entityName": "MJ_BizApps_Planning: Org Seats",
+      "targetTable": "OrgSeat",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-org-seats",
+      "businessKey": [
+        "PlanID",
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PlanID": {
+          "name": "PlanID",
+          "type": "uuid"
+        },
+        "ParentSeatID": {
+          "name": "ParentSeatID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "SeatType": {
+          "name": "SeatType",
+          "type": "string"
+        },
+        "Purpose": {
+          "name": "Purpose",
+          "type": "string"
+        },
+        "MaxConcurrentPriorities": {
+          "name": "MaxConcurrentPriorities",
+          "type": "number"
+        },
+        "DisplayOrder": {
+          "name": "DisplayOrder",
+          "type": "number"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "PlanID": {
+          "targetEntity": "PlanningPlan",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanningOrgSeatAssignment": {
+      "name": "PlanningOrgSeatAssignment",
+      "entityName": "MJ_BizApps_Planning: Org Seat Assignments",
+      "targetTable": "OrgSeatAssignment",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-org-seat-assignments",
+      "businessKey": [
+        "SeatID",
+        "PersonID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "SeatID": {
+          "name": "SeatID",
+          "type": "uuid"
+        },
+        "PersonID": {
+          "name": "PersonID",
+          "type": "uuid"
+        },
+        "AssignmentType": {
+          "name": "AssignmentType",
+          "type": "string"
+        },
+        "RoleClarityFit": {
+          "name": "RoleClarityFit",
+          "type": "boolean"
+        },
+        "RoleMotivationFit": {
+          "name": "RoleMotivationFit",
+          "type": "boolean"
+        },
+        "RoleCapacityFit": {
+          "name": "RoleCapacityFit",
+          "type": "boolean"
+        },
+        "StartDate": {
+          "name": "StartDate",
+          "type": "date"
+        },
+        "Notes": {
+          "name": "Notes",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "SeatID": {
+          "targetEntity": "PlanningOrgSeat",
+          "targetField": "ID"
+        },
+        "PersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "CriticalNumber": {
+      "name": "CriticalNumber",
+      "entityName": "MJ_BizApps_Planning: Critical Numbers",
+      "targetTable": "CriticalNumber",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-critical-numbers",
+      "businessKey": [
+        "PlanID",
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "OrganizationID": {
+          "name": "OrganizationID",
+          "type": "uuid"
+        },
+        "PlanID": {
+          "name": "PlanID",
+          "type": "uuid"
+        },
+        "OwnerPersonID": {
+          "name": "OwnerPersonID",
+          "type": "uuid"
+        },
+        "OwnerSeatID": {
+          "name": "OwnerSeatID",
+          "type": "uuid"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "Category": {
+          "name": "Category",
+          "type": "string"
+        },
+        "Unit": {
+          "name": "Unit",
+          "type": "string"
+        },
+        "Direction": {
+          "name": "Direction",
+          "type": "string"
+        },
+        "Cadence": {
+          "name": "Cadence",
+          "type": "string"
+        },
+        "Visibility": {
+          "name": "Visibility",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "SourceType": {
+          "name": "SourceType",
+          "type": "string"
+        },
+        "LastValue": {
+          "name": "LastValue",
+          "type": "number"
+        },
+        "LastComputedAt": {
+          "name": "LastComputedAt",
+          "type": "date"
+        },
+        "IsStale": {
+          "name": "IsStale",
+          "type": "boolean"
+        },
+        "IndicatorType": {
+          "name": "IndicatorType",
+          "type": "string"
+        },
+        "TargetFormulaType": {
+          "name": "TargetFormulaType",
+          "type": "string"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "PlanID": {
+          "targetEntity": "PlanningPlan",
+          "targetField": "ID"
+        },
+        "OwnerPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        },
+        "OwnerSeatID": {
+          "targetEntity": "PlanningOrgSeat",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "CriticalNumberTarget": {
+      "name": "CriticalNumberTarget",
+      "entityName": "MJ_BizApps_Planning: Critical Number Targets",
+      "targetTable": "CriticalNumberTarget",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-critical-number-targets",
+      "businessKey": [
+        "CriticalNumberID",
+        "PlanningPeriodID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "CriticalNumberID": {
+          "name": "CriticalNumberID",
+          "type": "uuid"
+        },
+        "PlanningPeriodID": {
+          "name": "PlanningPeriodID",
+          "type": "uuid"
+        },
+        "RedThreshold": {
+          "name": "RedThreshold",
+          "type": "number"
+        },
+        "YellowThreshold": {
+          "name": "YellowThreshold",
+          "type": "number"
+        },
+        "GreenTarget": {
+          "name": "GreenThreshold",
+          "type": "number"
+        },
+        "StretchTarget": {
+          "name": "SuperGreenThreshold",
+          "type": "number"
+        },
+        "TolerancePercent": {
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "CriticalNumberID": {
+          "targetEntity": "CriticalNumber",
+          "targetField": "ID"
+        },
+        "PlanningPeriodID": {
+          "targetEntity": "PlanningPeriod",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "CriticalNumberEntry": {
+      "name": "CriticalNumberEntry",
+      "entityName": "MJ_BizApps_Planning: Critical Number Entries",
+      "targetTable": "CriticalNumberEntry",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-critical-number-entries",
+      "businessKey": [
+        "CriticalNumberID",
+        "RecordedAt"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "CriticalNumberID": {
+          "name": "CriticalNumberID",
+          "type": "uuid"
+        },
+        "Value": {
+          "name": "Value",
+          "type": "number"
+        },
+        "IsOverride": {
+          "name": "IsOverride",
+          "type": "boolean"
+        },
+        "Notes": {
+          "name": "Notes",
+          "type": "string"
+        },
+        "RecordedAt": {
+          "type": "date"
+        },
+        "RecordedByPersonID": {
+          "name": "EnteredByPersonID",
+          "type": "uuid"
+        },
+        "TierAtEntry": {
+          "type": "string",
+          "enum": [
+            "Red",
+            "Yellow",
+            "Green",
+            "Stretch"
+          ]
+        },
+        "SourceType": {
+          "type": "string",
+          "enum": [
+            "Manual",
+            "Query",
+            "Action"
+          ]
+        }
+      },
+      "foreignKeys": {
+        "CriticalNumberID": {
+          "targetEntity": "CriticalNumber",
+          "targetField": "ID"
+        },
+        "EnteredByPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PriorityTask": {
+      "name": "PriorityTask",
+      "entityName": "MJ_BizApps_Planning: Priority Tasks",
+      "targetTable": "PriorityTask",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-priority-tasks",
+      "businessKey": [
+        "PlanID",
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "TypeID": {
+          "name": "TypeID",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "Priority": {
+          "name": "Priority",
+          "type": "string"
+        },
+        "DueAt": {
+          "name": "DueAt",
+          "type": "date"
+        },
+        "StartedAt": {
+          "name": "StartedAt",
+          "type": "date"
+        },
+        "CompletedAt": {
+          "name": "CompletedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "PercentComplete": {
+          "name": "PercentComplete",
+          "type": "number"
+        },
+        "HoursEstimated": {
+          "name": "HoursEstimated",
+          "type": "number"
+        },
+        "HoursActual": {
+          "name": "HoursActual",
+          "type": "number"
+        },
+        "CreatedByPersonID": {
+          "name": "CreatedByPersonID",
+          "type": "uuid"
+        },
+        "PlanID": {
+          "name": "PlanID",
+          "type": "uuid"
+        },
+        "PlanningPeriodID": {
+          "name": "PlanningPeriodID",
+          "type": "uuid"
+        },
+        "ScopeLevel": {
+          "name": "ScopeLevel",
+          "type": "string"
+        },
+        "DepartmentName": {
+          "name": "DepartmentName",
+          "type": "string"
+        },
+        "RollupMode": {
+          "name": "RollupMode",
+          "type": "string"
+        },
+        "SubtaskAggregation": {
+          "name": "SubtaskAggregation",
+          "type": "string"
+        },
+        "RollupBlendMode": {
+          "name": "RollupBlendMode",
+          "type": "string"
+        },
+        "SubtaskBlendWeight": {
+          "name": "SubtaskBlendWeight",
+          "type": "number"
+        },
+        "ExecutiveSponsorPersonID": {
+          "name": "ExecutiveSponsorPersonID",
+          "type": "uuid"
+        },
+        "OwnerSeatID": {
+          "name": "OwnerSeatID",
+          "type": "uuid"
+        }
+      },
+      "foreignKeys": {
+        "PlanID": {
+          "targetEntity": "PlanningPlan",
+          "targetField": "ID"
+        },
+        "PlanningPeriodID": {
+          "targetEntity": "PlanningPeriod",
+          "targetField": "ID"
+        },
+        "OwnerSeatID": {
+          "targetEntity": "PlanningOrgSeat",
+          "targetField": "ID"
+        },
+        "CreatedByPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PriorityKeyResult": {
+      "name": "PriorityKeyResult",
+      "entityName": "MJ_BizApps_Planning: Priority Key Results",
+      "targetTable": "PriorityKeyResult",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-priority-key-results",
+      "businessKey": [
+        "PriorityTaskID",
+        "Sequence"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PriorityTaskID": {
+          "name": "PriorityTaskID",
+          "type": "uuid"
+        },
+        "CriticalNumberID": {
+          "name": "CriticalNumberID",
+          "type": "uuid"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "StartValue": {
+          "name": "StartValue",
+          "type": "number"
+        },
+        "TargetValue": {
+          "name": "TargetValue",
+          "type": "number"
+        },
+        "Weight": {
+          "name": "Weight",
+          "type": "number"
+        },
+        "IsPrimary": {
+          "name": "IsPrimary",
+          "type": "boolean"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        },
+        "OwnerPersonID": {
+          "name": "OwnerPersonID",
+          "type": "uuid"
+        }
+      },
+      "foreignKeys": {
+        "PriorityTaskID": {
+          "targetEntity": "PriorityTask",
+          "targetField": "ID"
+        },
+        "CriticalNumberID": {
+          "targetEntity": "CriticalNumber",
+          "targetField": "ID"
+        },
+        "OwnerPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanningHuddle": {
+      "name": "PlanningHuddle",
+      "entityName": "MJ_BizApps_Planning: Huddles",
+      "targetTable": "Huddle",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-huddles",
+      "businessKey": [
+        "PlanID",
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PlanID": {
+          "name": "PlanID",
+          "type": "uuid"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Cadence": {
+          "name": "Cadence",
+          "type": "string"
+        },
+        "DurationMinutes": {
+          "name": "DurationMinutes",
+          "type": "number"
+        },
+        "FacilitatorPersonID": {
+          "name": "FacilitatorPersonID",
+          "type": "uuid"
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "PlanID": {
+          "targetEntity": "PlanningPlan",
+          "targetField": "ID"
+        },
+        "FacilitatorPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanningHuddleParticipant": {
+      "name": "PlanningHuddleParticipant",
+      "entityName": "MJ_BizApps_Planning: Huddle Participants",
+      "targetTable": "HuddleParticipant",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-huddle-participants",
+      "businessKey": [
+        "HuddleID",
+        "PersonID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "HuddleID": {
+          "name": "HuddleID",
+          "type": "uuid"
+        },
+        "PersonID": {
+          "name": "PersonID",
+          "type": "uuid"
+        },
+        "Role": {
+          "type": "string",
+          "enum": [
+            "Facilitator",
+            "Participant",
+            "Observer"
+          ]
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "HuddleID": {
+          "targetEntity": "PlanningHuddle",
+          "targetField": "ID"
+        },
+        "PersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanningHuddleSession": {
+      "name": "PlanningHuddleSession",
+      "entityName": "MJ_BizApps_Planning: Huddle Sessions",
+      "targetTable": "HuddleSession",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-huddle-sessions",
+      "businessKey": [
+        "HuddleID",
+        "SessionDate"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "HuddleID": {
+          "name": "HuddleID",
+          "type": "uuid"
+        },
+        "SessionDate": {
+          "name": "SessionDate",
+          "type": "date"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "TopOfMindMarkdown": {
+          "name": "TopOfMindMarkdown",
+          "type": "string"
+        },
+        "SummaryMarkdown": {
+          "name": "SummaryMarkdown",
+          "type": "string",
+          "nullable": true
+        },
+        "PulseAverageScore": {
+          "name": "PulseAverageScore",
+          "type": "number",
+          "nullable": true
+        },
+        "AgendaStep": {
+          "name": "AgendaStep",
+          "type": "string"
+        },
+        "TimerRemainingSeconds": {
+          "name": "TimerRemainingSeconds",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "HuddleID": {
+          "targetEntity": "PlanningHuddle",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "PlanningHuddleStuck": {
+      "name": "PlanningHuddleStuck",
+      "entityName": "MJ_BizApps_Planning: Huddle Stucks",
+      "targetTable": "HuddleStuck",
+      "schema": "__mj_BizAppsPlanning",
+      "pack": "community",
+      "outputDirectory": "planning-huddle-stucks",
+      "businessKey": [
+        "HuddleSessionID",
+        "Title"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "HuddleSessionID": {
+          "name": "HuddleSessionID",
+          "type": "uuid"
+        },
+        "TaskID": {
+          "name": "TaskID",
+          "type": "uuid"
+        },
+        "RaisedByPersonID": {
+          "name": "RaisedByPersonID",
+          "type": "uuid"
+        },
+        "NeedsHelpFromPersonID": {
+          "name": "NeedsHelpFromPersonID",
+          "type": "uuid"
+        },
+        "Title": {
+          "name": "Title",
+          "type": "string"
+        },
+        "Details": {
+          "name": "Details",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "HuddleSessionID": {
+          "targetEntity": "PlanningHuddleSession",
+          "targetField": "ID"
+        },
+        "TaskID": {
+          "targetEntity": "PriorityTask",
+          "targetField": "ID"
+        },
+        "RaisedByPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        },
+        "NeedsHelpFromPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "SalesPipeline": {
+      "name": "SalesPipeline",
+      "entityName": "MJ_BizApps_Sales: Pipelines",
+      "targetTable": "Pipeline",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-pipelines",
+      "businessKey": [
+        "Code"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Code": {
+          "name": "Code",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "DealTypeID": {
+          "name": "DealTypeID",
+          "type": "string"
+        },
+        "DefaultForecastCategoryTypeID": {
+          "name": "DefaultForecastCategoryTypeID",
+          "type": "string"
+        },
+        "RequiresDealLines": {
+          "name": "RequiresDealLines",
+          "type": "boolean"
+        },
+        "IsDefault": {
+          "name": "IsDefault",
+          "type": "boolean"
+        },
+        "DisplayRank": {
+          "name": "DisplayRank",
+          "type": "number"
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        },
+        "IncludeInForecast": {
+          "name": "IncludeInForecast",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "SalesPipelineCompany": {
+      "name": "SalesPipelineCompany",
+      "entityName": "MJ_BizApps_Sales: Pipeline Companies",
+      "targetTable": "PipelineCompany",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-pipeline-companies",
+      "businessKey": [
+        "PipelineID",
+        "CompanyID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PipelineID": {
+          "name": "PipelineID",
+          "type": "uuid"
+        },
+        "CompanyID": {
+          "name": "CompanyID",
+          "type": "uuid"
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "PipelineID": {
+          "targetEntity": "SalesPipeline",
+          "targetField": "ID"
+        },
+        "CompanyID": {
+          "targetEntity": "Company",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "SalesPipelineStage": {
+      "name": "SalesPipelineStage",
+      "entityName": "MJ_BizApps_Sales: Pipeline Stages",
+      "targetTable": "PipelineStage",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-pipeline-stages",
+      "businessKey": [
+        "PipelineID",
+        "Code"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PipelineID": {
+          "name": "PipelineID",
+          "type": "uuid"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Code": {
+          "name": "Code",
+          "type": "string"
+        },
+        "DisplayOrder": {
+          "name": "DisplayOrder",
+          "type": "number"
+        },
+        "Probability": {
+          "name": "Probability",
+          "type": "number"
+        },
+        "ForecastCategoryTypeID": {
+          "name": "ForecastCategoryTypeID",
+          "type": "string"
+        },
+        "DealStatusTypeID": {
+          "name": "DealStatusTypeID",
+          "type": "string"
+        },
+        "RottingDays": {
+          "name": "RottingDays",
+          "type": "number",
+          "nullable": true
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "PipelineID": {
+          "targetEntity": "SalesPipeline",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "SalesAccount": {
+      "name": "SalesAccount",
+      "entityName": "MJ_BizApps_Sales: Sales Accounts",
+      "targetTable": "SalesAccount",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-accounts",
+      "businessKey": [
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "LegalName": {
+          "name": "LegalName",
+          "type": "string"
+        },
+        "OrganizationTypeID": {
+          "name": "OrganizationTypeID",
+          "type": "string"
+        },
+        "Website": {
+          "name": "Website",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "AccountTypeID": {
+          "name": "AccountTypeID",
+          "type": "string"
+        },
+        "LifecycleStageTypeID": {
+          "name": "LifecycleStageTypeID",
+          "type": "string"
+        },
+        "LeadSourceTypeID": {
+          "name": "LeadSourceTypeID",
+          "type": "string"
+        },
+        "Territory": {
+          "name": "Territory",
+          "type": "string"
+        },
+        "Tier": {
+          "name": "Tier",
+          "type": "string"
+        },
+        "ICPFitScore": {
+          "name": "ICPFitScore",
+          "type": "number"
+        },
+        "IndustryCode": {
+          "name": "IndustryCode",
+          "type": "string"
+        },
+        "AnnualRevenueBand": {
+          "name": "AnnualRevenueBand",
+          "type": "string"
+        },
+        "HealthStatus": {
+          "name": "HealthStatus",
+          "type": "string"
+        },
+        "FirstClosedWonDate": {
+          "name": "FirstClosedWonDate",
+          "type": "date",
+          "nullable": true
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "SalesContact": {
+      "name": "SalesContact",
+      "entityName": "MJ_BizApps_Sales: Sales Contacts",
+      "targetTable": "SalesContact",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-contacts",
+      "businessKey": [
+        "Email"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "FirstName": {
+          "name": "FirstName",
+          "type": "string"
+        },
+        "LastName": {
+          "name": "LastName",
+          "type": "string"
+        },
+        "Title": {
+          "name": "Title",
+          "type": "string"
+        },
+        "Email": {
+          "name": "Email",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "LifecycleStageTypeID": {
+          "name": "LifecycleStageTypeID",
+          "type": "string"
+        },
+        "BuyingRoleTypeID": {
+          "name": "BuyingRoleTypeID",
+          "type": "string"
+        },
+        "LeadSourceTypeID": {
+          "name": "LeadSourceTypeID",
+          "type": "string"
+        },
+        "Seniority": {
+          "name": "Seniority",
+          "type": "string"
+        },
+        "OptedOutOfOutreach": {
+          "name": "OptedOutOfOutreach",
+          "type": "boolean"
+        },
+        "LastEngagedAt": {
+          "name": "LastEngagedAt",
+          "type": "date"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "Contract": {
+      "name": "Contract",
+      "entityName": "MJ_BizApps_Contracts: Contracts",
+      "targetTable": "Contract",
+      "schema": "__mj_BizAppsContracts",
+      "pack": "commerce",
+      "outputDirectory": "contracts",
+      "businessKey": [
+        "ContractNumber"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ContractNumber": {
+          "name": "ContractNumber",
+          "type": "string"
+        },
+        "ContractTypeID": {
+          "name": "ContractTypeID",
+          "type": "string"
+        },
+        "CompanyID": {
+          "name": "CompanyID",
+          "type": "uuid"
+        },
+        "CustomerOrganizationID": {
+          "name": "CustomerOrganizationID",
+          "type": "uuid"
+        },
+        "PrimaryContactPersonID": {
+          "name": "PrimaryContactPersonID",
+          "type": "uuid"
+        },
+        "EffectiveDate": {
+          "name": "EffectiveDate",
+          "type": "date"
+        },
+        "ExecutedDate": {
+          "name": "ExecutedDate",
+          "type": "date"
+        },
+        "EndDate": {
+          "name": "EndDate",
+          "type": "date"
+        },
+        "AutoRenew": {
+          "name": "AutoRenew",
+          "type": "boolean"
+        },
+        "RenewalNoticeDays": {
+          "name": "RenewalNoticeDays",
+          "type": "number"
+        },
+        "CancellationWindowDays": {
+          "name": "CancellationWindowDays",
+          "type": "number"
+        },
+        "AnnualIncreasePercent": {
+          "name": "AnnualIncreasePercent",
+          "type": "number"
+        },
+        "HasModifications": {
+          "name": "HasModifications",
+          "type": "boolean"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "Notes": {
+          "name": "Notes",
+          "type": "string"
+        },
+        "CarryDiscountOnRenewal": {
+          "name": "CarryDiscountOnRenewal",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "CompanyID": {
+          "targetEntity": "Company",
+          "targetField": "ID"
+        },
+        "CustomerOrganizationID": {
+          "targetEntity": "SalesAccount",
+          "targetField": "ID"
+        },
+        "PrimaryContactPersonID": {
+          "targetEntity": "SalesContact",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ContractOrder": {
+      "name": "ContractOrder",
+      "entityName": "MJ_BizApps_Contracts: Contract Orders",
+      "targetTable": "ContractOrder",
+      "schema": "__mj_BizAppsContracts",
+      "pack": "commerce",
+      "outputDirectory": "contract-orders",
+      "businessKey": [
+        "ContractID",
+        "OrderID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ContractID": {
+          "name": "ContractID",
+          "type": "uuid"
+        },
+        "OrderID": {
+          "name": "OrderID",
+          "type": "uuid"
+        }
+      },
+      "foreignKeys": {
+        "ContractID": {
+          "targetEntity": "Contract",
+          "targetField": "ID"
+        },
+        "OrderID": {
+          "targetEntity": "Order",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "SalesDeal": {
+      "name": "SalesDeal",
+      "entityName": "MJ_BizApps_Sales: Deals",
+      "targetTable": "Deal",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-deals",
+      "businessKey": [
+        "DealNumber"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "DealNumber": {
+          "name": "DealNumber",
+          "type": "string"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "PipelineID": {
+          "name": "PipelineID",
+          "type": "uuid"
+        },
+        "PipelineStageID": {
+          "name": "PipelineStageID",
+          "type": "uuid"
+        },
+        "DealTypeID": {
+          "name": "DealTypeID",
+          "type": "string"
+        },
+        "DealStatusTypeID": {
+          "name": "DealStatusTypeID",
+          "type": "string"
+        },
+        "AccountID": {
+          "name": "AccountID",
+          "type": "uuid"
+        },
+        "PrimaryContactID": {
+          "name": "PrimaryContactID",
+          "type": "uuid"
+        },
+        "BillingContactID": {
+          "name": "BillingContactID",
+          "type": "uuid"
+        },
+        "CompanyID": {
+          "name": "CompanyID",
+          "type": "uuid"
+        },
+        "Amount": {
+          "name": "Amount",
+          "type": "number"
+        },
+        "AmountIsComputed": {
+          "name": "AmountIsComputed",
+          "type": "boolean"
+        },
+        "ARR": {
+          "name": "ARR",
+          "type": "number"
+        },
+        "MRR": {
+          "name": "MRR",
+          "type": "number"
+        },
+        "TermMonths": {
+          "name": "TermMonths",
+          "type": "number"
+        },
+        "ExpectedCloseDate": {
+          "name": "ExpectedCloseDate",
+          "type": "date"
+        },
+        "Probability": {
+          "name": "Probability",
+          "type": "number"
+        },
+        "ForecastCategoryTypeID": {
+          "name": "ForecastCategoryTypeID",
+          "type": "string"
+        },
+        "LossReasonID": {
+          "name": "LossReasonID",
+          "type": "string",
+          "nullable": true
+        },
+        "LossNotes": {
+          "name": "LossNotes",
+          "type": "string",
+          "nullable": true
+        },
+        "LeadSourceTypeID": {
+          "name": "LeadSourceTypeID",
+          "type": "string"
+        },
+        "ContractID": {
+          "name": "ContractID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "AutoRenew": {
+          "name": "AutoRenew",
+          "type": "boolean"
+        },
+        "StandardAgreementModified": {
+          "name": "StandardAgreementModified",
+          "type": "boolean"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "NextStep": {
+          "name": "NextStep",
+          "type": "string"
+        },
+        "CreationDate": {
+          "name": "CreationDate",
+          "type": "date"
+        }
+      },
+      "foreignKeys": {
+        "PipelineID": {
+          "targetEntity": "SalesPipeline",
+          "targetField": "ID"
+        },
+        "PipelineStageID": {
+          "targetEntity": "SalesPipelineStage",
+          "targetField": "ID"
+        },
+        "AccountID": {
+          "targetEntity": "SalesAccount",
+          "targetField": "ID"
+        },
+        "PrimaryContactID": {
+          "targetEntity": "SalesContact",
+          "targetField": "ID"
+        },
+        "CompanyID": {
+          "targetEntity": "Company",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "SalesDealContactRole": {
+      "name": "SalesDealContactRole",
+      "entityName": "MJ_BizApps_Sales: Deal Contact Roles",
+      "targetTable": "DealContactRole",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-deal-contact-roles",
+      "businessKey": [
+        "DealID",
+        "SalesContactID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "DealID": {
+          "name": "DealID",
+          "type": "uuid"
+        },
+        "SalesContactID": {
+          "name": "SalesContactID",
+          "type": "uuid"
+        },
+        "BuyingRoleTypeID": {
+          "name": "BuyingRoleTypeID",
+          "type": "string"
+        },
+        "Influence": {
+          "name": "Influence",
+          "type": "number"
+        },
+        "Notes": {
+          "name": "Notes",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "DealID": {
+          "targetEntity": "SalesDeal",
+          "targetField": "ID"
+        },
+        "SalesContactID": {
+          "targetEntity": "SalesContact",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "SalesDealPaymentSchedule": {
+      "name": "SalesDealPaymentSchedule",
+      "entityName": "MJ_BizApps_Sales: Deal Payment Schedules",
+      "targetTable": "DealPaymentSchedule",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-deal-payment-schedules",
+      "businessKey": [
+        "DealID",
+        "DisplayOrder"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "DealID": {
+          "name": "DealID",
+          "type": "uuid"
+        },
+        "PaymentDate": {
+          "name": "PaymentDate",
+          "type": "date"
+        },
+        "Amount": {
+          "name": "Amount",
+          "type": "number"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "DisplayOrder": {
+          "name": "DisplayOrder",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "DealID": {
+          "targetEntity": "SalesDeal",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "SalesDealStageEvent": {
+      "name": "SalesDealStageEvent",
+      "entityName": "MJ_BizApps_Sales: Deal Stage Events",
+      "targetTable": "DealStageEvent",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-deal-stage-events",
+      "businessKey": [
+        "DealID",
+        "ToStageID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "DealID": {
+          "name": "DealID",
+          "type": "uuid"
+        },
+        "FromStageID": {
+          "name": "FromStageID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "ToStageID": {
+          "name": "ToStageID",
+          "type": "uuid"
+        },
+        "ToDealStatusTypeID": {
+          "name": "ToDealStatusTypeID",
+          "type": "string"
+        },
+        "ChangedByUserID": {
+          "name": "ChangedByUserID",
+          "type": "string"
+        },
+        "ChangedAt": {
+          "name": "ChangedAt",
+          "type": "date"
+        },
+        "DaysInPreviousStage": {
+          "name": "DaysInPreviousStage",
+          "type": "number"
+        },
+        "AmountAtTransition": {
+          "name": "AmountAtTransition",
+          "type": "number"
+        },
+        "AmountAtTransitionIsComputed": {
+          "name": "AmountAtTransitionIsComputed",
+          "type": "boolean"
+        },
+        "ProbabilityAtTransition": {
+          "name": "ProbabilityAtTransition",
+          "type": "number"
+        },
+        "Notes": {
+          "name": "Notes",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "DealID": {
+          "targetEntity": "SalesDeal",
+          "targetField": "ID"
+        },
+        "ToStageID": {
+          "targetEntity": "SalesPipelineStage",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "SalesForecastSnapshot": {
+      "name": "SalesForecastSnapshot",
+      "entityName": "MJ_BizApps_Sales: Forecast Snapshots",
+      "targetTable": "ForecastSnapshot",
+      "schema": "__mj_BizAppsSales",
+      "pack": "commerce",
+      "outputDirectory": "sales-forecast-snapshots",
+      "businessKey": [
+        "PipelineID",
+        "PeriodStart"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "CompanyID": {
+          "name": "CompanyID",
+          "type": "uuid"
+        },
+        "PipelineID": {
+          "name": "PipelineID",
+          "type": "uuid"
+        },
+        "PeriodStart": {
+          "name": "PeriodStart",
+          "type": "date"
+        },
+        "PeriodEnd": {
+          "name": "PeriodEnd",
+          "type": "date"
+        },
+        "CapturedAt": {
+          "name": "CapturedAt",
+          "type": "date"
+        },
+        "CommitAmount": {
+          "name": "CommitAmount",
+          "type": "number"
+        },
+        "BestCaseAmount": {
+          "name": "BestCaseAmount",
+          "type": "number"
+        },
+        "PipelineAmount": {
+          "name": "PipelineAmount",
+          "type": "number"
+        },
+        "ClosedAmount": {
+          "name": "ClosedAmount",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "CompanyID": {
+          "targetEntity": "Company",
+          "targetField": "ID"
+        },
+        "PipelineID": {
+          "targetEntity": "SalesPipeline",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MarketplaceListingType": {
+      "name": "MarketplaceListingType",
+      "entityName": "MJ_BizApps_Marketplace: Listing Types",
+      "targetTable": "ListingType",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-listing-types",
+      "businessKey": [
+        "Code"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Code": {
+          "name": "Code",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "ComparableSchemaVersion": {
+          "name": "ComparableSchemaVersion",
+          "type": "number"
+        },
+        "IntermediationLevel": {
+          "name": "IntermediationLevel",
+          "type": "string"
+        },
+        "RequiresModeration": {
+          "name": "RequiresModeration",
+          "type": "boolean"
+        },
+        "DefaultListingDays": {
+          "name": "DefaultListingDays",
+          "type": "number"
+        },
+        "DefaultCurrencyCode": {
+          "name": "DefaultCurrencyCode",
+          "type": "string"
+        },
+        "AllowSelfAssessedCondition": {
+          "name": "AllowSelfAssessedCondition",
+          "type": "boolean"
+        },
+        "GuideMinimumAgeDays": {
+          "name": "GuideMinimumAgeDays",
+          "type": "number"
+        },
+        "GuideMinimumContributors": {
+          "name": "GuideMinimumContributors",
+          "type": "number"
+        },
+        "GuideMaximumContributorShare": {
+          "name": "GuideMaximumContributorShare",
+          "type": "number"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        },
+        "Icon": {
+          "name": "Icon",
+          "type": "string"
+        },
+        "Color": {
+          "name": "Color",
+          "type": "string"
+        },
+        "RequiresVerification": {
+          "name": "RequiresVerification",
+          "type": "boolean"
+        },
+        "ReviewPolicyID": {
+          "name": "ReviewPolicyID",
+          "type": "string"
+        },
+        "SoldDisplayDays": {
+          "name": "SoldDisplayDays",
+          "type": "number"
+        },
+        "RenewalMode": {
+          "name": "RenewalMode",
+          "type": "string"
+        },
+        "RenewalNoticeDays": {
+          "name": "RenewalNoticeDays",
+          "type": "number"
+        },
+        "EligibilityReminderDays": {
+          "name": "EligibilityReminderDays",
+          "type": "number"
+        },
+        "PaymentGraceDays": {
+          "name": "PaymentGraceDays",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "MarketplaceTypePricingMode": {
+      "name": "MarketplaceTypePricingMode",
+      "entityName": "MJ_BizApps_Marketplace: Listing Type Pricing Modes",
+      "targetTable": "ListingTypePricingMode",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-type-pricing-modes",
+      "businessKey": [
+        "ListingTypeID",
+        "Sequence"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ListingTypeID": {
+          "name": "ListingTypeID",
+          "type": "uuid"
+        },
+        "PricingModeID": {
+          "name": "PricingModeID",
+          "type": "string"
+        },
+        "IsDefault": {
+          "name": "IsDefault",
+          "type": "boolean"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "ListingTypeID": {
+          "targetEntity": "MarketplaceListingType",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MarketplaceTypeContactMode": {
+      "name": "MarketplaceTypeContactMode",
+      "entityName": "MJ_BizApps_Marketplace: Listing Type Contact Modes",
+      "targetTable": "ListingTypeContactMode",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-type-contact-modes",
+      "businessKey": [
+        "ListingTypeID",
+        "Sequence"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ListingTypeID": {
+          "name": "ListingTypeID",
+          "type": "uuid"
+        },
+        "ContactModeID": {
+          "name": "ContactModeID",
+          "type": "string"
+        },
+        "IsDefault": {
+          "name": "IsDefault",
+          "type": "boolean"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "ListingTypeID": {
+          "targetEntity": "MarketplaceListingType",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MarketplaceCategory": {
+      "name": "MarketplaceCategory",
+      "entityName": "MJ_BizApps_Marketplace: Categories",
+      "targetTable": "Category",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-categories",
+      "businessKey": [
+        "ListingTypeID",
+        "Name"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ListingTypeID": {
+          "name": "ListingTypeID",
+          "type": "uuid"
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "Sequence": {
+          "name": "Sequence",
+          "type": "number"
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        },
+        "Icon": {
+          "name": "Icon",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "ListingTypeID": {
+          "targetEntity": "MarketplaceListingType",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MarketplaceSellerTrust": {
+      "name": "MarketplaceSellerTrust",
+      "entityName": "MJ_BizApps_Marketplace: Seller Trusts",
+      "targetTable": "SellerTrust",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-seller-trusts",
+      "businessKey": [
+        "PersonID",
+        "ListingTypeID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PersonID": {
+          "name": "PersonID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "OrganizationID": {
+          "name": "OrganizationID",
+          "type": "uuid"
+        },
+        "ListingTypeID": {
+          "name": "ListingTypeID",
+          "type": "uuid"
+        },
+        "TrustLevel": {
+          "name": "TrustLevel",
+          "type": "string"
+        },
+        "Reason": {
+          "name": "Reason",
+          "type": "string"
+        },
+        "GrantedByUserID": {
+          "name": "GrantedByUserID",
+          "type": "string"
+        },
+        "GrantedAt": {
+          "name": "GrantedAt",
+          "type": "date"
+        }
+      },
+      "foreignKeys": {
+        "PersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        },
+        "OrganizationID": {
+          "targetEntity": "Organization",
+          "targetField": "ID"
+        },
+        "ListingTypeID": {
+          "targetEntity": "MarketplaceListingType",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MarketplaceListing": {
+      "name": "MarketplaceListing",
+      "entityName": "MJ_BizApps_Marketplace: Listings",
+      "targetTable": "Listing",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-listings",
+      "businessKey": [
+        "ListingTypeID",
+        "Title"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ListingTypeID": {
+          "name": "ListingTypeID",
+          "type": "uuid"
+        },
+        "CategoryID": {
+          "name": "CategoryID",
+          "type": "uuid"
+        },
+        "SellerPersonID": {
+          "name": "SellerPersonID",
+          "type": "uuid"
+        },
+        "SellerOrganizationID": {
+          "name": "SellerOrganizationID",
+          "type": "uuid"
+        },
+        "Title": {
+          "name": "Title",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "AskingPrice": {
+          "name": "AskingPrice",
+          "type": "number"
+        },
+        "CurrencyCode": {
+          "name": "CurrencyCode",
+          "type": "string"
+        },
+        "IsPriceNegotiable": {
+          "name": "IsPriceNegotiable",
+          "type": "boolean"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "SubmittedAt": {
+          "name": "SubmittedAt",
+          "type": "date"
+        },
+        "PublishedAt": {
+          "name": "PublishedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "ExpiresAt": {
+          "name": "ExpiresAt",
+          "type": "date",
+          "nullable": true
+        },
+        "ClosedAt": {
+          "name": "ClosedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "ClosedReason": {
+          "name": "ClosedReason",
+          "type": "string",
+          "nullable": true
+        },
+        "Region": {
+          "name": "Region",
+          "type": "string"
+        },
+        "PostalCode": {
+          "name": "PostalCode",
+          "type": "string"
+        },
+        "CountryCode": {
+          "name": "CountryCode",
+          "type": "string"
+        },
+        "VerificationStatus": {
+          "name": "VerificationStatus",
+          "type": "string"
+        },
+        "VerificationSource": {
+          "name": "VerificationSource",
+          "type": "string",
+          "nullable": true
+        },
+        "VerifiedAt": {
+          "name": "VerifiedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "PricingModeID": {
+          "name": "PricingModeID",
+          "type": "string"
+        },
+        "ContactModeID": {
+          "name": "ContactModeID",
+          "type": "string"
+        },
+        "ListingTier": {
+          "name": "ListingTier",
+          "type": "string"
+        },
+        "ApprovalSource": {
+          "name": "ApprovalSource",
+          "type": "string",
+          "nullable": true
+        },
+        "SpotCheckStatus": {
+          "name": "SpotCheckStatus",
+          "type": "string"
+        },
+        "Latitude": {
+          "name": "Latitude",
+          "type": "number"
+        },
+        "Longitude": {
+          "name": "Longitude",
+          "type": "number"
+        },
+        "LocationPrecision": {
+          "name": "LocationPrecision",
+          "type": "string"
+        },
+        "GeocodedAt": {
+          "name": "GeocodedAt",
+          "type": "date"
+        },
+        "AutoRenew": {
+          "name": "AutoRenew",
+          "type": "boolean"
+        },
+        "RenewalCount": {
+          "name": "RenewalCount",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "ListingTypeID": {
+          "targetEntity": "MarketplaceListingType",
+          "targetField": "ID"
+        },
+        "CategoryID": {
+          "targetEntity": "MarketplaceCategory",
+          "targetField": "ID"
+        },
+        "SellerPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        },
+        "SellerOrganizationID": {
+          "targetEntity": "Organization",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MarketplaceInquiry": {
+      "name": "MarketplaceInquiry",
+      "entityName": "MJ_BizApps_Marketplace: Inquiries",
+      "targetTable": "Inquiry",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-inquiries",
+      "businessKey": [
+        "ListingID",
+        "BuyerPersonID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ListingID": {
+          "name": "ListingID",
+          "type": "uuid"
+        },
+        "BuyerPersonID": {
+          "name": "BuyerPersonID",
+          "type": "uuid"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "LastMessageAt": {
+          "name": "LastMessageAt",
+          "type": "date"
+        }
+      },
+      "foreignKeys": {
+        "ListingID": {
+          "targetEntity": "MarketplaceListing",
+          "targetField": "ID"
+        },
+        "BuyerPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MarketplaceInquiryMessage": {
+      "name": "MarketplaceInquiryMessage",
+      "entityName": "MJ_BizApps_Marketplace: Inquiry Messages",
+      "targetTable": "InquiryMessage",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-inquiry-messages",
+      "businessKey": [
+        "InquiryID",
+        "SenderPersonID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "InquiryID": {
+          "name": "InquiryID",
+          "type": "uuid"
+        },
+        "SenderPersonID": {
+          "name": "SenderPersonID",
+          "type": "uuid"
+        },
+        "Body": {
+          "name": "Body",
+          "type": "string"
+        },
+        "ReadAt": {
+          "name": "ReadAt",
+          "type": "date"
+        },
+        "FlaggedForReview": {
+          "name": "FlaggedForReview",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "InquiryID": {
+          "targetEntity": "MarketplaceInquiry",
+          "targetField": "ID"
+        },
+        "SenderPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "MarketplaceListingWatch": {
+      "name": "MarketplaceListingWatch",
+      "entityName": "MJ_BizApps_Marketplace: Listing Watches",
+      "targetTable": "ListingWatch",
+      "schema": "__mj_BizAppsMarketplace",
+      "pack": "commerce",
+      "outputDirectory": "marketplace-listing-watches",
+      "businessKey": [
+        "ListingID",
+        "PersonID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ListingID": {
+          "name": "ListingID",
+          "type": "uuid"
+        },
+        "PersonID": {
+          "name": "PersonID",
+          "type": "uuid"
+        }
+      },
+      "foreignKeys": {
+        "ListingID": {
+          "targetEntity": "MarketplaceListing",
+          "targetField": "ID"
+        },
+        "PersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralPracticeArea": {
+      "name": "ReferralPracticeArea",
+      "entityName": "MJ_BizApps_Referrals: Practice Areas",
+      "targetTable": "PracticeArea",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-practice-areas",
+      "businessKey": [
+        "Code"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Code": {
+          "name": "Code",
+          "type": "string"
+        },
+        "Category": {
+          "name": "Category",
+          "type": "string"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "IconClass": {
+          "name": "IconClass",
+          "type": "string"
+        },
+        "DisplayRank": {
+          "name": "DisplayRank",
+          "type": "number"
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "ReferralJurisdiction": {
+      "name": "ReferralJurisdiction",
+      "entityName": "MJ_BizApps_Referrals: Jurisdictions",
+      "targetTable": "Jurisdiction",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-jurisdictions",
+      "businessKey": [
+        "Code"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Code": {
+          "name": "Code",
+          "type": "string"
+        },
+        "JurisdictionType": {
+          "name": "JurisdictionType",
+          "type": "string"
+        },
+        "CountryCode": {
+          "name": "CountryCode",
+          "type": "string"
+        },
+        "StateProvinceCode": {
+          "name": "StateProvinceCode",
+          "type": "string",
+          "nullable": true
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "ReferralTier": {
+      "name": "ReferralTier",
+      "entityName": "MJ_BizApps_Referrals: Referral Tiers",
+      "targetTable": "ReferralTier",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-tiers",
+      "businessKey": [
+        "Code"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "Name": {
+          "name": "Name",
+          "type": "string"
+        },
+        "Code": {
+          "name": "Code",
+          "type": "string"
+        },
+        "SLAResponseHours": {
+          "name": "SLAResponseHours",
+          "type": "number"
+        },
+        "MaxCascadeAttempts": {
+          "name": "MaxCascadeAttempts",
+          "type": "number"
+        },
+        "PriorityWeight": {
+          "name": "PriorityWeight",
+          "type": "number"
+        },
+        "RequireConflictCheck": {
+          "name": "RequireConflictCheck",
+          "type": "boolean"
+        },
+        "Description": {
+          "name": "Description",
+          "type": "string"
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        },
+        "EscalationWarningPercent": {
+          "name": "EscalationWarningPercent",
+          "type": "number"
+        },
+        "MaxEscalationLevel": {
+          "name": "MaxEscalationLevel",
+          "type": "number"
+        },
+        "UrgentSLAMultiplier": {
+          "name": "UrgentSLAMultiplier",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {},
+      "isImmutable": false
+    },
+    "ReferralProfile": {
+      "name": "ReferralProfile",
+      "entityName": "MJ_BizApps_Referrals: Professional Profiles",
+      "targetTable": "ProfessionalProfile",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-profiles",
+      "businessKey": [
+        "Email"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "PersonID": {
+          "name": "PersonID",
+          "type": "uuid"
+        },
+        "OrganizationID": {
+          "name": "OrganizationID",
+          "type": "uuid"
+        },
+        "DisplayName": {
+          "name": "DisplayName",
+          "type": "string"
+        },
+        "FirmName": {
+          "name": "FirmName",
+          "type": "string"
+        },
+        "Email": {
+          "name": "Email",
+          "type": "string"
+        },
+        "LicenseNumber": {
+          "name": "LicenseNumber",
+          "type": "string"
+        },
+        "VerificationStatus": {
+          "name": "VerificationStatus",
+          "type": "string"
+        },
+        "AvailabilityStatus": {
+          "name": "AvailabilityStatus",
+          "type": "string"
+        },
+        "Bio": {
+          "name": "Bio",
+          "type": "string"
+        },
+        "YearsExperience": {
+          "name": "YearsExperience",
+          "type": "number"
+        },
+        "Languages": {
+          "name": "Languages",
+          "type": "string"
+        },
+        "HourlyRateMin": {
+          "name": "HourlyRateMin",
+          "type": "number"
+        },
+        "HourlyRateMax": {
+          "name": "HourlyRateMax",
+          "type": "number"
+        },
+        "AcceptsProBono": {
+          "name": "AcceptsProBono",
+          "type": "boolean"
+        },
+        "AcceptsContingency": {
+          "name": "AcceptsContingency",
+          "type": "boolean"
+        },
+        "ActiveReferralCount": {
+          "name": "ActiveReferralCount",
+          "type": "number"
+        },
+        "MaxConcurrentReferrals": {
+          "name": "MaxConcurrentReferrals",
+          "type": "number"
+        },
+        "AverageResponseHours": {
+          "name": "AverageResponseHours",
+          "type": "number"
+        },
+        "AverageRating": {
+          "name": "AverageRating",
+          "type": "number"
+        },
+        "TotalAcceptedCount": {
+          "name": "TotalAcceptedCount",
+          "type": "number"
+        },
+        "TotalCompletedCount": {
+          "name": "TotalCompletedCount",
+          "type": "number"
+        },
+        "IsActive": {
+          "name": "IsActive",
+          "type": "boolean"
+        },
+        "ReadinessScore": {
+          "name": "ReadinessScore",
+          "type": "number"
+        },
+        "ReciprocityIndex": {
+          "name": "ReciprocityIndex",
+          "type": "number"
+        },
+        "ReadinessComputedAt": {
+          "name": "ReadinessComputedAt",
+          "type": "date"
+        }
+      },
+      "foreignKeys": {
+        "PersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        },
+        "OrganizationID": {
+          "targetEntity": "Organization",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralProfilePracticeArea": {
+      "name": "ReferralProfilePracticeArea",
+      "entityName": "MJ_BizApps_Referrals: Professional Practice Areas",
+      "targetTable": "ProfessionalPracticeArea",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-profile-practice-areas",
+      "businessKey": [
+        "ProfessionalProfileID",
+        "PracticeAreaID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ProfessionalProfileID": {
+          "name": "ProfessionalProfileID",
+          "type": "uuid"
+        },
+        "PracticeAreaID": {
+          "name": "PracticeAreaID",
+          "type": "uuid"
+        },
+        "ProficiencyLevel": {
+          "name": "ProficiencyLevel",
+          "type": "string"
+        },
+        "YearsInPractice": {
+          "name": "YearsInPractice",
+          "type": "number"
+        },
+        "IsPrimary": {
+          "name": "IsPrimary",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "ProfessionalProfileID": {
+          "targetEntity": "ReferralProfile",
+          "targetField": "ID"
+        },
+        "PracticeAreaID": {
+          "targetEntity": "ReferralPracticeArea",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralProfileJurisdiction": {
+      "name": "ReferralProfileJurisdiction",
+      "entityName": "MJ_BizApps_Referrals: Professional Jurisdictions",
+      "targetTable": "ProfessionalJurisdiction",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-profile-jurisdictions",
+      "businessKey": [
+        "ProfessionalProfileID",
+        "JurisdictionID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ProfessionalProfileID": {
+          "name": "ProfessionalProfileID",
+          "type": "uuid"
+        },
+        "JurisdictionID": {
+          "name": "JurisdictionID",
+          "type": "uuid"
+        },
+        "LicenseNumber": {
+          "name": "LicenseNumber",
+          "type": "string"
+        },
+        "AdmissionYear": {
+          "name": "AdmissionYear",
+          "type": "number"
+        },
+        "StandingStatus": {
+          "name": "StandingStatus",
+          "type": "string"
+        },
+        "IsPrimary": {
+          "name": "IsPrimary",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "ProfessionalProfileID": {
+          "targetEntity": "ReferralProfile",
+          "targetField": "ID"
+        },
+        "JurisdictionID": {
+          "targetEntity": "ReferralJurisdiction",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralProfileCredential": {
+      "name": "ReferralProfileCredential",
+      "entityName": "MJ_BizApps_Referrals: Professional Credentials",
+      "targetTable": "ProfessionalCredential",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-profile-credentials",
+      "businessKey": [
+        "ProfessionalProfileID",
+        "CredentialCode"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ProfessionalProfileID": {
+          "name": "ProfessionalProfileID",
+          "type": "uuid"
+        },
+        "JurisdictionID": {
+          "name": "JurisdictionID",
+          "type": "uuid"
+        },
+        "CredentialCode": {
+          "name": "CredentialCode",
+          "type": "string"
+        },
+        "CredentialName": {
+          "name": "CredentialName",
+          "type": "string"
+        },
+        "IssuerName": {
+          "name": "IssuerName",
+          "type": "string"
+        },
+        "ProviderKey": {
+          "name": "ProviderKey",
+          "type": "string"
+        },
+        "VerificationStatus": {
+          "name": "VerificationStatus",
+          "type": "string"
+        },
+        "IssuedAt": {
+          "name": "IssuedAt",
+          "type": "date"
+        },
+        "ExpiresAt": {
+          "name": "ExpiresAt",
+          "type": "date"
+        },
+        "VerifiedAt": {
+          "name": "VerifiedAt",
+          "type": "date"
+        },
+        "VerifiedByPersonID": {
+          "name": "VerifiedByPersonID",
+          "type": "uuid"
+        },
+        "IsPrimary": {
+          "name": "IsPrimary",
+          "type": "boolean"
+        }
+      },
+      "foreignKeys": {
+        "ProfessionalProfileID": {
+          "targetEntity": "ReferralProfile",
+          "targetField": "ID"
+        },
+        "JurisdictionID": {
+          "targetEntity": "ReferralJurisdiction",
+          "targetField": "ID"
+        },
+        "VerifiedByPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralRequest": {
+      "name": "ReferralRequest",
+      "entityName": "MJ_BizApps_Referrals: Referral Requests",
+      "targetTable": "ReferralRequest",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-requests",
+      "businessKey": [
+        "RequestNumber"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "RequestNumber": {
+          "name": "RequestNumber",
+          "type": "string"
+        },
+        "SeekerName": {
+          "name": "SeekerName",
+          "type": "string"
+        },
+        "SeekerEmail": {
+          "name": "SeekerEmail",
+          "type": "string"
+        },
+        "SeekerCompany": {
+          "name": "SeekerCompany",
+          "type": "string"
+        },
+        "SeekerPersonID": {
+          "name": "SeekerPersonID",
+          "type": "uuid"
+        },
+        "PracticeAreaID": {
+          "name": "PracticeAreaID",
+          "type": "uuid"
+        },
+        "JurisdictionID": {
+          "name": "JurisdictionID",
+          "type": "uuid"
+        },
+        "ReferralTierID": {
+          "name": "ReferralTierID",
+          "type": "uuid"
+        },
+        "MatterTitle": {
+          "name": "MatterTitle",
+          "type": "string"
+        },
+        "MatterSummary": {
+          "name": "MatterSummary",
+          "type": "string"
+        },
+        "UrgencyLevel": {
+          "name": "UrgencyLevel",
+          "type": "string"
+        },
+        "BudgetRange": {
+          "name": "BudgetRange",
+          "type": "string"
+        },
+        "PreferredLanguage": {
+          "name": "PreferredLanguage",
+          "type": "string"
+        },
+        "RequiresProBono": {
+          "name": "RequiresProBono",
+          "type": "boolean"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "AssignedProfessionalID": {
+          "name": "AssignedProfessionalID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "CurrentCascadeStep": {
+          "name": "CurrentCascadeStep",
+          "type": "number"
+        },
+        "SubmittedAt": {
+          "name": "SubmittedAt",
+          "type": "date"
+        },
+        "AcceptedAt": {
+          "name": "AcceptedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "CompletedAt": {
+          "name": "CompletedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "SourceChannel": {
+          "name": "SourceChannel",
+          "type": "string"
+        },
+        "ReferringProfessionalID": {
+          "name": "ReferringProfessionalID",
+          "type": "uuid",
+          "nullable": true
+        },
+        "EscalationLevel": {
+          "name": "EscalationLevel",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "SeekerPersonID": {
+          "targetEntity": "Person",
+          "targetField": "ID"
+        },
+        "PracticeAreaID": {
+          "targetEntity": "ReferralPracticeArea",
+          "targetField": "ID"
+        },
+        "JurisdictionID": {
+          "targetEntity": "ReferralJurisdiction",
+          "targetField": "ID"
+        },
+        "ReferralTierID": {
+          "targetEntity": "ReferralTier",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralAssignment": {
+      "name": "ReferralAssignment",
+      "entityName": "MJ_BizApps_Referrals: Referral Assignments",
+      "targetTable": "ReferralAssignment",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-assignments",
+      "businessKey": [
+        "ReferralRequestID",
+        "CascadeOrder"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ReferralRequestID": {
+          "name": "ReferralRequestID",
+          "type": "uuid"
+        },
+        "ProfessionalProfileID": {
+          "name": "ProfessionalProfileID",
+          "type": "uuid"
+        },
+        "CascadeOrder": {
+          "name": "CascadeOrder",
+          "type": "number"
+        },
+        "MatchScore": {
+          "name": "MatchScore",
+          "type": "number"
+        },
+        "ConflictStatus": {
+          "name": "ConflictStatus",
+          "type": "string"
+        },
+        "Status": {
+          "name": "Status",
+          "type": "string"
+        },
+        "OfferedAt": {
+          "name": "OfferedAt",
+          "type": "date"
+        },
+        "SLADeadlineAt": {
+          "name": "SLADeadlineAt",
+          "type": "date"
+        },
+        "RespondedAt": {
+          "name": "RespondedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "ResponseHours": {
+          "name": "ResponseHours",
+          "type": "number",
+          "nullable": true
+        },
+        "CompletedAt": {
+          "name": "CompletedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "ResponseNotes": {
+          "name": "ResponseNotes",
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "foreignKeys": {
+        "ReferralRequestID": {
+          "targetEntity": "ReferralRequest",
+          "targetField": "ID"
+        },
+        "ProfessionalProfileID": {
+          "targetEntity": "ReferralProfile",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralOutcome": {
+      "name": "ReferralOutcome",
+      "entityName": "MJ_BizApps_Referrals: Referral Outcomes",
+      "targetTable": "ReferralOutcome",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-outcomes",
+      "businessKey": [
+        "ReferralRequestID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ReferralRequestID": {
+          "name": "ReferralRequestID",
+          "type": "uuid"
+        },
+        "ReferralAssignmentID": {
+          "name": "ReferralAssignmentID",
+          "type": "uuid"
+        },
+        "ProfessionalProfileID": {
+          "name": "ProfessionalProfileID",
+          "type": "uuid"
+        },
+        "OutcomeStatus": {
+          "name": "OutcomeStatus",
+          "type": "string"
+        },
+        "EngagedAt": {
+          "name": "EngagedAt",
+          "type": "date"
+        },
+        "ClosedAt": {
+          "name": "ClosedAt",
+          "type": "date",
+          "nullable": true
+        },
+        "EstimatedFeeAmount": {
+          "name": "EstimatedFeeAmount",
+          "type": "number"
+        },
+        "ReportedFeeAmount": {
+          "name": "ReportedFeeAmount",
+          "type": "number",
+          "nullable": true
+        },
+        "CurrencyCode": {
+          "name": "CurrencyCode",
+          "type": "string"
+        },
+        "ReportedByType": {
+          "name": "ReportedByType",
+          "type": "string"
+        },
+        "ReportedAt": {
+          "name": "ReportedAt",
+          "type": "date"
+        },
+        "AttributionNotes": {
+          "name": "AttributionNotes",
+          "type": "string"
+        }
+      },
+      "foreignKeys": {
+        "ReferralRequestID": {
+          "targetEntity": "ReferralRequest",
+          "targetField": "ID"
+        },
+        "ReferralAssignmentID": {
+          "targetEntity": "ReferralAssignment",
+          "targetField": "ID"
+        },
+        "ProfessionalProfileID": {
+          "targetEntity": "ReferralProfile",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralFeedback": {
+      "name": "ReferralFeedback",
+      "entityName": "MJ_BizApps_Referrals: Referral Feedbacks",
+      "targetTable": "ReferralFeedback",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-feedbacks",
+      "businessKey": [
+        "ReferralRequestID"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ReferralRequestID": {
+          "name": "ReferralRequestID",
+          "type": "uuid"
+        },
+        "ReferralAssignmentID": {
+          "name": "ReferralAssignmentID",
+          "type": "uuid"
+        },
+        "ProfessionalProfileID": {
+          "name": "ProfessionalProfileID",
+          "type": "uuid"
+        },
+        "SubmittedByType": {
+          "name": "SubmittedByType",
+          "type": "string"
+        },
+        "Rating": {
+          "name": "Rating",
+          "type": "number"
+        },
+        "OutcomeStatus": {
+          "name": "OutcomeStatus",
+          "type": "string"
+        },
+        "Comments": {
+          "name": "Comments",
+          "type": "string"
+        },
+        "SubmittedAt": {
+          "name": "SubmittedAt",
+          "type": "date"
+        }
+      },
+      "foreignKeys": {
+        "ReferralRequestID": {
+          "targetEntity": "ReferralRequest",
+          "targetField": "ID"
+        },
+        "ReferralAssignmentID": {
+          "targetEntity": "ReferralAssignment",
+          "targetField": "ID"
+        },
+        "ProfessionalProfileID": {
+          "targetEntity": "ReferralProfile",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
+    },
+    "ReferralReciprocitySnapshot": {
+      "name": "ReferralReciprocitySnapshot",
+      "entityName": "MJ_BizApps_Referrals: Reciprocity Snapshots",
+      "targetTable": "ReciprocitySnapshot",
+      "schema": "__mj_BizAppsReferrals",
+      "pack": "community",
+      "outputDirectory": "referrals-reciprocity-snapshots",
+      "businessKey": [
+        "ProfessionalProfileID",
+        "PeriodStart"
+      ],
+      "fields": {
+        "ID": {
+          "name": "ID",
+          "type": "uuid",
+          "isPrimaryKey": true
+        },
+        "ProfessionalProfileID": {
+          "name": "ProfessionalProfileID",
+          "type": "uuid"
+        },
+        "ComputedAt": {
+          "name": "ComputedAt",
+          "type": "date"
+        },
+        "PeriodStart": {
+          "name": "PeriodStart",
+          "type": "date"
+        },
+        "PeriodEnd": {
+          "name": "PeriodEnd",
+          "type": "date"
+        },
+        "ReferralsSent": {
+          "name": "ReferralsSent",
+          "type": "number"
+        },
+        "ReferralsReceived": {
+          "name": "ReferralsReceived",
+          "type": "number"
+        },
+        "ReferralsAccepted": {
+          "name": "ReferralsAccepted",
+          "type": "number"
+        },
+        "ReferralsResolved": {
+          "name": "ReferralsResolved",
+          "type": "number"
+        },
+        "SLABreachCount": {
+          "name": "SLABreachCount",
+          "type": "number"
+        },
+        "AcceptanceRate": {
+          "name": "AcceptanceRate",
+          "type": "number"
+        },
+        "MedianResponseHours": {
+          "name": "MedianResponseHours",
+          "type": "number"
+        },
+        "ReciprocityIndex": {
+          "name": "ReciprocityIndex",
+          "type": "number"
+        },
+        "AttributedFeeTotal": {
+          "name": "AttributedFeeTotal",
+          "type": "number"
+        }
+      },
+      "foreignKeys": {
+        "ProfessionalProfileID": {
+          "targetEntity": "ReferralProfile",
+          "targetField": "ID"
+        }
+      },
+      "isImmutable": false
     }
   },
   "relationalRules": [
@@ -2596,39 +6799,9 @@
       "dateField": "StartDate",
       "windowEntity": "CommitteeTerm",
       "windowForeignKey": "TermID",
-      "windowStartField": "StartDate",
-      "windowEndField": "EndDate",
+      "windowStartField": "StartedAt",
+      "windowEndField": "PlannedCloseAt",
       "requireWindow": true
-    },
-    {
-      "kind": "date-window",
-      "name": "vote-covered-by-membership-window",
-      "sourceEntity": "CommitteeVote",
-      "dateField": "CreatedAt",
-      "windowEntity": "CommitteeMembership",
-      "windowForeignKey": "MembershipID",
-      "windowStartField": "StartDate",
-      "windowEndField": "EndDate",
-      "requireWindow": true
-    },
-    {
-      "kind": "outcome-derived-from-ballots",
-      "name": "motion-outcome-derived-from-votes",
-      "sourceEntity": "CommitteeMotion",
-      "outcomeField": "Result",
-      "ballotEntity": "CommitteeVote",
-      "ballotDecisionForeignKey": "MotionID",
-      "ballotVoteField": "VoteValue",
-      "positiveVoteValue": "Yes",
-      "negativeVoteValue": "No",
-      "abstainVoteValue": "Abstain",
-      "passedOutcomeValue": "Passed",
-      "failedOutcomeValue": "Failed",
-      "tieOutcomeValue": "Failed",
-      "quorum": 1,
-      "tieRule": "Failed",
-      "abstainHandling": "ignore",
-      "rule": "majority"
     },
     {
       "kind": "path-match",
@@ -2639,6 +6812,26 @@
         "OrderHeaderID:Order"
       ],
       "targetField": "CompanyID"
+    },
+    {
+      "kind": "path-match",
+      "name": "sales-deal-pipeline-matches-stage",
+      "sourceEntity": "SalesDeal",
+      "sourceField": "PipelineID",
+      "path": [
+        "PipelineStageID:SalesPipelineStage"
+      ],
+      "targetField": "PipelineID"
+    },
+    {
+      "kind": "path-match",
+      "name": "marketplace-listing-type-matches-category",
+      "sourceEntity": "MarketplaceListing",
+      "sourceField": "ListingTypeID",
+      "path": [
+        "CategoryID:MarketplaceCategory"
+      ],
+      "targetField": "ListingTypeID"
     }
   ]
 }

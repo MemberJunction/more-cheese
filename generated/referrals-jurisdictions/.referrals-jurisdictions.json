@@ -1,0 +1,106 @@
+[
+  {
+    "fields": {
+      "Name": "Vermont Dairy Belt",
+      "Code": "ICF-US-VT",
+      "JurisdictionType": "State",
+      "CountryCode": "US",
+      "StateProvinceCode": "VT",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "2095E996-D0EF-5BF5-9E18-33692114EA05"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Wisconsin Dairy Belt",
+      "Code": "ICF-US-WI",
+      "JurisdictionType": "State",
+      "CountryCode": "US",
+      "StateProvinceCode": "WI",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "AE50CBCC-F27E-5B32-A0F4-B9FE9657C9FA"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Oregon & Pacific Northwest",
+      "Code": "ICF-US-OR",
+      "JurisdictionType": "State",
+      "CountryCode": "US",
+      "StateProvinceCode": "OR",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "611AA4E5-69F1-5066-A1E6-B59F2519FA76"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Northern California Cheese Trail",
+      "Code": "ICF-US-CA-N",
+      "JurisdictionType": "State",
+      "CountryCode": "US",
+      "StateProvinceCode": "CA",
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "2BC61D3F-0624-5B68-82FE-0B7D20AFCD7B"
+    }
+  },
+  {
+    "fields": {
+      "Name": "France (AOC/AOP Regions)",
+      "Code": "ICF-FR",
+      "JurisdictionType": "Country",
+      "CountryCode": "FR",
+      "StateProvinceCode": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "87B91F6C-1E73-533E-A087-19A8D508E91B"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Italy (DOP Consortium Regions)",
+      "Code": "ICF-IT",
+      "JurisdictionType": "Country",
+      "CountryCode": "IT",
+      "StateProvinceCode": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "2775809D-E965-5328-AB01-118193686B69"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Switzerland (Alpine Cantons)",
+      "Code": "ICF-CH",
+      "JurisdictionType": "Country",
+      "CountryCode": "CH",
+      "StateProvinceCode": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "EE5C33D4-8E7B-5157-A3E5-1FC9454F6369"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Canada (Quebec & Ontario)",
+      "Code": "ICF-CA",
+      "JurisdictionType": "Country",
+      "CountryCode": "CA",
+      "StateProvinceCode": null,
+      "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "4393459E-3CD3-5CB0-A205-D8F7E413552B"
+    }
+  }
+]

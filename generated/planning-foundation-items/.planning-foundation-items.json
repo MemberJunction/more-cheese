@@ -1,0 +1,158 @@
+[
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "CoreValue",
+      "Title": "Stewardship of Terroir & Raw-Milk Craft",
+      "Description": "Honor pasture biodiversity, seasonal milk expression, and traditional affinage.",
+      "KpiMetricSummary": null,
+      "Sequence": 1
+    },
+    "primaryKey": {
+      "ID": "8015748B-D6E5-5B5F-80B5-F7CFFA4A3198"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "CoreValue",
+      "Title": "Science-Backed Food Safety",
+      "Description": "Pair artisanal heritage with transparent FSMA and microbial excellence.",
+      "KpiMetricSummary": null,
+      "Sequence": 2
+    },
+    "primaryKey": {
+      "ID": "FD3330F0-37AA-5F1C-974E-7278B12567EF"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "CoreValue",
+      "Title": "Open Peer Generosity",
+      "Description": "Experienced master cheesemakers mentor emerging farmsteads through referrals and committees.",
+      "KpiMetricSummary": null,
+      "Sequence": 3
+    },
+    "primaryKey": {
+      "ID": "2D61C7CB-15B0-5F60-BC6E-70130566EF03"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "CoreValue",
+      "Title": "Transparent Democratic Governance",
+      "Description": "Every standard, bylaw, and board seat is decided through verifiable member ballots.",
+      "KpiMetricSummary": null,
+      "Sequence": 4
+    },
+    "primaryKey": {
+      "ID": "1DB87B94-0F01-58FE-9592-941021D907AD"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "CoreCompetency",
+      "Title": "Peer-Reviewed Sensory & Aging Standards",
+      "Description": "Standards Committee technical specifications trusted by regulators and retailers.",
+      "KpiMetricSummary": "20 active published standards",
+      "Sequence": 5
+    },
+    "primaryKey": {
+      "ID": "BA3ED3B4-79C5-5047-A0E4-12CA5974ACF9"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "CoreCompetency",
+      "Title": "Certified Cheese Professional (CCP) Credentialing",
+      "Description": "Industry-gold education pathways for cheesemongers and producers.",
+      "KpiMetricSummary": "412+ annual completions",
+      "Sequence": 6
+    },
+    "primaryKey": {
+      "ID": "C08CEA49-21C2-5A11-9FAE-4D11C1828DE4"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "CoreCompetency",
+      "Title": "Global Chapter & Referral Network",
+      "Description": "Direct creamery-to-distributor, cold-chain, and sensory lab introductions.",
+      "KpiMetricSummary": "<16h median referral SLA",
+      "Sequence": 7
+    },
+    "primaryKey": {
+      "ID": "7CFB0AA6-8559-5732-8865-1DB3D5EBA47D"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "BrandPromise",
+      "Title": "Every Creamery Audit-Ready",
+      "Description": "Actionable food-safety templates and mock recall drills within 24 hours of joining.",
+      "KpiMetricSummary": "98% audit pass rate",
+      "Sequence": 8
+    },
+    "primaryKey": {
+      "ID": "B1F00C74-A851-5154-AFC4-D9E2A7ED5A09"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "BrandPromise",
+      "Title": "Fair, Blind Championship Judging",
+      "Description": "Calibrated sensory panels with zero commercial bias.",
+      "KpiMetricSummary": "100% blind stewarded panels",
+      "Sequence": 9
+    },
+    "primaryKey": {
+      "ID": "E27F4317-13AC-5002-8A5B-9BA97AD7D1F3"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "AnnualTheme",
+      "Title": "2026: Year of Protected Appellations & Member Commerce",
+      "Description": "Connect member governance directly to verified equipment marketplace and peer referrals.",
+      "KpiMetricSummary": "85% retention + 25% non-dues revenue",
+      "Sequence": 10
+    },
+    "primaryKey": {
+      "ID": "A49A774B-3A41-5E3C-8C7A-1ED487AAC668"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "ThreeYearCapability",
+      "Title": "Verified Artisan Equipment Price Guide",
+      "Description": "Observed sold comparables for copper vats, presses, and cave sensors.",
+      "KpiMetricSummary": "50+ verified comparables by 2028",
+      "Sequence": 11
+    },
+    "primaryKey": {
+      "ID": "4AF20205-BE7E-5D5D-9F24-1304811A37C7"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ItemType": "ThreeYearCapability",
+      "Title": "Unified Member Health & Renewal Telemetry",
+      "Description": "Proactive Sonar engagement scoring coupled to chapter outreach.",
+      "KpiMetricSummary": "88% sustained annual renewal",
+      "Sequence": 12
+    },
+    "primaryKey": {
+      "ID": "470D1400-F075-5533-9153-D249EE0C335B"
+    }
+  }
+]

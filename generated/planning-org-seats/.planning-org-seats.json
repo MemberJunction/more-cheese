@@ -1,0 +1,122 @@
+[
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ParentSeatID": null,
+      "Name": "Board Liaison & Executive Strategy Seat",
+      "SeatType": "Leadership",
+      "Purpose": "Steer multi-year ICF strategy, bylaw governance, and cross-committee alignment.",
+      "MaxConcurrentPriorities": 4,
+      "DisplayOrder": 1,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "A4D50125-6246-574C-B16B-0AEAF79DA0D6"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ParentSeatID": "A4D50125-6246-574C-B16B-0AEAF79DA0D6",
+      "Name": "Membership Growth & Retention Lead",
+      "SeatType": "Function",
+      "Purpose": "Own annual dues renewal, hardship-tier outreach, and chapter member health.",
+      "MaxConcurrentPriorities": 3,
+      "DisplayOrder": 2,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "8199D48D-6A93-51BA-AF40-945CB2B81627"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ParentSeatID": "A4D50125-6246-574C-B16B-0AEAF79DA0D6",
+      "Name": "Standards & Food Safety Governance Lead",
+      "SeatType": "Function",
+      "Purpose": "Coordinate raw-milk standards ballots, FSMA recall readiness, and committee compliance.",
+      "MaxConcurrentPriorities": 3,
+      "DisplayOrder": 3,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "4623A528-70C5-5F6A-AC59-F2792F413D9F"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ParentSeatID": "A4D50125-6246-574C-B16B-0AEAF79DA0D6",
+      "Name": "Education & CCP Credentialing Lead",
+      "SeatType": "Function",
+      "Purpose": "Expand course catalog, CCP exam pass rates, and sensory steward workshops.",
+      "MaxConcurrentPriorities": 3,
+      "DisplayOrder": 4,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "15AC0980-3D67-5951-8924-BBEB913C5492"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ParentSeatID": "A4D50125-6246-574C-B16B-0AEAF79DA0D6",
+      "Name": "World Cheese Congress & Events Lead",
+      "SeatType": "Function",
+      "Purpose": "Deliver annual Congress attendance, judging panels, and host-city planning.",
+      "MaxConcurrentPriorities": 3,
+      "DisplayOrder": 5,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "86898FD2-A39D-50A3-AD3A-A1685C54CDEB"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ParentSeatID": "86898FD2-A39D-50A3-AD3A-A1685C54CDEB",
+      "Name": "Corporate Sponsorships & Pavilion Sales Lead",
+      "SeatType": "Role",
+      "Purpose": "Grow exhibitor pavilion bookings, multi-year sponsor contracts, and pipeline hygiene.",
+      "MaxConcurrentPriorities": 3,
+      "DisplayOrder": 6,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "18EC8EBA-4802-517A-A238-68072DA2F470"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ParentSeatID": "8199D48D-6A93-51BA-AF40-945CB2B81627",
+      "Name": "Artisan Marketplace Operations Lead",
+      "SeatType": "Role",
+      "Purpose": "Curate verified dairy equipment, cultures, and cave-sensor listings and price guide.",
+      "MaxConcurrentPriorities": 2,
+      "DisplayOrder": 7,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "5E192049-94B4-5526-99D4-3C17A2D82FC8"
+    }
+  },
+  {
+    "fields": {
+      "PlanID": "3FC36026-95B9-5593-A8CC-00C2B416DB23",
+      "ParentSeatID": "8199D48D-6A93-51BA-AF40-945CB2B81627",
+      "Name": "Professional Referrals Network Coordinator",
+      "SeatType": "Role",
+      "Purpose": "Maintain <16h referral SLA across distributors, cold-chain carriers, labs, and affineurs.",
+      "MaxConcurrentPriorities": 2,
+      "DisplayOrder": 8,
+      "Status": "Active"
+    },
+    "primaryKey": {
+      "ID": "B2BFF3E8-3E50-55F4-A391-35A5E74F5DDE"
+    }
+  }
+]

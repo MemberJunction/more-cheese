@@ -1,0 +1,87 @@
+[
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Name": "2015–16 Term",
+      "Description": "Standards Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "5E1260A7-A249-5755-8FFD-7653AEADE289"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Name": "2015–16 Term",
+      "Description": "Food Safety Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "55F34551-B615-5C83-A14B-2827A58A525F"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Name": "2015–16 Term",
+      "Description": "Education Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "34054356-A670-5992-B6E6-9525FD6D4163"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Name": "2015–16 Term",
+      "Description": "Awards & Competition Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "4576B143-0FFC-5DB3-9F1C-732FE0244E9F"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Name": "2015–16 Term",
+      "Description": "Events Committee — 2015–16 Term (2015-01-01 to 2016-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2015-01-01T00:00:00Z",
+      "PlannedCloseAt": "2016-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "F75729F0-A24B-5BBA-BAF8-EE34825FC73F"
+    }
+  }
+]

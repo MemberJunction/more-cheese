@@ -1,0 +1,104 @@
+[
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B050BC0F-C1A4-5DD7-9562-3659CAADC4B6",
+      "Name": "2021–22 Term",
+      "Description": "Standards Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "DC9AA070-0809-5AF8-ADB6-4BDA877038D3"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "Name": "2021–22 Term",
+      "Description": "Food Safety Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "30AAA536-2066-5A3D-8403-40CEE69F1C51"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "Name": "2021–22 Term",
+      "Description": "Education Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "1BAE3EB7-0B52-5338-9839-7B5E0D3BD6A3"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "Name": "2021–22 Term",
+      "Description": "Awards & Competition Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "405E299C-49A3-5AC3-B4ED-CEFCC633D7F2"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "B09D67C9-ADE4-5531-B8C2-D3BD1C325842",
+      "Name": "2021–22 Term",
+      "Description": "Events Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "086429CC-93F7-5D69-A570-613AE70E2774"
+    }
+  },
+  {
+    "fields": {
+      "SpaceTypeID": "@lookup:MJ_BizApps_Collaboration: Space Types.Code=committee-term",
+      "ParentID": "811211D3-BCDD-5118-AF02-5BB0AF3642BA",
+      "Name": "2021–22 Term",
+      "Description": "Membership & Outreach Committee — 2021–22 Term (2021-01-01 to 2022-12-31)",
+      "OwnerID": "@lookup:MJ: Users.Name=System",
+      "InheritsMembership": true,
+      "AgentRetrieval": "Included",
+      "StartedAt": "2021-01-01T00:00:00Z",
+      "PlannedCloseAt": "2022-12-31T23:59:59Z",
+      "AllowParentAssignees": true
+    },
+    "primaryKey": {
+      "ID": "9FA5BE4B-F5F9-5F69-A07B-F36B4160FFC0"
+    }
+  }
+]
