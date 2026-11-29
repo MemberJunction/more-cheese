@@ -1,0 +1,253 @@
+{
+  "SchemaVersion": "1.0",
+  "DeckID": "C10F0002-1CF0-451D-A005-000000000005",
+  "Title": "FY2027 ICF Commercial & Marketplace Growth Strategy",
+  "Subtitle": "Scaling Certified B2B Commerce, Sponsorships & Member Value Across 14 Chapters",
+  "AspectRatio": "16:9",
+  "Theme": {
+    "ThemeID": "brand-custom",
+    "Name": "ICF Emerald Commercial Growth & Gold",
+    "PrimaryColor": "#047857",
+    "AccentColor": "#D97706",
+    "BackgroundColor": "#FFFFFF",
+    "SurfaceColor": "#F0FDF4",
+    "TextColor": "#064E3B",
+    "MutedTextColor": "#374151",
+    "HeadingFont": "Inter, system-ui, sans-serif",
+    "BodyFont": "Inter, system-ui, sans-serif",
+    "BrandSeedSource": "ICF Commercial & Marketplace Growth Kit"
+  },
+  "Master": {
+    "HeaderText": "FY2027 Commercial & Marketplace Growth Strategy",
+    "FooterText": "International Cheese Federation · Membership, Marketing & Marketplace Leadership",
+    "ShowSlideNumbers": true,
+    "ShowDate": true,
+    "OrganizationName": "International Cheese Federation"
+  },
+  "Slides": [
+    {
+      "SlideID": "slide-1",
+      "SlideNumber": 1,
+      "Layout": "Title",
+      "Title": "FY2027 Commercial & Marketplace Growth Strategy",
+      "Subtitle": "Growing Verified Artisan GMV to $16.5M & Commercial Revenue to $2.45M",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Strategy Plan Header",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Annual Commercial Operating Plan — FY2027\n- **Executive Sponsors:** Desmond Oyelaran (VP, Membership), Ingrid Halloway (VP, Marketing), Ruben Castellanos (Events Director), Claire Dubois (Executive Director)\n- **Companion Tracker:** *ICF Global Membership Cohort Retention, Renewal & Sponsorship Pipeline Tracker* (`MJ Sheets`)\n- **North Star:** Fund Federation mission programs through high-margin B2B commerce and partner sponsorships while keeping micro-creamery dues flat"
+        }
+      ],
+      "SpeakerNotes": "Today we align on our FY2027 commercial growth engine across three synchronized pillars: the ICF Global B2B Marketplace, Enterprise Sponsorships, and Chapter Membership Expansion.",
+      "Transition": "fade",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-2",
+      "SlideNumber": 2,
+      "Layout": "BigNumber",
+      "Title": "FY2027 Commercial Growth Targets",
+      "Subtitle": "Ambitious, pipeline-backed targets anchored by 104.2% net member retention",
+      "Regions": [
+        {
+          "RegionID": "kpi-1",
+          "Label": "Marketplace GMV Target",
+          "Kind": "big-number",
+          "MarkdownContent": "650 verified creameries transacting directly with 1,200 specialty buyers.",
+          "BigNumberValue": "$16.5M",
+          "BigNumberLabel": "ICF Global B2B Marketplace Annual GMV",
+          "BigNumberDelta": "+88% YoY vs. $8.8M FY2026"
+        },
+        {
+          "RegionID": "kpi-2",
+          "Label": "Weighted Sponsorship Pipeline",
+          "Kind": "big-number",
+          "MarkdownContent": "Anchored by cultures, packaging, cold-chain, and specialty retail partners.",
+          "BigNumberValue": "$1.18M",
+          "BigNumberLabel": "FY2027 Sponsorship & Partner Revenue Target",
+          "BigNumberDelta": "74% Already Contracted or Late-Stage"
+        },
+        {
+          "RegionID": "kpi-3",
+          "Label": "Active Member Creameries",
+          "Kind": "big-number",
+          "MarkdownContent": "Driven by Japan, Oceania, France Alpine & North American farmstead expansion.",
+          "BigNumberValue": "2,050",
+          "BigNumberLabel": "Target Certified Member Organizations (FY2027)",
+          "BigNumberDelta": "+208 Net Adds (+11.3% YoY)"
+        },
+        {
+          "RegionID": "kpi-4",
+          "Label": "Marketplace Net Take Rate",
+          "Kind": "big-number",
+          "MarkdownContent": "One-third the fee of legacy specialty food brokers (12–18%).",
+          "BigNumberValue": "4.5%",
+          "BigNumberLabel": "Blended B2B Commission + Logistics Fee",
+          "BigNumberDelta": "$742K Direct Federation Net Revenue"
+        }
+      ],
+      "SpeakerNotes": "Walk through the unit math: $16.5M GMV at a 4.5% member-friendly take rate generates $742K net to the Federation while saving farmstead creameries over $1.4M compared to traditional 15% food brokers.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-3",
+      "SlideNumber": 3,
+      "Layout": "TwoColumn",
+      "Title": "Pillar 1: Scaling the ICF Global B2B Marketplace",
+      "Subtitle": "Connecting 650 certified farmstead creameries directly to cut-to-order retailers & chefs",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Marketplace Product Advantages",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Why Buyers & Makers Choose ICF Marketplace\n- **Verified Provenance Badges:** Every SKU displays live `ICF-STD-101`, `ICF-STD-202`, and World Cheese Cup medal tags\n- **Seasonal Vintage Pre-Orders:** Retailers reserve June Alpage & cave-aged holiday lots 6 months ahead, giving creameries upfront working capital\n- **Consolidated Cold-Chain Checkout:** Automatic LTL / Transatlantic Reefer pooling cuts freight per kg by **`38%`**\n- **Net-15 Guaranteed Payouts:** ICF handles buyer credit underwriting so farmsteads never chase late invoices"
+        },
+        {
+          "RegionID": "right",
+          "Label": "FY2027 Supply & Demand Ramp",
+          "Kind": "callout",
+          "MarkdownContent": "### Quarterly GMV & Adoption Cadence\n- **Q1 2027:** Onboard 120 Alpine & Italian AOP exporters onto Shared Reefer checkout (`$3.2M` GMV)\n- **Q2 2027:** Launch **Summer Alpage Pre-Order Drop** across 420 North American specialty grocers (`$3.9M` GMV)\n- **Q3 2027:** Integrate World Cheese Cup 2026–2027 Medalists one-click wholesale sample kits (`$4.3M` GMV)\n- **Q4 2027:** Holiday Cut-Wedge & Corporate Grazing Surge (`$5.1M` GMV)",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Highlight Net-15 guaranteed payouts and seasonal pre-orders — those two features solve the #1 cash-flow complaint we heard in the 2026 Member Census.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-4",
+      "SlideNumber": 4,
+      "Layout": "Comparison",
+      "Title": "Why Independent Creameries Switch to ICF Marketplace",
+      "Subtitle": "Compressing distribution friction and restoring 11 points of farmstead margin",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Legacy Multi-Tier Wholesale Broker",
+          "Kind": "callout",
+          "MarkdownContent": "### Traditional Specialty Distribution\n- **Broker + Importer Margin Stack:** `32 – 38%` combined deduction\n- **Payment Terms:** Net-60 to Net-90 (high farmstead credit drag)\n- **Brand Visibility:** Maker story stripped at regional warehouse\n- **Cold-Chain Audit:** Blind handoffs (`16.2%` thermal excursion rate)\n- **Minimum Order:** Full-pallet minimums exclude small shops",
+          "CalloutTone": "WARNING"
+        },
+        {
+          "RegionID": "right",
+          "Label": "ICF Certified Direct Marketplace",
+          "Kind": "callout",
+          "MarkdownContent": "### Federation Cooperative Commerce\n- **Blended ICF Platform Fee:** **`4.5%`** (reinvested into member services)\n- **Payment Terms:** **Net-15 guaranteed** via ICF clearing facility\n- **Brand Visibility:** Herd, pasture & QR `ICF-STD-101` provenance intact\n- **Cold-Chain Audit:** Shared thermal telemetry (`< 4.0%` shrink)\n- **Mixed-Creamery Pallets:** Independent cheesemongers order 2-wheel minimums",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Mixed-creamery consolidated pallets are the unlock for independent cheese shops: a shop in Seattle or Toronto can order 2 wheels from Vermont, 2 from Wisconsin, and 2 from Haute-Savoie on one invoice.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-5",
+      "SlideNumber": 5,
+      "Layout": "TwoColumn",
+      "Title": "Pillar 2: Strategic Sponsorships & Ecosystem Partners",
+      "Subtitle": "Moving from one-off conference booths to 12-month year-round partner tiers",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "FY2027 Sponsor Architecture ($1.18M)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Four High-Value Partner Categories\n- **Dairy Cultures, Enzymes & Sanitation (`$380K`):** Founding Science Partners co-sponsoring `ICF-STD-101` hubs & sensory clinics\n- **Cold-Chain, Packaging & Vat Equipment (`$310K`):** Breathable film, desuperheater, and cave-controls showcases\n- **Specialty Grocery & Culinary Retail (`$290K`):** World Cheese Cup Super-Gold aisle promotions across 850 stores\n- **Agricultural Banks & Cooperative CDFIs (`$200K`):** Co-branding the Succession Guarantee Fund & Business Bootcamps"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Pipeline Health (As of Oct 2026)",
+          "Kind": "callout",
+          "MarkdownContent": "### 74% Coverage Entering Q1 FY2027\n- **Signed Multi-Year Anchors:** `$540K` (`45.8%` locked)\n- **Contract / Proposal Stage (70%+ prob):** `$335K` weighted\n- **Active Qualification Pipeline:** `$490K` unweighted (`$305K` weighted)\n- **New Asset:** Year-round digital sponsorship inside **ICF Learning Academy** & **World Cheese Congress 2027**",
+          "CalloutTone": "NOTE"
+        }
+      ],
+      "SpeakerNotes": "Every sponsor category aligns directly with member operational needs — zero irrelevant ad clutter. Note that 45.8% of FY2027 sponsorship revenue is already signed on multi-year contracts.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-6",
+      "SlideNumber": 6,
+      "Layout": "TwoColumn",
+      "Title": "Pillar 3: Membership Growth, Tiers & Retention Engine",
+      "Subtitle": "Protecting 93%+ logo retention while expanding Tier-2/3 upgrades and Asia-Pacific reach",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Targeted Tier Value Ladder",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Clear ROI at Every Creamery Scale\n- **Tier 1 — Farmstead Micro (`< 15t/yr`, `$450/yr` FROZEN):** Standards access, group purchasing, Cheesemakers Forum\n- **Tier 2 — Artisan Commercial (`15–100t/yr`, `$1,650/yr`):** Marketplace listing, 2x subsidized GC-MS lab audits, Apprenticeship host eligibility\n- **Tier 3 — Cooperative / Affineur (`> 100t/yr`, `$4,800/yr`):** Shared Reefer Pool priority, multi-seat governance, custom export dossiers\n- **Retail & Cheesemonger Guild (`$850/yr`):** Master Cheesemonger certs & direct wholesale ordering"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Proactive Churn Prevention (Sonar + CRM)",
+          "Kind": "callout",
+          "MarkdownContent": "### Data-Driven Renewal Playbook\n- **ICF Sonar Engagement Scoring** flags quiet creameries `90 days` before renewal\n- **Automated Chapter Outreach:** Membership Team assigns warm peer check-in whenever engagement drops below `45/100`\n- **Target Outcome:** Lift British Isles & New Member Cohort Year-1 retention from `84.5%` -> **`91.0%`** (`+$145K` preserved ARR)",
+          "CalloutTone": "IMPORTANT"
+        }
+      ],
+      "SpeakerNotes": "Call out how our Membership Team uses ICF Sonar engagement bands inside MJ Collaboration to catch at-risk renewals 90 days early rather than chasing expired invoices.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-7",
+      "SlideNumber": 7,
+      "Layout": "TitleAndBody",
+      "Title": "Group Purchasing Cooperative: Immediate Member ROI",
+      "Subtitle": "Turning 1,842 independent creameries into a unified procurement powerhouse",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "FY2027 Cooperative Buying Contracts",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Verified Member Savings (Recoups Annual Dues 4x–8x Over)\n- **Breathable `ICF-STD-202` Parchment & Wrap:** **`-14%`** volume discount across 3 accredited EU/US packaging suppliers\n- **Starter Cultures, Non-GMO Rennet & Sea Salt:** **`-11%`** contracted tier pricing for all Tier 1–3 members\n- **IoT Cave Telemetry & Calibration Buffers:** **`-22%`** bundled starter kit (`$1,840` vs. `$2,360` list)\n- **Consolidated Cold LTL & Transatlantic Reefer:** **`-38%`** savings vs. solo LCL cold bookings"
+        }
+      ],
+      "SpeakerNotes": "When a small creamery saves $2,400/year on wrap, salt, and cultures on a $450 membership, renewal becomes an automatic no-brainer.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-8",
+      "SlideNumber": 8,
+      "Layout": "Quote",
+      "Title": "Commercial Purpose Aligned with Craft",
+      "Subtitle": "Why our commercial strategy strengthens every independent producer",
+      "Regions": [
+        {
+          "RegionID": "quote",
+          "Label": "Commercial Philosophy",
+          "Kind": "quote",
+          "MarkdownContent": "\"Every dollar we unlock through cooperative purchasing, direct B2B marketplace rails, and multi-year partner sponsorships is a dollar that stays in the farmstead milk check instead of leaking into fragmented middlemen.\"",
+          "QuoteAttribution": "Desmond Oyelaran, VP of Membership, International Cheese Federation"
+        }
+      ],
+      "SpeakerNotes": "Reinforce that ICF commercial growth is explicitly designed to expand independent creamery profitability.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-9",
+      "SlideNumber": 9,
+      "Layout": "TitleAndBody",
+      "Title": "90-Day Launch Plan & Ownership Matrix",
+      "Subtitle": "Immediate Q4 2026 -> Q1 2027 commercial milestones",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Accountability & Next Steps",
+          "Kind": "callout",
+          "MarkdownContent": "### Committed Milestones & Executive Owners\n- **Nov 15, 2026 — Marketplace v2.4 Launch (`Claire Dubois`):** Live QR provenance badges + Net-15 payout rails for first 250 creameries\n- **Dec 01, 2026 — FY2027 Sponsor Anchor Close (`Ingrid Halloway`):** Lock `$750K+` in signed partner contracts ahead of Congress prospectus release\n- **Jan 10, 2027 — Shared Reefer Pool Maiden Sailing (`Henri Moreau`):** Weekly Le Havre -> Montreal/Newark FCL consolidation opens for EU AOP members\n- **Jan 20, 2027 — Sonar 90-Day Renewal Cadence (`Desmond Oyelaran` & `Wei-Lin Tsai`):** Automated at-risk chapter retention alerts live across all 14 chapters",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Conclude by confirming monthly commercial KPI reviews inside the Executive Board and Membership Team Spaces using our live FY2027 tracker workbook.",
+      "Transition": "slide",
+      "Hidden": false
+    }
+  ],
+  "UpdatedAt": "2026-10-15T14:00:00.000Z"
+}

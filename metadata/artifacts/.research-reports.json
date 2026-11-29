@@ -1,0 +1,230 @@
+[
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "2026 Global Raw-Milk Ripening & Pathogen Equivalence Study (38-Creamery Cohort)",
+      "Description": "ICF-RES-2026-01: Multi-continent 38-creamery, 114-lot study modeling Aw/pH kinetics, BSL-2 surrogate log-reduction, and the ICF-STD-101 v2.0 three-pathway equivalence architecture.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "2026 Global Raw-Milk Ripening & Pathogen Equivalence Study (38-Creamery Cohort)",
+            "Description": "ICF-RES-2026-01: Multi-continent 38-creamery, 114-lot study modeling Aw/pH kinetics, BSL-2 surrogate log-reduction, and the ICF-STD-101 v2.0 three-pathway equivalence architecture.",
+            "Content": "@file:docs/raw-milk-ripening-pathogen-equivalence-2026.md",
+            "ContentMode": "Text",
+            "MimeType": "text/markdown",
+            "FileName": "raw-milk-ripening-pathogen-equivalence-2026.md",
+            "ContentHash": "30ef8cd85d4a60c6b70b3a30e4877c9e32d33fb329c593fce4c968a06bc9341a",
+            "ContentSizeBytes": "18019",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0001-1CF0-4D0C-B001-000000000001"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0001-1CF0-4D0C-A001-000000000001"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "State of the Global Artisan & Specialty Cheese Economy (2019–2026 Longitudinal Report)",
+      "Description": "ICF-RES-2026-02: Eight-year economic census across 1,842 member creameries analyzing the $71.8B market, DTC margin expansion, regional growth, and top-quartile cost advantages.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "State of the Global Artisan & Specialty Cheese Economy (2019–2026 Longitudinal Report)",
+            "Description": "ICF-RES-2026-02: Eight-year economic census across 1,842 member creameries analyzing the $71.8B market, DTC margin expansion, regional growth, and top-quartile cost advantages.",
+            "Content": "@file:docs/global-artisan-cheese-economy-2019-2026.md",
+            "ContentMode": "Text",
+            "MimeType": "text/markdown",
+            "FileName": "global-artisan-cheese-economy-2019-2026.md",
+            "ContentHash": "3823256dbf72e40e23aff56831d5e42c5e3d8badfb81151d21882debbe30e6a9",
+            "ContentSizeBytes": "12815",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0001-1CF0-4D0C-B002-000000000002"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0001-1CF0-4D0C-A002-000000000002"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Transatlantic Cold-Chain & Tariff Impact Analysis: EU AOP Exports vs. North American Specialty Retail",
+      "Description": "ICF-RES-2026-03: Audit of 1,260 transatlantic shipments and 25% tariff pass-through sensitivity across flagship EU AOP wheels and North American specialty counters.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "Transatlantic Cold-Chain & Tariff Impact Analysis: EU AOP Exports vs. North American Specialty Retail",
+            "Description": "ICF-RES-2026-03: Audit of 1,260 transatlantic shipments and 25% tariff pass-through sensitivity across flagship EU AOP wheels and North American specialty counters.",
+            "Content": "@file:docs/transatlantic-cold-chain-tariff-analysis-2026.md",
+            "ContentMode": "Text",
+            "MimeType": "text/markdown",
+            "FileName": "transatlantic-cold-chain-tariff-analysis-2026.md",
+            "ContentHash": "65cbaa7de7a42e5373b7256da26ab9c504d2e20a7bff26db069327ed9cc2ff60",
+            "ContentSizeBytes": "11971",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0001-1CF0-4D0C-B003-000000000003"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0001-1CF0-4D0C-A003-000000000003"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Whey Valorization, Biogas & Chiller Heat-Recovery Economics for Mid-Scale Farmstead Creameries",
+      "Description": "ICF-RES-2026-04: 24-farmstead engineering audit quantifying IRR, payback, and Scope 1+2 CO2e abatement for whey butter, ricotta, chiller desuperheaters, mobile RO, and biogas CHP.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "Whey Valorization, Biogas & Chiller Heat-Recovery Economics for Mid-Scale Farmstead Creameries",
+            "Description": "ICF-RES-2026-04: 24-farmstead engineering audit quantifying IRR, payback, and Scope 1+2 CO2e abatement for whey butter, ricotta, chiller desuperheaters, mobile RO, and biogas CHP.",
+            "Content": "@file:docs/whey-valorization-biogas-heat-recovery-2026.md",
+            "ContentMode": "Text",
+            "MimeType": "text/markdown",
+            "FileName": "whey-valorization-biogas-heat-recovery-2026.md",
+            "ContentHash": "048921d2a4e126b4f2de2151c38a9d35e6146ac5fb40290a9d25d818ca0cad12",
+            "ContentSizeBytes": "11217",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0001-1CF0-4D0C-B004-000000000004"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0001-1CF0-4D0C-A004-000000000004"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF Sensory Defect Lexicon & Gas-Chromatography Proteolysis Benchmark (World Cheese Cup Reference)",
+      "Description": "ICF-RES-2026-05: Official World Cheese Cup reference pairing blind descriptive judging of 240 wheels with HS-SPME-GC-MS volatile markers, proteolysis indices, and calibration rules.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF Sensory Defect Lexicon & Gas-Chromatography Proteolysis Benchmark (World Cheese Cup Reference)",
+            "Description": "ICF-RES-2026-05: Official World Cheese Cup reference pairing blind descriptive judging of 240 wheels with HS-SPME-GC-MS volatile markers, proteolysis indices, and calibration rules.",
+            "Content": "@file:docs/sensory-defect-lexicon-gc-proteolysis-2026.md",
+            "ContentMode": "Text",
+            "MimeType": "text/markdown",
+            "FileName": "sensory-defect-lexicon-gc-proteolysis-2026.md",
+            "ContentHash": "ebdb71deeab4200c11dc9687011a2fd2d188b07a6c488c329b16842aed9909c1",
+            "ContentSizeBytes": "12301",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0001-1CF0-4D0C-B005-000000000005"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0001-1CF0-4D0C-A005-000000000005"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "Next-Generation Creamery Succession, Cooperative Buyouts & Apprentice Retention Study",
+      "Description": "ICF-RES-2026-06: Longitudinal study of 412 founders, 68 completed creamery transitions, land-decoupled cooperative buyout finance, and 628 early-career cheesemakers.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Markdown Document",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "Next-Generation Creamery Succession, Cooperative Buyouts & Apprentice Retention Study",
+            "Description": "ICF-RES-2026-06: Longitudinal study of 412 founders, 68 completed creamery transitions, land-decoupled cooperative buyout finance, and 628 early-career cheesemakers.",
+            "Content": "@file:docs/nextgen-creamery-succession-apprentice-study-2026.md",
+            "ContentMode": "Text",
+            "MimeType": "text/markdown",
+            "FileName": "nextgen-creamery-succession-apprentice-study-2026.md",
+            "ContentHash": "41849310c6a8db7ee45e2862ea6b06453222c7c344ea86d736f4795728c0c4af",
+            "ContentSizeBytes": "11036",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0001-1CF0-4D0C-B006-000000000006"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0001-1CF0-4D0C-A006-000000000006"
+    }
+  }
+]

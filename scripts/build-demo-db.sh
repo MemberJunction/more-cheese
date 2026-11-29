@@ -126,7 +126,7 @@ if due data; then
   # catches up, the orders placed since the last release seed are missing from a database built this way.
   # A push stamps a sync block on every record it saves, in the folder it pushed from, so push copies and leave the
   # repo's trees untouched.
-  rm -rf $LOGS/push && mkdir -p $LOGS/push && cp -R $REPO/generated $REPO/config $LOGS/push/
+  rm -rf $LOGS/push && mkdir -p $LOGS/push && cp -R $REPO/generated $REPO/config $REPO/metadata $LOGS/push/
   # Marketplace listings require Administrator actor when pushed by System (listing-entity-server.ts).
   SQL "INSERT __mj.UserRole (ID, UserID, RoleID) SELECT NEWID(), 'ECAFCCEC-6A37-EF11-86D4-000D3A4E707E', r.ID FROM __mj.Role r WHERE r.Name='Marketplace Administrator' AND NOT EXISTS (SELECT 1 FROM __mj.UserRole ur WHERE ur.UserID='ECAFCCEC-6A37-EF11-86D4-000D3A4E707E' AND ur.RoleID=r.ID);"
   NODE_OPTIONS=--max-old-space-size=16384 push $LOGS/push/generated generated --exclude=orders,payments; ok $? "generated/ push" data
@@ -134,6 +134,8 @@ if due data; then
   # factors and bands, and config/ has re-tuned the bands since. A release seed made from a fresh database carries
   # the new bands; a top-up on top of the old seed cannot.
   NODE_OPTIONS=--max-old-space-size=16384 push $LOGS/push/config config '--exclude=sonar-*'; ok $? "config/ push" data
+  # Push More Cheese metadata/ (ML pipelines, record processes, and flagship MJ Docs/Slides/Sheets artifacts).
+  NODE_OPTIONS=--max-old-space-size=16384 push $LOGS/push/metadata more-cheese-metadata; ok $? "metadata/ push" data
 fi
 
 if due presenter && [[ -n $PRESENTER ]]; then
@@ -160,6 +162,8 @@ P=(); [[ -n $PRESENTER ]] && P=(--presenter $PRESENTER)
 if due spaces; then
   step "spaces (load-spaces.mjs)"
   node scripts/load-spaces.mjs --mj $WS/MJ $P > "$LOGS/load-spaces.log" 2>&1; s=$?; tail -12 "$LOGS/load-spaces.log"; ok $s "load-spaces" spaces
+  step "link flagship showcase artifacts (MJ Docs, MJ Slides, MJ Sheets) into Spaces & Permissions"
+  node scripts/link-showcase-artifacts.mjs --mj $WS/MJ $P > "$LOGS/link-showcase-artifacts.log" 2>&1; s=$?; tail -12 "$LOGS/link-showcase-artifacts.log"; ok $s "link-showcase-artifacts" spaces
 fi
 if due elections; then
   step "elections (load-elections.mjs)"

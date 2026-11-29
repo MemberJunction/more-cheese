@@ -1,0 +1,258 @@
+{
+  "SchemaVersion": "1.0",
+  "DeckID": "C10F0002-1CF0-451D-A003-000000000003",
+  "Title": "World Cheese Cup 2026 — Judge & Steward Sensory Calibration Masterclass",
+  "Subtitle": "Mandatory 75-Minute Pre-Flight Calibration Clinic · World Cheese Awards Judges Council",
+  "AspectRatio": "16:9",
+  "Theme": {
+    "ThemeID": "brand-custom",
+    "Name": "World Cheese Cup Burgundy & Harvest Gold",
+    "PrimaryColor": "#881337",
+    "AccentColor": "#D97706",
+    "BackgroundColor": "#FFFBEB",
+    "SurfaceColor": "#FFFFFF",
+    "TextColor": "#1C1917",
+    "MutedTextColor": "#57534E",
+    "HeadingFont": "Georgia, serif",
+    "BodyFont": "Inter, system-ui, sans-serif",
+    "BrandSeedSource": "World Cheese Cup Official Judges Kit"
+  },
+  "Master": {
+    "HeaderText": "World Cheese Cup 2026 · Sensory Calibration Masterclass",
+    "FooterText": "World Cheese Awards Judges Council · ICF Sensory Reference Rev 4.1",
+    "ShowSlideNumbers": true,
+    "ShowDate": true,
+    "OrganizationName": "International Cheese Federation"
+  },
+  "Slides": [
+    {
+      "SlideID": "slide-1",
+      "SlideNumber": 1,
+      "Layout": "Title",
+      "Title": "World Cheese Cup 2026 Judge & Steward Calibration",
+      "Subtitle": "Achieving <= 3.5-Point Cross-Table Precision Across 3,480 Entries & 92 Classes",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Masterclass Overview",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Pre-Flight Sensory Clinic — Hall A Calibration Stage\n- **Led by:** Bianca Fonseca (Chair, Awards & Competition), Dr. Matteo Conti (Sensory Chemistry Lead), Haruto Yamamoto (Senior Master Judge)\n- **Participants:** 286 Accredited Judges & 64 Table Stewards from 29 Countries\n- **Companion Materials:** *ICF Sensory Defect Lexicon* (`MJ Docs`) & *2026 Flight Scoring Workbook* (`MJ Sheets`)"
+        }
+      ],
+      "SpeakerNotes": "Welcome judges and stewards! Please do not open your 5-vial calibration kit until Slide 5. Rinse with room-temperature neutral water and unsalted water biscuits between every sample.",
+      "Transition": "fade",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-2",
+      "SlideNumber": 2,
+      "Layout": "BigNumber",
+      "Title": "Championship Scale & Calibration Standard",
+      "Subtitle": "Every cheese deserves a fair, blind, scientifically anchored evaluation",
+      "Regions": [
+        {
+          "RegionID": "kpi-1",
+          "Label": "Total Entries",
+          "Kind": "big-number",
+          "MarkdownContent": "Record global participation across 38 countries.",
+          "BigNumberValue": "3,480",
+          "BigNumberLabel": "Blind Entries Across 92 Competition Classes",
+          "BigNumberDelta": "+11.4% vs. 2024 Cup"
+        },
+        {
+          "RegionID": "kpi-2",
+          "Label": "Calibration Precision",
+          "Kind": "big-number",
+          "MarkdownContent": "Chemical spike kits cut cross-panel drift nearly in half.",
+          "BigNumberValue": "3.11 pts",
+          "BigNumberLabel": "Cross-Table Standard Deviation Target Achieved",
+          "BigNumberDelta": "-47% Variance vs. 2023 (5.84 pts)"
+        },
+        {
+          "RegionID": "kpi-3",
+          "Label": "Super-Gold Threshold",
+          "Kind": "big-number",
+          "MarkdownContent": "Only benchmark-defining wheels advance to the 16-judge Super-Gold finale.",
+          "BigNumberValue": ">= 94.0",
+          "BigNumberLabel": "Points Required for Grand Jury Finalist Table",
+          "BigNumberDelta": "Top ~2.4% of Entries"
+        },
+        {
+          "RegionID": "kpi-4",
+          "Label": "Recalibration Trigger",
+          "Kind": "big-number",
+          "MarkdownContent": "Any entry with > 6-point spread triggers blind discussion & Chief Judge audit.",
+          "BigNumberValue": "> 6.0 pts",
+          "BigNumberLabel": "Max Permitted 3-Judge Score Spread per Entry",
+          "BigNumberDelta": "Auto-flagged by Steward Ledger"
+        }
+      ],
+      "SpeakerNotes": "Remind judges that the > 6.0-point spread trigger is NOT punitive — it is our quality safeguard so a single outlier palate never costs a deserving creamery a medal.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-3",
+      "SlideNumber": 3,
+      "Layout": "TwoColumn",
+      "Title": "The ICF 100-Point Weighted Scoring Architecture",
+      "Subtitle": "Weighting craft precision alongside unforgettable flavor harmony",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Five Weighted Dimensions",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Point Allocation (Total = 100 pts)\n- **1. Flavor & Aroma Complexity (`45 pts`):** Milk sweetness, clean proteolysis umami, aromatic lift, finish length\n- **2. Body, Texture & Paste Integrity (`25 pts`):** Elasticity, fat melt, crystal balance, mechanical vs. gas eyes\n- **3. Rind, Appearance & Craftsmanship (`15 pts`):** Even flora vitality, clean affinage, absence of slip-skin or mites\n- **4. Typicity & Category Fidelity (`10 pts`):** Faithful execution of style & milk species\n- **5. Overall Harmony & Aftertaste (`5 pts`):** Balanced lingering finish free of harshness"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Medal Bands & Calibration Anchors",
+          "Kind": "callout",
+          "MarkdownContent": "### Standardized Medal Tiers\n- **Super Gold (`94.0 – 100.0`):** World-class benchmark; advances to Grand Jury\n- **Gold (`90.0 – 93.9`):** Exceptional execution; zero technical defects\n- **Silver (`85.0 – 89.9`):** Very strong craft; minor balance or rind blemish\n- **Bronze (`80.0 – 84.9`):** Solid commercial wheel; 1–2 correctable process flaws\n- **No Medal (`< 80.0`):** Significant technical defect — write constructive maker notes!",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Stress the importance of written maker feedback on sub-85 cheeses. Creameries rely on our lexicon comments to fix real vat and cave problems back home.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-4",
+      "SlideNumber": 4,
+      "Layout": "TwoColumn",
+      "Title": "Tempering, Ironing & Blind Table Protocol",
+      "Subtitle": "Stewards enforce strict physical consistency so late-flight cheeses compete fairly",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Steward Preparation Standards",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Physical Presentation Checklist\n- **Core Tempering Window:** `14.5 – 16.5 °C` (`58 – 62 °F`) verified by IR probe 30 min pre-flight\n- **Blind Anonymity:** All casein labels, wax seals, and branded rind stamps removed by Back-of-House Stewards\n- **Flight Order:** Mildest/youngest to most piquant/aged (fresh -> bloomy -> semi-firm -> alpine -> washed -> blue)\n- **Palate Reset:** Max `14 entries per 60-minute flight`; mandatory 15-minute hydration & apple/biscuit break"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Cheese Iron & Cut Technique",
+          "Kind": "callout",
+          "MarkdownContent": "### Preserving Wheels for Grand Jury\n- **Hard/Alpine Wheels:** Pull one clean trier plug 4 cm from rind; inspect elasticity, aroma immediately on withdrawal, and re-seal plug flush\n- **Soft/Bloomy Styles:** Cut radial wedge from center to rind so every judge evaluates **both core paste and sub-rind proteolysis zone**\n- **Hygiene:** Sanitize and dry cheese wire/iron between every single entry to eliminate cross-contamination of blue or smear flora",
+          "CalloutTone": "NOTE"
+        }
+      ],
+      "SpeakerNotes": "Stewards: please double-check tempering on dense 24-month Alpine wheels — pulling them from 4 °C cold storage only 45 minutes prior leaves the core at 8 °C and mutes aromatic pyrazines by half.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-5",
+      "SlideNumber": 5,
+      "Layout": "TitleAndBody",
+      "Title": "Hands-On Exercise 1: Five-Vial Aroma Spike Calibration",
+      "Subtitle": "Open Vials A through E now — anchor your threshold before live flights",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Chemical Reference Anchors (HS-SPME-GC-MS Verified)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Blind Identification & Intensity Anchoring (0–10 Scale)\n- **Vial A — Butyric Acid (`280 mg/kg`):** *Late Blowing / Clostridial Sweet-Putrid* -> Rancid baby-vomit / sweet silage lift; deduction `-6 to -15 pts`\n- **Vial B — Free Ammonia (`850 mg/kg`):** *Alkaline Over-Ripening / Wrap Suffocation* -> Sharp nasal sting masking milk sweetness; deduction `-4 to -10 pts`\n- **Vial C — `3-Methylbutanal` (`480 µg/kg`):** *Malty / Burnt-Caramel Overload* -> Acceptable in trace amounts in aged Alpine; defect in young lactic styles (`-2 to -6 pts`)\n- **Vial D — `1-Octen-3-ol` (`180 µg/kg`):** *Positive Bloomy-Rind Terroir Marker* -> Clean forest mushroom & damp cellar earth (**zero deduction** in *P. camemberti* styles!)\n- **Vial E — Methional (`90 µg/kg`):** *Positive Aged Umami Marker* -> Warm brothy/roasted-potato depth in clothbound cheddar & Alpine (**reward!**)"
+        }
+      ],
+      "SpeakerNotes": "Give judges 4 minutes to sniff Vials A through E and log their blind guesses on their calibration cards before revealing the chemical identities. Emphasize the contrast between Vials A/B (defects) and Vials D/E (positive terroir).",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-6",
+      "SlideNumber": 6,
+      "Layout": "Comparison",
+      "Title": "Artisanal Terroir vs. Penalizable Process Defects",
+      "Subtitle": "Eliminating cultural bias between European and North American judge palates",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Reward: Authentic Terroir & Affinage",
+          "Kind": "callout",
+          "MarkdownContent": "### Do NOT Penalize When Harmonious\n- **Tyrosine Crystals (`14+ mo` Alpine/Gouda):** Desirable proteolysis crunch & sweet-savory depth\n- **Balanced Washed-Rind Sulfur (`25–65 µg/kg`):** Roasted cabbage & cured-meat umami in Époisses / Taleggio\n- **Natural Cave Rind Biodiversity:** Healthy mottled *Mucor*, *Geotrichum*, and dusting of cellar molds on natural-rind Tommes\n- **Pasture Beta-Carotene Hue:** Deep golden-yellow summer Alpage paste",
+          "CalloutTone": "TIP"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Deduct: Clear Technical & Hygienic Faults",
+          "Kind": "callout",
+          "MarkdownContent": "### Mandatory Standardized Deductions\n- **Late-Blowing Slits + Butyric Lift (`-6 to -15`):** *Clostridium* silage contamination\n- **Slip-Skin / Toad-Skin Detachment (`-4 to -9`):** Excessive humidity / rind-core pH gradient `> 2.2`\n- **Early Pin-Hole Coliform Gas (`-8 to -15`):** Sanitation failure or stalled Day-1 acidification\n- **Harsh Bitter Peptide Finish (`-3 to -8`):** Excess residual rennet or under-salting (`S/M < 3.2%`)\n- **Powdery Surface Calcium Lactate (`-1 to -2`):** Cooling-curve fault on young vacuum-packed blocks",
+          "CalloutTone": "WARNING"
+        }
+      ],
+      "SpeakerNotes": "This slide resolves 80% of historical cross-regional judging disagreements. Ask judges from different chapters to share one example where they previously disagreed on natural-rind appearance or sulfur notes.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-7",
+      "SlideNumber": 7,
+      "Layout": "TwoColumn",
+      "Title": "Hands-On Exercise 2: Anchored Split-Wheel Evaluation",
+      "Subtitle": "Score Reference Wheels #R1 and #R2 independently before comparing with the panel",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Reference Wheel #R1 (Alpine 18-Mo)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Consensus Benchmark: `94.5 / 100` (Super Gold)\n- **Lab Profile:** Ripening index `26.8%`, free glutamic acid `840 mg/100g`, zero butyric lift\n- **Flavor (`43/45`):** Browned butter, toasted hazelnut, caramelized pineapple, 45-second clean finish\n- **Body (`24/25`):** Supple-firm break with fine uniform tyrosine sparkle\n- **Rind (`14/15`):** Even amber brushed crust, dry cellar aroma\n- **Calibration Band:** Your score should fall within **`92.0 – 96.5`**"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Reference Wheel #R2 (Control Tomme)",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Consensus Benchmark: `82.0 / 100` (Bronze)\n- **Lab Profile:** Over-proteolyzed `pH 4.6-SN = 37.4%`, low `S/M = 3.0%`\n- **Flavor (`35/45`):** Pleasant sweet-milk opening followed by **persistent bitter-peptide finish** (`-6 pts`)\n- **Body (`21/25`):** Slightly soft pasty core with uneven moisture gradient\n- **Rind (`13/15`):** Mild localized gray damp spot near heel\n- **Calibration Band:** Your score should fall within **`79.5 – 84.5`**"
+        }
+      ],
+      "SpeakerNotes": "Give panels 8 minutes to taste #R1 and #R2 silently, then enter scores into the Steward tablet. Display live table histograms — any judge outside ±2.5 points of consensus debriefs with Dr. Conti before flight 1.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-8",
+      "SlideNumber": 8,
+      "Layout": "TwoColumn",
+      "Title": "Digital Flight Ledger & Grand Jury Escalation",
+      "Subtitle": "Real-time spread checks powered by the ICF Championship Scoring Workbook",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Live Scoring Workflow",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Zero-Transcription-Error Pipeline\n- Each judge enters 5 sub-scores independently on Table Steward tablet\n- Weighted total (`Flavor 45 + Body 25 + Rind 15 + Typicity 10 + Harmony 5`) computes automatically\n- **Auto-Audit Rule:** If `MAX(J1,J2,J3) - MIN(J1,J2,J3) > 6.0`, the ledger locks the row in **Amber Review** until the panel calibrates\n- All scores sync directly to the **Awards & Competition Committee** audit ledger"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Super-Gold Grand Jury Finale",
+          "Kind": "callout",
+          "MarkdownContent": "### Selecting the 2026 World Champion Wheel\n- Top-scoring `>= 94.0` table winners (max 16 finalists) advance to the afternoon **Grand Jury Arena**\n- 16 Senior Master Judges champion one finalist each in open commentary\n- Finalists are scored blind out of `100` by all 16 jurors (highest & lowest dropped) to crown the **2026 World Cheese Cup Supreme Champion**",
+          "CalloutTone": "IMPORTANT"
+        }
+      ],
+      "SpeakerNotes": "Stewards: test your tablet Wi-Fi sync now and confirm your table number matches your flight manifest.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-9",
+      "SlideNumber": 9,
+      "Layout": "Quote",
+      "Title": "The Judge's Oath of Stewardship",
+      "Subtitle": "Honoring the farmers, herds, and months of patient affinage behind every wheel",
+      "Regions": [
+        {
+          "RegionID": "quote",
+          "Label": "Judge Ethos",
+          "Kind": "quote",
+          "MarkdownContent": "\"Behind every anonymous code tag on your table is a cheesemaker who rose at 4:30 AM for 400 mornings to turn grass and raw milk into living culture. Judge with rigor, calibrate without ego, and leave every maker wiser than when they shipped their wheel.\"",
+          "QuoteAttribution": "Bianca Fonseca, Chair, ICF Awards & Competition Committee"
+        }
+      ],
+      "SpeakerNotes": "Close the calibration clinic with gratitude. Dismiss judges to their assigned Hall B tables for the 10:00 AM Flight 1 bell.",
+      "Transition": "slide",
+      "Hidden": false
+    }
+  ],
+  "UpdatedAt": "2026-10-15T14:00:00.000Z"
+}

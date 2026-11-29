@@ -1,0 +1,295 @@
+{
+  "SchemaVersion": "1.0",
+  "DeckID": "C10F0002-1CF0-451D-A001-000000000001",
+  "Title": "ICF 2026 Annual Conference Keynote — The Future of Artisan Cheese",
+  "Subtitle": "Opening Plenary · Madison, Wisconsin · October 2026",
+  "AspectRatio": "16:9",
+  "Theme": {
+    "ThemeID": "brand-custom",
+    "Name": "ICF Midnight Cellar & Harvest Gold",
+    "PrimaryColor": "#F59E0B",
+    "AccentColor": "#38BDF8",
+    "BackgroundColor": "#0F172A",
+    "SurfaceColor": "#1E293B",
+    "TextColor": "#F8FAFC",
+    "MutedTextColor": "#CBD5E1",
+    "HeadingFont": "Georgia, serif",
+    "BodyFont": "Inter, system-ui, sans-serif",
+    "BrandSeedSource": "International Cheese Federation Keynote Kit"
+  },
+  "Master": {
+    "HeaderText": "ICF Annual Conference 2026 · Opening Keynote",
+    "FooterText": "International Cheese Federation (morecheese.org) · Madison Plenary",
+    "ShowSlideNumbers": true,
+    "ShowDate": true,
+    "OrganizationName": "International Cheese Federation"
+  },
+  "Slides": [
+    {
+      "SlideID": "slide-1",
+      "SlideNumber": 1,
+      "Layout": "Title",
+      "Title": "The Future of Artisan Cheese",
+      "Subtitle": "Science, Craft, Cooperative Scale & Generational Stewardship (2026–2031)",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Keynote Metadata",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Opening Plenary Address — Madison, Wisconsin\n- **Presented by:** Claire Dubois, Executive Director & Marguerite Ashdown, Chief Executive Officer\n- **Audience:** 1,450 Cheesemakers, Master Affineurs, Dairy Scientists & Specialty Retailers across 14 ICF Chapters\n- **Theme:** Turning Heritage Craft into a Resilient **$96.4B Global Artisan Economy** by 2031"
+        }
+      ],
+      "SpeakerNotes": "Welcome everyone to Madison for the 2026 ICF Annual Conference. Pause for applause for the Wisconsin Host Committee. Today we present eight years of census data, our 38-creamery raw-milk safety breakthrough, and the four cooperative investments that will carry artisan cheesemaking into the next decade.",
+      "Transition": "fade",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-2",
+      "SlideNumber": 2,
+      "Layout": "BigNumber",
+      "Title": "A $71.8 Billion Global Craft Renaissance",
+      "Subtitle": "ICF 2019–2026 Longitudinal Census across 1,842 active member creameries",
+      "Regions": [
+        {
+          "RegionID": "kpi-1",
+          "Label": "Global Market Size",
+          "Kind": "big-number",
+          "MarkdownContent": "Global specialty cheese retail market reached $71.8B in FY2026.",
+          "BigNumberValue": "$71.8B",
+          "BigNumberLabel": "Global Artisan & Specialty Market (FY2026)",
+          "BigNumberDelta": "+5.86% CAGR since 2019"
+        },
+        {
+          "RegionID": "kpi-2",
+          "Label": "Direct-to-Consumer Share",
+          "Kind": "big-number",
+          "MarkdownContent": "DTC subscriptions transformed creamery cash flow and margins.",
+          "BigNumberValue": "28.4%",
+          "BigNumberLabel": "Direct-to-Consumer & Cheese Club Share",
+          "BigNumberDelta": "+1,700 bps vs. 2019 (11.4%)"
+        },
+        {
+          "RegionID": "kpi-3",
+          "Label": "Provenance Price Premium",
+          "Kind": "big-number",
+          "MarkdownContent": "Herd-level traceability and ICF standards drive measurable retail lift.",
+          "BigNumberValue": "+14.6%",
+          "BigNumberLabel": "Realized Price Lift for Certified Provenance",
+          "BigNumberDelta": "2.1x Repeat Purchase Rate"
+        },
+        {
+          "RegionID": "kpi-4",
+          "Label": "Active Certified Creameries",
+          "Kind": "big-number",
+          "MarkdownContent": "Record Federation participation across North America, Europe, and Asia-Pacific.",
+          "BigNumberValue": "1,842",
+          "BigNumberLabel": "ICF Certified Member Creameries Worldwide",
+          "BigNumberDelta": "14 Regional Chapters · 38 Countries"
+        }
+      ],
+      "SpeakerNotes": "Walk the room through the four headline numbers from our 2019–2026 Longitudinal Study. Emphasize that the 2020 DTC pivot never reversed — direct cellar clubs are now a structural profit engine delivering 64% gross margins.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-3",
+      "SlideNumber": 3,
+      "Layout": "SectionHeader",
+      "Title": "01 · Four Forces Reshaping the Creamery",
+      "Subtitle": "Why the gap between top-quartile and struggling creameries widened to $3.45/kg",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Section Overview",
+          "Kind": "rich-text",
+          "MarkdownContent": "### From Solo Endurance to Networked Craft\n- **Science-Backed Regulation:** Replacing blunt calendar rules with empirical `ICF-STD-101 v2.0` hurdle validation\n- **Circular Energy & Whey:** Turning disposal liabilities into `$1.17/kg` EBITDA co-products and biogas\n- **Shared Cooperative Infrastructure:** Pooled caves, mobile RO whey skids, and transatlantic reefer lanes\n- **Generational Succession:** Bridging the `$680K` buyout capital gap for 310 retiring founders"
+        }
+      ],
+      "SpeakerNotes": "Transition into the four strategic pillars of our 2026–2031 Federation roadmap. Frame this around the $3.45/kg net landed cost gap separating top-quartile creameries from median peers.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-4",
+      "SlideNumber": 4,
+      "Layout": "Comparison",
+      "Title": "The Economics of Craft: Median vs. Top-Quartile Creamery",
+      "Subtitle": "Fully loaded cost and margin benchmark per kilogram of 9-month aged cow-milk cheese",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Median Farmstead ($18.00/kg Net Cost)",
+          "Kind": "callout",
+          "MarkdownContent": "### Traditional Solo Operating Model\n- **Fluid Milk Input:** `$8.10/kg` (standard herd solids)\n- **Labor & Utilities:** `$6.85/kg` (manual turning, no heat recovery)\n- **Whey Disposal Drag:** `-$0.45/kg` minimal recovery\n- **Channel Mix:** 82% broadline wholesale (`34.8%` GM)\n- **Net Operating Margin:** **8.4% EBITDA** — vulnerable to feed and tariff shocks",
+          "CalloutTone": "WARNING"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Top-Quartile Farmstead ($14.55/kg Net Cost)",
+          "Kind": "callout",
+          "MarkdownContent": "### Circular, Connected ICF Model\n- **High-Solids Milk Genetics:** `$7.45/kg` (`+0.8 kg` yield per 100 L)\n- **Heat Recovery + Co-op Cave:** `$5.35/kg` (`-48%` boiler fuel)\n- **Whey Butter + Ricotta + RO:** `-$1.10/kg` net margin credit\n- **Channel Mix:** 35% DTC club + certified specialty retail\n- **Net Operating Margin:** **14.1%+ EBITDA** — `$3.45/kg` structural moat",
+          "CalloutTone": "TIP"
+        }
+      ],
+      "SpeakerNotes": "Highlight that top-quartile creameries did NOT sacrifice artisanal quality or raw milk to win on economics. Every dollar of their $3.45/kg advantage came from high-solids pasture breeding, waste-heat capture, whey valorization, and direct customer relationships.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-5",
+      "SlideNumber": 5,
+      "Layout": "TwoColumn",
+      "Title": "Breakthrough in Raw-Milk Science: ICF-STD-101 v2.0",
+      "Subtitle": "Results from our landmark 38-Creamery, 114-Lot Global Pathogen Equivalence Study",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Empirical Study Milestones",
+          "Kind": "rich-text",
+          "MarkdownContent": "### 4,560 Paired Lab & Cave Checkpoints\n- **38 Creameries** across Alpine, Midwest, Northeast, Italy, Benelux & Japan\n- **88.4% Variance Explained:** Four hurdles (`Day-1 pH`, `S/M%`, `Aw`, native LAB) outperform calendar days (`31.2%`)\n- **Cold-Dormancy Paradox:** Ripening at `11–12.5°C` clears *Listeria* **34% faster** than sub-`6°C` cold storage\n- **45-Day Equivalence:** Alpine & aged Gouda hit `>= 5.4-log` inactivation before Day 45"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Commercial Impact for Members",
+          "Kind": "callout",
+          "MarkdownContent": "### Unlocking Working Capital Without Compromising Safety\n- **`$18.4M` Working-Capital Relief** across eligible pressed farmstead creameries (`-16.5` cave days)\n- **`-11.2%` Cellar Refrigeration Energy** via shorter validated hold windows\n- **`$1,840` Accessible Telemetry Kit:** Recouped in `< 4.5 months` for micro-creameries\n- **Joint Regulatory Dossiers:** FDA, CFIA, EFSA & FSANZ submissions launch **Q1 2027**",
+          "CalloutTone": "IMPORTANT"
+        }
+      ],
+      "SpeakerNotes": "Credit Dr. Matteo Conti, Priya Nair, and Hendrik van Dijk for leading the 38-creamery study. Mention that the full 2,400-word report and interactive 60-day dataset are live in the ICF Standards Hub today.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-6",
+      "SlideNumber": 6,
+      "Layout": "TwoColumn",
+      "Title": "Circular Creameries: Turning Whey & Waste Heat into Cash",
+      "Subtitle": "24-farmstead engineering audit proves 1.4–2.9 year paybacks on circular retrofits",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "Fastest Payback Investments",
+          "Kind": "rich-text",
+          "MarkdownContent": "### High-IRR Practical Engineering\n- **Chiller Desuperheater Loop:** `$28.5K` capex -> `$11.9K/yr` savings (`2.4 yr` payback, `41%` IRR)\n- **Whey Butter & Ricotta Line:** `$64K` capex -> `$46.8K/yr` net EBITDA (`1.4 yr` payback, `72%` IRR)\n- **Chapter Mobile RO Whey Skid:** `$18K` co-op share -> `$19.4K/yr` cash swing (`0.9 yr` payback)\n- **Co-Digestion Micro-CHP:** `$245K` gross (`2.3 yr` payback after USDA REAP / EU CAP grants)"
+        },
+        {
+          "RegionID": "right",
+          "Label": "Carbon & Scope-3 Advantage",
+          "Kind": "callout",
+          "MarkdownContent": "### Turning Sustainability into Shelf Space\n- **187.3 Metric Tons CO₂e/yr** abated per 50,000 kg/yr circular creamery\n- **-38% Well/Municipal Water Draw** via polished RO permeate reuse for washdown\n- **FY2027 ICF Circular Grant Pool:** `$320,000` in matching endowment grants launching January 2027 for heat-recovery and mobile RO co-ops",
+          "CalloutTone": "NOTE"
+        }
+      ],
+      "SpeakerNotes": "Point out the elegance of desuperheater heat recovery: every creamery already pays to chill milk and caves, and simultaneously pays to heat CIP wash water. Connecting the two loops is the easiest 41% IRR in dairy.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-7",
+      "SlideNumber": 7,
+      "Layout": "BigNumber",
+      "Title": "Confronting the Generational Succession Cliff",
+      "Subtitle": "Protecting 310 heritage creameries and building a real career ladder for new makers",
+      "Regions": [
+        {
+          "RegionID": "kpi-1",
+          "Label": "Founders Approaching Exit",
+          "Kind": "big-number",
+          "MarkdownContent": "Over 310 heritage creameries face transition over the next decade.",
+          "BigNumberValue": "43.7%",
+          "BigNumberLabel": "ICF Creamery Founders Aged 58 or Older",
+          "BigNumberDelta": "61.4% lack a written transition plan"
+        },
+        {
+          "RegionID": "kpi-2",
+          "Label": "Structured Survival Rate",
+          "Kind": "big-number",
+          "MarkdownContent": "Phased 36-month seller-financed and cooperative buyouts preserve heritage and equity.",
+          "BigNumberValue": "88.2%",
+          "BigNumberLabel": "5-Year Survival via Earn-Out & Co-op Buyouts",
+          "BigNumberDelta": "vs. 28% value recovered at auction"
+        },
+        {
+          "RegionID": "context-left",
+          "Label": "Master Affineur Apprenticeship Impact",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Fixing 36-Month Maker Attrition\n- Informal hires: **46.1%** 3-year retention\n- **ICF Apprenticeship Fellows:** **79.4%** 3-year retention (`+33.3 pts`)\n- Scaling cohort from **44 -> 120 fellows/year** across all 14 chapters"
+        },
+        {
+          "RegionID": "context-right",
+          "Label": "Capital Bridge Innovation",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Land Decoupling + $4.5M Fund\n- Decoupling farmland via **30-Year Conservation Leases** cuts buyer equity by **54%**\n- **$4.5M ICF Succession Guarantee Fund** launching FY2027 with CDFI & co-op partners"
+        }
+      ],
+      "SpeakerNotes": "This is the emotional heart of the keynote. Every creamery lost to an equipment auction destroys decades of native cave flora and rural livelihoods. Emphasize that we have proven the blended-finance cooperative buyout stack across 68 real deals.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-8",
+      "SlideNumber": 8,
+      "Layout": "Quote",
+      "Title": "The Soul of the Federation",
+      "Subtitle": "Words from the Chair of the Alpine & European Chapters",
+      "Regions": [
+        {
+          "RegionID": "quote",
+          "Label": "Featured Keynote Quote",
+          "Kind": "quote",
+          "MarkdownContent": "\"Artisan cheese does not survive by hiding from modern science or global commerce. It survives when a fourth-generation Alpine affineur and a first-generation Wisconsin farmstead maker share the same microbiology dataset, the same cooperative reefer container, and the same unwavering standard of craft.\"",
+          "QuoteAttribution": "Claire Dubois, Executive Director, International Cheese Federation"
+        }
+      ],
+      "SpeakerNotes": "Deliver this quote slowly and let it resonate. It ties together the transatlantic solidarity of our 14 chapters.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-9",
+      "SlideNumber": 9,
+      "Layout": "TitleAndBody",
+      "Title": "2026–2029 ICF Strategic Roadmap",
+      "Subtitle": "Four synchronized Federation initiatives funded by our FY2027 operating & endowment plan",
+      "Regions": [
+        {
+          "RegionID": "main",
+          "Label": "Four-Horizon Execution Plan",
+          "Kind": "rich-text",
+          "MarkdownContent": "### Quarter-by-Quarter Rollout Milestones\n- **Q4 2026 — Standards & Governance:** Member ballot ratification of `ICF-STD-101 v2.0` (Raw-Milk Equivalence) and global rollout of `ICF-STD-202` cut-wedge labeling\n- **Q1 2027 — Trade & Shared Infrastructure:** Launch **ICF Transatlantic Shared Reefer Pool** (Le Havre -> Montreal/Newark) and **$320K Circular Creamery Grant Pool**\n- **Q2 2027 — Commercial Marketplace:** Scale **ICF Global B2B Marketplace** to 650 verified creameries and `$16.5M` annualized GMV with embedded QR provenance certificates\n- **Q3–Q4 2027 — Next-Gen Talent & World Cheese Congress:** Graduate 120 Master Affineur fellows, close first 12 deals from the **$4.5M Succession Fund**, and convene the **2027 World Cheese Congress**"
+        }
+      ],
+      "SpeakerNotes": "Walk cleanly through each milestone from Q4 2026 to Q4 2027. Note that every workstream has an active ICF Collaboration Space and committee lead in the room today.",
+      "Transition": "slide",
+      "Hidden": false
+    },
+    {
+      "SlideID": "slide-10",
+      "SlideNumber": 10,
+      "Layout": "TwoColumn",
+      "Title": "Call to Action: Join a Working Group This Week",
+      "Subtitle": "Three immediate ways every member creamery can capture value at Madison 2026",
+      "Regions": [
+        {
+          "RegionID": "left",
+          "Label": "For Creameries & Affineurs",
+          "Kind": "callout",
+          "MarkdownContent": "### Immediate Member Actions\n- **Download the Whey & Yield Calculator** in the ICF Cheesemakers Forum (`MJ Sheets`)\n- **Enroll in the Chapter Aw Calibration Hub** ahead of `ICF-STD-101 v2.0` adoption\n- **Host a 2027 Master Affineur Fellow** or register confidentially in the Succession Matchmaker",
+          "CalloutTone": "TIP"
+        },
+        {
+          "RegionID": "right",
+          "Label": "For Retailers, Importers & Judges",
+          "Kind": "callout",
+          "MarkdownContent": "### Ecosystem Commitments\n- **Adopt `ICF-STD-202` Breathable Packaging** across specialty cut-to-order counters\n- **Join the Shared Reefer Pool** to cut transatlantic cold-chain shrink by `62%`\n- **Attend Tomorrow's 75-Min Judge Calibration Clinic** before World Cheese Cup flights begin",
+          "CalloutTone": "NOTE"
+        }
+      ],
+      "SpeakerNotes": "Close with energy and warmth. Invite attendees to visit the ICF Digital Standards Hub kiosks in the main exhibition hall and raise a glass at tonight's Wisconsin–Alpine tasting reception.",
+      "Transition": "slide",
+      "Hidden": false
+    }
+  ],
+  "UpdatedAt": "2026-10-15T14:00:00.000Z"
+}
