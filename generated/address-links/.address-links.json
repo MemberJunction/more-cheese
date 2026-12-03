@@ -44354,5 +44354,811 @@
       "IsPrimary": true,
       "Rank": 1
     }
+  },
+  {
+    "primaryKey": {
+      "ID": "972872c0-5d6a-5e4d-ad4d-cb7b49e2c559"
+    },
+    "fields": {
+      "AddressID": "582ebdc8-5483-5ff8-80a8-92da1c49ab4c",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "e4702bc9-a1c2-5669-9192-7369a152dbc7",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "0582c026-7797-5b4f-a97e-df0e9804d113"
+    },
+    "fields": {
+      "AddressID": "657ef104-42bc-5cd3-b3ed-a9dde8ab8026",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "69753742-997e-58db-9f62-88a40002cf2d",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "a6e486da-7212-53e7-9a29-b5f95e913860"
+    },
+    "fields": {
+      "AddressID": "3f7a448b-1714-58f9-9655-e965159d54c2",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "30bd24a5-eeab-5872-b46a-63cfd416fdf4",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "758836e8-b5a7-5935-953a-caa2a19624e4"
+    },
+    "fields": {
+      "AddressID": "7b93a196-cfff-5d86-b92d-8479eb3defc8",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "7417fe50-7a4f-5c5f-a41c-72bcdd94875b",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "b3752f37-e675-5f42-8fec-ae27269a69d7"
+    },
+    "fields": {
+      "AddressID": "d6d4d641-3d53-55ad-ad5f-4037500997bd",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "2c88fec9-c26d-5cdf-b870-ea97ecd807f1",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "aec03c91-2708-59a8-a3df-6ede88b6307a"
+    },
+    "fields": {
+      "AddressID": "634bdd4d-f3f7-5dca-b196-a991a7606f88",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "3db1a1e7-3c6a-5a48-916d-1692da67552a",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "7ab3e0f2-d161-5f1c-a1a4-f44f5499d1e0"
+    },
+    "fields": {
+      "AddressID": "7894cd84-ac3b-5b52-be18-ed627044d611",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "02acbc76-5ede-5782-9576-033db780675c",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "352be649-5a6e-5292-ba07-36cc2b708b13"
+    },
+    "fields": {
+      "AddressID": "51741387-47d3-507f-b469-c174fd30814d",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "fe4f3782-bca4-53d7-b510-9338e993d2f6",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "207356ec-d633-518b-bfa7-c0c05093e9f6"
+    },
+    "fields": {
+      "AddressID": "43f82320-10c4-5c86-9257-4d2e123d29a6",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "766e80a7-ca7f-5982-a80d-4e308477d9a1",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "83df6f18-05e3-51eb-82f4-025596bd7a1d"
+    },
+    "fields": {
+      "AddressID": "b344dc75-5222-51e8-868a-ce36b9058517",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "f36240c3-fa80-56b4-8cd4-281b21e8a88c",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "a390da9f-a5c4-54f3-b3af-20cf699ada3a"
+    },
+    "fields": {
+      "AddressID": "c9daef9f-271c-5725-91f0-b1ed413e2b64",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "4b733f91-94be-5047-9770-33e49054cde7",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "48244745-9f35-56e9-81fb-a7d94019a985"
+    },
+    "fields": {
+      "AddressID": "ef47eca3-aa1d-5459-a659-a781fc72f7dc",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "3ac1c48b-6595-5657-8aa6-5fcd672b093b",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "69fc4a7b-cdc7-5bec-9780-51fd5a82c7bc"
+    },
+    "fields": {
+      "AddressID": "70fdbc80-1a0c-5462-839c-39020814c4d9",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "f1a1a278-c617-519f-8783-70e93b013b44",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "541622d2-03bf-5f18-b028-26a7727b9581"
+    },
+    "fields": {
+      "AddressID": "a7217da4-667d-5a21-965c-62dd9c47b037",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "f9e846b6-c271-5af4-b1fd-bc71cf532860",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "7bf5ebec-4737-5bbe-b6c3-741ae80b9b79"
+    },
+    "fields": {
+      "AddressID": "a9d64b71-a72c-508a-8f90-a57d155a6d02",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "eb5d7835-22c3-5dac-b5c1-51c30bd8ef6c",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "6147ab7e-4a3d-5575-8864-e620bb12d843"
+    },
+    "fields": {
+      "AddressID": "baeaabce-ef40-5ced-8f06-ac6072a3e3a1",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "5c1ed6fe-3c6a-59a8-9fac-06ef97cfc2b9",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "6795f0e7-3324-584e-9faa-afbc9b571162"
+    },
+    "fields": {
+      "AddressID": "c9c9fd3f-63d4-57da-be76-44e79ac9da84",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "a5992c28-ce91-58a1-934e-c02457ea1257",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "dfe0c106-7d6e-58db-86c9-a9842a61546d"
+    },
+    "fields": {
+      "AddressID": "6dfff0b5-2d48-5676-95b4-41822952787c",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "d7743eba-a1b4-5003-88ff-7c8f219a43f1",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "3745d090-2dc2-51bc-bc3a-b6f36679816e"
+    },
+    "fields": {
+      "AddressID": "0827702f-7ac5-5864-8cb8-8bcfcd708054",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "7c782f66-78f1-5740-b12b-00ab95b3b7b1",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "8f256a46-2a13-58dd-b6de-83e8bfa4bb73"
+    },
+    "fields": {
+      "AddressID": "43e0ce8a-b169-5b0e-99bc-38a3b0b5fb65",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "f54d94ff-f098-5f02-9ad4-698846f647e4",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "cac67f21-30d9-5569-9280-32a75c9deaa9"
+    },
+    "fields": {
+      "AddressID": "64c51791-8e80-547a-bd37-db169a5ba3ae",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "c65c157f-da97-5560-90e1-f662b3310319",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "051cf601-74e1-5b58-a8cd-b04f7a789a93"
+    },
+    "fields": {
+      "AddressID": "97539f7e-2077-5c86-a257-7946c0dce205",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "7c6b42c1-b8df-5c30-94d7-afab10746ae6",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "cc2bec44-585b-5ad0-8927-61cc6b8bf457"
+    },
+    "fields": {
+      "AddressID": "49c09427-1a8c-561b-bdd0-07a264a1f44e",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "401ada76-5d91-59f3-afd7-ef8c7b7bf32d",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "892fe25a-145f-5a5a-8d6d-eded4cd78314"
+    },
+    "fields": {
+      "AddressID": "1479bd8d-da90-5d92-816a-e501cd65e20c",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "1874c193-9c73-575c-8f52-0da67d9c86a2",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "4f3d52e2-a2b1-5bb1-a4b1-1907e4259ebd"
+    },
+    "fields": {
+      "AddressID": "aec9fc41-09fe-5fdf-b7c1-9e3d7ca9820d",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "199c57a4-89e2-52cc-850f-3f52fef99820",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "3691e2de-2ca0-52cb-bf4c-26b2b60a8d14"
+    },
+    "fields": {
+      "AddressID": "32a9b440-04c0-535a-af58-af3b0f9d6016",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "27c76d5a-68a1-5cf9-b922-2910e9b4d799",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "fedffa60-c721-5f6a-80ba-a015911890d4"
+    },
+    "fields": {
+      "AddressID": "4b4dc1d2-b6f9-580d-8394-b611f266bfd5",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "920a7027-4c69-5427-89a9-84077ca0def1",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "237ca5f7-3ced-5602-b4a6-491c4c5fde33"
+    },
+    "fields": {
+      "AddressID": "ddeefbd3-cd9d-55aa-ac7e-bdef1f6a6dd0",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "020b17c1-783b-5e5c-9765-c6044e9b931f",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "52b43d6f-cac5-5ed9-ba4a-8efb390a1549"
+    },
+    "fields": {
+      "AddressID": "9601664c-ff4b-566e-b839-05a4835b737c",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "33b81332-4cf1-5419-a738-bc4b5e8e0ff2",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "21d554ec-1297-5dcd-a929-a98f629a5863"
+    },
+    "fields": {
+      "AddressID": "4aeef2b8-7a9a-5149-80bf-1ed405133416",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "e87ef43a-da51-5e22-8643-5389ffb7ed85",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "c888b1f6-6c3d-5889-afe2-6bda492d629f"
+    },
+    "fields": {
+      "AddressID": "cd946f98-850b-567a-b61b-a30354c36d01",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "3a145f43-8e79-5ea3-b8a0-b6a8885b9403",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "399cd916-985a-5946-b0e8-bc21c618e76d"
+    },
+    "fields": {
+      "AddressID": "54d3cbd4-8194-515c-88fa-935f70d24539",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "035fa71d-b664-5f97-8231-96560b92bda6",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "0639e50a-fbea-5ff1-a40d-07c89da6daf8"
+    },
+    "fields": {
+      "AddressID": "21d5f9c8-25e9-55da-9dab-1b263090017c",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "33c9e308-d8e7-5dc5-9753-8cb51a68c06e",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "704dbf70-0364-5165-ae41-64d077d21ac1"
+    },
+    "fields": {
+      "AddressID": "234d4654-7b3a-5bbd-af36-36c8fe8075b6",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "55eaf002-f9e9-5c44-ba5b-7657053d33aa",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "8ce33e7a-a49d-51a6-b44b-e0079d8d73da"
+    },
+    "fields": {
+      "AddressID": "6d3627ab-c5db-571c-8e7c-1ec1e9daf030",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "e42594ac-89db-5b6a-8970-2f2ff797d332",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "c1fb3a1d-fa17-5897-8c3c-aff5499cd9b0"
+    },
+    "fields": {
+      "AddressID": "80687dd4-780e-527e-88f8-e75d850ee9c8",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "d50ea148-a98e-5f48-821a-30abe8e51804",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "63d61420-0be9-54ac-844a-dd04eb417d8e"
+    },
+    "fields": {
+      "AddressID": "9cccbcce-e77d-5c4f-b7cd-375b54bc40e4",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "64959d1c-743c-5608-a8eb-e494b71999bb",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "ca508dbc-43b9-57e2-83be-511ca5b563a7"
+    },
+    "fields": {
+      "AddressID": "f606fd0a-4735-59f0-aa10-24cf241afa24",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "76772ba6-0058-57f3-a09f-854eba7499ba",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "78a2e574-1be6-52ae-87eb-a47dcd20bb70"
+    },
+    "fields": {
+      "AddressID": "9da0e7d4-d0cd-54b1-b422-e7dd0e07d48b",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "123337d9-266f-5def-b67f-7ea90fcc7e33",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "e6ae88d3-25d6-56f5-9c5b-9d8d4ac011b1"
+    },
+    "fields": {
+      "AddressID": "5abbe5f4-b8c9-50ba-8d25-1382e75bd24e",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "c3179146-7ddd-5799-87f0-7c851631168f",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "61f13f06-bbd5-5bb4-9f0e-9bb0f4e1ec11"
+    },
+    "fields": {
+      "AddressID": "6da20eb4-844e-5474-b641-27f91c7ce7d5",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "93eba951-95f3-53cb-b9f3-0fb2f02fbf57",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "67aae133-4a3e-56b1-a63f-f599d7b5fe2f"
+    },
+    "fields": {
+      "AddressID": "a05848a9-8ed7-5e56-bf6b-c68b7cfedbe6",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "0575f50d-6181-55d6-bb93-ebe4beefd97f",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "451434ea-b421-5fc0-afe9-9be0e559b2d8"
+    },
+    "fields": {
+      "AddressID": "8f5f620e-c11c-535e-bf55-5fd2b9036420",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "c86e2c3d-d43b-5947-86d7-60888b2b9079",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "7dcf486c-f04f-594b-84c0-c2c5119eb7df"
+    },
+    "fields": {
+      "AddressID": "210b2c4b-d655-5ae8-8b50-b558f1197c8d",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "0dfede3d-79ff-5479-a113-9b3eb28d6438",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "4a817d43-997e-5be9-a25b-2d24b6c9244a"
+    },
+    "fields": {
+      "AddressID": "4cc70535-a4b4-5970-b06d-5f781fb6ed61",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "2c600e30-97f3-5915-a259-42979418972f",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "f15cb6be-4db4-50e6-8996-f155575c8a34"
+    },
+    "fields": {
+      "AddressID": "dc6c521b-29e4-53fc-9f7e-0ab3c36952d0",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "61b4afbb-202a-56b4-a828-f13be370114f",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "e0ef5bd9-fa41-5360-8552-47a7a206dff7"
+    },
+    "fields": {
+      "AddressID": "4c313bab-3380-5e40-a264-a192efea5db9",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "a9bd034e-5883-5525-81d4-58c3ada04495",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "ff4b062a-f65c-51d4-887e-db1299a3b9fc"
+    },
+    "fields": {
+      "AddressID": "7b2c70b7-507c-5e2c-84ca-546c6a9838c0",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "b2724798-804d-5164-83ca-37eaf03a3379",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "cdfbea11-bab9-55b8-b209-531ee4b9c184"
+    },
+    "fields": {
+      "AddressID": "fe5891ad-ddf8-531b-b723-7b7da842abb2",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "79e9102c-3ba7-53c5-b26d-3d237024125a",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "5233e292-708c-5f34-baf2-d6b15cd14eae"
+    },
+    "fields": {
+      "AddressID": "1d3d8487-d7a7-5865-8277-c941acce7b3c",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "5860e28e-5d0c-55ec-b751-6b5333369045",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "77f65f35-24e6-500d-9a68-5619e333d644"
+    },
+    "fields": {
+      "AddressID": "b87dc332-5f36-5f2d-9982-58be7fa54445",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "44bc09a8-0c66-50f2-a2c2-4776890d9eaf",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "bd8d2cd0-50b7-5925-82fa-9c82dfd63d49"
+    },
+    "fields": {
+      "AddressID": "3875fb15-5ada-53d4-9a2a-6d91b7d45f96",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "1b1ea253-b701-5a95-9320-d50146aea34f",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "f5498434-a99e-5862-9d7c-6b06ed971a2a"
+    },
+    "fields": {
+      "AddressID": "b095a97c-2f8f-5cd1-997b-536ea28d75b1",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "9c5a0608-b307-55d4-9ba4-6cf473812ab0",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "d0b9390b-d985-5a16-bb05-4e94316daf3b"
+    },
+    "fields": {
+      "AddressID": "68acb659-f6fd-5ddf-a274-20a603cfc07a",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "415b57d1-1815-5c95-849c-5a9a10d880ce",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "3c89490a-256b-5086-9bad-daa5cc1430e0"
+    },
+    "fields": {
+      "AddressID": "e7714dc9-c83a-554e-848c-e23621a689d6",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "4e3403ea-715e-53a1-a368-cc198f36be4f",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "f399c87b-bc68-52fb-83e5-ece332a8ba8d"
+    },
+    "fields": {
+      "AddressID": "b0c2f99c-129a-5e86-8bc1-40a3363445ae",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "9cd6ecf2-330f-593a-b1b6-a2159c29afca",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "3fb9efd9-9673-5d95-84e8-c5390f71eeb4"
+    },
+    "fields": {
+      "AddressID": "7bf17333-3dc6-55cd-aa93-98c61a539608",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "5f4e583b-5ceb-52f1-85f3-ddcd740cbbb6",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "261d4739-9bd5-58c7-9381-3d10a9fb02f8"
+    },
+    "fields": {
+      "AddressID": "0bcad05d-502d-590a-b896-84c4d8fb6e10",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "0c525aa9-aa54-59d4-b719-4004c0441ef0",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "29961d9a-d3f2-5941-9bb5-74c4383e6a85"
+    },
+    "fields": {
+      "AddressID": "2942f838-d02e-50f0-a36e-5b6376943b6b",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "48b835fa-2af1-5f8d-85cb-472d5ab53933",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "fd098510-386d-5446-af67-47bd85988141"
+    },
+    "fields": {
+      "AddressID": "9bf9e843-5c92-579b-ad03-90f64041e219",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "671e26dd-9944-5ab9-8d7b-7bd1d5743de5",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "1a2336ff-b8f3-5284-acef-7df66e77defe"
+    },
+    "fields": {
+      "AddressID": "a48afaf2-c06f-5b96-8803-c158e108a6c0",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "8f195080-5883-5c60-a719-d7b56fcdc6dd",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Home",
+      "IsPrimary": true,
+      "Rank": 1
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "42669f7a-8ac0-5fa2-b478-93b438aa747b"
+    },
+    "fields": {
+      "AddressID": "b41c17ce-c0fa-5a41-8625-cc9386754333",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "RecordID": "bf212acc-0415-5722-ba96-6bb3fc3887f1",
+      "AddressTypeID": "@lookup:MJ_BizApps_Common: Address Types.Name=Work",
+      "IsPrimary": true,
+      "Rank": 1
+    }
   }
 ]
