@@ -134,7 +134,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: MemberJunction/loom
-          ref: bec84d65a9583863913dc4c5dd939b4355961357
+          ref: 6e94fdbb7fb7666fd0d21c48d64ebbdd38791395
           path: loom
 
       - name: Build Loom
