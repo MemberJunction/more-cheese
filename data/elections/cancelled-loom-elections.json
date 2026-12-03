@@ -1,0 +1,47 @@
+{
+  "$comment": "Loom-scheduled elections in generated/voting-elections that duplicate an election in elections.plan.json (key in duplicates). Loom keeps every record it has generated, so they stay in generated/ and scripts/load-elections.mjs cancels each through voting's CancelElection; the reason goes into the election's audit trail.",
+  "elections": [
+    {
+      "id": "DC7683FB-ABA9-53F7-8D6B-230A42874834",
+      "name": "Standards Committee — Adopt the updated meeting cadence",
+      "duplicates": "motion-3a4c3b9f-8fb8-565f-8152-67383458ddbb",
+      "reason": "Duplicate: the committee already voted on this motion on 2026-07-02."
+    },
+    {
+      "id": "C7C1532B-EA87-5D18-B3B8-3F2AA61DCB69",
+      "name": "Food Safety Committee — Endorse the proposed program changes",
+      "duplicates": "motion-c18bd3b1-63c6-5c36-8f17-2af10abf9822",
+      "reason": "Duplicate: the committee already voted on this motion on 2025-10-06."
+    },
+    {
+      "id": "5B33D612-E114-50E3-884B-1950A0AC9248",
+      "name": "Education Committee — Endorse the proposed program changes",
+      "duplicates": "motion-2f453c07-f65e-55f1-bbaa-0e4a6449311a",
+      "reason": "Duplicate: the committee already voted on this motion on 2026-07-10."
+    },
+    {
+      "id": "391ECABD-D5CA-5CD6-8126-C972F5927704",
+      "name": "Awards & Competition Committee — Adopt the revised charter language",
+      "duplicates": "motion-b6ad463a-6c48-5389-a9c7-700e5a6b0ef1",
+      "reason": "Duplicate: the committee already voted on this motion on 2026-07-17."
+    },
+    {
+      "id": "0A45DD91-C1E2-51EA-9F44-08F6799F1991",
+      "name": "Events Committee — Adopt the updated meeting cadence",
+      "duplicates": "motion-0a6bf9c8-73e9-5df5-880b-0795aac72039",
+      "reason": "Duplicate: the committee already voted on this motion on 2025-10-01."
+    },
+    {
+      "id": "4006A60E-8A97-54B5-96D9-E2179C3A52CC",
+      "name": "Membership & Outreach Committee — Publish the draft guidance document",
+      "duplicates": "motion-7c9058a0-a0d2-59ca-8227-5499163854ef",
+      "reason": "Duplicate: the committee already voted on this motion on 2025-04-21."
+    },
+    {
+      "id": "1D80205E-C062-5670-909A-51E8914D7FB3",
+      "name": "2026 ICF Board of Directors Annual Election",
+      "duplicates": "board-2026",
+      "reason": "Duplicate of the ICF Board of Directors Election 2026, which already fills these three seats."
+    }
+  ]
+}

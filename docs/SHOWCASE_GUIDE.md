@@ -427,8 +427,8 @@ Drilling into **`FSMA Recall Readiness Subcommittee`** reveals the power of MJ's
 
 #### 3.4 Democratic Voting — 224 Federation Elections, Referenda & Motion Ballots (`BizApps Voting`)
 
-**BizApps Voting** delivers server-authoritative, secret-by-construction democratic governance across **`224` ICF elections** (`204` replayed with `5,373` encrypted ballots + `20` Loom-scheduled upcoming ballots):
-- **Association-Wide Governance**: `2026 ICF Board of Directors Annual Election` (STV, 3 seats), `2026 ICF Protected Appellation & Raw-Milk Heritage Bylaw Referendum`, `ICF Cold-Chain Sustainability Charter Ratification`.
+**BizApps Voting** delivers server-authoritative, secret-by-construction democratic governance across **`224` ICF elections** (`204` replayed with `5,373` encrypted ballots + `20` Loom-scheduled, `7` of them cancelled as duplicates of replayed votes):
+- **Association-Wide Governance**: `ICF Board of Directors Election 2026` (STV, 3 seats), `2026 ICF Protected Appellation & Raw-Milk Heritage Bylaw Referendum`, `ICF Cold-Chain Sustainability Charter Ratification`.
 - **Championship & Member Polls**: `2026 World Cheese Championship — Best-in-Show Member Choice Ballot`, `2027 World Cheese Championship — Host City Member Ballot`.
 - **Committee Officer Elections & Formal Motions**: `2027–28 Officer Elections` and `101` committee motion votes linked directly back to `Committees: Motions`.
 
