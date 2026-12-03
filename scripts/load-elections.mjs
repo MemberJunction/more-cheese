@@ -32,6 +32,8 @@
  * Open with all the plan's ballots so far), and reported otherwise, except one an earlier month's plan loaded open: Open
  * still, or Closed by voting's own scheduler once its real closing time passed, it holds that plan's ballots only, so when
  * this plan has more of them or the result, it is deleted and loaded again in full (with any ballot the presenter cast).
+ * Each election anchored to a committee motion becomes that motion's VotingElectionID. Last, each Loom-scheduled election
+ * in generated/ that duplicates one of the plan's (data/elections/cancelled-loom-elections.json) is cancelled, with its reason.
  * After a monthly run: rebuild nothing, just load the spaces and then the elections from the merged plans.
  *
  * Before running: load the spaces (scripts/load-spaces.mjs) so voters' People are linked to their Users, and load
@@ -84,7 +86,7 @@ const TIME_COLUMNS = {
 };
 
 function args(argv) {
-    const out = { plan: 'data/elections/elections.plan.json', mj: process.env.MJ_DIR ?? null, dryRun: false, only: null, presenter: null };
+    const out = { plan: 'data/elections/elections.plan.json', cancel: 'data/elections/cancelled-loom-elections.json', mj: process.env.MJ_DIR ?? null, dryRun: false, only: null, presenter: null };
     for (let i = 0; i < argv.length; i++) {
         if (argv[i] === '--mj') out.mj = argv[++i];
         else if (argv[i] === '--plan') out.plan = argv[++i];
@@ -355,6 +357,17 @@ export async function load(opts) {
     const existing = new Map((await run(ENTITY.elections, '', ['ID', 'Name', 'Status'])).map((r) => [r.Name, r]));
     const counts = { loaded: 0, skipped: 0, replaced: 0, ballots: 0 };
     const problems = [];
+    // C4 Committees: a motion's VotingElectionID is its vote. generated/ leaves it empty (voting makes the election's id
+    // as it loads), so it is set for every election anchored to a motion, whether loaded now or already there.
+    const linkMotions = async (e, electionId) => {
+        for (const anchor of e.anchors.filter((a) => a.entity === 'Committees: Motions')) {
+            const motion = await new core.Metadata().GetEntityObject('Committees: Motions', system);
+            if (!(await motion.Load(anchor.recordId))) throw new Error(`${e.key}: cannot load motion ${anchor.recordId}`);
+            if (sameId(motion.VotingElectionID, electionId)) continue;
+            motion.VotingElectionID = electionId;
+            if (!(await motion.Save())) throw new Error(`${e.key}: link motion ${anchor.recordId}: ${motion.LatestResult?.CompleteMessage ?? 'save failed'}`);
+        }
+    };
     for (const e of elections) {
         const found = existing.get(e.name);
         if (found) {
@@ -366,8 +379,10 @@ export async function load(opts) {
                 : 0;
             const stale = ['Open', 'Closed'].includes(found.Status) && (want !== 'Open' || cast < e.ballots.length);
             if (!stale) {
-                if (found.Status === want) counts.skipped++;
-                else problems.push(`${e.key}: already in the database as ${found.Status}; delete it to reload`);
+                if (found.Status === want) {
+                    counts.skipped++;
+                    if (!opts.dryRun) await linkMotions(e, found.ID);
+                } else problems.push(`${e.key}: already in the database as ${found.Status}; delete it to reload`);
                 continue;
             }
             log(`${e.key}: ${found.Status} with ${cast} ballots, the plan has ${e.ballots.length}${want === 'Open' ? '' : ' and its result'}: loading it again (a ballot the presenter cast goes with it)`);
@@ -394,16 +409,7 @@ export async function load(opts) {
             ResultsTiming: e.resultsTiming,
             ResultsAudience: e.resultsAudience,
         }, systemCtx), `create ${e.key}`).ElectionID;
-        // C4 Committees: link Motion.VotingElectionID for any election anchored to a Committees: Motions record
-        for (const anchor of e.anchors) {
-            if (anchor.entity === 'Committees: Motions' && anchor.recordId) {
-                const motion = await md.GetEntityObject('Committees: Motions', system);
-                if (await motion.Load(anchor.recordId)) {
-                    motion.VotingElectionID = electionId;
-                    await motion.Save();
-                }
-            }
-        }
+        await linkMotions(e, electionId);
         const roll = [...e.roll, ...(e.presenter && seated && !e.roll.some((r) => r.person === seated) ? [{ person: seated, class: e.presenter.class ?? undefined }] : [])];
         unwrap(await voting.VoterRollEngine.Instance.AmendRoll({ ElectionID: electionId, Add: roll.map((r) => ({ PersonID: r.person, VotingClass: r.class, Weight: r.weight })) }, systemCtx), `roll of ${e.key}`);
         const marks = { started };
@@ -489,6 +495,20 @@ export async function load(opts) {
         if (counts.loaded % 10 === 0) log(`loaded ${counts.loaded} of ${elections.length}`);
     }
     log(`elections: ${counts.loaded} loaded (${counts.ballots} ballots; ${counts.replaced} of them replace one loaded open), ${counts.skipped} already there`);
+
+    // Loom-scheduled elections that duplicate one of the plan's stay in generated/ (Loom keeps every record it made):
+    // cancel them through voting, so the reason is in their audit trail.
+    const duplicates = JSON.parse(fs.readFileSync(opts.cancel, 'utf8')).elections;
+    let cancelled = 0;
+    for (const d of duplicates) {
+        const [row] = await run(ENTITY.elections, `ID = '${d.id}'`, ['ID', 'Status']);
+        if (!row) problems.push(`${d.duplicates}: its Loom duplicate ${d.id} is not in the database (push generated/ first)`);
+        else if (row.Status !== 'Cancelled') {
+            if (!opts.dryRun) unwrap(await voting.ElectionAdministrationEngine.Instance.CancelElection(d.id, d.reason, systemCtx), `cancel ${d.id} (duplicates ${d.duplicates})`);
+            cancelled++;
+        }
+    }
+    log(`Loom duplicates: ${cancelled} cancelled now, of ${duplicates.length}`);
     for (const p of problems) log('PROBLEM', p);
     await pool.close();
     return { ...counts, problems };
