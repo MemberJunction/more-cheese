@@ -981,9 +981,11 @@ function committeeEvotes(w, holding, V) {
 }
 
 /**
- * Each election as the data's as-of date finds it. Done by then: as planned. Open: `stage: 'open'`, the ballots cast so
- * far, no result or certification, and a place on the roll for the presenter. Taking nominations: `stage:
- * 'nominations'`, the nominations in so far, no ballots. Not started: left out.
+ * Each election as the data's as-of date finds it. Done by then: as planned. Counted but not yet certified: `stage:
+ * 'counted'`, every ballot and the result, no certification (nor its standards comments' resolutions). Closed but not
+ * yet counted: `stage: 'closed'`, every ballot, no result. Open: `stage: 'open'`, the ballots cast so far, no result or
+ * certification, and a place on the roll for the presenter. Taking nominations: `stage: 'nominations'`, the
+ * nominations in so far, no ballots. Not started: left out.
  */
 function asOfCut(elections, asOf) {
     const end = `${asOf}T23:59:59Z`;
@@ -992,7 +994,12 @@ function asOfCut(elections, asOf) {
         if (e.closesAt <= end && (e.certifiedAt ?? e.talliedAt ?? e.closesAt) <= end) { out.push(e); continue; }
         const started = e.nominations ? e.nominations.opensAt : e.opensAt;
         if (started > end) continue;
-        if (e.closesAt <= end) throw new Error(`${e.key}: closes by ${asOf} but is certified after it; the plan cannot stop mid-count`);
+        if (e.closesAt <= end) {
+            const { certifiedAt, ...counted } = e;
+            const { expect, talliedAt, lot, ...closed } = counted;
+            out.push((e.talliedAt ?? e.closesAt) <= end ? { ...counted, stage: 'counted', stageAt: end } : { ...closed, stage: 'closed', stageAt: end });
+            continue;
+        }
         const { expect, talliedAt, certifiedAt, lot, ...rest } = e;
         const stage = e.opensAt <= end ? 'open' : 'nominations';
         out.push({
@@ -1116,8 +1123,8 @@ function main(argv) {
         const said = (e) => `${e.key} (${e.stage ?? (e.expect?.[0]?.result ?? (e.expect?.[0]?.elected ? 'elected' : 'done'))})`;
         const finished = plan.elections.filter((e) => before.get(e.key)?.stage && !e.stage).map(said);
         const added = plan.elections.filter((e) => !before.has(e.key)).map(said);
-        const open = plan.elections.filter((e) => e.stage).map((e) => `${e.key} (${e.ballots.length} of ${e.roll.length} so far)`);
-        console.log(`since the last plan: finished ${finished.join(', ') || 'none'}; new ${added.join(', ') || 'none'}; open on ${plan.asOf}: ${open.join(', ') || 'none'}`);
+        const open = plan.elections.filter((e) => e.stage).map((e) => `${e.key} (${e.stage}, ${e.ballots.length} of ${e.roll.length} ballots)`);
+        console.log(`since the last plan: finished ${finished.join(', ') || 'none'}; new ${added.join(', ') || 'none'}; unfinished on ${plan.asOf}: ${open.join(', ') || 'none'}`);
     }
 }
 

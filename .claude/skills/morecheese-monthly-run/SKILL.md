@@ -1,6 +1,6 @@
 ---
 name: morecheese-monthly-run
-description: The monthly More Cheese extension run — the weekly blog for every finished week, the next Loom data cycle planned by Gemini Argon, the month's new votes, the rebuilt spaces and elections plans, the internal staff bundles up to the new data end, every gate, then one pull request into next. USE THIS SKILL WHENEVER asked to run, resume, dry-run or debug the monthly run, the monthly routine, the scheduled More Cheese extension, "extend the dataset for <month>", "catch More Cheese up", or the cloud routine that does this. Not for writing a single blog week or internal week by hand (use morecheese-weekly-blog or morecheese-internal-comms).
+description: The monthly More Cheese extension run — the weekly blog for every finished week, the next Loom data cycle planned by Gemini Argon, the month's new votes, the rebuilt spaces, elections and community plans, the internal staff bundles up to the new data end, every gate, then one pull request into next. USE THIS SKILL WHENEVER asked to run, resume, dry-run or debug the monthly run, the monthly routine, the scheduled More Cheese extension, "extend the dataset for <month>", "catch More Cheese up", or the cloud routine that does this. Not for writing a single blog week or internal week by hand (use morecheese-weekly-blog or morecheese-internal-comms).
 ---
 
 # More Cheese — the monthly run
@@ -98,6 +98,13 @@ would change an election the last plan had, finished or open (the demo database 
 means the new data rewrote the past. Then stop, keep everything else, and put its list of problems at
 the top of the PR; never pass `--rewrite-history`.
 
+## 4c. The community plan
+
+When `status` lists a community cycle due: `npm run community:plan`. It extends
+`data/community/community.plan.json` append-only through the new data end, with no Gemini, and
+`node scripts/build-community-plan.mjs --check` (also one of the gate specs) must then pass. If it refuses
+or fails, report it like a failed gate.
+
 ## 5. Internal — each due week, one at a time
 
 Ask `status` again (planning moved the data end), then for each internal week, oldest first:
@@ -133,7 +140,7 @@ change nothing. Also run `node scripts/validate-content.mjs --week <Monday>` for
 ## 7. Commit and open the pull request
 
 1. Stage only what the run wrote: `content/blog/`, `vault/internal/`, `generated/`, `data/plans/`,
-   `data/elections/`, `data/spaces/spaces.plan.json`, `config/users/.space-users.json` and
+   `data/elections/`, `data/community/`, `data/spaces/spaces.plan.json`, `config/users/.space-users.json` and
    `config/user-roles/.space-user-roles.json`. Check `git status --short` shows nothing else changed; if
    something did, leave it unstaged and say so.
 2. Commit: `content+data: monthly run <date> (<cycles>)`, with a body listing the blog weeks, cycles and
@@ -148,8 +155,9 @@ lapses, renewals, registrations); the new votes and the plan's `since the last p
 token counts from the script output; every §6 result; and, at the top, anything that failed or was
 skipped and why. End it with what to do after merging, since the demo database is not reachable from
 here: "Load the demo database from the merged plans: `node scripts/load-spaces.mjs --mj <MJ dir>`, then
-`node scripts/load-elections.mjs --mj <MJ dir> --presenter <your email>` (a vote loaded open last month
-is replaced in full), then restart MJAPI."
+`node scripts/load-elections.mjs --mj <MJ dir> --presenter <your email>` (a vote loaded open, closed or
+counted last month is replaced in full), then `node scripts/load-community.mjs --mj <MJ dir> --presenter
+<your email>`, then restart MJAPI."
 
 ## 8. Final message
 
