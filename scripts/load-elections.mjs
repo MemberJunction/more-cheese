@@ -27,11 +27,14 @@
  *      ballot-set hash: ballot id, style hash, receipt), so the certified results and receipts still check out.
  * An election the plan has open (on the data's as-of date) stops after step 2, with the ballots cast so far; the presenter
  * given by --presenter <email> (who must have signed in once) is put on its roll, as the Person linked to their MJ User,
- * made if there is none, so they can vote in the demo. An election the plan has taking nominations is refused for now.
- * An election whose name is already in the database is left alone if it is Certified (a poll: Tallied; an open one:
- * Open with all the plan's ballots so far), and reported otherwise, except one an earlier month's plan loaded open: Open
- * still, or Closed by voting's own scheduler once its real closing time passed, it holds that plan's ballots only, so when
- * this plan has more of them or the result, it is deleted and loaded again in full (with any ballot the presenter cast).
+ * made if there is none, so they can vote in the demo. One the plan has closed but not yet counted stops after closing,
+ * and one counted but not yet certified after its tally (its standards comments unresolved). An election the plan has
+ * taking nominations is refused for now.
+ * An election whose name is already in the database is left alone if it is where the plan has it (Certified; a poll or a
+ * counted one: Tallied; a closed one: Closed; an open one: Open with all the plan's ballots so far), and reported
+ * otherwise, except one an earlier month's plan left unfinished: Open still (or Closed by voting's own scheduler once its
+ * real closing time passed) with that plan's ballots only, or Closed or Tallied short of certifying. When this plan has
+ * more ballots or takes it further, it is deleted and loaded again in full (with any ballot the presenter cast).
  * Each election anchored to a committee motion becomes that motion's VotingElectionID. Last, each Loom-scheduled election
  * in generated/ that duplicates one of the plan's (data/elections/cancelled-loom-elections.json) is cancelled, with its reason.
  * After a monthly run: rebuild nothing, just load the spaces and then the elections from the merged plans.
@@ -64,6 +67,9 @@ const ENTITY = {
     roles: 'MJ: Roles',
     userRoles: 'MJ: User Roles',
 };
+/** Where the plan's unfinished stages leave an election, and the order voting moves one through. */
+const STAGE_STATUS = { open: 'Open', closed: 'Closed', counted: 'Tallied' };
+const STATUS_ORDER = ['Open', 'Closed', 'Tallied', 'Certified'];
 /** Certifying needs read on results and write on certifications: voting's own inspector role. */
 const CERTIFIER_ROLE = 'Election Inspector';
 const VOTING_SCHEMA = '__mj_BizAppsVoting';
@@ -371,13 +377,15 @@ export async function load(opts) {
     for (const e of elections) {
         const found = existing.get(e.name);
         if (found) {
-            const want = e.stage === 'open' ? 'Open' : e.certifier ? 'Certified' : 'Tallied';
-            // Loaded open by an earlier month's plan, it is Open still, or Closed by voting's scheduler with only the
-            // ballots that plan had. This plan has more of them, or the result: load it again in full.
+            const want = STAGE_STATUS[e.stage] ?? (e.certifier ? 'Certified' : 'Tallied');
+            // Loaded unfinished by an earlier month's plan, it is Open still (or Closed by voting's scheduler) with only
+            // the ballots that plan had, or Closed or Tallied short of certifying. This plan has more ballots, or takes
+            // it further: load it again in full.
             const cast = ['Open', 'Closed'].includes(found.Status)
                 ? (await pool.request().input('election', found.ID).query(`SELECT COUNT(*) AS n FROM [${VOTING_SCHEMA}].[CastBallot] WHERE ElectionID = @election`)).recordset[0].n
                 : 0;
-            const stale = ['Open', 'Closed'].includes(found.Status) && (want !== 'Open' || cast < e.ballots.length);
+            const behind = ['Open', 'Closed', 'Tallied'].includes(found.Status) && STATUS_ORDER.indexOf(found.Status) < STATUS_ORDER.indexOf(want);
+            const stale = behind || (['Open', 'Closed'].includes(found.Status) && cast < e.ballots.length);
             if (!stale) {
                 if (found.Status === want) {
                     counts.skipped++;
@@ -385,7 +393,7 @@ export async function load(opts) {
                 } else problems.push(`${e.key}: already in the database as ${found.Status}; delete it to reload`);
                 continue;
             }
-            log(`${e.key}: ${found.Status} with ${cast} ballots, the plan has ${e.ballots.length}${want === 'Open' ? '' : ' and its result'}: loading it again (a ballot the presenter cast goes with it)`);
+            log(`${e.key}: ${found.Status}${['Open', 'Closed'].includes(found.Status) ? ` with ${cast} ballots` : ''}, the plan has it ${want} with ${e.ballots.length}: loading it again (a ballot the presenter cast goes with it)`);
             if (opts.dryRun) { counts.replaced++; continue; }
             await withdraw(pool, found.ID);
             counts.replaced++;
@@ -468,6 +476,15 @@ export async function load(opts) {
         }
         marks.closing = await dbNow();
         unwrap(await voting.ElectionAdministrationEngine.Instance.CloseElection(electionId, systemCtx), `close ${e.key}`);
+        if (e.stage === 'closed') {
+            // Closed on the as-of date and counted after it: it stays closed with every ballot.
+            await new Promise((r) => setTimeout(r, 500));
+            marks.certified = marks.finished = await dbNow();
+            await backdate(pool, electionId, e, marks);
+            existing.set(e.name, { ID: electionId, Name: e.name, Status: 'Closed' });
+            counts.loaded++;
+            continue;
+        }
         unwrap(await voting.TallyEngine.Instance.Tally(electionId, e.lot ? lotSeed(e, graph, contests) : undefined, systemCtx), `tally ${e.key}`);
         if (e.talliedAt) marks.tallied = await dbNow();
         const results = await run(ENTITY.contestResults, `ContestID IN (${contests.map((c) => `'${c.ID}'`).join(',')}) AND IsFinal = 1`, ['ID', 'ContestID', 'Outcome']);
@@ -482,15 +499,17 @@ export async function load(opts) {
                 if (elected.join() !== [...x.elected].sort().join()) problems.push(`${e.key}: contest ${i + 1} elected ${elected.join(', ') || 'nobody'}, the plan says ${x.elected.join(', ')}`);
             }
         });
-        const resolutions = e.standards ? await resolve(e, electionId, contests, voterOf) : [];
-        if (certifier) unwrap(await voting.CertificationEngine.Instance.Certify(electionId, e.certifyNotes, { ContextUser: certifier, Provider: provider }), `certify ${e.key}`);
+        // Counted on the as-of date and certified after it: it stays tallied, its standards comments not yet resolved.
+        const certifying = certifier && e.stage !== 'counted';
+        const resolutions = e.standards && e.stage !== 'counted' ? await resolve(e, electionId, contests, voterOf) : [];
+        if (certifying) unwrap(await voting.CertificationEngine.Instance.Certify(electionId, e.certifyNotes, { ContextUser: certifier, Provider: provider }), `certify ${e.key}`);
         marks.certified = await dbNow();
         // MJ writes Record Changes after the commit; give them a moment so they fall inside the window.
         await new Promise((r) => setTimeout(r, 500));
         marks.finished = await dbNow();
 
         await backdate(pool, electionId, e, marks, resolutions, certifier?.ID ?? null);
-        existing.set(e.name, { ID: electionId, Name: e.name, Status: certifier ? 'Certified' : 'Tallied' });
+        existing.set(e.name, { ID: electionId, Name: e.name, Status: certifying ? 'Certified' : 'Tallied' });
         counts.loaded++;
         if (counts.loaded % 10 === 0) log(`loaded ${counts.loaded} of ${elections.length}`);
     }

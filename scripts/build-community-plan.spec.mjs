@@ -399,6 +399,7 @@ test('CLI: committed data/community/community.plan.json passes --check, --throug
 test('CR-003: default generation preserves extended horizon (--out temp plan) and explicit shrink requires --allow-shrink', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'community-plan-cr003-'));
     const tempPlanPath = path.join(tmp, 'community.plan.json');
+    const committedBytes = fs.readFileSync(path.join(REPO_ROOT, PLAN_FILE), 'utf8');
     try {
         // (a) Generate 2026-10
         const plan10 = buildCommunityPlanMain(['--out', tempPlanPath, '--through', '2026-10'], REPO_ROOT);
@@ -444,10 +445,8 @@ test('CR-003: default generation preserves extended horizon (--out temp plan) an
         assert.equal(allowedShrink.throughMonth, '2026-10');
         assert.equal(allowedShrink.asOf, '2026-10-31');
 
-        // Committed data/community/community.plan.json remains at 2026-10
-        const committed = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, PLAN_FILE), 'utf8'));
-        assert.equal(committed.throughMonth, '2026-10');
-        assert.equal(committed.asOf, '2026-10-31');
+        // Committed data/community/community.plan.json is untouched (its horizon grows each month, so compare bytes)
+        assert.equal(fs.readFileSync(path.join(REPO_ROOT, PLAN_FILE), 'utf8'), committedBytes);
     } finally {
         fs.rmSync(tmp, { recursive: true, force: true });
     }

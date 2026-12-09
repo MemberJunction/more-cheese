@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "asOf": "2026-10-31",
-  "throughMonth": "2026-10",
+  "asOf": "2026-11-30",
+  "throughMonth": "2026-11",
   "baselineAsOf": "2026-10-31",
   "generatedBy": "scripts/build-community-plan.mjs",
   "namespace": "a3f7c812-49b0-4d1e-8c6a-91d4e70b2f55",
@@ -100,7 +100,8 @@
     "2026-07",
     "2026-08",
     "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11"
   ],
   "stats": {
     "communitySpaces": 9,
@@ -111,23 +112,23 @@
     "uniqueTopicSlugs": 52,
     "memberProfiles": 564,
     "uniqueProfileUsers": 417,
-    "totalPosts": 1356,
-    "rootPosts": 299,
-    "replyPosts": 1057,
-    "qaQuestionPosts": 90,
-    "qaAnswerPosts": 180,
-    "verifiedCanonAnswers": 80,
-    "acceptedAnswers": 90,
+    "totalPosts": 1372,
+    "rootPosts": 302,
+    "replyPosts": 1070,
+    "qaQuestionPosts": 91,
+    "qaAnswerPosts": 182,
+    "verifiedCanonAnswers": 81,
+    "acceptedAnswers": 91,
     "ideaPosts": 14,
     "ideaAllocations": 332,
-    "casePosts": 28,
+    "casePosts": 29,
     "amaPosts": 51,
     "artifactPosts": 26,
-    "synthesizedThreads": 156,
-    "reactions": 3440,
-    "postTags": 890,
-    "subscriptions": 470,
-    "monthsCovered": 94,
+    "synthesizedThreads": 159,
+    "reactions": 3475,
+    "postTags": 899,
+    "subscriptions": 475,
+    "monthsCovered": 95,
     "postsByYear": {
       "2019": 124,
       "2020": 201,
@@ -136,7 +137,152 @@
       "2023": 148,
       "2024": 174,
       "2025": 212,
-      "2026": 134
+      "2026": 150
+    }
+  },
+  "summary": {
+    "baselineHorizonMonth": "2026-10",
+    "monthlyIncrements": {
+      "2026-11": {
+        "postsAdded": 16,
+        "repliesAdded": 13,
+        "reactionsAdded": 35,
+        "postTagsAdded": 9,
+        "subscriptionsAdded": 5,
+        "topicTagPostCounts": {
+          "chapter-california:bloomy-rind-management": 1,
+          "chapter-california:cave-humidity-control": 1,
+          "chapter-california:seasonal-pasture-milk": 1,
+          "chapter-pacific-northwest:cold-chain-shipping": 1,
+          "chapter-pacific-northwest:direct-to-consumer": 1,
+          "chapter-pacific-northwest:compostable-packaging": 1,
+          "chapter-france:raw-milk-aging-rule": 1,
+          "chapter-france:grassroots-advocacy": 1,
+          "chapter-france:haccp-preventive-controls": 1
+        },
+        "memberProfileDeltas": {
+          "chapter-california:0570A97E-922E-5DA7-A80E-4252523EE1E9": {
+            "profileId": "FBE2C527-2953-5706-938E-3E9E7B99A6C6",
+            "spaceKey": "chapter-california",
+            "userEmail": "elena.rodriguez.000101@lakemail.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 4,
+            "reputationDelta": 13
+          },
+          "chapter-california:9C43F782-F419-5B78-8E05-9237E9557DD4": {
+            "profileId": "8E58F13B-59D0-5508-BD77-08AC5510BBEB",
+            "spaceKey": "chapter-california",
+            "userEmail": "astrid.dietrich.100917@bluebarn.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 1,
+            "reputationDelta": 7
+          },
+          "chapter-california:5E974AB6-42CD-50AF-BE25-F47B8D592BF8": {
+            "profileId": "565C7F5D-91C6-5A94-9A85-46AE72629173",
+            "spaceKey": "chapter-california",
+            "userEmail": "imani.osei.100842@quillpost.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 3,
+            "reputationDelta": 11
+          },
+          "chapter-california:F28729C6-FAF2-5F82-8E85-CDD6B736A19F": {
+            "profileId": "F88EA398-B6BF-5704-A1F8-583C19528DD1",
+            "spaceKey": "chapter-california",
+            "userEmail": "jack.penrose.102273@quillpost.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 1,
+            "reputationDelta": 7
+          },
+          "chapter-pacific-northwest:CE469469-8A70-5FDA-B0A5-E163399FACD9": {
+            "profileId": "E75BB288-D8BF-5A2A-BE48-603C2D9022D1",
+            "spaceKey": "chapter-pacific-northwest",
+            "userEmail": "frida.brandt.101668@fernholtfinecheese.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 7,
+            "reputationDelta": 19
+          },
+          "chapter-pacific-northwest:EFF70968-7ADC-599B-9A28-8DE8863C96BC": {
+            "profileId": "C86AF95B-D3AB-572A-83DA-00FFB56D9297",
+            "spaceKey": "chapter-pacific-northwest",
+            "userEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+            "postCount": 2,
+            "helpfulCount": 1,
+            "acceptedCount": 1,
+            "reactionsReceived": 3,
+            "reputationDelta": 51
+          },
+          "chapter-pacific-northwest:731EEA2F-FA95-5521-8FED-3AE92E053A69": {
+            "profileId": "483D84F6-28B2-5E20-A269-BCA3DFC253CC",
+            "spaceKey": "chapter-pacific-northwest",
+            "userEmail": "daniel.colton.102190@verhoevendaughtersfine.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 2,
+            "reputationDelta": 9
+          },
+          "chapter-pacific-northwest:9D20B7D8-050C-59FE-A466-C48F6FF7D165": {
+            "profileId": "DF4F146A-2C23-5CDC-B8C2-E8C1382EB5F9",
+            "spaceKey": "chapter-pacific-northwest",
+            "userEmail": "dirk.jansen.101251@mailhaven.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 1,
+            "reputationDelta": 7
+          },
+          "chapter-pacific-northwest:DC281152-3A55-5381-907F-BBA08D78E247": {
+            "profileId": "395A7929-0F10-5607-AB22-185457AF3F87",
+            "spaceKey": "chapter-pacific-northwest",
+            "userEmail": "giulia.trevisan.101084@fernholtcheeseprovisions.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 4,
+            "reputationDelta": 13
+          },
+          "chapter-france:C2FE83EC-9C0E-544C-A8AD-24666B753C0D": {
+            "profileId": "7F0A0EA5-4B28-5986-9AF7-862CA6056D1D",
+            "spaceKey": "chapter-france",
+            "userEmail": "phuc.nguyen.102046@homestead.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 8,
+            "reputationDelta": 21
+          },
+          "chapter-france:47EC376E-46F7-59F2-A805-AA3F07313FD2": {
+            "profileId": "4836330C-2D90-5B09-92E9-57D4B6FAE315",
+            "spaceKey": "chapter-france",
+            "userEmail": "henri.dubois.000107@lakemail.example",
+            "postCount": 4,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 5,
+            "reputationDelta": 30
+          },
+          "chapter-france:42E5A291-E84C-54CC-A0F6-98732718F44C": {
+            "profileId": "50340FD9-8D37-5531-AE73-445ADA84134F",
+            "spaceKey": "chapter-france",
+            "userEmail": "etienne.marchand.100122@grunewaldscheeseshop.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 1,
+            "reputationDelta": 7
+          }
+        }
+      }
     }
   },
   "communitySpaces": [
@@ -84296,6 +84442,662 @@
         "LinkedRecordID": null,
         "ConversationID": null
       }
+    },
+    {
+      "key": "post:root:2026-11:ca-case-rounds:case-round-recovering-persistent-slip-skin-on-coastal-triple-cream-wheels-2026-11:1356",
+      "cycle": "2026-11",
+      "forumKey": "ca-case-rounds",
+      "spaceKey": "chapter-california",
+      "postTypeCode": "case-review",
+      "authorEmail": "elena.rodriguez.000101@lakemail.example",
+      "createdAt": "2026-11-02T09:30:00Z",
+      "fields": {
+        "ID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "ForumID": "1675D64D-37F4-58F6-B306-07C7868CC52C",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000011",
+        "RootPostID": null,
+        "ParentPostID": null,
+        "ReplyDepth": 0,
+        "AuthorUserID": "0570A97E-922E-5DA7-A80E-4252523EE1E9",
+        "AuthorPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+        "AuthorAgentID": null,
+        "Title": "Case Round: Recovering Persistent Slip-Skin on Coastal Triple-Cream Wheels — 2026-11",
+        "Slug": "case-round-recovering-persistent-slip-skin-on-coastal-triple-cream-wheels-2026-11-bf0460cd",
+        "BodyMarkdown": "**Situation:** During an August marine-layer heatwave, 65% of our 220g triple-cream rounds developed soft slip-skin by day 11 in cave #2 (12°C, 95% RH). Surface pH rose to 6.8 within 8 days while core pH remained at 4.55.\n\n**Action Taken:** Reduced initial drying humidity from 88% to 79% RH for 48 hours, installed a laminar baffle fan at 0.25 m/s across racks, raised Geotrichum candidum inoculation by 25%, and lowered final bloom-cave temp from 12°C to 10.5°C.\n\n**Outcome:** Within two make cycles, surface proteolysis slowed to match core softening. Slip-skin rejections dropped from 65% to <2%, and shelf-life stability at retail counters extended from 18 to 26 days.",
+        "SummaryMarkdown": "**Living Thread Synthesis (3 replies, 4 participants)**\n\n- **Key Consensus:** Members aligned on practical make-room and cave benchmarks documented in this thread, emphasizing verifiable pH/moisture logs over ad-hoc adjustments.\n- **Open Questions:** Regional adaptation across seasonal spring-to-autumn milk solids remains under peer validation.\n- **Actionable Takeaways:** Apply the recommended process thresholds in your next batch log and tag follow-up outcomes for the California Peer Case Rounds archive.",
+        "SummaryGeneratedAt": "2026-11-02T19:35:00Z",
+        "SummaryReplyWatermark": 3,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 3,
+        "ParticipantCount": 4,
+        "ReactionScore": 4,
+        "ViewCount": 104,
+        "LastActivityAt": "2026-11-02T19:15:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:ca-case-rounds:case-round-recovering-persistent-slip-skin-on-coastal-triple-cream-wheels-2026-11:1356:r0",
+      "cycle": "2026-11",
+      "forumKey": "ca-case-rounds",
+      "spaceKey": "chapter-california",
+      "postTypeCode": "reply",
+      "authorEmail": "astrid.dietrich.100917@bluebarn.example",
+      "createdAt": "2026-11-02T13:18:00Z",
+      "fields": {
+        "ID": "B93CAE57-9409-5CF7-A700-F04D957E6F00",
+        "ForumID": "1675D64D-37F4-58F6-B306-07C7868CC52C",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000002",
+        "RootPostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "ParentPostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "ReplyDepth": 1,
+        "AuthorUserID": "9C43F782-F419-5B78-8E05-9237E9557DD4",
+        "AuthorPersonID": "B2A12B8F-8111-533A-8B30-611462D95DDC",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Verified this in our make-room last week—logging temperature at both cut and drain made the trend unmistakable.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-02T13:18:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:ca-case-rounds:case-round-recovering-persistent-slip-skin-on-coastal-triple-cream-wheels-2026-11:1356:r1",
+      "cycle": "2026-11",
+      "forumKey": "ca-case-rounds",
+      "spaceKey": "chapter-california",
+      "postTypeCode": "reply",
+      "authorEmail": "imani.osei.100842@quillpost.example",
+      "createdAt": "2026-11-02T16:54:00Z",
+      "fields": {
+        "ID": "EDC40B99-8516-5F12-81CF-62B3C4AFD7CE",
+        "ForumID": "1675D64D-37F4-58F6-B306-07C7868CC52C",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000002",
+        "RootPostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "ParentPostID": "B93CAE57-9409-5CF7-A700-F04D957E6F00",
+        "ReplyDepth": 2,
+        "AuthorUserID": "5E974AB6-42CD-50AF-BE25-F47B8D592BF8",
+        "AuthorPersonID": "9ECC32C6-06D4-50AE-A00F-0F14D68D64A4",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Great data point. We adjusted our evening cave dampers by 4% RH and saw immediate improvement in rind suppleness.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 3,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-02T16:54:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:ca-case-rounds:case-round-recovering-persistent-slip-skin-on-coastal-triple-cream-wheels-2026-11:1356:r2",
+      "cycle": "2026-11",
+      "forumKey": "ca-case-rounds",
+      "spaceKey": "chapter-california",
+      "postTypeCode": "comment",
+      "authorEmail": "jack.penrose.102273@quillpost.example",
+      "createdAt": "2026-11-02T19:15:00Z",
+      "fields": {
+        "ID": "F35B6BBD-6E42-52B8-BBB4-FCD8A6AD9DB5",
+        "ForumID": "1675D64D-37F4-58F6-B306-07C7868CC52C",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000003",
+        "RootPostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "ParentPostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "ReplyDepth": 1,
+        "AuthorUserID": "F28729C6-FAF2-5F82-8E85-CDD6B736A19F",
+        "AuthorPersonID": "DB6B0B9F-3078-500E-8FBA-40CA3C4A4A42",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Agree with the approach above; happy to compare batch numbers at the next regional meetup.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-02T19:15:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:pnw-new-maker-qa:first-year-creamery-cold-chain-gel-pack-sizing-for-48-hour-summer-shipments-2026-11-batch-check:1360",
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "spaceKey": "chapter-pacific-northwest",
+      "postTypeCode": "question",
+      "authorEmail": "frida.brandt.101668@fernholtfinecheese.example",
+      "createdAt": "2026-11-14T12:23:00Z",
+      "fields": {
+        "ID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ForumID": "A0B3AE72-FDFA-5D73-80DD-5928344AEFD7",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000004",
+        "RootPostID": null,
+        "ParentPostID": null,
+        "ReplyDepth": 0,
+        "AuthorUserID": "CE469469-8A70-5FDA-B0A5-E163399FACD9",
+        "AuthorPersonID": "10B90D06-5197-52ED-B2FB-CB6475CB0970",
+        "AuthorAgentID": null,
+        "Title": "First-year creamery cold-chain gel-pack sizing for 48-hour summer shipments (2026-11 batch check)",
+        "Slug": "first-year-creamery-cold-chain-gel-pack-sizing-for-48-hour-summer-shipments-2026-11-batch-check-d7eecc93",
+        "BodyMarkdown": "Launching our first D2C 2-lb cheese box from Oregon to Phoenix and Denver in July. How much phase-change gel weight per insulated box keeps internal core temps under 7°C (45°F) across 48-hour ground transit?\n\n*Context: Cost stabilization, next-generation succession, raw-milk aging rule modernization, lot-level traceability, and Madison 2026 conference. (2026-11).*",
+        "SummaryMarkdown": "**Living Thread Synthesis (5 replies, 5 participants)**\n\n- **Key Consensus:** Members aligned on practical make-room and cave benchmarks documented in this thread, emphasizing verifiable pH/moisture logs over ad-hoc adjustments.\n- **Open Questions:** Regional adaptation across seasonal spring-to-autumn milk solids remains under peer validation.\n- **Actionable Takeaways:** Apply the recommended process thresholds in your next batch log and tag follow-up outcomes for the New Creamery & Monger Q&A archive.",
+        "SummaryGeneratedAt": "2026-11-16T04:17:00Z",
+        "SummaryReplyWatermark": 5,
+        "VisibilityBand": "Shared",
+        "Status": "Answered",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 5,
+        "ParticipantCount": 5,
+        "ReactionScore": 7,
+        "ViewCount": 108,
+        "LastActivityAt": "2026-11-16T03:57:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:pnw-new-maker-qa:first-year-creamery-cold-chain-gel-pack-sizing-for-48-hour-summer-shipments-2026-11-batch-check:1360:r0",
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "spaceKey": "chapter-pacific-northwest",
+      "postTypeCode": "answer",
+      "authorEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+      "createdAt": "2026-11-14T16:52:00Z",
+      "fields": {
+        "ID": "0BF563CD-2644-5AC7-9607-5A51CC6E00B9",
+        "ForumID": "A0B3AE72-FDFA-5D73-80DD-5928344AEFD7",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000005",
+        "RootPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ParentPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ReplyDepth": 1,
+        "AuthorUserID": "EFF70968-7ADC-599B-9A28-8DE8863C96BC",
+        "AuthorPersonID": "DBE0287D-6ABA-59B0-A251-C6F2B6049265",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "For a 2-lb payload in a **1.5-inch compostable cellulose or recycled-PET liner**, pair **two 16-oz 0°C/28°F gel packs** (one frozen solid at -18°C on top, one chilled/semi-frozen separator pack separated by butcher paper so fresh chèvre does not freeze-burn). Pre-chill boxes at 2°C for 12 hours before packing, and validate with a $12 USB temperature logger on a Thursday-drop summer test lane before opening hot-weather zip codes.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 2,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-14T16:52:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:pnw-new-maker-qa:first-year-creamery-cold-chain-gel-pack-sizing-for-48-hour-summer-shipments-2026-11-batch-check:1360:r1",
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "spaceKey": "chapter-pacific-northwest",
+      "postTypeCode": "answer",
+      "authorEmail": "daniel.colton.102190@verhoevendaughtersfine.example",
+      "createdAt": "2026-11-15T04:30:00Z",
+      "fields": {
+        "ID": "FDFE21C8-5744-5B31-9D58-0D9D4F7B8C27",
+        "ForumID": "A0B3AE72-FDFA-5D73-80DD-5928344AEFD7",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000005",
+        "RootPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ParentPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ReplyDepth": 1,
+        "AuthorUserID": "731EEA2F-FA95-5521-8FED-3AE92E053A69",
+        "AuthorPersonID": "AB9C12B9-0BE6-5F92-8D65-9E1AB7D0EE89",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Adding a field note from our pacific-northwest vat runs: verify calibrated thermometer/pH probe buffers weekly when testing this parameter.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 2,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-15T04:30:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:pnw-new-maker-qa:first-year-creamery-cold-chain-gel-pack-sizing-for-48-hour-summer-shipments-2026-11-batch-check:1360:r2",
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "spaceKey": "chapter-pacific-northwest",
+      "postTypeCode": "comment",
+      "authorEmail": "dirk.jansen.101251@mailhaven.example",
+      "createdAt": "2026-11-15T09:55:00Z",
+      "fields": {
+        "ID": "4F5AFEAE-F5D2-5DCB-96FF-2A1E36B71DD9",
+        "ForumID": "A0B3AE72-FDFA-5D73-80DD-5928344AEFD7",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000003",
+        "RootPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ParentPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ReplyDepth": 1,
+        "AuthorUserID": "9D20B7D8-050C-59FE-A466-C48F6FF7D165",
+        "AuthorPersonID": "45B5464F-8817-56CC-B3B9-A7B2CD5409DC",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Quick clarification: was that measured before or after salting?",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-15T09:55:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:pnw-new-maker-qa:first-year-creamery-cold-chain-gel-pack-sizing-for-48-hour-summer-shipments-2026-11-batch-check:1360:r3",
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "spaceKey": "chapter-pacific-northwest",
+      "postTypeCode": "comment",
+      "authorEmail": "giulia.trevisan.101084@fernholtcheeseprovisions.example",
+      "createdAt": "2026-11-15T16:15:00Z",
+      "fields": {
+        "ID": "4214C70A-0972-5FB6-A727-283890AA15F3",
+        "ForumID": "A0B3AE72-FDFA-5D73-80DD-5928344AEFD7",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000003",
+        "RootPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ParentPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ReplyDepth": 1,
+        "AuthorUserID": "DC281152-3A55-5381-907F-BBA08D78E247",
+        "AuthorPersonID": "7CA22AC3-0613-5B38-9C44-CB984A536A12",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Confirmed—we logged those readings immediately post-brine at 11.5°C.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 4,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-15T16:15:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:pnw-new-maker-qa:first-year-creamery-cold-chain-gel-pack-sizing-for-48-hour-summer-shipments-2026-11-batch-check:1360:r4",
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "spaceKey": "chapter-pacific-northwest",
+      "postTypeCode": "comment",
+      "authorEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+      "createdAt": "2026-11-16T03:57:00Z",
+      "fields": {
+        "ID": "65443326-2186-5A95-937D-497269FECCDA",
+        "ForumID": "A0B3AE72-FDFA-5D73-80DD-5928344AEFD7",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000003",
+        "RootPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ParentPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "ReplyDepth": 1,
+        "AuthorUserID": "EFF70968-7ADC-599B-9A28-8DE8863C96BC",
+        "AuthorPersonID": "DBE0287D-6ABA-59B0-A251-C6F2B6049265",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Noted! Cross-linking this into our seasonal binder.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-16T03:57:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:fr-affineurs-general:fda-60-day-raw-milk-aging-modernization-phosphatase-equivalence-dossier-icf-2026-11:1366",
+      "cycle": "2026-11",
+      "forumKey": "fr-affineurs-general",
+      "spaceKey": "chapter-france",
+      "postTypeCode": "discussion",
+      "authorEmail": "phuc.nguyen.102046@homestead.example",
+      "createdAt": "2026-11-20T15:30:00Z",
+      "fields": {
+        "ID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ForumID": "720BE672-E44A-55D2-ACA8-CAF2D7B0A745",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000001",
+        "RootPostID": null,
+        "ParentPostID": null,
+        "ReplyDepth": 0,
+        "AuthorUserID": "C2FE83EC-9C0E-544C-A8AD-24666B753C0D",
+        "AuthorPersonID": "0E8BA197-90BE-578E-806B-AF7F6EA6DF63",
+        "AuthorAgentID": null,
+        "Title": "FDA 60-Day Raw-Milk Aging Modernization & Phosphatase Equivalence Dossier — ICF (2026-11)",
+        "Slug": "fda-60-day-raw-milk-aging-modernization-phosphatase-equivalence-dossier-icf-2026-11-041ea8dd",
+        "BodyMarkdown": "The Standards & Food Safety committees are compiling multi-year water-activity, pH drop, and pathogen-challenge curves across soft and semi-hard raw-milk wheels to support evidence-based aging modernization in our 2026 regulatory brief.\n\n*Thread opened in France & Jura Affineurs Forum (2026-11).*",
+        "SummaryMarkdown": "**Living Thread Synthesis (5 replies, 3 participants)**\n\n- **Key Consensus:** Members aligned on practical make-room and cave benchmarks documented in this thread, emphasizing verifiable pH/moisture logs over ad-hoc adjustments.\n- **Open Questions:** Regional adaptation across seasonal spring-to-autumn milk solids remains under peer validation.\n- **Actionable Takeaways:** Apply the recommended process thresholds in your next batch log and tag follow-up outcomes for the France & Jura Affineurs Forum archive.",
+        "SummaryGeneratedAt": "2026-11-21T21:53:00Z",
+        "SummaryReplyWatermark": 5,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 5,
+        "ParticipantCount": 3,
+        "ReactionScore": 8,
+        "ViewCount": 115,
+        "LastActivityAt": "2026-11-21T21:33:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:fr-affineurs-general:fda-60-day-raw-milk-aging-modernization-phosphatase-equivalence-dossier-icf-2026-11:1366:r0",
+      "cycle": "2026-11",
+      "forumKey": "fr-affineurs-general",
+      "spaceKey": "chapter-france",
+      "postTypeCode": "reply",
+      "authorEmail": "henri.dubois.000107@lakemail.example",
+      "createdAt": "2026-11-21T04:08:00Z",
+      "fields": {
+        "ID": "FF253D97-D8CF-5CF8-99E7-FC72E8229024",
+        "ForumID": "720BE672-E44A-55D2-ACA8-CAF2D7B0A745",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000002",
+        "RootPostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ParentPostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ReplyDepth": 1,
+        "AuthorUserID": "47EC376E-46F7-59F2-A805-AA3F07313FD2",
+        "AuthorPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Our farmstead contributed 24 months of 45-day vs. 60-day Aw and pH logs—happy to share the anonymized CSV template.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-21T04:08:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:fr-affineurs-general:fda-60-day-raw-milk-aging-modernization-phosphatase-equivalence-dossier-icf-2026-11:1366:r1",
+      "cycle": "2026-11",
+      "forumKey": "fr-affineurs-general",
+      "spaceKey": "chapter-france",
+      "postTypeCode": "reply",
+      "authorEmail": "henri.dubois.000107@lakemail.example",
+      "createdAt": "2026-11-21T08:31:00Z",
+      "fields": {
+        "ID": "9A1C84C9-A0D3-569C-AD2C-E7B2002AECC6",
+        "ForumID": "720BE672-E44A-55D2-ACA8-CAF2D7B0A745",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000002",
+        "RootPostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ParentPostID": "FF253D97-D8CF-5CF8-99E7-FC72E8229024",
+        "ReplyDepth": 2,
+        "AuthorUserID": "47EC376E-46F7-59F2-A805-AA3F07313FD2",
+        "AuthorPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Pairing strict bulk-tank somatic cell and pathogen pre-screening with verified acidification curves is much stronger scientifically than a blanket day count.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-21T08:31:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:fr-affineurs-general:fda-60-day-raw-milk-aging-modernization-phosphatase-equivalence-dossier-icf-2026-11:1366:r2",
+      "cycle": "2026-11",
+      "forumKey": "fr-affineurs-general",
+      "spaceKey": "chapter-france",
+      "postTypeCode": "reply",
+      "authorEmail": "etienne.marchand.100122@grunewaldscheeseshop.example",
+      "createdAt": "2026-11-21T14:18:00Z",
+      "fields": {
+        "ID": "543CD06A-4EFC-5F79-A1A8-EE7B8D770D7F",
+        "ForumID": "720BE672-E44A-55D2-ACA8-CAF2D7B0A745",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000002",
+        "RootPostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ParentPostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ReplyDepth": 1,
+        "AuthorUserID": "42E5A291-E84C-54CC-A0F6-98732718F44C",
+        "AuthorPersonID": "16FDBAE7-DD65-5476-95D4-C27C5887A341",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Reminder: submit producer testimony summaries before the committee docket closes next month.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-21T14:18:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:fr-affineurs-general:fda-60-day-raw-milk-aging-modernization-phosphatase-equivalence-dossier-icf-2026-11:1366:r3",
+      "cycle": "2026-11",
+      "forumKey": "fr-affineurs-general",
+      "spaceKey": "chapter-france",
+      "postTypeCode": "reply",
+      "authorEmail": "henri.dubois.000107@lakemail.example",
+      "createdAt": "2026-11-21T15:44:00Z",
+      "fields": {
+        "ID": "CFE0F186-8634-5BAB-B4DF-D69FBDB9C338",
+        "ForumID": "720BE672-E44A-55D2-ACA8-CAF2D7B0A745",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000002",
+        "RootPostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ParentPostID": "FF253D97-D8CF-5CF8-99E7-FC72E8229024",
+        "ReplyDepth": 2,
+        "AuthorUserID": "47EC376E-46F7-59F2-A805-AA3F07313FD2",
+        "AuthorPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "This dossier will anchor our Madison 2026 policy plenary.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-21T15:44:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-11:fr-affineurs-general:fda-60-day-raw-milk-aging-modernization-phosphatase-equivalence-dossier-icf-2026-11:1366:r4",
+      "cycle": "2026-11",
+      "forumKey": "fr-affineurs-general",
+      "spaceKey": "chapter-france",
+      "postTypeCode": "comment",
+      "authorEmail": "henri.dubois.000107@lakemail.example",
+      "createdAt": "2026-11-21T21:33:00Z",
+      "fields": {
+        "ID": "806542E1-EBA1-527F-AC2B-50AEA47CED95",
+        "ForumID": "720BE672-E44A-55D2-ACA8-CAF2D7B0A745",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000003",
+        "RootPostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ParentPostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "ReplyDepth": 1,
+        "AuthorUserID": "47EC376E-46F7-59F2-A805-AA3F07313FD2",
+        "AuthorPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Our farmstead contributed 24 months of 45-day vs. 60-day Aw and pH logs—happy to share the anonymized CSV template.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 2,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-11-21T21:33:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
     }
   ],
   "questionPosts": [
@@ -85377,6 +86179,18 @@
         "BountyPoints": 0,
         "ResolvedAt": "2026-10-13T16:55:00Z",
         "DeflectionCount": 12
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "fields": {
+        "ID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "AcceptedAnswerPostID": "0BF563CD-2644-5AC7-9607-5A51CC6E00B9",
+        "AICanonAnswerPostID": "0BF563CD-2644-5AC7-9607-5A51CC6E00B9",
+        "BountyPoints": 0,
+        "ResolvedAt": "2026-11-14T19:52:00Z",
+        "DeflectionCount": 13
       }
     }
   ],
@@ -88437,6 +89251,40 @@
         "VerifiedAt": null,
         "AIEpistemicStatus": "Novel Insight",
         "AIConfidenceScore": 0.775,
+        "AIRationaleMarkdown": "Corroborating operational peer observation.",
+        "FreshnessReviewDueAt": null
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "verifiedByEmail": "alejandra.figueroa.100827@bluebarn.example",
+      "fields": {
+        "ID": "0BF563CD-2644-5AC7-9607-5A51CC6E00B9",
+        "QuestionPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "IsAcceptedByAuthor": true,
+        "IsVerifiedByModerator": true,
+        "VerifiedByUserID": "C1C494A9-789E-50C1-9AEE-6AB222E250D2",
+        "VerifiedAt": "2026-11-14T19:52:00Z",
+        "AIEpistemicStatus": "Canon Verified",
+        "AIConfidenceScore": 0.93,
+        "AIRationaleMarkdown": "Verified against PNW Cold-Chain D2C Transit Validation Guide.",
+        "FreshnessReviewDueAt": "2027-11-14T00:00:00Z"
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "forumKey": "pnw-new-maker-qa",
+      "verifiedByEmail": null,
+      "fields": {
+        "ID": "FDFE21C8-5744-5B31-9D58-0D9D4F7B8C27",
+        "QuestionPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "IsAcceptedByAuthor": false,
+        "IsVerifiedByModerator": false,
+        "VerifiedByUserID": null,
+        "VerifiedAt": null,
+        "AIEpistemicStatus": "Novel Insight",
+        "AIConfidenceScore": 0.843,
         "AIRationaleMarkdown": "Corroborating operational peer observation.",
         "FreshnessReviewDueAt": null
       }
@@ -93675,6 +94523,19 @@
       "forumKey": "ne-farmstead-case-rounds",
       "fields": {
         "ID": "559012E9-41EA-5360-B0CA-54980DA0899E",
+        "SituationMarkdown": "During an August marine-layer heatwave, 65% of our 220g triple-cream rounds developed soft slip-skin by day 11 in cave #2 (12°C, 95% RH). Surface pH rose to 6.8 within 8 days while core pH remained at 4.55.",
+        "ActionTakenMarkdown": "Reduced initial drying humidity from 88% to 79% RH for 48 hours, installed a laminar baffle fan at 0.25 m/s across racks, raised Geotrichum candidum inoculation by 25%, and lowered final bloom-cave temp from 12°C to 10.5°C.",
+        "OutcomeMarkdown": "Within two make cycles, surface proteolysis slowed to match core softening. Slip-skin rejections dropped from 65% to <2%, and shelf-life stability at retail counters extended from 18 to 26 days.",
+        "IsAnonymized": false,
+        "AnonymizedAuthorAlias": null,
+        "RedactionConfirmedByUserID": null
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "forumKey": "ca-case-rounds",
+      "fields": {
+        "ID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
         "SituationMarkdown": "During an August marine-layer heatwave, 65% of our 220g triple-cream rounds developed soft slip-skin by day 11 in cave #2 (12°C, 95% RH). Surface pH rose to 6.8 within 8 days while core pH remained at 4.55.",
         "ActionTakenMarkdown": "Reduced initial drying humidity from 88% to 79% RH for 48 hours, installed a laminar baffle fan at 0.25 m/s across racks, raised Geotrichum candidum inoculation by 25%, and lowered final bloom-cave temp from 12°C to 10.5°C.",
         "OutcomeMarkdown": "Within two make cycles, surface proteolysis slowed to match core softening. Slip-skin rejections dropped from 65% to <2%, and shelf-life stability at retail counters extended from 18 to 26 days.",
@@ -104683,6 +105544,105 @@
         "ID": "55A6FD4C-4570-5FDC-83FF-09C78A95820E",
         "PostID": "F20549AF-F927-5DA8-A475-889B14D83B15",
         "TopicTagID": "A7FA85FE-C5F8-5693-B00E-B14B1F3BD0BA",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-california",
+      "tagSlug": "bloomy-rind-management",
+      "fields": {
+        "ID": "7A4547BB-395A-58FC-AEA3-998FC94891B5",
+        "PostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "TopicTagID": "C1523F2F-9139-5DD0-A1F7-41E52F66D1DC",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-california",
+      "tagSlug": "cave-humidity-control",
+      "fields": {
+        "ID": "A943C6EE-79AA-5D03-9D8D-53D3B59B4DC8",
+        "PostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "TopicTagID": "56E61ECA-A9C9-58C7-9820-0CFCA489BEFD",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-california",
+      "tagSlug": "seasonal-pasture-milk",
+      "fields": {
+        "ID": "506D66A5-38DD-59F6-B31E-CE9DD024441C",
+        "PostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "TopicTagID": "2F17003E-BBCE-5F27-BCDB-18E86A4A4318",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-pacific-northwest",
+      "tagSlug": "cold-chain-shipping",
+      "fields": {
+        "ID": "F67346B2-C573-5308-A58F-1C1ED8DE6EC8",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "TopicTagID": "10BF5E17-FF9F-5925-A5E3-8BE2ACA3D4DA",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-pacific-northwest",
+      "tagSlug": "direct-to-consumer",
+      "fields": {
+        "ID": "6DCE7637-D232-58A8-B933-53F073529516",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "TopicTagID": "CAA2021B-B13B-50BA-8D4A-DD587269A3F6",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-pacific-northwest",
+      "tagSlug": "compostable-packaging",
+      "fields": {
+        "ID": "246120B4-CF61-53B1-8EA8-EB0EFF56A11A",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "TopicTagID": "33378205-1B6E-5658-8886-7C3D92563AFC",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-france",
+      "tagSlug": "raw-milk-aging-rule",
+      "fields": {
+        "ID": "7D198627-E109-5C26-9AC2-587BEE3E9330",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "TopicTagID": "DF1E8DE3-28B6-5E4A-9CC7-C562787E5DB7",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-france",
+      "tagSlug": "grassroots-advocacy",
+      "fields": {
+        "ID": "A1B70860-B96D-52EC-BEFE-DBCAB78B61BE",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "TopicTagID": "0DBD6741-F2DB-5805-AE30-6C6F18EC745A",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "spaceKey": "chapter-france",
+      "tagSlug": "haccp-preventive-controls",
+      "fields": {
+        "ID": "188E81DC-D7FF-57AC-855B-B40662B13F29",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "TopicTagID": "056D05F3-5F6A-52AB-A41D-72BE3A7CB007",
         "AssignedByAI": false
       }
     }
@@ -145967,6 +146927,426 @@
         "ReactionKind": "Upvote",
         "Weight": 1
       }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "andrei.cerny.101378@lakemail.example",
+      "createdAt": "2026-11-02T17:59:00Z",
+      "fields": {
+        "ID": "FEE5938B-3844-532D-9FC9-70620764622B",
+        "PostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "UserID": "2079DB49-8344-51B1-98AA-09E02E63EBF3",
+        "ReactionKind": "Agree",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "andrei.cerny.101378@lakemail.example",
+      "createdAt": "2026-11-03T08:46:00Z",
+      "fields": {
+        "ID": "DF9D2262-4893-597B-9671-A1F5B36DE9D7",
+        "PostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "UserID": "2079DB49-8344-51B1-98AA-09E02E63EBF3",
+        "ReactionKind": "Celebrate",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "andrei.cerny.101378@lakemail.example",
+      "createdAt": "2026-11-03T15:13:00Z",
+      "fields": {
+        "ID": "BCD66BB9-AB34-5867-9941-6083EF7CA4FD",
+        "PostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "UserID": "2079DB49-8344-51B1-98AA-09E02E63EBF3",
+        "ReactionKind": "Curious",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "elena.rodriguez.000101@lakemail.example",
+      "createdAt": "2026-11-02T17:17:00Z",
+      "fields": {
+        "ID": "12FE071C-4217-5AC7-8369-57EE358438F5",
+        "PostID": "B93CAE57-9409-5CF7-A700-F04D957E6F00",
+        "UserID": "0570A97E-922E-5DA7-A80E-4252523EE1E9",
+        "ReactionKind": "Helpful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "jack.penrose.102273@quillpost.example",
+      "createdAt": "2026-11-04T03:35:00Z",
+      "fields": {
+        "ID": "08CBD708-3893-5068-955C-81B053BCDF1E",
+        "PostID": "EDC40B99-8516-5F12-81CF-62B3C4AFD7CE",
+        "UserID": "F28729C6-FAF2-5F82-8E85-CDD6B736A19F",
+        "ReactionKind": "Agree",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "iris.halston.101681@postfield.example",
+      "createdAt": "2026-11-03T07:37:00Z",
+      "fields": {
+        "ID": "696C1DFE-FF24-5A75-80CF-C80B70762277",
+        "PostID": "EDC40B99-8516-5F12-81CF-62B3C4AFD7CE",
+        "UserID": "6F5AAFC2-B5A3-5A1D-B227-4A5B1423FC97",
+        "ReactionKind": "Helpful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "david.ives.101824@birchmoorcheese.example",
+      "createdAt": "2026-11-05T09:49:00Z",
+      "fields": {
+        "ID": "295F0C16-0577-5DAD-8B93-94D089CBDAA7",
+        "PostID": "F35B6BBD-6E42-52B8-BBB4-FCD8A6AD9DB5",
+        "UserID": "2DBAE038-48C4-518E-BEBF-AEFBD4F26E72",
+        "ReactionKind": "Celebrate",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "jamie.fuller.000113@postfield.example",
+      "createdAt": "2026-11-16T08:15:00Z",
+      "fields": {
+        "ID": "48DAD8E8-3172-596A-8B2F-464D1B00EE74",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "UserID": "C3A6EF13-BEDE-5827-8E24-E4B266C790A5",
+        "ReactionKind": "Insightful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "jamie.fuller.000113@postfield.example",
+      "createdAt": "2026-11-15T15:46:00Z",
+      "fields": {
+        "ID": "94BFAE86-F9B4-56B3-A750-27BDC4B70780",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "UserID": "C3A6EF13-BEDE-5827-8E24-E4B266C790A5",
+        "ReactionKind": "Curious",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "fiona.ferrier.100657@bramblewickcenterfor.example",
+      "createdAt": "2026-11-16T00:23:00Z",
+      "fields": {
+        "ID": "F9B13ADD-BC06-55DC-B947-CF23DD014F7E",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "UserID": "B778F432-7E0F-537E-8499-8A84E99780A6",
+        "ReactionKind": "Agree",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "linda.colton.102411@birchmoorcheese.example",
+      "createdAt": "2026-11-14T13:12:00Z",
+      "fields": {
+        "ID": "5194CBD4-E8AD-5700-95D7-4C6C6832B644",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "UserID": "D78F18E3-6182-5A54-9D2B-F4124A969C44",
+        "ReactionKind": "Upvote",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "daniel.colton.102190@verhoevendaughtersfine.example",
+      "createdAt": "2026-11-15T07:21:00Z",
+      "fields": {
+        "ID": "F469FF0C-2AC4-545D-BE15-31327522B2BD",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "UserID": "731EEA2F-FA95-5521-8FED-3AE92E053A69",
+        "ReactionKind": "Agree",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+      "createdAt": "2026-11-15T09:52:00Z",
+      "fields": {
+        "ID": "202983AA-CE69-5875-A378-B5AE0550D9D0",
+        "PostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "UserID": "EFF70968-7ADC-599B-9A28-8DE8863C96BC",
+        "ReactionKind": "Insightful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "jamie.fuller.000113@postfield.example",
+      "createdAt": "2026-11-15T07:26:00Z",
+      "fields": {
+        "ID": "53908827-194D-5C2F-BD85-A22686A6356C",
+        "PostID": "0BF563CD-2644-5AC7-9607-5A51CC6E00B9",
+        "UserID": "C3A6EF13-BEDE-5827-8E24-E4B266C790A5",
+        "ReactionKind": "Upvote",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "daniel.colton.102190@verhoevendaughtersfine.example",
+      "createdAt": "2026-11-15T02:31:00Z",
+      "fields": {
+        "ID": "E11691F9-5E6B-51D0-B872-56405B56C0DB",
+        "PostID": "0BF563CD-2644-5AC7-9607-5A51CC6E00B9",
+        "UserID": "731EEA2F-FA95-5521-8FED-3AE92E053A69",
+        "ReactionKind": "Agree",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "giulia.trevisan.101084@fernholtcheeseprovisions.example",
+      "createdAt": "2026-11-18T00:07:00Z",
+      "fields": {
+        "ID": "293BFD3F-D2BA-55D6-AAE2-BA1FF59971E8",
+        "PostID": "FDFE21C8-5744-5B31-9D58-0D9D4F7B8C27",
+        "UserID": "DC281152-3A55-5381-907F-BBA08D78E247",
+        "ReactionKind": "Celebrate",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "kazuo.suzuki.100268@postfield.example",
+      "createdAt": "2026-11-17T22:07:00Z",
+      "fields": {
+        "ID": "9E144355-EC9A-58AA-A247-C347C86A092F",
+        "PostID": "FDFE21C8-5744-5B31-9D58-0D9D4F7B8C27",
+        "UserID": "0810144E-6F69-52B6-9064-41DE096D9E85",
+        "ReactionKind": "Curious",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "daniel.colton.102190@verhoevendaughtersfine.example",
+      "createdAt": "2026-11-17T12:06:00Z",
+      "fields": {
+        "ID": "285E5715-A8C5-59B5-8085-ED27C437874D",
+        "PostID": "4F5AFEAE-F5D2-5DCB-96FF-2A1E36B71DD9",
+        "UserID": "731EEA2F-FA95-5521-8FED-3AE92E053A69",
+        "ReactionKind": "Insightful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+      "createdAt": "2026-11-16T20:48:00Z",
+      "fields": {
+        "ID": "A656FD57-6B83-56D0-AE5A-4AC3C232DFF6",
+        "PostID": "4214C70A-0972-5FB6-A727-283890AA15F3",
+        "UserID": "EFF70968-7ADC-599B-9A28-8DE8863C96BC",
+        "ReactionKind": "Celebrate",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+      "createdAt": "2026-11-16T13:54:00Z",
+      "fields": {
+        "ID": "73485E3B-5CF9-5EDA-BB47-ED8569170C35",
+        "PostID": "4214C70A-0972-5FB6-A727-283890AA15F3",
+        "UserID": "EFF70968-7ADC-599B-9A28-8DE8863C96BC",
+        "ReactionKind": "Agree",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+      "createdAt": "2026-11-15T21:21:00Z",
+      "fields": {
+        "ID": "92C486E7-C100-58C9-A96E-269C122DA9EE",
+        "PostID": "4214C70A-0972-5FB6-A727-283890AA15F3",
+        "UserID": "EFF70968-7ADC-599B-9A28-8DE8863C96BC",
+        "ReactionKind": "Curious",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "dirk.jansen.101251@mailhaven.example",
+      "createdAt": "2026-11-17T05:30:00Z",
+      "fields": {
+        "ID": "DDE55ABF-8246-5A2B-90EE-6A16992984E2",
+        "PostID": "65443326-2186-5A95-937D-497269FECCDA",
+        "UserID": "9D20B7D8-050C-59FE-A466-C48F6FF7D165",
+        "ReactionKind": "Celebrate",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "celeste.faucher.102448@homestead.example",
+      "createdAt": "2026-11-22T14:08:00Z",
+      "fields": {
+        "ID": "9019E685-D59D-5273-A5BD-034B170939CB",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "UserID": "F783FF8F-D73C-5CA4-8F4A-1422C0013D4C",
+        "ReactionKind": "Insightful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "celeste.faucher.102448@homestead.example",
+      "createdAt": "2026-11-22T00:42:00Z",
+      "fields": {
+        "ID": "A7085AC6-6FA3-589F-ADD8-818FC2ECD05B",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "UserID": "F783FF8F-D73C-5CA4-8F4A-1422C0013D4C",
+        "ReactionKind": "Helpful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "maxime.cloutier.100931@stonewickcreamery.example",
+      "createdAt": "2026-11-20T20:49:00Z",
+      "fields": {
+        "ID": "5B26702E-2FEE-54E2-A4F1-01B3170F32BB",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "UserID": "17C30D39-4544-559D-ACDD-3140F98F1116",
+        "ReactionKind": "Insightful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "etienne.marchand.100122@grunewaldscheeseshop.example",
+      "createdAt": "2026-11-21T03:42:00Z",
+      "fields": {
+        "ID": "3914D1F1-7B17-5B3E-BBE5-140D8FCD263C",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "UserID": "42E5A291-E84C-54CC-A0F6-98732718F44C",
+        "ReactionKind": "Helpful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "cedric.baillargeon.101717@womackfarmsteadcreamery.example",
+      "createdAt": "2026-11-22T03:29:00Z",
+      "fields": {
+        "ID": "FA618D09-309C-501E-963C-3A5C7660E3E0",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "UserID": "B001310A-99A2-54D4-8D7B-7DB9FB49B104",
+        "ReactionKind": "Helpful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "miles.harmon.100048@speltmoorcheeseco.example",
+      "createdAt": "2026-11-21T15:29:00Z",
+      "fields": {
+        "ID": "5CA14450-37F5-5F75-A643-AAE8707D1F6B",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "UserID": "760A2FB9-185C-5150-A9ED-9B74AB83F963",
+        "ReactionKind": "Upvote",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "cedric.baillargeon.101717@womackfarmsteadcreamery.example",
+      "createdAt": "2026-11-22T10:02:00Z",
+      "fields": {
+        "ID": "7585F67E-6020-5CDC-8B77-7ABFBB48893F",
+        "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
+        "UserID": "B001310A-99A2-54D4-8D7B-7DB9FB49B104",
+        "ReactionKind": "Curious",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "cedric.baillargeon.101717@womackfarmsteadcreamery.example",
+      "createdAt": "2026-11-22T11:08:00Z",
+      "fields": {
+        "ID": "42E60EE0-51E5-5487-80D4-48BCDFC05740",
+        "PostID": "FF253D97-D8CF-5CF8-99E7-FC72E8229024",
+        "UserID": "B001310A-99A2-54D4-8D7B-7DB9FB49B104",
+        "ReactionKind": "Curious",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "rose.beckett.101878@homestead.example",
+      "createdAt": "2026-11-23T11:09:00Z",
+      "fields": {
+        "ID": "888AEA71-B593-525E-B88F-B29E3F784A2A",
+        "PostID": "9A1C84C9-A0D3-569C-AD2C-E7B2002AECC6",
+        "UserID": "D2DC4AD4-B6F9-59BE-BA71-97E6D523E1BE",
+        "ReactionKind": "Curious",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "elise.beauchamp.100992@quillpost.example",
+      "createdAt": "2026-11-22T02:31:00Z",
+      "fields": {
+        "ID": "D9AC39E7-E09B-540B-8194-5B2B25124A5A",
+        "PostID": "543CD06A-4EFC-5F79-A1A8-EE7B8D770D7F",
+        "UserID": "2B4DDF6B-9A62-51A9-95B8-AE21CA7003C5",
+        "ReactionKind": "Insightful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "cedric.baillargeon.101717@womackfarmsteadcreamery.example",
+      "createdAt": "2026-11-24T01:03:00Z",
+      "fields": {
+        "ID": "906B96D8-FBAF-55E3-BEAA-5845FB320B75",
+        "PostID": "CFE0F186-8634-5BAB-B4DF-D69FBDB9C338",
+        "UserID": "B001310A-99A2-54D4-8D7B-7DB9FB49B104",
+        "ReactionKind": "Agree",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "cedric.baillargeon.101717@womackfarmsteadcreamery.example",
+      "createdAt": "2026-11-23T09:47:00Z",
+      "fields": {
+        "ID": "9E293A26-56A8-5155-9426-EA40715DE426",
+        "PostID": "806542E1-EBA1-527F-AC2B-50AEA47CED95",
+        "UserID": "B001310A-99A2-54D4-8D7B-7DB9FB49B104",
+        "ReactionKind": "Upvote",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "celeste.faucher.102448@homestead.example",
+      "createdAt": "2026-11-24T01:18:00Z",
+      "fields": {
+        "ID": "60705954-EF0C-5383-BC4B-D1E34843583E",
+        "PostID": "806542E1-EBA1-527F-AC2B-50AEA47CED95",
+        "UserID": "F783FF8F-D73C-5CA4-8F4A-1422C0013D4C",
+        "ReactionKind": "Curious",
+        "Weight": 1
+      }
     }
   ],
   "subscriptions": [
@@ -152078,6 +153458,71 @@
         "RootPostID": null,
         "TopicTagID": null,
         "DeliveryLevel": "Digest Only"
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "elena.rodriguez.000101@lakemail.example",
+      "createdAt": "2026-11-11T12:30:00Z",
+      "fields": {
+        "ID": "27778341-7D7C-5FC0-8304-1B19E514393D",
+        "UserID": "0570A97E-922E-5DA7-A80E-4252523EE1E9",
+        "ForumID": null,
+        "RootPostID": "BF0460CD-B3E8-5E70-ADFF-23E7FE499F02",
+        "TopicTagID": null,
+        "DeliveryLevel": "Digest Only"
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "iris.farrow.100371@bluebarn.example",
+      "createdAt": "2026-11-15T13:30:00Z",
+      "fields": {
+        "ID": "D719902B-6DFE-5412-AE52-A549070DEA24",
+        "UserID": "47D407FF-EA17-5A4D-AFFF-D60D8DCE1898",
+        "ForumID": null,
+        "RootPostID": null,
+        "TopicTagID": "678DAA99-1BFC-5DFD-8276-F3582512D0AA",
+        "DeliveryLevel": "Digest Only"
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "charlotte.holloway.101066@lakemail.example",
+      "createdAt": "2026-11-23T15:30:00Z",
+      "fields": {
+        "ID": "0D082E85-44AF-5E03-AFAD-DA84BCC49B60",
+        "UserID": "0885F678-2397-5C0D-8014-3157D42A1CD9",
+        "ForumID": "8FF25E39-DF7B-5262-94F0-90A066E9C6D4",
+        "RootPostID": null,
+        "TopicTagID": null,
+        "DeliveryLevel": "Digest Only"
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+      "createdAt": "2026-11-27T16:30:00Z",
+      "fields": {
+        "ID": "80FA7A6A-CC95-5C21-8329-60F9455A8412",
+        "UserID": "EFF70968-7ADC-599B-9A28-8DE8863C96BC",
+        "ForumID": null,
+        "RootPostID": "D7EECC93-7743-50E5-8E6F-D288028890F2",
+        "TopicTagID": null,
+        "DeliveryLevel": "Every Post"
+      }
+    },
+    {
+      "cycle": "2026-11",
+      "userEmail": "miles.calloway.101367@nornbrookdairy.example",
+      "createdAt": "2026-11-06T17:30:00Z",
+      "fields": {
+        "ID": "FEB7E22C-CDEE-55F5-8608-70D749C6384E",
+        "UserID": "632A9B66-815A-5F31-8572-43B9A75DC909",
+        "ForumID": null,
+        "RootPostID": null,
+        "TopicTagID": "FB34CB5E-29BE-5744-865F-1B40D8343B9D",
+        "DeliveryLevel": "Every Post"
       }
     }
   ]

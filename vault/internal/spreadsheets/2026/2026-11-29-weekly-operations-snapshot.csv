@@ -1,0 +1,40 @@
+# title: Weekly operations snapshot for week ending 2026-11-29
+# date: 2026-11-29
+# doc_type: spreadsheet
+# visibility: internal
+# org: International Cheese Federation
+# era: era-stabilization-2026
+# fiscal_year: 2026
+# week_of: 2026-11-23
+# fictional: true
+# owner_role: Membership Operations
+# tags: [weekly-snapshot, membership, orders, cash, advocacy]
+# data_sources: [generated/orders, generated/payments]
+# source: node scripts/vault-facts.mjs week 2026-11-23
+# basis: membership purchases, orders, and cash captured are booked within the week 2026-11-23 to 2026-11-29. Current members count totals active at week end.
+# caveat: pulled at data end on 2026-11-30. Event registrations, course enrollments, and committee meetings are zero for this holiday week.
+# notice: FICTIONAL DEMONSTRATION DATA - International Cheese Federation, a fictitious
+#   association created for the MemberJunction More Cheese demo. All names, figures, events,
+#   and decisions are invented.
+#
+metric_group,metric,value,unit,basis,status
+membership,current_members_at_week_end,1802,members,active at week end,final
+membership,membership_purchases_total,28,purchases,booked in week,final
+membership,membership_purchases_first_time,19,purchases,booked in week,final
+membership,purchases_tier_small_business,4,purchases,booked in week,final
+membership,purchases_tier_corporate,2,purchases,booked in week,final
+membership,purchases_tier_enthusiast,5,purchases,booked in week,final
+membership,purchases_tier_individual,17,purchases,booked in week,final
+membership,membership_sales_gross,7325,usd,booked in week,final
+orders,confirmed_orders,28,orders,booked in week,final
+orders,orders_gross,8090,usd,booked in week,final
+orders,cancellations,0,orders,booked in week,final
+cash,cash_captured,7365,usd,payments in week,final
+events,event_registrations_taken,0,registrations,taken in week,final
+events,events_this_week,0,events,scheduled in week,final
+events,events_next_eight_weeks,0,events,scheduled next 8 weeks,final
+education,course_enrollments_taken,0,enrollments,taken in week,final
+education,course_completions,0,completions,completed in week,final
+certifications,certifications_enrolled,0,enrollments,enrolled in week,final
+advocacy,advocacy_actions_total,0,actions,recorded in week,final
+governance,committee_meetings,0,meetings,held in week,final

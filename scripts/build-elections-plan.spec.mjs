@@ -395,6 +395,32 @@ test('as-of date: an election still open is planned open with the ballots so far
     assert.deepEqual(open.roll.map((r) => r.person).sort(), [1, 2, 3, 4].map(P).sort());
 });
 
+test('as-of date: an election closed but not yet certified is planned closed, or counted once its tally is in', () => {
+    const EVOTES = { votes: [
+        { key: 'ev-open', committee: 'Food Safety Committee', opens: '2026-10-28', closes: '2026-11-11', certified: '2026-11-13', name: 'Open (Food Safety, electronic vote)', text: 't', turnout: 1, yes: 0.8 },
+    ] };
+    const at = (asOf) => buildPlan(loadWorld(world({ asOf })), { ...NO_BOARD, chapter: { years: [] }, evotes: EVOTES }).elections.find((e) => e.key === 'ev-open');
+    const done = at('2026-11-30');
+    // Closes at 23:00 on the 11th and is tallied an hour later.
+    const closed = at('2026-11-11');
+    assert.equal(closed.stage, 'closed');
+    assert.equal(closed.stageAt, '2026-11-11T23:59:59Z');
+    assert.deepEqual(closed.ballots, done.ballots);
+    assert.equal(closed.presenter, undefined);
+    for (const k of ['expect', 'talliedAt', 'certifiedAt']) assert.equal(closed[k], undefined, k);
+    const counted = at('2026-11-12');
+    assert.equal(counted.stage, 'counted');
+    assert.deepEqual(counted.ballots, done.ballots);
+    assert.deepEqual(counted.expect, done.expect);
+    assert.equal(counted.talliedAt, done.talliedAt);
+    assert.equal(counted.certifiedAt, undefined);
+    assert.equal(counted.certifier, done.certifier);
+    // Each month only takes it further.
+    const plan = (asOf) => buildPlan(loadWorld(world({ asOf })), { ...NO_BOARD, chapter: { years: [] }, evotes: EVOTES });
+    assert.deepEqual(historyChanges(plan('2026-11-11'), plan('2026-11-12')), []);
+    assert.deepEqual(historyChanges(plan('2026-11-12'), plan('2026-11-30')), []);
+});
+
 test('history: a later month may finish an open election and add new ones, never change what was planned', () => {
     const EVOTES = { votes: [
         { key: 'ev-done', committee: 'Food Safety Committee', opens: '2026-10-05', closes: '2026-10-12', certified: '2026-10-14', name: 'Done (Food Safety, electronic vote)', text: 't', turnout: 1, yes: 0.8 },
