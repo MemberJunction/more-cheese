@@ -4,7 +4,6 @@
       "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
       "Name": "Complete Member Journey Timeline",
       "Description": "Skip analytics conversation from the More Cheese suite",
-      "Type": "Skip",
       "IsArchived": false,
       "Status": "Available",
       "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
