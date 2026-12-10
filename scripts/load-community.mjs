@@ -1434,6 +1434,27 @@ export async function load(opts) {
             await save(csRec, `community space ${cs.key}`);
             existingCommunitySpaces.set(spaceId, { ID: cs.id, DefaultForumID: null });
             counts.communitySpaces++;
+        } else {
+            // load-spaces.mjs may have created the Community Spaces subtype row first with Slug + defaults;
+            // hydrate its planned community fields if any differ so the final row matches community.plan.json.
+            const csRec = await md.GetEntityObject(ENTITY.communitySpaces, system);
+            if (await csRec.Load(cs.id)) {
+                const desired = {
+                    Slug: cs.fields.Slug,
+                    CommunityKind: cs.fields.CommunityKind,
+                    CommunityKindDetails: cs.fields.CommunityKindDetails,
+                    AnonymousReadMode: cs.fields.AnonymousReadMode,
+                    AskFirstEnabled: cs.fields.AskFirstEnabled,
+                    DefaultDigestCadence: cs.fields.DefaultDigestCadence,
+                    BannerImageURL: cs.fields.BannerImageURL,
+                    WelcomeMarkdown: cs.fields.WelcomeMarkdown,
+                };
+                const needsUpdate = Object.entries(desired).some(([k, v]) => (csRec[k] ?? null) !== (v ?? null));
+                if (needsUpdate) {
+                    assignFields(csRec, desired);
+                    await save(csRec, `update community space ${cs.key}`);
+                }
+            }
         }
     }
     log(`spaces: ${counts.collabSpaces} collab, ${counts.communitySpaces} community`);

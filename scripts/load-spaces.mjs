@@ -149,7 +149,9 @@ export async function load(opts) {
     if (missing.length) throw new Error(`${missing.length} seated users are not in the database (push config/ first), e.g. ${missing.slice(0, 3).join(', ')}`);
     const user = (email) => users.get(email);
 
-    const typeId = new Map((await run(ENTITY.types, '', ['ID', 'Code'])).map((t) => [t.Code, t.ID]));
+    const typeRows = await run(ENTITY.types, '', ['ID', 'Code', 'SpaceExtensionEntity']);
+    const typeId = new Map(typeRows.map((t) => [t.Code, t.ID]));
+    const typeExt = new Map(typeRows.map((t) => [t.Code, t.SpaceExtensionEntity ? String(t.SpaceExtensionEntity).trim() : null]));
     const roleId = new Map((await run(ENTITY.roles, '', ['ID', 'Code'])).map((t) => [t.Code, t.ID]));
     const statuses = await run(ENTITY.statuses, '', ['ID', 'Code', 'SpaceTypeID']);
     const statusId = (type, code) => statuses.find((s) => sameId(s.SpaceTypeID, typeId.get(type)) && s.Code === code)?.ID;
@@ -190,7 +192,9 @@ export async function load(opts) {
             done.add(s.key);
             if (existingSpaces.has(s.id.toUpperCase())) continue;
             const creator = s.parent ? byKey.get(s.parent).owner : s.owner;
-            const rec = await md.GetEntityObject(ENTITY.spaces, user(creator));
+            const extEntity = typeExt.get(s.type);
+            const targetEntity = extEntity && md.EntityByName(extEntity) ? extEntity : ENTITY.spaces;
+            const rec = await md.GetEntityObject(targetEntity, user(creator));
             rec.NewRecord();
             rec.ID = s.id;
             rec.Name = s.name;
@@ -201,6 +205,9 @@ export async function load(opts) {
             rec.InheritsMembership = !s.sealed && !!s.parent;
             rec.StartedAt = s.startedAt ? new Date(`${s.startedAt}T00:00:00Z`) : null;
             rec.PlannedCloseAt = s.plannedCloseAt ? new Date(`${s.plannedCloseAt}T00:00:00Z`) : null;
+            if (targetEntity !== ENTITY.spaces && rec.Fields.some((f) => f.Name === 'Slug')) {
+                rec.Slug = s.slug ?? s.key;
+            }
             await save(rec, `space ${s.key}`);
             counts.spaces++;
             const own = s.seats.find((x) => x.user === s.owner && x.role === 'owner');
