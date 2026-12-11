@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Post-Conference Survey Responses Pivoted",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB726",
+    "UserQuestion": "Pivot Post-Conference Attendee Survey EAV answers into one row per response linked to its conference.",
+    "Description": "Pivots EAV FormResponseAnswers for Post-Conference Attendee Survey to one row per response, linking each response to the preceding Annual Conference derived from __mj_BizAppsOrders Event Order Lines and resolving CanonicalPersonID.",
+    "TechnicalDescription": "Pivots __mj_BizAppsForms.vwFormResponses / vwFormQuestions / vwFormResponseAnswers, matches the preceding Annual Conference from __mj_BizAppsOrders.vwEventOrderLines / vwEventProducts (-EVT-YYYY-CONF), and composes {{query:\"Golden-Queries/Membership/Canonical Person Map\"}}.",
+    "SQL": "@file:SQL/post-conference-survey-responses.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": true,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "246CECBB-63BE-44AE-A368-E6D1D936F036"
+  }
+}

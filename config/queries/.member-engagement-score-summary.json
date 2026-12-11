@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Member Engagement Score Summary",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB723",
+    "UserQuestion": "Return each scored person's current engagement score, band, trend, and strongest/weakest factor contributions.",
+    "Description": "Returns one row per scored person scoped to MoreCheese Engagement Bands with current normalized score, band, delta, trend direction, strongest/weakest factor contributions, and CanonicalPersonID.",
+    "TechnicalDescription": "Scopes __mj_BizAppsSonar.vwScores to MoreCheese Engagement Bands, ranks vwScoreFactorContributions per ScoreID without ScoreHistory fan-out, and composes Canonical Person Map.",
+    "SQL": "@file:SQL/member-engagement-score-summary.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": true,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "883691D2-377D-4660-BEDB-4C9C67E4A019"
+  }
+}

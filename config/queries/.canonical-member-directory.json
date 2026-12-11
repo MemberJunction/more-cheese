@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Canonical Member Directory",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB721",
+    "UserQuestion": "Give me the deduplicated directory of current and former members with their current membership status and current employer.",
+    "Description": "Reusable deduplicated member directory composing Canonical Person Map, consolidating annual membership purchases in __mj_BizAppsOrders and active Employee relationships across canonical and duplicate PersonIDs.",
+    "TechnicalDescription": "Composes {{query:\"Golden-Queries/Membership/Canonical Person Map\"}}, aggregates confirmed non-reversed annual membership purchases from __mj_BizAppsOrders.vwOrderHeaders / vwOrderLines / vwProducts, and resolves authoritative employer from active Employee rows in __mj_BizAppsCommon.vwRelationships.",
+    "SQL": "@file:SQL/canonical-member-directory.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": true,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "9D29A5E2-BDB9-4384-AB97-7B1E48CFFB30"
+  }
+}

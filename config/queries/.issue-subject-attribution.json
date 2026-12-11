@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Issue Subject Attribution",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB727",
+    "UserQuestion": "Resolve each support issue to the subject person it concerns and their canonical PersonID.",
+    "Description": "Ticket-grain support issue building block resolving the subject PersonID from SourceEntity/SourceRecordID (People, Order Headers, Event Order Lines, falling back to ReporterPersonID) and mapping to CanonicalSubjectPersonID.",
+    "TechnicalDescription": "Composes {{query:\"Golden-Queries/Membership/Canonical Person Map\"}} with __mj_BizAppsIssues.vwIssues, __mj_BizAppsOrders.vwOrderHeaders, and __mj_BizAppsOrders.vwEventOrderLines.",
+    "SQL": "@file:SQL/issue-subject-attribution.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": true,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "48A59AD5-A247-4238-BD58-E42B32963251"
+  }
+}

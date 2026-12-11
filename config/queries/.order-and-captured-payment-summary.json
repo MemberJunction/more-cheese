@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Order and Captured Payment Summary",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB722",
+    "UserQuestion": "Summarize billed gross amounts and settled captured payments per order without payment-attempt fan-out.",
+    "Description": "Order-grain financial summary collapsing 1:N OrderLines and 1:N PaymentLines/PaymentHeaders per OrderHeaderID in __mj_BizAppsOrders and mapping BillToPersonID through Canonical Person Map.",
+    "TechnicalDescription": "Composes {{query:\"Golden-Queries/Membership/Canonical Person Map\"}} with __mj_BizAppsOrders.vwOrderHeaders, vwOrderLines, vwProducts, vwPaymentLines, and vwPaymentHeaders.",
+    "SQL": "@file:SQL/order-and-captured-payment-summary.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": true,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "070734F7-DEE7-48DC-8DD1-75332DA1CBD4"
+  }
+}

@@ -665,5 +665,116 @@
     "primaryKey": {
       "ID": "ACB740BE-E100-4ED6-89E2-C20D74E63750"
     }
+  },
+  {
+    "fields": {
+      "Name": "Golden-Queries",
+      "Description": "Verified composable ground-truth building-block queries for More Cheese V2.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "DefaultCacheEnabled": false,
+      "CacheInheritanceEnabled": true,
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB713"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Membership",
+      "ParentID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB713",
+      "Description": "Composable identity resolution, member directory, and committee roster building blocks.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "DefaultCacheEnabled": false,
+      "CacheInheritanceEnabled": true,
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB721"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Orders",
+      "ParentID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB713",
+      "Description": "Composable order and payment settlement building blocks.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "DefaultCacheEnabled": false,
+      "CacheInheritanceEnabled": true,
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB722"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Engagement",
+      "ParentID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB713",
+      "Description": "Composable Sonar member engagement score and factor building blocks.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "DefaultCacheEnabled": false,
+      "CacheInheritanceEnabled": true,
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB723"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Events",
+      "ParentID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB713",
+      "Description": "Composable event registration and attendance building blocks.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "DefaultCacheEnabled": false,
+      "CacheInheritanceEnabled": true,
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB724"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Learning",
+      "ParentID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB713",
+      "Description": "Composable course enrollment and learning building blocks.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "DefaultCacheEnabled": false,
+      "CacheInheritanceEnabled": true,
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB725"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Forms",
+      "ParentID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB713",
+      "Description": "Composable EAV form response building blocks.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "DefaultCacheEnabled": false,
+      "CacheInheritanceEnabled": true,
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB726"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Support",
+      "ParentID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB713",
+      "Description": "Composable support ticket subject attribution building blocks.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "DefaultCacheEnabled": false,
+      "CacheInheritanceEnabled": true,
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB727"
+    }
   }
 ]
