@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Event Registration Rollup",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB724",
+    "UserQuestion": "Summarize event registrations, recorded attendance, no-shows, and upcoming registrations per event.",
+    "Description": "Event-grain registration and attendance rollup built from confirmed, non-reversed Event Order Lines in __mj_BizAppsOrders, separating Attended, No Show, Cancelled, and Upcoming registrations.",
+    "TechnicalDescription": "Aggregates __mj_BizAppsOrders.vwEventOrderLines joined to vwOrderLines, vwOrderHeaders, vwProducts, and vwEventProducts, deriving EventYear and EventCode from OrderNumber (-EVT-YYYY-<code>).",
+    "SQL": "@file:SQL/event-attendance-summary.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": false,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "250EE155-5665-4C98-80C7-E597FF7F2E59"
+  }
+}

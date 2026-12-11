@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Canonical Person Map",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB721",
+    "UserQuestion": "Map every person record to its surviving canonical PersonID and indicate whether they have membership history.",
+    "Description": "Reusable entity-resolution building block mapping every PersonID to its canonical PersonID via active Duplicate Of relationships and indicating whether the canonical person has any confirmed annual membership purchase history.",
+    "TechnicalDescription": "Resolves FromPersonID -> ToPersonID across active Duplicate Of rows in __mj_BizAppsCommon.vwRelationships and checks confirmed, non-reversed annual membership purchases in __mj_BizAppsOrders.vwOrderHeaders / vwOrderLines / vwProducts.",
+    "SQL": "@file:SQL/canonical-person-map.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": false,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "9D29A5E2-BDB9-4384-AB97-7B1E48CFFB29"
+  }
+}

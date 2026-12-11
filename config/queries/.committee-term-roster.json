@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Committee Term Roster",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB721",
+    "UserQuestion": "List committee term roster assignments with committee, term, role, and canonical member identity.",
+    "Description": "Returns one row per committee term membership assignment, bridging Committee Memberships through Terms to Committees and resolving CanonicalPersonID.",
+    "TechnicalDescription": "Joins __mj_BizAppsCommittees.vwMemberships -> vwTerms -> vwCommittees -> vwRoles and composes Golden-Queries/Membership/Canonical Person Map.",
+    "SQL": "@file:SQL/committee-term-roster.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": true,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "06C9A561-7800-4F88-A87A-078A54AE28D8"
+  }
+}

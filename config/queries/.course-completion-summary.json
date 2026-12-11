@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Name": "Course Enrollment Summary",
+    "CategoryID": "2A035E9A-A4A5-4A1E-8047-C5DA3E6BB725",
+    "UserQuestion": "Summarize course enrollments by status for each learning course.",
+    "Description": "Returns one row per course in morecheese_learning with start date, duration, and enrollment counts by status (Completed, InProgress, Dropped).",
+    "TechnicalDescription": "Aggregates morecheese_learning.vwCourseEnrollments per vwCourses row by enrollment status.",
+    "SQL": "@file:SQL/course-completion-summary.sql",
+    "Status": "Approved",
+    "QualityRank": 10,
+    "ExecutionCostRank": 2,
+    "UsesTemplate": false,
+    "AuditQueryRuns": false,
+    "CacheEnabled": false,
+    "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
+    "Reusable": true,
+    "IsMaterialized": false
+  },
+  "primaryKey": {
+    "ID": "3C5CC70D-BB24-4324-A5A3-67F213129CB8"
+  }
+}
