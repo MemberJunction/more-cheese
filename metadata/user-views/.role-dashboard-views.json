@@ -1,0 +1,207 @@
+[
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Member Profiles",
+      "Name": "MoreCheese — Members by Segment (Pie Chart)",
+      "Description": "Distribution of International Cheese Federation members by segment with Top-N rollup, right interactive legend, and multi-tab drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+            "config": {
+              "chartType": "pie",
+              "categoryField": "Segment",
+              "op": "count",
+              "sortBy": "value_desc",
+              "topN": 8,
+              "groupOther": true,
+              "groupOverflowLabel": "Other",
+              "legendPosition": "right"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "75850001-0001-4000-8000-000000000001"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "MoreCheese — Order Pipeline (Kanban)",
+      "Description": "Recent 2026 MoreCheese orders organized into drag-and-drop workflow columns by Status.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "OrderDate >= '2026-01-01'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Kanban",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Kanban",
+            "config": {
+              "groupByField": "Status",
+              "titleField": "OrderNumber",
+              "subtitleField": "BillToPerson",
+              "badgeField": "OrderType",
+              "includeUnassignedColumn": false
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "75850001-0001-4000-8000-000000000002"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "MoreCheese — Orders by Status & Type (Pivot)",
+      "Description": "2D revenue and volume cross-tabulation of 2025–2026 orders by Order Type and Status with grand totals and cell drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "OrderDate >= '2025-01-01'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Pivot",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Pivot",
+            "config": {
+              "rowFields": [
+                "OrderType"
+              ],
+              "columnFields": [
+                "Status"
+              ],
+              "values": [
+                {
+                  "field": "TotalGross",
+                  "op": "sum",
+                  "label": "Gross Revenue"
+                },
+                {
+                  "field": "ID",
+                  "op": "count",
+                  "label": "Orders"
+                }
+              ],
+              "showGrandTotals": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "75850001-0001-4000-8000-000000000003"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Competition Entries",
+      "Name": "MoreCheese — Competition Entries by Style (Bar Chart)",
+      "Description": "World Cheese Cup competition entries stacked by cheese style category and medal outcome.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+            "config": {
+              "chartType": "bar",
+              "categoryField": "Category",
+              "seriesField": "Result",
+              "op": "count",
+              "stacked": true,
+              "sortBy": "value_desc",
+              "legendPosition": "right"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "75850001-0001-4000-8000-000000000004"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Organization Profiles",
+      "Name": "MoreCheese — Member Organizations Directory (Cards)",
+      "Description": "Visual card directory of creameries, artisan producers, co-ops, and dairy institutes across regions.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Cards",
+      "DisplayState": {
+        "defaultMode": "cards"
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "75850001-0001-4000-8000-000000000005"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Course Enrollments",
+      "Name": "MoreCheese — Course Enrollments Roster (Grid)",
+      "Description": "Full affinage and sensory education enrollment grid with status, completion dates, and instant ViewType switching.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
+      "DisplayState": {
+        "defaultMode": "grid"
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "75850001-0001-4000-8000-000000000006"
+    }
+  }
+]

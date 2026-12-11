@@ -1,0 +1,74 @@
+{
+  "type": "card",
+  "functionalRequirements": "Presents 4 summary metric tiles formatted with large numbers, uppercase labels, and contextual progress/growth indicators.",
+  "location": "embedded",
+  "technicalDesign": "Stateless functional component rendering 4 branded tiles with responsive CSS grid layout. Unwrapped from export with opt-out comment.",
+  "name": "GrowthEventKpiRow",
+  "properties": [
+    {
+      "description": "Total active members count",
+      "name": "activeMembersCount",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "type": "number | null",
+      "required": false,
+      "description": "YoY member growth rate percentage",
+      "name": "memberYoyGrowthPct"
+    },
+    {
+      "required": true,
+      "type": "number",
+      "name": "enrollmentsCount",
+      "description": "Total course enrollments count"
+    },
+    {
+      "required": true,
+      "description": "Course completion rate percentage",
+      "type": "number",
+      "name": "completionRatePct"
+    },
+    {
+      "name": "entriesCount",
+      "description": "Total competition entries count",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "medalsCount",
+      "required": true,
+      "type": "number",
+      "description": "Total medals count (Gold + Silver + Bronze)"
+    },
+    {
+      "type": "number",
+      "required": true,
+      "description": "Percentage of entries that achieved a podium placement",
+      "name": "podiumRatePct"
+    },
+    {
+      "required": true,
+      "type": "number",
+      "name": "goldCount",
+      "description": "Total Gold medals awarded"
+    },
+    {
+      "name": "silverCount",
+      "description": "Total Silver medals awarded",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "required": true,
+      "name": "bronzeCount",
+      "type": "number",
+      "description": "Total Bronze medals awarded"
+    }
+  ],
+  "title": "Growth & Event KPI Row",
+  "description": "Four-tile executive KPI row displaying Active Members (with YoY growth), Course Enrollments (with completion rate), World Cheese Cup Competition Entries, and Medals Awarded (with podium rate and medal tier breakdown).",
+  "code": "function GrowthEventKpiRow({\n  utilities,\n  styles,\n  components,\n  callbacks,\n  savedUserSettings,\n  onSaveUserSettings,\n  activeMembersCount,\n  memberYoyGrowthPct,\n  enrollmentsCount,\n  completionRatePct,\n  entriesCount,\n  medalsCount,\n  podiumRatePct,\n  goldCount,\n  silverCount,\n  bronzeCount\n}) {\n  // @skip-brand:start: managed by Skip; replaced with the organization's current branding on every fetch\n  const brand = skipBrand(styles, {\"light\":{},\"dark\":{},\"fontFamily\":null,\"fontUrl\":null,\"chartPalette\":[\"#D946EF\",\"#8B5CF6\",\"#EC4899\",\"#A855F7\",\"#00A471\",\"#00A2BD\"],\"darkChartPalette\":[\"#D946EF\",\"#9163FD\",\"#EC4899\",\"#A855F7\",\"#10B981\",\"#06B6D4\"]});\n  function skipBrand(s, v) {\n    const c = (s && s.colors) || {};\n    const t = (s && s.typography) || {};\n    const dark = skipBrandIsDark(c.background);\n    const m = (dark ? v.dark : v.light) || {};\n    const pick = (k, fallback) => {\n      const x = m[k];\n      if (!x) return fallback;\n      return x.charAt(0) === '@' ? (c[x.slice(1)] || fallback) : x;\n    };\n    if (v.fontUrl && typeof document !== 'undefined' && document.head) {\n      const existing = document.getElementById('skip-brand-font');\n      if (!existing) {\n        const link = document.createElement('link');\n        link.id = 'skip-brand-font';\n        link.rel = 'stylesheet';\n        link.href = v.fontUrl;\n        document.head.appendChild(link);\n      } else if (existing.getAttribute('href') !== v.fontUrl) {\n        existing.setAttribute('href', v.fontUrl);\n      }\n    }\n    const palette = dark && Array.isArray(v.darkChartPalette) ? v.darkChartPalette : v.chartPalette;\n    const own = Array.isArray(palette) && palette.length > 0 ? palette : null;\n    const theme = s && Array.isArray(s.chartPalette) && s.chartPalette.length > 0 ? s.chartPalette : null;\n    return {\n      isDark: dark,\n      primary: pick('primary', c.primary),\n      secondary: pick('secondary', c.secondary),\n      headerBackground: pick('headerBackground', c.primary),\n      headerBackgroundEnd: pick('headerBackgroundEnd', c.primaryHover || c.primary),\n      headerText: pick('headerText', c.textInverse || c.background),\n      headingText: pick('headingText', c.text),\n      bodyText: pick('bodyText', c.text),\n      tableHeaderBackground: pick('tableHeaderBackground', c.surface),\n      tableHeaderText: pick('tableHeaderText', c.text),\n      tableHeaderBorder: pick('tableHeaderBorder', c.border),\n      panelBackground: pick('panelBackground', c.surface),\n      fontFamily: v.fontFamily || t.fontFamily,\n      chartPalette: own || theme || [c.primary, c.secondary, c.info, c.success, c.warning, c.error].filter(Boolean),\n    };\n    function skipBrandIsDark(color) {\n      const text = String(color || '').trim();\n      const [, hex = ''] = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text) || [];\n      const full = hex.length === 3 ? hex.split('').map(ch => ch + ch).join('') : hex;\n      const channels = full\n        ? [full.slice(0, 2), full.slice(2, 4), full.slice(4, 6)].map(part => parseInt(part, 16))\n        : (text.match(/\\d+(\\.\\d+)?/g) || []).map(Number);\n      if (channels.length < 3) return false;\n      const [r, g, b] = channels;\n      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;\n    }\n  }\n  // @skip-brand:end\n  const kpiItems = [\n    {\n      label: 'Active Members',\n      value: (activeMembersCount || 0).toLocaleString(),\n      accentColor: styles.colors.primary,\n      context: memberYoyGrowthPct !== null && memberYoyGrowthPct !== undefined\n        ? `${memberYoyGrowthPct >= 0 ? '↑ +' : '↓ '}${memberYoyGrowthPct.toFixed(1)}% YoY growth`\n        : 'Federation Roster',\n      contextColor: memberYoyGrowthPct !== null && memberYoyGrowthPct >= 0 ? styles.colors.success : styles.colors.textSecondary\n    },\n    {\n      label: 'Course Enrollments',\n      value: (enrollmentsCount || 0).toLocaleString(),\n      accentColor: styles.colors.info,\n      context: `${(completionRatePct || 0).toFixed(1)}% Completion Rate`,\n      contextColor: styles.colors.textSecondary\n    },\n    {\n      label: 'Competition Entries',\n      value: (entriesCount || 0).toLocaleString(),\n      accentColor: styles.colors.warning,\n      context: 'World Cheese Cup (Annual)',\n      contextColor: styles.colors.textSecondary\n    },\n    {\n      label: 'Medals Awarded',\n      value: `${(medalsCount || 0).toLocaleString()} (${(podiumRatePct || 0).toFixed(1)}%)`,\n      accentColor: styles.colors.secondary,\n      context: `🥇 ${goldCount || 0} Gold • 🥈 ${silverCount || 0} Silver • 🥉 ${bronzeCount || 0} Bronze`,\n      contextColor: styles.colors.textSecondary\n    }\n  ];\n\n  return (\n    /* export-opt-out: summary KPI metrics */\n    <div style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',\n      gap: styles.spacing.md,\n      width: '100%',\n      boxSizing: 'border-box'\n    }}>\n      {kpiItems.map((kpi) => (\n        <div\n          key={kpi.label}\n          style={{\n            background: brand.panelBackground,\n            border: `1px solid ${styles.colors.border}`,\n            borderRadius: typeof styles.borders.radius === 'object' ? styles.borders.radius.lg : styles.borders.radius,\n            padding: styles.spacing.lg,\n            boxShadow: styles.shadows.sm,\n            display: 'flex',\n            flexDirection: 'column',\n            justifyContent: 'space-between'\n          }}\n        >\n          <div style={{\n            fontSize: styles.typography.fontSize.xs,\n            fontWeight: styles.typography.fontWeight.semibold,\n            color: styles.colors.textSecondary,\n            textTransform: 'uppercase',\n            letterSpacing: '0.05em'\n          }}>\n            {kpi.label}\n          </div>\n          <div style={{\n            fontSize: styles.typography.fontSize.xxl,\n            fontWeight: styles.typography.fontWeight.bold,\n            color: kpi.accentColor,\n            marginTop: styles.spacing.xs,\n            marginBottom: styles.spacing.xs\n          }}>\n            {kpi.value}\n          </div>\n          <div style={{\n            fontSize: styles.typography.fontSize.xs,\n            fontWeight: styles.typography.fontWeight.medium,\n            color: kpi.contextColor\n          }}>\n            {kpi.context}\n          </div>\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+  "namespace": "components/kpi-cards",
+  "version": "1.0.0"
+}

@@ -1,0 +1,888 @@
+[
+  {
+    "fields": {
+      "Name": "CEO — Executive Association Pulse",
+      "Description": "Executive morning briefing: live MoreCheese member segmentation, revenue by product category, membership health, notifications, and app launcher.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "CategoryID": "@lookup:MJ: Dashboard Categories.Name=MoreCheese Role Dashboards",
+      "Type": "Config",
+      "Scope": "Global",
+      "ApplicationID": null,
+      "DriverClass": null,
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ApprovalStatus": "Approved",
+      "UIConfigDetails": {
+        "layout": null,
+        "layoutMode": "card-grid",
+        "cardGrid": {
+          "columns": 12,
+          "gapPx": 16,
+          "layoutWidth": "full",
+          "surface": "dashboard",
+          "globalLayout": {
+            "columns": 12,
+            "gapPx": 16,
+            "layoutWidth": "full",
+            "placements": [
+              {
+                "placementId": "ceo-skip-live-pulse",
+                "widgetRef": {
+                  "partTypeName": "Component"
+                },
+                "title": "Executive Membership & Revenue Pulse (Live @Skip)",
+                "icon": "fa-solid fa-sparkles",
+                "colSpan": 12,
+                "rowSpan": 2,
+                "heightPx": 860,
+                "order": 0,
+                "locked": false,
+                "config": {
+                  "type": "Component",
+                  "componentName": "ExecutiveMembershipRevenuePulse",
+                  "componentNamespace": "analytics/dashboards/membership-revenue",
+                  "componentVersion": "1.0.0"
+                }
+              },
+              {
+                "placementId": "ceo-members-pie",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "Members by Segment (Pie Chart)",
+                "icon": "fa-solid fa-chart-pie",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 1,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "viewId": "75850001-0001-4000-8000-000000000001"
+                }
+              },
+              {
+                "placementId": "ceo-revenue-query",
+                "widgetRef": {
+                  "partTypeName": "Query"
+                },
+                "title": "Total Revenue by Product Category",
+                "icon": "fa-solid fa-sack-dollar",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 2,
+                "locked": false,
+                "config": {
+                  "type": "Query",
+                  "queryId": "4833639C-B08E-4DE8-8D40-736537600210",
+                  "showParameterControls": false
+                }
+              },
+              {
+                "placementId": "ceo-membership-status",
+                "widgetRef": {
+                  "partTypeName": "Query"
+                },
+                "title": "Membership Status Overview",
+                "icon": "fa-solid fa-id-card",
+                "colSpan": 7,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 3,
+                "locked": false,
+                "config": {
+                  "type": "Query",
+                  "queryId": "4D8B9190-6DAC-4E1F-BECD-CCE0272BCFE5",
+                  "showParameterControls": false
+                }
+              },
+              {
+                "placementId": "ceo-notifications",
+                "widgetRef": {
+                  "compiledWidgetClassName": "HomeNotificationsSummaryWidget"
+                },
+                "title": "Notifications & Activity",
+                "icon": "fa-solid fa-bell",
+                "colSpan": 5,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 4,
+                "locked": false
+              },
+              {
+                "placementId": "ceo-quick-access",
+                "widgetRef": {
+                  "compiledWidgetClassName": "HomeQuickAccessWidget"
+                },
+                "title": "My Applications",
+                "icon": "fa-solid fa-table-cells-large",
+                "colSpan": 12,
+                "rowSpan": 1,
+                "order": 5,
+                "locked": false
+              }
+            ]
+          }
+        },
+        "settings": {
+          "theme": "light",
+          "showHeaders": true,
+          "enablePopout": false,
+          "enableMaximize": true,
+          "enableDragDrop": true,
+          "enableResize": true
+        }
+      }
+    },
+    "primaryKey": {
+      "ID": "75850004-0001-4000-8000-000000000001"
+    }
+  },
+  {
+    "fields": {
+      "Name": "CFO — Revenue & Orders Workbench",
+      "Description": "Finance command center: Orders Pivot cross-tab, product-category revenue, receivables KPI, cohort LTV, automation health, and overdue balances.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "CategoryID": "@lookup:MJ: Dashboard Categories.Name=MoreCheese Role Dashboards",
+      "Type": "Config",
+      "Scope": "Global",
+      "ApplicationID": null,
+      "DriverClass": null,
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ApprovalStatus": "Approved",
+      "UIConfigDetails": {
+        "layout": null,
+        "layoutMode": "card-grid",
+        "cardGrid": {
+          "columns": 12,
+          "gapPx": 16,
+          "layoutWidth": "full",
+          "surface": "dashboard",
+          "globalLayout": {
+            "columns": 12,
+            "gapPx": 16,
+            "layoutWidth": "full",
+            "placements": [
+              {
+                "placementId": "cfo-skip-live-receivables",
+                "widgetRef": {
+                  "partTypeName": "Component"
+                },
+                "title": "CFO Receivables & Revenue Breakdown (Live @Skip)",
+                "icon": "fa-solid fa-sparkles",
+                "colSpan": 12,
+                "rowSpan": 2,
+                "heightPx": 860,
+                "order": 0,
+                "locked": false,
+                "config": {
+                  "type": "Component",
+                  "componentName": "CFOReceivablesRevenueBreakdown",
+                  "componentNamespace": "analytics/dashboards/finance",
+                  "componentVersion": "1.0.0"
+                }
+              },
+              {
+                "placementId": "cfo-orders-pivot",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "Orders by Status & Type (Pivot)",
+                "icon": "fa-solid fa-table-cells",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 1,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "viewId": "75850001-0001-4000-8000-000000000003"
+                }
+              },
+              {
+                "placementId": "cfo-revenue-cat",
+                "widgetRef": {
+                  "partTypeName": "Query"
+                },
+                "title": "Total Revenue by Product Category",
+                "icon": "fa-solid fa-coins",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 2,
+                "locked": false,
+                "config": {
+                  "type": "Query",
+                  "queryId": "4833639C-B08E-4DE8-8D40-736537600210",
+                  "showParameterControls": false
+                }
+              },
+              {
+                "placementId": "cfo-receivables",
+                "widgetRef": {
+                  "partTypeName": "Query"
+                },
+                "title": "Outstanding Receivables & Order Count",
+                "icon": "fa-solid fa-file-invoice-dollar",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 336,
+                "order": 3,
+                "locked": false,
+                "config": {
+                  "type": "Query",
+                  "queryId": "E30B4FC9-CC3F-4F35-9D60-D22D01C98C23",
+                  "showParameterControls": false
+                }
+              },
+              {
+                "placementId": "cfo-cohort-ltv",
+                "widgetRef": {
+                  "partTypeName": "Query"
+                },
+                "title": "Member LTV by Cohort Year",
+                "icon": "fa-solid fa-chart-area",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 336,
+                "order": 4,
+                "locked": false,
+                "config": {
+                  "type": "Query",
+                  "queryId": "89B9E252-9F66-473F-898B-02FB91C96F10",
+                  "showParameterControls": false
+                }
+              },
+              {
+                "placementId": "cfo-overdue-orders",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "Orders — Overdue Balances",
+                "icon": "fa-solid fa-triangle-exclamation",
+                "colSpan": 12,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 5,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "viewId": "F89A3421-3A95-5730-A873-F4B9A46E7ABE"
+                }
+              }
+            ]
+          }
+        },
+        "settings": {
+          "theme": "light",
+          "showHeaders": true,
+          "enablePopout": false,
+          "enableMaximize": true,
+          "enableDragDrop": true,
+          "enableResize": true
+        }
+      }
+    },
+    "primaryKey": {
+      "ID": "75850004-0001-4000-8000-000000000002"
+    }
+  },
+  {
+    "fields": {
+      "Name": "VP Membership & Events — Growth Hub",
+      "Description": "Membership & World Cheese Cup growth workspace: competition style breakdown, member segment pie, event attendance, org staffing, and entity launcher.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "CategoryID": "@lookup:MJ: Dashboard Categories.Name=MoreCheese Role Dashboards",
+      "Type": "Config",
+      "Scope": "Global",
+      "ApplicationID": null,
+      "DriverClass": null,
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ApprovalStatus": "Approved",
+      "UIConfigDetails": {
+        "layout": null,
+        "layoutMode": "card-grid",
+        "cardGrid": {
+          "columns": 12,
+          "gapPx": 16,
+          "layoutWidth": "full",
+          "surface": "dashboard",
+          "globalLayout": {
+            "columns": 12,
+            "gapPx": 16,
+            "layoutWidth": "full",
+            "placements": [
+              {
+                "placementId": "vp-skip-live-growth",
+                "widgetRef": {
+                  "partTypeName": "Component"
+                },
+                "title": "Member Growth & Events Overview (Live @Skip)",
+                "icon": "fa-solid fa-sparkles",
+                "colSpan": 12,
+                "rowSpan": 2,
+                "heightPx": 740,
+                "order": 0,
+                "locked": false,
+                "config": {
+                  "type": "Component",
+                  "componentName": "MemberGrowthEventsOverview",
+                  "componentNamespace": "analytics/dashboards/events",
+                  "componentVersion": "1.0.0"
+                }
+              },
+              {
+                "placementId": "vp-comp-chart",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "Competition Entries by Style (Bar Chart)",
+                "icon": "fa-solid fa-trophy",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 1,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "viewId": "75850001-0001-4000-8000-000000000004"
+                }
+              },
+              {
+                "placementId": "vp-member-pie",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "Members by Segment (Pie Chart)",
+                "icon": "fa-solid fa-chart-pie",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 2,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "viewId": "75850001-0001-4000-8000-000000000001"
+                }
+              },
+              {
+                "placementId": "vp-event-attendance",
+                "widgetRef": {
+                  "partTypeName": "Query"
+                },
+                "title": "Member Event Attendance",
+                "icon": "fa-solid fa-calendar-check",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 3,
+                "locked": false,
+                "config": {
+                  "type": "Query",
+                  "queryId": "33F7DCF7-B66A-468D-8F1D-463E89B51173",
+                  "showParameterControls": false
+                }
+              },
+              {
+                "placementId": "vp-certified-retention",
+                "widgetRef": {
+                  "partTypeName": "Query"
+                },
+                "title": "Certified Members Without Recent Event Attendance",
+                "icon": "fa-solid fa-award",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 4,
+                "locked": false,
+                "config": {
+                  "type": "Query",
+                  "queryId": "38DDD1A1-BF46-4502-ADDB-40333FFFFAC8",
+                  "showParameterControls": false
+                }
+              },
+              {
+                "placementId": "vp-org-cards",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "Member Organizations Directory (Cards)",
+                "icon": "fa-solid fa-grip",
+                "colSpan": 8,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 5,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "viewId": "75850001-0001-4000-8000-000000000005"
+                }
+              },
+              {
+                "placementId": "vp-entities-launcher",
+                "widgetRef": {
+                  "compiledWidgetClassName": "DataExplorerEntitiesWidget"
+                },
+                "title": "Data Explorer Entities",
+                "icon": "fa-solid fa-compass",
+                "colSpan": 4,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 6,
+                "locked": false
+              }
+            ]
+          }
+        },
+        "settings": {
+          "theme": "light",
+          "showHeaders": true,
+          "enablePopout": false,
+          "enableMaximize": true,
+          "enableDragDrop": true,
+          "enableResize": true
+        }
+      }
+    },
+    "primaryKey": {
+      "ID": "75850004-0001-4000-8000-000000000003"
+    }
+  },
+  {
+    "fields": {
+      "Name": "IT & AI Platform Admin — Operations Cockpit",
+      "Description": "Platform engineering & AI governance cockpit: live System Health, Scheduling Health, AI Agent Activity, Actions Summary, AI Models, and Users.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "CategoryID": "@lookup:MJ: Dashboard Categories.Name=MoreCheese Role Dashboards",
+      "Type": "Config",
+      "Scope": "Global",
+      "ApplicationID": null,
+      "DriverClass": null,
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ApprovalStatus": "Approved",
+      "UIConfigDetails": {
+        "layout": null,
+        "layoutMode": "card-grid",
+        "cardGrid": {
+          "columns": 12,
+          "gapPx": 16,
+          "layoutWidth": "full",
+          "surface": "dashboard",
+          "globalLayout": {
+            "columns": 12,
+            "gapPx": 16,
+            "layoutWidth": "full",
+            "placements": [
+              {
+                "placementId": "ops-system-health",
+                "widgetRef": {
+                  "compiledWidgetClassName": "SystemHealthWidget"
+                },
+                "title": "System Health & Diagnostics",
+                "icon": "fa-solid fa-heart-circle-check",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 336,
+                "order": 1,
+                "locked": false
+              },
+              {
+                "placementId": "ops-scheduling-health",
+                "widgetRef": {
+                  "compiledWidgetClassName": "SchedulingHealthWidget"
+                },
+                "title": "Scheduling Health",
+                "icon": "fa-solid fa-clock",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 336,
+                "order": 2,
+                "locked": false
+              },
+              {
+                "placementId": "ops-ai-activity",
+                "widgetRef": {
+                  "compiledWidgetClassName": "AIAgentActivityWidget"
+                },
+                "title": "AI Agent Activity",
+                "icon": "fa-solid fa-robot",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 336,
+                "order": 3,
+                "locked": false
+              },
+              {
+                "placementId": "ops-actions-summary",
+                "widgetRef": {
+                  "compiledWidgetClassName": "ActionsSummaryWidget"
+                },
+                "title": "Actions Summary",
+                "icon": "fa-solid fa-bolt",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 336,
+                "order": 4,
+                "locked": false
+              },
+              {
+                "placementId": "ops-ai-models",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "AI Models Catalog",
+                "icon": "fa-solid fa-microchip",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 5,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "entityName": "MJ: AI Models"
+                }
+              },
+              {
+                "placementId": "ops-active-users",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "Platform Users Directory",
+                "icon": "fa-solid fa-user-shield",
+                "colSpan": 6,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 6,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "entityName": "MJ: Users"
+                }
+              }
+            ]
+          }
+        },
+        "settings": {
+          "theme": "light",
+          "showHeaders": true,
+          "enablePopout": false,
+          "enableMaximize": true,
+          "enableDragDrop": true,
+          "enableResize": true
+        }
+      }
+    },
+    "primaryKey": {
+      "ID": "75850004-0001-4000-8000-000000000004"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Data & AI Analyst — Multi-Pane Workbench",
+      "Description": "Golden Layout 2×2 dockable analytical lab combining governed SQL Queries (Cohort LTV, Courses, Committees) with live Chart, Pivot, and Grid Views.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "CategoryID": "@lookup:MJ: Dashboard Categories.Name=MoreCheese Role Dashboards",
+      "Type": "Config",
+      "Scope": "Global",
+      "ApplicationID": null,
+      "DriverClass": null,
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ApprovalStatus": "Approved",
+      "UIConfigDetails": {
+        "layoutMode": "golden-layout",
+        "layout": {
+          "root": {
+            "type": "column",
+            "content": [
+              {
+                "type": "row",
+                "content": [
+                  {
+                    "type": "stack",
+                    "content": [
+                      {
+                        "type": "component",
+                        "title": "Member LTV by Cohort Year",
+                        "componentType": "dashboard-panel",
+                        "componentState": {
+                          "id": "an-ltv-cohort",
+                          "title": "Member LTV by Cohort Year",
+                          "icon": "fa-solid fa-coins",
+                          "partTypeId": "@lookup:MJ: Dashboard Part Types.Name=Query",
+                          "config": {
+                            "type": "Query",
+                            "queryId": "89B9E252-9F66-473F-898B-02FB91C96F10",
+                            "showParameterControls": false
+                          }
+                        }
+                      },
+                      {
+                        "type": "component",
+                        "title": "Course Performance Summary",
+                        "componentType": "dashboard-panel",
+                        "componentState": {
+                          "id": "an-course-perf",
+                          "title": "Course Performance Summary",
+                          "icon": "fa-solid fa-graduation-cap",
+                          "partTypeId": "@lookup:MJ: Dashboard Part Types.Name=Query",
+                          "config": {
+                            "type": "Query",
+                            "queryId": "69125C05-7700-464E-9C3E-5AB0B3CE3C26",
+                            "showParameterControls": false
+                          }
+                        }
+                      }
+                    ],
+                    "size": "50%"
+                  },
+                  {
+                    "type": "stack",
+                    "content": [
+                      {
+                        "type": "component",
+                        "title": "Members by Segment (Pie Chart)",
+                        "componentType": "dashboard-panel",
+                        "componentState": {
+                          "id": "an-members-pie",
+                          "title": "Members by Segment (Pie Chart)",
+                          "icon": "fa-solid fa-chart-pie",
+                          "partTypeId": "@lookup:MJ: Dashboard Part Types.Name=View",
+                          "config": {
+                            "type": "View",
+                            "viewId": "75850001-0001-4000-8000-000000000001"
+                          }
+                        }
+                      },
+                      {
+                        "type": "component",
+                        "title": "Course Enrollments Roster",
+                        "componentType": "dashboard-panel",
+                        "componentState": {
+                          "id": "an-course-enrollments",
+                          "title": "Course Enrollments Roster",
+                          "icon": "fa-solid fa-table",
+                          "partTypeId": "@lookup:MJ: Dashboard Part Types.Name=View",
+                          "config": {
+                            "type": "View",
+                            "viewId": "75850001-0001-4000-8000-000000000006"
+                          }
+                        }
+                      }
+                    ],
+                    "size": "50%"
+                  }
+                ],
+                "size": "50%"
+              },
+              {
+                "type": "row",
+                "content": [
+                  {
+                    "type": "stack",
+                    "content": [
+                      {
+                        "type": "component",
+                        "title": "Top Courses By Total Enrollment",
+                        "componentType": "dashboard-panel",
+                        "componentState": {
+                          "id": "an-top-courses",
+                          "title": "Top Courses By Total Enrollment",
+                          "icon": "fa-solid fa-ranking-star",
+                          "partTypeId": "@lookup:MJ: Dashboard Part Types.Name=Query",
+                          "config": {
+                            "type": "Query",
+                            "queryId": "A438A9E2-55F2-4C19-9D5C-48A8A1BA1286",
+                            "showParameterControls": false
+                          }
+                        }
+                      },
+                      {
+                        "type": "component",
+                        "title": "Member Counts By Committee",
+                        "componentType": "dashboard-panel",
+                        "componentState": {
+                          "id": "an-committees",
+                          "title": "Member Counts By Committee",
+                          "icon": "fa-solid fa-people-group",
+                          "partTypeId": "@lookup:MJ: Dashboard Part Types.Name=Query",
+                          "config": {
+                            "type": "Query",
+                            "queryId": "01233BE6-F40A-48C0-81F3-A04476E1429F",
+                            "showParameterControls": false
+                          }
+                        }
+                      }
+                    ],
+                    "size": "50%"
+                  },
+                  {
+                    "type": "stack",
+                    "content": [
+                      {
+                        "type": "component",
+                        "title": "Orders by Status & Type (Pivot)",
+                        "componentType": "dashboard-panel",
+                        "componentState": {
+                          "id": "an-orders-pivot",
+                          "title": "Orders by Status & Type (Pivot)",
+                          "icon": "fa-solid fa-table-cells",
+                          "partTypeId": "@lookup:MJ: Dashboard Part Types.Name=View",
+                          "config": {
+                            "type": "View",
+                            "viewId": "75850001-0001-4000-8000-000000000003"
+                          }
+                        }
+                      },
+                      {
+                        "type": "component",
+                        "title": "Competition Entries by Style (Bar Chart)",
+                        "componentType": "dashboard-panel",
+                        "componentState": {
+                          "id": "an-comp-bar",
+                          "title": "Competition Entries by Style (Bar Chart)",
+                          "icon": "fa-solid fa-chart-column",
+                          "partTypeId": "@lookup:MJ: Dashboard Part Types.Name=View",
+                          "config": {
+                            "type": "View",
+                            "viewId": "75850001-0001-4000-8000-000000000004"
+                          }
+                        }
+                      }
+                    ],
+                    "size": "50%"
+                  }
+                ],
+                "size": "50%"
+              }
+            ]
+          }
+        },
+        "settings": {
+          "theme": "light",
+          "showHeaders": true,
+          "enablePopout": false,
+          "enableMaximize": true,
+          "enableDragDrop": true,
+          "enableResize": true
+        }
+      }
+    },
+    "primaryKey": {
+      "ID": "75850004-0001-4000-8000-000000000005"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Power User — Daily Member Services Home",
+      "Description": "Daily member-services triage canvas: live Order Pipeline Kanban board, Pinned Shortcuts, Quick Entity Launcher, and Non-English Member Onboarding queue.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "CategoryID": "@lookup:MJ: Dashboard Categories.Name=MoreCheese Role Dashboards",
+      "Type": "Config",
+      "Scope": "Global",
+      "ApplicationID": null,
+      "DriverClass": null,
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ApprovalStatus": "Approved",
+      "UIConfigDetails": {
+        "layout": null,
+        "layoutMode": "card-grid",
+        "cardGrid": {
+          "columns": 12,
+          "gapPx": 16,
+          "layoutWidth": "full",
+          "surface": "dashboard",
+          "globalLayout": {
+            "columns": 12,
+            "gapPx": 16,
+            "layoutWidth": "full",
+            "placements": [
+              {
+                "placementId": "pu-pinned",
+                "widgetRef": {
+                  "compiledWidgetClassName": "HomePinnedShortcutsWidget"
+                },
+                "title": "Pinned Shortcuts & Dashboards",
+                "icon": "fa-solid fa-thumbtack",
+                "colSpan": 12,
+                "rowSpan": 1,
+                "order": 1,
+                "locked": false
+              },
+              {
+                "placementId": "pu-order-kanban",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "Order Pipeline (Kanban)",
+                "icon": "fa-solid fa-columns",
+                "colSpan": 8,
+                "rowSpan": 1,
+                "heightPx": 432,
+                "order": 2,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "viewId": "75850001-0001-4000-8000-000000000002"
+                }
+              },
+              {
+                "placementId": "pu-entities",
+                "widgetRef": {
+                  "compiledWidgetClassName": "DataExplorerEntitiesWidget"
+                },
+                "title": "Data Explorer Entities",
+                "icon": "fa-solid fa-compass",
+                "colSpan": 4,
+                "rowSpan": 1,
+                "heightPx": 432,
+                "order": 3,
+                "locked": false
+              },
+              {
+                "placementId": "pu-new-non-english",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "title": "New Members — Non-English Speakers",
+                "icon": "fa-solid fa-language",
+                "colSpan": 7,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 4,
+                "locked": false,
+                "config": {
+                  "type": "View",
+                  "viewId": "904AD6FF-D13F-5600-80A6-5773EF8214E2"
+                }
+              },
+              {
+                "placementId": "pu-quick-access",
+                "widgetRef": {
+                  "compiledWidgetClassName": "HomeQuickAccessWidget"
+                },
+                "title": "My Applications",
+                "icon": "fa-solid fa-table-cells-large",
+                "colSpan": 5,
+                "rowSpan": 1,
+                "heightPx": 384,
+                "order": 5,
+                "locked": false
+              }
+            ]
+          }
+        },
+        "settings": {
+          "theme": "light",
+          "showHeaders": true,
+          "enablePopout": false,
+          "enableMaximize": true,
+          "enableDragDrop": true,
+          "enableResize": true
+        }
+      }
+    },
+    "primaryKey": {
+      "ID": "75850004-0001-4000-8000-000000000006"
+    }
+  }
+]

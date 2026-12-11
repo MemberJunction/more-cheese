@@ -1,0 +1,47 @@
+{
+  "technicalDesign": "Chart.js bar visualization rendered inside ExportableData wrapper for export affordances.",
+  "title": "Revenue Stream Chart",
+  "events": [
+    {
+      "name": "onStreamClick",
+      "description": "Fired when user clicks a revenue stream bar or category",
+      "parameters": [
+        {
+          "type": "string",
+          "description": "Category or tier name clicked",
+          "name": "stream"
+        }
+      ]
+    }
+  ],
+  "type": "chart",
+  "location": "embedded",
+  "exampleUsage": "<RevenueStreamChart streamData={revenueStreamData} activeCategory={selectedStream} onStreamClick={handleStreamClick} />",
+  "properties": [
+    {
+      "type": "Array<{ category: string, streamType: string, revenue: number, count?: number }>",
+      "description": "Aggregated revenue data items across tiers and commercial spend",
+      "required": true,
+      "name": "streamData"
+    },
+    {
+      "required": false,
+      "name": "activeCategory",
+      "description": "Currently focused or highlighted category",
+      "type": "string | null"
+    }
+  ],
+  "name": "RevenueStreamChart",
+  "description": "Interactive multi-bar chart visualizing revenue distribution across Membership Tiers (Individual, SmallBusiness, Corporate) and Commercial order transactions (FUNC.3) wrapped in ExportableData.",
+  "functionalRequirements": "Visualizes aggregated dues across tiers alongside commercial order spend with formatted currency tooltips and built-in CSV/Excel/PNG export.",
+  "libraries": [
+    {
+      "name": "chart.js",
+      "globalVariable": "Chart",
+      "version": "4.4.1"
+    }
+  ],
+  "code": "function RevenueStreamChart({\n  utilities,\n  styles,\n  components,\n  callbacks,\n  savedUserSettings,\n  onSaveUserSettings,\n  streamData,\n  activeCategory,\n  onStreamClick\n}) {\n  // @skip-brand:start: managed by Skip; replaced with the organization's current branding on every fetch\n  const brand = skipBrand(styles, {\"light\":{},\"dark\":{},\"fontFamily\":null,\"fontUrl\":null,\"chartPalette\":[\"#D81B60\",\"#8E24AA\",\"#AB47BC\",\"#3EA244\",\"#F06292\"],\"darkChartPalette\":[\"#EE3871\",\"#BB55D8\",\"#B854C9\",\"#4CAF50\",\"#F06292\"]});\n  function skipBrand(s, v) {\n    const c = (s && s.colors) || {};\n    const t = (s && s.typography) || {};\n    const dark = skipBrandIsDark(c.background);\n    const m = (dark ? v.dark : v.light) || {};\n    const pick = (k, fallback) => {\n      const x = m[k];\n      if (!x) return fallback;\n      return x.charAt(0) === '@' ? (c[x.slice(1)] || fallback) : x;\n    };\n    if (v.fontUrl && typeof document !== 'undefined' && document.head) {\n      const existing = document.getElementById('skip-brand-font');\n      if (!existing) {\n        const link = document.createElement('link');\n        link.id = 'skip-brand-font';\n        link.rel = 'stylesheet';\n        link.href = v.fontUrl;\n        document.head.appendChild(link);\n      } else if (existing.getAttribute('href') !== v.fontUrl) {\n        existing.setAttribute('href', v.fontUrl);\n      }\n    }\n    const palette = dark && Array.isArray(v.darkChartPalette) ? v.darkChartPalette : v.chartPalette;\n    const own = Array.isArray(palette) && palette.length > 0 ? palette : null;\n    const theme = s && Array.isArray(s.chartPalette) && s.chartPalette.length > 0 ? s.chartPalette : null;\n    return {\n      isDark: dark,\n      primary: pick('primary', c.primary),\n      secondary: pick('secondary', c.secondary),\n      headerBackground: pick('headerBackground', c.primary),\n      headerBackgroundEnd: pick('headerBackgroundEnd', c.primaryHover || c.primary),\n      headerText: pick('headerText', c.textInverse || c.background),\n      headingText: pick('headingText', c.text),\n      bodyText: pick('bodyText', c.text),\n      tableHeaderBackground: pick('tableHeaderBackground', c.surface),\n      tableHeaderText: pick('tableHeaderText', c.text),\n      tableHeaderBorder: pick('tableHeaderBorder', c.border),\n      panelBackground: pick('panelBackground', c.surface),\n      fontFamily: v.fontFamily || t.fontFamily,\n      chartPalette: own || theme || [c.primary, c.secondary, c.info, c.success, c.warning, c.error].filter(Boolean),\n    };\n    function skipBrandIsDark(color) {\n      const text = String(color || '').trim();\n      const [, hex = ''] = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text) || [];\n      const full = hex.length === 3 ? hex.split('').map(ch => ch + ch).join('') : hex;\n      const channels = full\n        ? [full.slice(0, 2), full.slice(2, 4), full.slice(4, 6)].map(part => parseInt(part, 16))\n        : (text.match(/\\d+(\\.\\d+)?/g) || []).map(Number);\n      if (channels.length < 3) return false;\n      const [r, g, b] = channels;\n      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;\n    }\n  }\n  // @skip-brand:end\n  const canvasRef = useRef(null);\n  const chartInstanceRef = useRef(null);\n\n  // Store styles tokens in local primitives to avoid unstable effect dependencies\n  const textColorSecondary = styles.colors.textSecondary;\n  const borderColor = styles.colors.borderLight || styles.colors.border;\n\n  // Render / Update Chart.js chart\n  useEffect(() => {\n    if (!canvasRef.current) return;\n\n    if (chartInstanceRef.current) {\n      chartInstanceRef.current.destroy();\n      chartInstanceRef.current = null;\n    }\n\n    const ctx = canvasRef.current.getContext('2d');\n    if (!ctx) return;\n\n    const labels = (streamData || []).map((d) => d.category);\n    const dataValues = (streamData || []).map((d) => d.revenue);\n    const palette = brand.chartPalette;\n    const backgroundColors = (streamData || []).map((_, i) => palette[i % palette.length]);\n\n    chartInstanceRef.current = new Chart(ctx, {\n      type: 'bar',\n      data: {\n        labels,\n        datasets: [\n          {\n            label: 'Revenue ($)',\n            data: dataValues,\n            backgroundColor: backgroundColors,\n            borderRadius: 4,\n            maxBarThickness: 56\n          }\n        ]\n      },\n      options: {\n        responsive: true,\n        maintainAspectRatio: false,\n        plugins: {\n          legend: {\n            display: false\n          },\n          tooltip: {\n            callbacks: {\n              label: (context) => {\n                const val = context.parsed.y ?? 0;\n                return ` Revenue: $${val.toLocaleString()}`;\n              }\n            }\n          }\n        },\n        scales: {\n          x: {\n            grid: { display: false },\n            ticks: {\n              color: textColorSecondary,\n              font: { size: 11 }\n            }\n          },\n          y: {\n            grid: {\n              color: borderColor\n            },\n            ticks: {\n              color: textColorSecondary,\n              font: { size: 11 },\n              callback: (val) => `$${Number(val).toLocaleString()}`\n            }\n          }\n        },\n        onClick: (evt) => {\n          if (!chartInstanceRef.current) return;\n          const elements = chartInstanceRef.current.getElementsAtEventForMode(\n            evt,\n            'nearest',\n            { intersect: true },\n            true\n          );\n          if (elements && elements.length > 0) {\n            const index = elements[0].index;\n            const clickedItem = streamData[index];\n            if (clickedItem && onStreamClick) {\n              onStreamClick(clickedItem.rawTier || clickedItem.category);\n            }\n          }\n        }\n      }\n    });\n\n    return () => {\n      if (chartInstanceRef.current) {\n        chartInstanceRef.current.destroy();\n        chartInstanceRef.current = null;\n      }\n    };\n  }, [streamData, onStreamClick, textColorSecondary, borderColor]);\n\n  return (\n    <div style={{ width: '100%', height: '260px', position: 'relative' }}>\n      <canvas ref={canvasRef} />\n    </div>\n  );\n}",
+  "namespace": "analytics/charts/finance/revenue",
+  "version": "1.0.0"
+}

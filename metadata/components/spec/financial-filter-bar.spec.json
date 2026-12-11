@@ -1,0 +1,69 @@
+{
+  "type": "form",
+  "properties": [
+    {
+      "required": true,
+      "type": "string",
+      "description": "Currently selected date range preset",
+      "name": "datePreset"
+    },
+    {
+      "name": "availablePresets",
+      "required": true,
+      "description": "Available preset options",
+      "type": "string[]"
+    },
+    {
+      "name": "selectedStatuses",
+      "required": true,
+      "description": "Array of currently selected order statuses",
+      "type": "string[]"
+    },
+    {
+      "type": "string[]",
+      "name": "availableStatuses",
+      "description": "Available order status options",
+      "required": true
+    },
+    {
+      "description": "Array of currently selected order types",
+      "name": "selectedOrderTypes",
+      "required": true,
+      "type": "string[]"
+    },
+    {
+      "name": "availableOrderTypes",
+      "required": true,
+      "description": "Available order type options",
+      "type": "string[]"
+    },
+    {
+      "name": "overdueOnly",
+      "required": true,
+      "description": "Toggle state for overdue balances only",
+      "type": "boolean"
+    }
+  ],
+  "title": "Financial Filter Bar",
+  "name": "FinancialFilterBar",
+  "functionalRequirements": "Renders filter controls matching the executive header design, emitting user selections back to the root component.",
+  "location": "embedded",
+  "technicalDesign": "Controlled presentation component styled using brand and system design tokens.",
+  "description": "Executive filter bar providing date range presets, order status multi-selection, order type selector, and overdue only toggle.",
+  "events": [
+    {
+      "description": "Fires when any filter criteria changes",
+      "parameters": [
+        {
+          "description": "Updated filter criteria payload",
+          "name": "filters",
+          "type": "{ datePreset: string, selectedStatuses: string[], selectedOrderTypes: string[], overdueOnly: boolean }"
+        }
+      ],
+      "name": "onFilterChange"
+    }
+  ],
+  "code": "function FinancialFilterBar({\n  utilities,\n  styles,\n  components,\n  callbacks,\n  savedUserSettings,\n  onSaveUserSettings,\n  datePreset,\n  availablePresets,\n  selectedStatuses,\n  availableStatuses,\n  selectedOrderTypes,\n  availableOrderTypes,\n  overdueOnly,\n  onFilterChange\n}) {\n  // @skip-brand:start: managed by Skip; replaced with the organization's current branding on every fetch\n  const brand = skipBrand(styles, {\"light\":{},\"dark\":{},\"fontFamily\":null,\"fontUrl\":null,\"chartPalette\":[\"#9C27B0\",\"#E91E63\",\"#3EA244\",\"#BA68C8\",\"#F06292\",\"#5CA160\"],\"darkChartPalette\":[\"#BD4BD1\",\"#F02969\",\"#4CAF50\",\"#BA68C8\",\"#F06292\",\"#81C784\"]});\n  function skipBrand(s, v) {\n    const c = (s && s.colors) || {};\n    const t = (s && s.typography) || {};\n    const dark = skipBrandIsDark(c.background);\n    const m = (dark ? v.dark : v.light) || {};\n    const pick = (k, fallback) => {\n      const x = m[k];\n      if (!x) return fallback;\n      return x.charAt(0) === '@' ? (c[x.slice(1)] || fallback) : x;\n    };\n    if (v.fontUrl && typeof document !== 'undefined' && document.head) {\n      const existing = document.getElementById('skip-brand-font');\n      if (!existing) {\n        const link = document.createElement('link');\n        link.id = 'skip-brand-font';\n        link.rel = 'stylesheet';\n        link.href = v.fontUrl;\n        document.head.appendChild(link);\n      } else if (existing.getAttribute('href') !== v.fontUrl) {\n        existing.setAttribute('href', v.fontUrl);\n      }\n    }\n    const palette = dark && Array.isArray(v.darkChartPalette) ? v.darkChartPalette : v.chartPalette;\n    const own = Array.isArray(palette) && palette.length > 0 ? palette : null;\n    const theme = s && Array.isArray(s.chartPalette) && s.chartPalette.length > 0 ? s.chartPalette : null;\n    return {\n      isDark: dark,\n      primary: pick('primary', c.primary),\n      secondary: pick('secondary', c.secondary),\n      headerBackground: pick('headerBackground', c.primary),\n      headerBackgroundEnd: pick('headerBackgroundEnd', c.primaryHover || c.primary),\n      headerText: pick('headerText', c.textInverse || c.background),\n      headingText: pick('headingText', c.text),\n      bodyText: pick('bodyText', c.text),\n      tableHeaderBackground: pick('tableHeaderBackground', c.surface),\n      tableHeaderText: pick('tableHeaderText', c.text),\n      tableHeaderBorder: pick('tableHeaderBorder', c.border),\n      panelBackground: pick('panelBackground', c.surface),\n      fontFamily: v.fontFamily || t.fontFamily,\n      chartPalette: own || theme || [c.primary, c.secondary, c.info, c.success, c.warning, c.error].filter(Boolean),\n    };\n    function skipBrandIsDark(color) {\n      const text = String(color || '').trim();\n      const [, hex = ''] = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text) || [];\n      const full = hex.length === 3 ? hex.split('').map(ch => ch + ch).join('') : hex;\n      const channels = full\n        ? [full.slice(0, 2), full.slice(2, 4), full.slice(4, 6)].map(part => parseInt(part, 16))\n        : (text.match(/\\d+(\\.\\d+)?/g) || []).map(Number);\n      if (channels.length < 3) return false;\n      const [r, g, b] = channels;\n      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;\n    }\n  }\n  // @skip-brand:end\n  const handlePresetSelect = (preset) => {\n    onFilterChange?.({ datePreset: preset });\n  };\n\n  const handleStatusToggle = (status) => {\n    let next;\n    if (selectedStatuses.includes(status)) {\n      next = selectedStatuses.filter(s => s !== status);\n    } else {\n      next = [...selectedStatuses, status];\n    }\n    onFilterChange?.({ selectedStatuses: next });\n  };\n\n  const handleOrderTypeChange = (e) => {\n    const val = e.target.value;\n    if (val === 'ALL') {\n      onFilterChange?.({ selectedOrderTypes: availableOrderTypes });\n    } else {\n      onFilterChange?.({ selectedOrderTypes: [val] });\n    }\n  };\n\n  const handleOverdueToggle = (e) => {\n    onFilterChange?.({ overdueOnly: e.target.checked });\n  };\n\n  return (\n    <div style={{\n      background: brand.panelBackground,\n      border: `1px solid ${styles.colors.border}`,\n      borderRadius: styles.borders.radius.lg,\n      padding: `${styles.spacing.md} ${styles.spacing.lg}`,\n      display: 'flex',\n      flexWrap: 'wrap',\n      gap: styles.spacing.lg,\n      alignItems: 'center',\n      justifyContent: 'space-between',\n      boxShadow: styles.shadows.sm\n    }}>\n      {/* Date Range Selector Presets */}\n      <div style={{ display: 'flex', alignItems: 'center', gap: styles.spacing.xs, flexWrap: 'wrap' }}>\n        <span style={{\n          fontSize: styles.typography.fontSize.sm,\n          fontWeight: styles.typography.fontWeight.semibold,\n          color: styles.colors.textSecondary,\n          marginRight: styles.spacing.xs\n        }}>\n          Period:\n        </span>\n        {availablePresets.map(preset => {\n          const isSelected = datePreset === preset;\n          return (\n            <button\n              key={preset}\n              onClick={() => handlePresetSelect(preset)}\n              style={{\n                padding: `${styles.spacing.xs} ${styles.spacing.md}`,\n                borderRadius: styles.borders.radius.md,\n                border: `1px solid ${isSelected ? styles.colors.borderFocus : styles.colors.border}`,\n                background: isSelected ? styles.colors.primary : styles.colors.surface,\n                color: isSelected ? styles.colors.textInverse : brand.bodyText,\n                fontSize: styles.typography.fontSize.sm,\n                fontWeight: isSelected ? styles.typography.fontWeight.semibold : styles.typography.fontWeight.regular,\n                cursor: 'pointer',\n                transition: 'all 0.15s ease'\n              }}\n            >\n              {preset}\n            </button>\n          );\n        })}\n      </div>\n\n      {/* Statuses & Types Controls */}\n      <div style={{ display: 'flex', alignItems: 'center', gap: styles.spacing.md, flexWrap: 'wrap' }}>\n        {/* Order Type Dropdown */}\n        <div style={{ display: 'flex', alignItems: 'center', gap: styles.spacing.xs }}>\n          <span style={{ fontSize: styles.typography.fontSize.sm, color: styles.colors.textSecondary }}>Type:</span>\n          <select\n            value={selectedOrderTypes.length === availableOrderTypes.length ? 'ALL' : (selectedOrderTypes[0] || 'ALL')}\n            onChange={handleOrderTypeChange}\n            style={{\n              padding: `${styles.spacing.xs} ${styles.spacing.sm}`,\n              borderRadius: styles.borders.radius.sm,\n              border: `1px solid ${styles.colors.border}`,\n              background: styles.colors.surface,\n              color: brand.bodyText,\n              fontSize: styles.typography.fontSize.sm,\n              cursor: 'pointer'\n            }}\n          >\n            <option value=\"ALL\">All Types</option>\n            {availableOrderTypes.map(type => (\n              <option key={type} value={type}>{type}</option>\n            ))}\n          </select>\n        </div>\n\n        {/* Status Quick Filter Badges */}\n        <div style={{ display: 'flex', alignItems: 'center', gap: styles.spacing.xs, flexWrap: 'wrap' }}>\n          <span style={{ fontSize: styles.typography.fontSize.sm, color: styles.colors.textSecondary }}>Status:</span>\n          {availableStatuses.slice(0, 3).map(status => {\n            const isChecked = selectedStatuses.includes(status);\n            return (\n              <button\n                key={status}\n                onClick={() => handleStatusToggle(status)}\n                style={{\n                  padding: `2px ${styles.spacing.sm}`,\n                  borderRadius: styles.borders.radius.sm,\n                  border: `1px solid ${isChecked ? brand.primary : styles.colors.border}`,\n                  background: isChecked ? (styles.colors.primaryLight || `${brand.primary}15`) : styles.colors.surface,\n                  color: isChecked ? brand.primary : styles.colors.textSecondary,\n                  fontSize: styles.typography.fontSize.xs,\n                  fontWeight: styles.typography.fontWeight.medium,\n                  cursor: 'pointer'\n                }}\n              >\n                {status}\n              </button>\n            );\n          })}\n        </div>\n\n        {/* Overdue Only Instant Toggle */}\n        <label style={{\n          display: 'flex',\n          alignItems: 'center',\n          gap: styles.spacing.xs,\n          cursor: 'pointer',\n          padding: `${styles.spacing.xs} ${styles.spacing.sm}`,\n          borderRadius: styles.borders.radius.sm,\n          background: overdueOnly ? (styles.colors.errorLight || `${styles.colors.error}15`) : 'transparent',\n          border: `1px solid ${overdueOnly ? styles.colors.error : 'transparent'}`\n        }}>\n          <input\n            type=\"checkbox\"\n            checked={overdueOnly}\n            onChange={handleOverdueToggle}\n            style={{ cursor: 'pointer' }}\n          />\n          <span style={{\n            fontSize: styles.typography.fontSize.sm,\n            fontWeight: overdueOnly ? styles.typography.fontWeight.semibold : styles.typography.fontWeight.regular,\n            color: overdueOnly ? styles.colors.error : brand.bodyText\n          }}>\n            Overdue Only\n          </span>\n        </label>\n      </div>\n    </div>\n  );\n}\n",
+  "namespace": "finance/filters",
+  "version": "1.0.0"
+}

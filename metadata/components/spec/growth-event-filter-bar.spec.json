@@ -1,0 +1,103 @@
+{
+  "title": "Growth & Event Filter Bar",
+  "technicalDesign": "Controlled component rendering Ant Design Select components and Button. Dispatches changes to root.",
+  "functionalRequirements": "Renders dropdown controls for Year, Region, Segment, Category, and Result along with a Reset button, propagating selection changes to the root component.",
+  "description": "Toolbar containing multi-dimensional dropdown filters (Year, Region, Segment, Category, Result) and a one-click Reset Filters action button.",
+  "properties": [
+    {
+      "type": "number | 'All'",
+      "description": "Currently active year filter",
+      "required": true,
+      "name": "selectedYear"
+    },
+    {
+      "required": true,
+      "name": "selectedRegion",
+      "description": "Currently active region filter",
+      "type": "string | 'All'"
+    },
+    {
+      "type": "string | 'All'",
+      "description": "Currently active segment filter",
+      "name": "selectedSegment",
+      "required": true
+    },
+    {
+      "description": "Currently active category filter",
+      "name": "selectedCategory",
+      "type": "string | 'All'",
+      "required": true
+    },
+    {
+      "type": "string | 'All'",
+      "required": true,
+      "description": "Currently active result filter",
+      "name": "selectedResult"
+    },
+    {
+      "description": "Available year options",
+      "name": "yearOptions",
+      "type": "Array<number | string>",
+      "required": true
+    },
+    {
+      "required": true,
+      "name": "regionOptions",
+      "description": "Available region options",
+      "type": "Array<string>"
+    },
+    {
+      "required": true,
+      "name": "segmentOptions",
+      "type": "Array<string>",
+      "description": "Available segment options"
+    },
+    {
+      "description": "Available category options",
+      "type": "Array<string>",
+      "name": "categoryOptions",
+      "required": true
+    },
+    {
+      "description": "Available result options",
+      "required": true,
+      "type": "Array<string>",
+      "name": "resultOptions"
+    }
+  ],
+  "events": [
+    {
+      "description": "Fires whenever the user alters any filter dropdown option",
+      "parameters": [
+        {
+          "name": "filterKey",
+          "description": "The key of the filter changing",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "description": "The new value selected",
+          "type": "any"
+        }
+      ],
+      "name": "onFilterChange"
+    },
+    {
+      "name": "onReset",
+      "description": "Fires when the user clicks Reset Filters"
+    }
+  ],
+  "name": "GrowthEventFilterBar",
+  "type": "form",
+  "location": "embedded",
+  "libraries": [
+    {
+      "name": "antd",
+      "globalVariable": "antd",
+      "version": "5.20.2"
+    }
+  ],
+  "code": "function GrowthEventFilterBar({\n  utilities,\n  styles,\n  components,\n  callbacks,\n  savedUserSettings,\n  onSaveUserSettings,\n  selectedYear,\n  selectedRegion,\n  selectedSegment,\n  selectedCategory,\n  selectedResult,\n  yearOptions,\n  regionOptions,\n  segmentOptions,\n  categoryOptions,\n  resultOptions,\n  onFilterChange,\n  onReset\n}) {\n  // @skip-brand:start: managed by Skip; replaced with the organization's current branding on every fetch\n  const brand = skipBrand(styles, {\"light\":{},\"dark\":{},\"fontFamily\":null,\"fontUrl\":null,\"chartPalette\":[\"#D946EF\",\"#8B5CF6\",\"#EC4899\",\"#A855F7\",\"#00A471\",\"#00A2BD\"],\"darkChartPalette\":[\"#D946EF\",\"#9163FD\",\"#EC4899\",\"#A855F7\",\"#10B981\",\"#06B6D4\"]});\n  function skipBrand(s, v) {\n    const c = (s && s.colors) || {};\n    const t = (s && s.typography) || {};\n    const dark = skipBrandIsDark(c.background);\n    const m = (dark ? v.dark : v.light) || {};\n    const pick = (k, fallback) => {\n      const x = m[k];\n      if (!x) return fallback;\n      return x.charAt(0) === '@' ? (c[x.slice(1)] || fallback) : x;\n    };\n    if (v.fontUrl && typeof document !== 'undefined' && document.head) {\n      const existing = document.getElementById('skip-brand-font');\n      if (!existing) {\n        const link = document.createElement('link');\n        link.id = 'skip-brand-font';\n        link.rel = 'stylesheet';\n        link.href = v.fontUrl;\n        document.head.appendChild(link);\n      } else if (existing.getAttribute('href') !== v.fontUrl) {\n        existing.setAttribute('href', v.fontUrl);\n      }\n    }\n    const palette = dark && Array.isArray(v.darkChartPalette) ? v.darkChartPalette : v.chartPalette;\n    const own = Array.isArray(palette) && palette.length > 0 ? palette : null;\n    const theme = s && Array.isArray(s.chartPalette) && s.chartPalette.length > 0 ? s.chartPalette : null;\n    return {\n      isDark: dark,\n      primary: pick('primary', c.primary),\n      secondary: pick('secondary', c.secondary),\n      headerBackground: pick('headerBackground', c.primary),\n      headerBackgroundEnd: pick('headerBackgroundEnd', c.primaryHover || c.primary),\n      headerText: pick('headerText', c.textInverse || c.background),\n      headingText: pick('headingText', c.text),\n      bodyText: pick('bodyText', c.text),\n      tableHeaderBackground: pick('tableHeaderBackground', c.surface),\n      tableHeaderText: pick('tableHeaderText', c.text),\n      tableHeaderBorder: pick('tableHeaderBorder', c.border),\n      panelBackground: pick('panelBackground', c.surface),\n      fontFamily: v.fontFamily || t.fontFamily,\n      chartPalette: own || theme || [c.primary, c.secondary, c.info, c.success, c.warning, c.error].filter(Boolean),\n    };\n    function skipBrandIsDark(color) {\n      const text = String(color || '').trim();\n      const [, hex = ''] = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text) || [];\n      const full = hex.length === 3 ? hex.split('').map(ch => ch + ch).join('') : hex;\n      const channels = full\n        ? [full.slice(0, 2), full.slice(2, 4), full.slice(4, 6)].map(part => parseInt(part, 16))\n        : (text.match(/\\d+(\\.\\d+)?/g) || []).map(Number);\n      if (channels.length < 3) return false;\n      const [r, g, b] = channels;\n      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;\n    }\n  }\n  // @skip-brand:end\n  const { Select, Button } = unwrapLibraryComponents(antd, 'Select', 'Button');\n\n  return (\n    <div style={{\n      display: 'flex',\n      flexWrap: 'wrap',\n      gap: styles.spacing.sm,\n      alignItems: 'center'\n    }}>\n      {/* Year Filter */}\n      <Select\n        value={selectedYear}\n        onChange={(val) => onFilterChange?.('selectedYear', val)}\n        style={{ minWidth: 140 }}\n        options={[\n          { value: 'All', label: 'Year: All Years' },\n          ...yearOptions.filter(y => y !== 'All').map(y => ({ value: y, label: `Year: ${y}` }))\n        ]}\n      />\n\n      {/* Region Filter */}\n      <Select\n        value={selectedRegion}\n        onChange={(val) => onFilterChange?.('selectedRegion', val)}\n        style={{ minWidth: 150 }}\n        options={[\n          { value: 'All', label: 'Region: All Regions' },\n          ...regionOptions.filter(r => r !== 'All').map(r => ({ value: r, label: `Region: ${r}` }))\n        ]}\n      />\n\n      {/* Segment Filter */}\n      <Select\n        value={selectedSegment}\n        onChange={(val) => onFilterChange?.('selectedSegment', val)}\n        style={{ minWidth: 160 }}\n        options={[\n          { value: 'All', label: 'Segment: All Segments' },\n          ...segmentOptions.filter(s => s !== 'All').map(s => ({ value: s, label: `Segment: ${s}` }))\n        ]}\n      />\n\n      {/* Category Filter */}\n      <Select\n        value={selectedCategory}\n        onChange={(val) => onFilterChange?.('selectedCategory', val)}\n        style={{ minWidth: 170 }}\n        options={[\n          { value: 'All', label: 'Category: All Categories' },\n          ...categoryOptions.filter(c => c !== 'All').map(c => ({ value: c, label: `Category: ${c}` }))\n        ]}\n      />\n\n      {/* Result Filter */}\n      <Select\n        value={selectedResult}\n        onChange={(val) => onFilterChange?.('selectedResult', val)}\n        style={{ minWidth: 150 }}\n        options={[\n          { value: 'All', label: 'Result: All Outcomes' },\n          ...resultOptions.filter(r => r !== 'All').map(r => ({ value: r, label: `Result: ${r}` }))\n        ]}\n      />\n\n      {/* Reset Filters Action Button */}\n      <Button\n        type=\"primary\"\n        onClick={() => onReset?.()}\n        style={{\n          background: brand.primary,\n          borderColor: brand.primary,\n          fontWeight: styles.typography.fontWeight.semibold\n        }}\n      >\n        Reset Filters\n      </Button>\n    </div>\n  );\n}\n",
+  "namespace": "analytics/filters/events",
+  "version": "1.0.0"
+}

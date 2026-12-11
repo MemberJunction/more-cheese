@@ -1,0 +1,26 @@
+{
+  "entity": "MJ: Components",
+  "filePattern": "**/.*.json",
+  "defaults": {},
+  "pull": {
+    "createNewFileIfNotFound": true,
+    "newFileName": ".components.json",
+    "appendRecordsToExistingFile": true,
+    "updateExistingRecords": true,
+    "preserveFields": [],
+    "excludeFields": [
+      "__mj_CreatedAt",
+      "__mj_UpdatedAt",
+      "__mj_DeletedAt"
+    ],
+    "mergeStrategy": "merge",
+    "ignoreVirtualFields": true,
+    "ignoreNullFields": false,
+    "lookupFields": {
+      "SourceRegistryID": {
+        "entity": "MJ: Component Registries",
+        "field": "Name"
+      }
+    }
+  }
+}
