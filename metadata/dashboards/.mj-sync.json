@@ -1,0 +1,24 @@
+{
+  "entity": "MJ: Dashboards",
+  "filePattern": "**/.*.json",
+  "pull": {
+    "lookupFields": {
+      "CategoryID": {
+        "entity": "MJ: Dashboard Categories",
+        "field": "Name"
+      },
+      "UserID": {
+        "entity": "MJ: Users",
+        "field": "Email"
+      },
+      "ApplicationID": {
+        "entity": "MJ: Applications",
+        "field": "Name"
+      },
+      "EnvironmentID": {
+        "entity": "MJ: Environments",
+        "field": "Name"
+      }
+    }
+  }
+}

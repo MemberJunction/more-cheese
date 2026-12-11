@@ -1,0 +1,62 @@
+{
+  "location": "embedded",
+  "technicalDesign": "Presentation component rendering 4 branded KPI cards in a responsive grid. Marked with export-opt-out as summary cards.",
+  "functionalRequirements": "Renders high-profile executive metric cards with value formatting and contextual badges per FUNC.1.",
+  "properties": [
+    {
+      "name": "grossRevenue",
+      "description": "Total gross invoiced order amount",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "type": "number",
+      "required": true,
+      "name": "cashCollected",
+      "description": "Total cash collected amount"
+    },
+    {
+      "name": "outstandingAR",
+      "type": "number",
+      "required": true,
+      "description": "Total outstanding receivables balance"
+    },
+    {
+      "name": "overdueAR",
+      "required": true,
+      "description": "Total overdue receivables balance",
+      "type": "number"
+    },
+    {
+      "name": "collectionRate",
+      "description": "Overall collection rate percentage",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "description": "Percentage of outstanding AR that is overdue",
+      "type": "number",
+      "required": true,
+      "name": "overduePct"
+    },
+    {
+      "type": "number",
+      "description": "Count of open orders",
+      "required": true,
+      "name": "openOrderCount"
+    },
+    {
+      "type": "number",
+      "description": "Count of overdue orders",
+      "required": true,
+      "name": "overdueOrderCount"
+    }
+  ],
+  "type": "panel",
+  "title": "Executive KPI Row",
+  "name": "ExecutiveKPIRow",
+  "description": "Row of 4 executive financial KPI cards displaying Gross Invoiced, Cash Collected, Outstanding AR, and Overdue AR with comparative context.",
+  "code": "function ExecutiveKPIRow({\n  utilities,\n  styles,\n  components,\n  callbacks,\n  savedUserSettings,\n  onSaveUserSettings,\n  grossRevenue,\n  cashCollected,\n  outstandingAR,\n  overdueAR,\n  collectionRate,\n  overduePct,\n  openOrderCount,\n  overdueOrderCount\n}) {\n  // @skip-brand:start: managed by Skip; replaced with the organization's current branding on every fetch\n  const brand = skipBrand(styles, {\"light\":{},\"dark\":{},\"fontFamily\":null,\"fontUrl\":null,\"chartPalette\":[\"#9C27B0\",\"#E91E63\",\"#3EA244\",\"#BA68C8\",\"#F06292\",\"#5CA160\"],\"darkChartPalette\":[\"#BD4BD1\",\"#F02969\",\"#4CAF50\",\"#BA68C8\",\"#F06292\",\"#81C784\"]});\n  function skipBrand(s, v) {\n    const c = (s && s.colors) || {};\n    const t = (s && s.typography) || {};\n    const dark = skipBrandIsDark(c.background);\n    const m = (dark ? v.dark : v.light) || {};\n    const pick = (k, fallback) => {\n      const x = m[k];\n      if (!x) return fallback;\n      return x.charAt(0) === '@' ? (c[x.slice(1)] || fallback) : x;\n    };\n    if (v.fontUrl && typeof document !== 'undefined' && document.head) {\n      const existing = document.getElementById('skip-brand-font');\n      if (!existing) {\n        const link = document.createElement('link');\n        link.id = 'skip-brand-font';\n        link.rel = 'stylesheet';\n        link.href = v.fontUrl;\n        document.head.appendChild(link);\n      } else if (existing.getAttribute('href') !== v.fontUrl) {\n        existing.setAttribute('href', v.fontUrl);\n      }\n    }\n    const palette = dark && Array.isArray(v.darkChartPalette) ? v.darkChartPalette : v.chartPalette;\n    const own = Array.isArray(palette) && palette.length > 0 ? palette : null;\n    const theme = s && Array.isArray(s.chartPalette) && s.chartPalette.length > 0 ? s.chartPalette : null;\n    return {\n      isDark: dark,\n      primary: pick('primary', c.primary),\n      secondary: pick('secondary', c.secondary),\n      headerBackground: pick('headerBackground', c.primary),\n      headerBackgroundEnd: pick('headerBackgroundEnd', c.primaryHover || c.primary),\n      headerText: pick('headerText', c.textInverse || c.background),\n      headingText: pick('headingText', c.text),\n      bodyText: pick('bodyText', c.text),\n      tableHeaderBackground: pick('tableHeaderBackground', c.surface),\n      tableHeaderText: pick('tableHeaderText', c.text),\n      tableHeaderBorder: pick('tableHeaderBorder', c.border),\n      panelBackground: pick('panelBackground', c.surface),\n      fontFamily: v.fontFamily || t.fontFamily,\n      chartPalette: own || theme || [c.primary, c.secondary, c.info, c.success, c.warning, c.error].filter(Boolean),\n    };\n    function skipBrandIsDark(color) {\n      const text = String(color || '').trim();\n      const [, hex = ''] = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text) || [];\n      const full = hex.length === 3 ? hex.split('').map(ch => ch + ch).join('') : hex;\n      const channels = full\n        ? [full.slice(0, 2), full.slice(2, 4), full.slice(4, 6)].map(part => parseInt(part, 16))\n        : (text.match(/\\d+(\\.\\d+)?/g) || []).map(Number);\n      if (channels.length < 3) return false;\n      const [r, g, b] = channels;\n      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;\n    }\n  }\n  // @skip-brand:end\n  const formatCurrency = (amount) => {\n    return new Intl.NumberFormat('en-US', {\n      style: 'currency',\n      currency: 'USD',\n      maximumFractionDigits: 0\n    }).format(Number(amount) || 0);\n  };\n\n  const kpis = [\n    {\n      label: 'Total Gross Invoiced',\n      value: formatCurrency(grossRevenue),\n      context: 'Gross billed across operational orders',\n      accent: brand.primary\n    },\n    {\n      label: 'Total Cash Collected',\n      value: formatCurrency(cashCollected),\n      context: `${collectionRate.toFixed(1)}% overall collection rate`,\n      accent: styles.colors.success\n    },\n    {\n      label: 'Outstanding Receivables',\n      value: formatCurrency(outstandingAR),\n      context: `Balance across ${openOrderCount} open order${openOrderCount !== 1 ? 's' : ''}`,\n      accent: styles.colors.warning\n    },\n    {\n      label: 'Overdue Receivables',\n      value: formatCurrency(overdueAR),\n      context: `${overduePct.toFixed(1)}% of AR (${overdueOrderCount} order${overdueOrderCount !== 1 ? 's' : ''})`,\n      accent: styles.colors.error\n    }\n  ];\n\n  return (\n    <div style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',\n      gap: styles.spacing.md\n    }}>\n      {kpis.map(k => (\n        <div\n          key={k.label}\n          style={{\n            background: brand.panelBackground,\n            border: `1px solid ${styles.colors.border}`,\n            borderRadius: styles.borders.radius.lg,\n            padding: styles.spacing.lg,\n            boxShadow: styles.shadows.sm\n          }}\n        >\n          {/* export-opt-out: KPI tile */}\n          <div style={{\n            fontSize: styles.typography.fontSize.sm,\n            color: styles.colors.textSecondary,\n            textTransform: 'uppercase',\n            letterSpacing: '.04em',\n            fontWeight: styles.typography.fontWeight.semibold\n          }}>\n            {k.label}\n          </div>\n          <div style={{\n            fontSize: styles.typography.fontSize.xxl || '26px',\n            fontWeight: styles.typography.fontWeight.bold,\n            color: k.accent || brand.bodyText,\n            marginTop: styles.spacing.xs\n          }}>\n            {k.value}\n          </div>\n          <div style={{\n            fontSize: styles.typography.fontSize.sm,\n            color: styles.colors.textSecondary,\n            marginTop: styles.spacing.xs\n          }}>\n            {k.context}\n          </div>\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+  "namespace": "analytics/dashboards/finance/kpi-cards",
+  "version": "1.0.0"
+}

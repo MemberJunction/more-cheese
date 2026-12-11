@@ -311,7 +311,22 @@ More Cheese follows MemberJunction's **Publish-Then-No-Breaking-Changes Policy**
    NODE_OPTIONS=--max-old-space-size=16384 npx mj sync push --dir ./metadata --format=json
    ```
 
-> **Note on metadata roots**: In `mj-app.json`, `metadata.directory` specifies `generated` for OpenApp manifest validation. The `config/` tree holds Explorer-authored dashboards, queries, and Sonar models, while `metadata/artifacts/` holds the 16 native `MJ Docs`, `MJ Slides`, and `MJ Sheets` showcase artifacts.
+> **Note on metadata roots**: In `mj-app.json`, `metadata.directory` specifies `generated` for OpenApp manifest validation. The `config/` tree holds Explorer-authored queries, conversations, and Sonar models, while `metadata/` holds ML training pipelines, record processes, the `16` native `MJ Docs`/`MJ Slides`/`MJ Sheets` showcase artifacts (`metadata/artifacts/`), and the **6 MoreCheese Role Dashboards** with their **17 self-contained `@Skip` `MJ: Components`** and **6 saved `MJ: User Views`** (`metadata/components/`, `metadata/user-views/`, `metadata/dashboard-categories/`, `metadata/dashboards/`, `metadata/resource-permissions/`).
+
+### 📊 Role-Based Dashboards, Self-Contained `@Skip` Components & Saved Views (`metadata/`)
+
+More Cheese ships **6 role-tailored `MJ: Dashboards`** under the **`MoreCheese Role Dashboards`** category, backed by **6 saved multi-type `MJ: User Views`** (Chart, Kanban, Pivot, Cards, Grid), **9 curated SQL queries** (from `config/queries/`), and **3 live self-contained `@Skip`-generated `MJ: Components`** (`17` component records total including sub-components and embedded `Generic/UI/*` base components — zero external component registry dependency):
+
+| Role Dashboard | Layout Mode | Key Live Panels & Capabilities |
+|---|---|---|
+| **CEO — Executive Association Pulse** | Card Grid | Live `@Skip` `ExecutiveMembershipRevenuePulse` hero, Members by Segment (Pie Chart), Total Revenue by Product Category, Membership Status Overview, Notifications, My Applications |
+| **CFO — Revenue & Orders Workbench** | Card Grid | Live `@Skip` `CFOReceivablesRevenueBreakdown` hero, Orders by Status & Type (Pivot), Revenue by Category, Outstanding Receivables KPI, Member LTV by Cohort, Overdue Balances |
+| **VP Membership & Events — Growth Hub** | Card Grid | Live `@Skip` `MemberGrowthEventsOverview` hero, Competition Entries by Style (Bar Chart), Members by Segment (Pie Chart), Event Attendance, Certified Retention, Member Organizations (Cards) |
+| **IT & AI Platform Admin — Operations Cockpit** | Card Grid | System Health & Diagnostics, Scheduling Health, AI Agent Activity, Actions Summary, AI Models Catalog, Platform Users Directory |
+| **Data & AI Analyst — Multi-Pane Workbench** | Golden Layout (2×2 dockable) | Tabbed SQL queries (Cohort LTV, Course Performance, Top Courses, Committee Counts) paired with live Pie Chart, Pivot, Bar Chart, and Course Enrollments Grid views |
+| **Power User — Daily Member Services Home** | Card Grid | Pinned Shortcuts & Dashboards, Order Pipeline (Kanban), Data Explorer Entities, New Members — Non-English Speakers onboarding queue, My Applications |
+
+All `17` component specifications live externalized under `metadata/components/spec/*.spec.json` (`SourceRegistryID: null`, `Location: "embedded"`, `Status: "Published"`, `ApprovalStatus: "Approved"`), and `metadata/.mj-sync.json` orders pushes (`components` → `user-views` → `dashboard-categories` → `dashboards` → `resource-permissions`) so foreign keys resolve cleanly in a single `mj sync push --dir ./metadata`.
 
 ### Building the full demo database (Spaces, committees, voting, community & artifacts)
 

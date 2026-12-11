@@ -1,0 +1,51 @@
+{
+  "technicalDesign": "Grid layout rendering four house-style KPI cards with styled typography, accent values, and benchmark annotations.",
+  "description": "Row of 4 branded executive KPI cards displaying Total Active Members, Member Organizations, Annual Dues Run-Rate, and Commercial Order Spend with contextual benchmarks (FUNC.1).",
+  "location": "embedded",
+  "properties": [
+    {
+      "type": "number",
+      "required": true,
+      "description": "Count of active member profiles in scope",
+      "name": "totalActiveMembers"
+    },
+    {
+      "type": "number",
+      "description": "Count of distinct member organizations in scope",
+      "name": "memberOrganizationsCount",
+      "required": true
+    },
+    {
+      "required": true,
+      "description": "Sum of annual dues run-rate in dollars",
+      "name": "annualDuesRunRate",
+      "type": "number"
+    },
+    {
+      "required": true,
+      "name": "commercialOrderSpend",
+      "description": "Sum of commercial merchandise and store spend in dollars",
+      "type": "number"
+    },
+    {
+      "required": true,
+      "description": "Average dues amount per active member",
+      "name": "avgDuesPerMember",
+      "type": "number"
+    },
+    {
+      "name": "isFiltered",
+      "required": true,
+      "description": "Flag indicating whether global filters are currently applied",
+      "type": "boolean"
+    }
+  ],
+  "exampleUsage": "<ExecutiveKpiRow totalActiveMembers={2392} memberOrganizationsCount={641} annualDuesRunRate={674850} commercialOrderSpend={142320} avgDuesPerMember={282} isFiltered={false} />",
+  "title": "Executive KPI Row",
+  "type": "widget",
+  "name": "ExecutiveKpiRow",
+  "functionalRequirements": "Renders 4 executive summary tiles with uppercase labels, large high-contrast metrics, and informative context badges.",
+  "code": "function ExecutiveKpiRow({\n  utilities,\n  styles,\n  components,\n  callbacks,\n  savedUserSettings,\n  onSaveUserSettings,\n  totalActiveMembers,\n  memberOrganizationsCount,\n  annualDuesRunRate,\n  commercialOrderSpend,\n  avgDuesPerMember,\n  isFiltered\n}) {\n  // @skip-brand:start: managed by Skip; replaced with the organization's current branding on every fetch\n  const brand = skipBrand(styles, {\"light\":{},\"dark\":{},\"fontFamily\":null,\"fontUrl\":null,\"chartPalette\":[\"#D81B60\",\"#8E24AA\",\"#AB47BC\",\"#3EA244\",\"#F06292\"],\"darkChartPalette\":[\"#EE3871\",\"#BB55D8\",\"#B854C9\",\"#4CAF50\",\"#F06292\"]});\n  function skipBrand(s, v) {\n    const c = (s && s.colors) || {};\n    const t = (s && s.typography) || {};\n    const dark = skipBrandIsDark(c.background);\n    const m = (dark ? v.dark : v.light) || {};\n    const pick = (k, fallback) => {\n      const x = m[k];\n      if (!x) return fallback;\n      return x.charAt(0) === '@' ? (c[x.slice(1)] || fallback) : x;\n    };\n    if (v.fontUrl && typeof document !== 'undefined' && document.head) {\n      const existing = document.getElementById('skip-brand-font');\n      if (!existing) {\n        const link = document.createElement('link');\n        link.id = 'skip-brand-font';\n        link.rel = 'stylesheet';\n        link.href = v.fontUrl;\n        document.head.appendChild(link);\n      } else if (existing.getAttribute('href') !== v.fontUrl) {\n        existing.setAttribute('href', v.fontUrl);\n      }\n    }\n    const palette = dark && Array.isArray(v.darkChartPalette) ? v.darkChartPalette : v.chartPalette;\n    const own = Array.isArray(palette) && palette.length > 0 ? palette : null;\n    const theme = s && Array.isArray(s.chartPalette) && s.chartPalette.length > 0 ? s.chartPalette : null;\n    return {\n      isDark: dark,\n      primary: pick('primary', c.primary),\n      secondary: pick('secondary', c.secondary),\n      headerBackground: pick('headerBackground', c.primary),\n      headerBackgroundEnd: pick('headerBackgroundEnd', c.primaryHover || c.primary),\n      headerText: pick('headerText', c.textInverse || c.background),\n      headingText: pick('headingText', c.text),\n      bodyText: pick('bodyText', c.text),\n      tableHeaderBackground: pick('tableHeaderBackground', c.surface),\n      tableHeaderText: pick('tableHeaderText', c.text),\n      tableHeaderBorder: pick('tableHeaderBorder', c.border),\n      panelBackground: pick('panelBackground', c.surface),\n      fontFamily: v.fontFamily || t.fontFamily,\n      chartPalette: own || theme || [c.primary, c.secondary, c.info, c.success, c.warning, c.error].filter(Boolean),\n    };\n    function skipBrandIsDark(color) {\n      const text = String(color || '').trim();\n      const [, hex = ''] = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text) || [];\n      const full = hex.length === 3 ? hex.split('').map(ch => ch + ch).join('') : hex;\n      const channels = full\n        ? [full.slice(0, 2), full.slice(2, 4), full.slice(4, 6)].map(part => parseInt(part, 16))\n        : (text.match(/\\d+(\\.\\d+)?/g) || []).map(Number);\n      if (channels.length < 3) return false;\n      const [r, g, b] = channels;\n      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;\n    }\n  }\n  // @skip-brand:end\n  const kpis = [\n    {\n      label: 'Total Active Members',\n      value: (totalActiveMembers || 0).toLocaleString(),\n      context: isFiltered ? 'Active roster (filtered)' : '↑ 100% active roster',\n      accent: styles.colors.primary\n    },\n    {\n      label: 'Member Organizations',\n      value: (memberOrganizationsCount || 0).toLocaleString(),\n      context: 'NA, EU & RoW footprints',\n      accent: styles.colors.info\n    },\n    {\n      label: 'Annual Dues Run-Rate',\n      value: `$${Math.round(annualDuesRunRate || 0).toLocaleString()}`,\n      context: `Avg $${Math.round(avgDuesPerMember || 0).toLocaleString()} / member`,\n      accent: styles.colors.success\n    },\n    {\n      label: 'Commercial Order Spend',\n      value: `$${Math.round(commercialOrderSpend || 0).toLocaleString()}`,\n      context: 'Non-dues merchandise & fees',\n      accent: styles.colors.secondary\n    }\n  ];\n\n  return (\n    /* export-opt-out: executive kpi tiles */\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',\n        gap: styles.spacing.md\n      }}\n    >\n      {kpis.map((k) => (\n        <div\n          key={k.label}\n          style={{\n            background: brand.panelBackground,\n            border: `1px solid ${styles.colors.border}`,\n            borderRadius: styles.borders.radius.lg || '8px',\n            padding: styles.spacing.lg,\n            boxShadow: styles.shadows.sm\n          }}\n        >\n          <div\n            style={{\n              fontSize: styles.typography.fontSize.xs || '11px',\n              color: styles.colors.textSecondary,\n              textTransform: 'uppercase',\n              letterSpacing: '.04em',\n              fontWeight: styles.typography.fontWeight.semibold\n            }}\n          >\n            {k.label}\n          </div>\n          <div\n            style={{\n              fontSize: styles.typography.fontSize.xxl || '28px',\n              fontWeight: styles.typography.fontWeight.bold,\n              color: k.accent || brand.bodyText,\n              marginTop: styles.spacing.xs\n            }}\n          >\n            {k.value}\n          </div>\n          <div\n            style={{\n              fontSize: styles.typography.fontSize.xs,\n              color: styles.colors.textSecondary,\n              marginTop: styles.spacing.xs\n            }}\n          >\n            {k.context}\n          </div>\n        </div>\n      ))}\n    </div>\n  );\n}",
+  "namespace": "analytics/dashboards/kpi-cards",
+  "version": "1.0.0"
+}

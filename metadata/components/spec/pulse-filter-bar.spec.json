@@ -1,0 +1,91 @@
+{
+  "exampleUsage": "<PulseFilterBar selectedSegment={selectedSegment} selectedRegion={selectedRegion} searchText={searchText} segmentOptions={['Producer', 'Retailer', 'Supplier', 'Educator', 'Enthusiast']} regionOptions={['NA', 'EU', 'RoW']} onSegmentChange={setSelectedSegment} onRegionChange={setSelectedRegion} onSearchChange={setSearchText} onResetFilters={resetFilters} />",
+  "title": "Pulse Filter Bar",
+  "location": "embedded",
+  "technicalDesign": "Controlled presentation component built with antd Select, Input.Search, and Space elements. Holds no state of its own.",
+  "description": "Top control bar providing Federation Segment dropdown, Region selector (NA, EU, RoW), quick search input, and filter reset options (FUNC.4).",
+  "type": "form",
+  "name": "PulseFilterBar",
+  "functionalRequirements": "Renders interactive segment dropdown, region selection buttons, search input, and active filter indicators, emitting every change up to the root orchestrator.",
+  "events": [
+    {
+      "description": "Fired when segment selection changes",
+      "name": "onSegmentChange",
+      "parameters": [
+        {
+          "type": "string | null",
+          "name": "segment",
+          "description": "Selected segment string or null if cleared"
+        }
+      ]
+    },
+    {
+      "parameters": [
+        {
+          "name": "region",
+          "description": "Selected region string or null if cleared",
+          "type": "string | null"
+        }
+      ],
+      "description": "Fired when region selection changes",
+      "name": "onRegionChange"
+    },
+    {
+      "name": "onSearchChange",
+      "description": "Fired when search query input changes",
+      "parameters": [
+        {
+          "type": "string",
+          "description": "Text query entered by the user",
+          "name": "text"
+        }
+      ]
+    },
+    {
+      "name": "onResetFilters",
+      "description": "Fired when the user clicks the reset filters button"
+    }
+  ],
+  "properties": [
+    {
+      "name": "selectedSegment",
+      "required": false,
+      "type": "string | null",
+      "description": "Currently selected segment"
+    },
+    {
+      "type": "string | null",
+      "required": false,
+      "description": "Currently selected region",
+      "name": "selectedRegion"
+    },
+    {
+      "required": true,
+      "type": "string",
+      "description": "Current search string",
+      "name": "searchText"
+    },
+    {
+      "required": true,
+      "type": "string[]",
+      "name": "segmentOptions",
+      "description": "Available segment options"
+    },
+    {
+      "name": "regionOptions",
+      "type": "string[]",
+      "required": true,
+      "description": "Available region options"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "antd",
+      "globalVariable": "antd",
+      "version": "5.20.2"
+    }
+  ],
+  "code": "function PulseFilterBar({\n  utilities,\n  styles,\n  components,\n  callbacks,\n  savedUserSettings,\n  onSaveUserSettings,\n  selectedSegment,\n  selectedRegion,\n  searchText,\n  segmentOptions,\n  regionOptions,\n  onSegmentChange,\n  onRegionChange,\n  onSearchChange,\n  onResetFilters\n}) {\n  // @skip-brand:start: managed by Skip; replaced with the organization's current branding on every fetch\n  const brand = skipBrand(styles, {\"light\":{},\"dark\":{},\"fontFamily\":null,\"fontUrl\":null,\"chartPalette\":[\"#D81B60\",\"#8E24AA\",\"#AB47BC\",\"#3EA244\",\"#F06292\"],\"darkChartPalette\":[\"#EE3871\",\"#BB55D8\",\"#B854C9\",\"#4CAF50\",\"#F06292\"]});\n  function skipBrand(s, v) {\n    const c = (s && s.colors) || {};\n    const t = (s && s.typography) || {};\n    const dark = skipBrandIsDark(c.background);\n    const m = (dark ? v.dark : v.light) || {};\n    const pick = (k, fallback) => {\n      const x = m[k];\n      if (!x) return fallback;\n      return x.charAt(0) === '@' ? (c[x.slice(1)] || fallback) : x;\n    };\n    if (v.fontUrl && typeof document !== 'undefined' && document.head) {\n      const existing = document.getElementById('skip-brand-font');\n      if (!existing) {\n        const link = document.createElement('link');\n        link.id = 'skip-brand-font';\n        link.rel = 'stylesheet';\n        link.href = v.fontUrl;\n        document.head.appendChild(link);\n      } else if (existing.getAttribute('href') !== v.fontUrl) {\n        existing.setAttribute('href', v.fontUrl);\n      }\n    }\n    const palette = dark && Array.isArray(v.darkChartPalette) ? v.darkChartPalette : v.chartPalette;\n    const own = Array.isArray(palette) && palette.length > 0 ? palette : null;\n    const theme = s && Array.isArray(s.chartPalette) && s.chartPalette.length > 0 ? s.chartPalette : null;\n    return {\n      isDark: dark,\n      primary: pick('primary', c.primary),\n      secondary: pick('secondary', c.secondary),\n      headerBackground: pick('headerBackground', c.primary),\n      headerBackgroundEnd: pick('headerBackgroundEnd', c.primaryHover || c.primary),\n      headerText: pick('headerText', c.textInverse || c.background),\n      headingText: pick('headingText', c.text),\n      bodyText: pick('bodyText', c.text),\n      tableHeaderBackground: pick('tableHeaderBackground', c.surface),\n      tableHeaderText: pick('tableHeaderText', c.text),\n      tableHeaderBorder: pick('tableHeaderBorder', c.border),\n      panelBackground: pick('panelBackground', c.surface),\n      fontFamily: v.fontFamily || t.fontFamily,\n      chartPalette: own || theme || [c.primary, c.secondary, c.info, c.success, c.warning, c.error].filter(Boolean),\n    };\n    function skipBrandIsDark(color) {\n      const text = String(color || '').trim();\n      const [, hex = ''] = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text) || [];\n      const full = hex.length === 3 ? hex.split('').map(ch => ch + ch).join('') : hex;\n      const channels = full\n        ? [full.slice(0, 2), full.slice(2, 4), full.slice(4, 6)].map(part => parseInt(part, 16))\n        : (text.match(/\\d+(\\.\\d+)?/g) || []).map(Number);\n      if (channels.length < 3) return false;\n      const [r, g, b] = channels;\n      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;\n    }\n  }\n  // @skip-brand:end\n  // Unwrap antd controls safely via unwrapLibraryComponents\n  const { Select, Input, Button } = unwrapLibraryComponents(antd, 'Select', 'Input', 'Button');\n\n  const hasActiveFilters = Boolean(selectedSegment || selectedRegion || (searchText && searchText.trim().length > 0));\n\n  return (\n    <div\n      style={{\n        background: brand.panelBackground,\n        border: `1px solid ${styles.colors.border}`,\n        borderRadius: styles.borders.radius.lg || '8px',\n        padding: `${styles.spacing.md} ${styles.spacing.lg}`,\n        boxShadow: styles.shadows.sm,\n        display: 'flex',\n        flexWrap: 'wrap',\n        alignItems: 'center',\n        justifyContent: 'space-between',\n        gap: styles.spacing.md\n      }}\n    >\n      <div\n        style={{\n          display: 'flex',\n          flexWrap: 'wrap',\n          alignItems: 'center',\n          gap: styles.spacing.md\n        }}\n      >\n        {/* Segment Filter Dropdown */}\n        <div style={{ display: 'flex', alignItems: 'center', gap: styles.spacing.xs }}>\n          <span style={{ fontSize: styles.typography.fontSize.sm, color: styles.colors.textSecondary, fontWeight: styles.typography.fontWeight.medium }}>\n            Segment:\n          </span>\n          <Select\n            value={selectedSegment || ''}\n            onChange={(val) => onSegmentChange?.(val ? val : null)}\n            style={{ width: 170 }}\n            options={[\n              { value: '', label: 'All Segments' },\n              ...(segmentOptions || []).map((seg) => ({\n                value: seg,\n                label: seg\n              }))\n            ]}\n          />\n        </div>\n\n        {/* Region Filter Dropdown */}\n        <div style={{ display: 'flex', alignItems: 'center', gap: styles.spacing.xs }}>\n          <span style={{ fontSize: styles.typography.fontSize.sm, color: styles.colors.textSecondary, fontWeight: styles.typography.fontWeight.medium }}>\n            Region:\n          </span>\n          <Select\n            value={selectedRegion || ''}\n            onChange={(val) => onRegionChange?.(val ? val : null)}\n            style={{ width: 150 }}\n            options={[\n              { value: '', label: 'All Regions' },\n              ...(regionOptions || []).map((reg) => ({\n                value: reg,\n                label: reg\n              }))\n            ]}\n          />\n        </div>\n\n        {/* Quick Search Input */}\n        <div style={{ display: 'flex', alignItems: 'center', gap: styles.spacing.xs }}>\n          <span style={{ fontSize: styles.typography.fontSize.sm, color: styles.colors.textSecondary, fontWeight: styles.typography.fontWeight.medium }}>\n            Search:\n          </span>\n          <Input\n            placeholder=\"Filter by member, org, key...\"\n            value={searchText || ''}\n            onChange={(e) => onSearchChange?.(e.target.value)}\n            allowClear\n            style={{ width: 230 }}\n          />\n        </div>\n      </div>\n\n      {/* Active Filter Indicators & Reset Action */}\n      <div style={{ display: 'flex', alignItems: 'center', gap: styles.spacing.sm }}>\n        {hasActiveFilters && (\n          <Button\n            onClick={onResetFilters}\n            size=\"small\"\n            style={{\n              borderColor: styles.colors.border,\n              color: styles.colors.textSecondary,\n              fontSize: styles.typography.fontSize.xs\n            }}\n          >\n            Reset Filters\n          </Button>\n        )}\n      </div>\n    </div>\n  );\n}",
+  "namespace": "components/filters",
+  "version": "1.0.0"
+}

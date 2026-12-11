@@ -1,0 +1,461 @@
+[
+  {
+    "fields": {
+      "Name": "ExportableData",
+      "Namespace": "Generic/UI/Export",
+      "Title": "Exportable Data",
+      "Description": "Wrapper that makes one data element exportable. It renders its child unchanged and adds a small export icon in the element's top-right corner. The icon opens a menu: **CSV** and **Excel** for every element, plus **PNG** when `kind=\"chart\"`. Files are named `<label>_<YYYY-MM-DD>.<ext>`. The wrapper writes the files itself; generated code contains no export logic, only which element is exportable and which rows it displays.\n\n#### ExportableData - wrap:\n✅ A custom table: a raw `<table>` or an antd `Table`\n✅ A custom chart: Chart.js, ApexCharts, D3, or a data-driven `<svg>`, whatever the spec calls it\n\n❌ DO NOT wrap:\n- `DataGrid`, `EntityDataGrid` or `SimpleChart` → they export on their own\n- KPI tiles, a single record's detail panel, a layout table, decorative SVG, a tiny inline sparkline → leave unwrapped with `{/* export-opt-out: <reason> */}` beside it\n- Never guard it (`ExportableData ? … : …`) or alias it; it is always in `components` once listed as a dependency\n\n**`rows` is the displayed data**, not the raw fetched records. Table: all rows after the user's filters and sort, across all pages. Chart: wide rows, one per x-axis value with one column per series or measure. Percents are fractions (0.25), not strings.\n\n**Wrap the sized container**, not a bare `<canvas>`: the wrapper's div becomes the element's parent, and a responsive chart sizes itself to its parent.\n",
+      "Type": "Widget",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/exportable-data.spec.json"
+    },
+    "primaryKey": {
+      "ID": "565F40FE-0B97-4BA2-9C8B-5D8A7E59EF3D"
+    }
+  },
+  {
+    "fields": {
+      "Name": "SimpleChart",
+      "Namespace": "Generic/UI/Chart",
+      "Title": "Simple Chart",
+      "Description": "Standalone single-level chart component with NO built-in drill-down functionality. Renders bar/line/pie/doughnut/area/scatter charts using Chart.js 4.4.1. Emits onClick events but doesn't handle navigation - parent component must wire up drill-down logic.\n\n#### SimpleChart - ONLY use when:\n✅ Single data series (one line, one set of bars, one pie)\n✅ No built-in drill-down needed (parent handles onClick)\n✅ Standard chart types (bar, line, pie, doughnut, area, scatter)\n\n❌ DO NOT USE SimpleChart when:\n- Multiple series on same chart (e.g., \"this year vs last year\", \"revenue AND count\")\n- Dual Y-axes needed\n- Complex legend with multiple data series\n- Any multi-dimensional comparison\n- User explicitly wants 'drill-down to table' (use SimpleDrilldownChart instead)\n\n**Use For:** standalone visualizations, dashboard widgets, building blocks in custom multi-level drill-downs.\n\nAuto-aggregates data client-side by groupBy field with count/sum/average/min/max methods. Smart auto-type selection: date fields→line, ≤5 categories→pie (preferred over doughnut), else→bar. Single-series bar charts use different colors for each bar. Formats values automatically: currency ($ for Amount fields), dates (locale format), numbers (commas). Click events highlight the selected element and return {label, value, records: Array<object>, percentage} for parent to implement custom drill logic. No re-animation on element clicks.\n\n**Layout:** SimpleChart manages its own height via the `height` prop (default 400px). To control chart size, pass `height` directly — do not use a fixed-height wrapper div.\n\n**Export is built in**: an export icon over the chart's top-right corner, shown on hover offers CSV and Excel of the data the chart draws (one row per category, one column per series, or per stack value when `stackBy` is set; aggregated, sorted and limited as drawn) and a PNG of the chart. Never wrap SimpleChart in `ExportableData`. Use `exportLabel` to name the file; `exportable={false}` only for a decorative chart. `enableExport` is a deprecated alias.\n",
+      "Type": "Chart",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/simple-chart.spec.json"
+    },
+    "primaryKey": {
+      "ID": "21A95BC1-2CCD-4949-A90F-4262F1DBDB62"
+    }
+  },
+  {
+    "fields": {
+      "Name": "DataGrid",
+      "Namespace": "Generic/UI/Table",
+      "Title": "Data Grid",
+      "Description": "Flexible data grid component with its own simplified API. Accepts **data via props** (you manage data loading). Supports sorting, filtering, paging, row selection. Optional native record opening on row click (provide entityName + entityPrimaryKeys). Two column modes: simple (string array `['Name', 'Price']`) or advanced (ColumnDef objects: `{field, header, render, width, sortable}`). Metadata-aware formatting: dates (locale with time), booleans (Yes/No), value lists (colored tags with 50+ status colors), money ($USD), decimals, integers (commas). Long text handling: truncate (ellipsis), expand (click 'show more/less'), tooltip (hover), wrap (word-break), none.\n\n#### DataGrid - ONLY use when:\n✅ You already have the data (from your own RunView call, aggregated query, joined tables, API response, etc.)\n✅ You need custom data manipulation before display (filtering, transformation, merging multiple sources)\n✅ You need full control over the data loading logic\n✅ Displaying 2+ records in a list/table format\n✅ Works with any array of objects (not just entity records)\n\n❌ DO NOT USE DataGrid when:\n- You want automatic entity record loading → **Use EntityDataGrid instead** (it calls RunView for you)\n- Displaying a single record → **Use SingleRecordView instead**\n- Need data visualization → **Use SimpleChart or SimpleDrilldownChart instead**\n- Need automatic caching and pagination logic → **Use EntityDataGrid instead**\n\n**Key difference from EntityDataGrid**: DataGrid is data-agnostic and passive (you pass data in). EntityDataGrid is entity-aware and active (it loads data via RunView). Choose DataGrid when you need control over data loading, EntityDataGrid for automatic entity record loading with smart caching.\n\n**Row keys**: DataGrid assigns each row's React key using this priority: `row.key` → `entityPrimaryKeys` (joined with `_`) → `row.ID` → `row.id` → `index`. When `entityPrimaryKeys` is provided, the primary key fields are used to build a unique key per row. For client-side joins where the output `ID` may not be unique, provide `entityPrimaryKeys` pointing to the field(s) that uniquely identify each row.\n\n**Export is built in**: an export icon beside the search box (or over the table's top-right corner on hover when `filtering` is off) offers CSV and Excel of every row the user's text filter leaves, in the user's current sort, across all pages, with the displayed columns plus the record's primary key columns first (from `entityPrimaryKeys` or entity metadata, when the rows carry them). Cells hold the raw values, typed from entity metadata (or from the values), not the rendered text. Never wrap DataGrid in `ExportableData`. Use `exportLabel` to name the file; `exportable={false}` only when the grid is not a dataset the user would want as a file.\n",
+      "Type": "Table",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/data-grid.spec.json"
+    },
+    "primaryKey": {
+      "ID": "DB1253D8-5B43-4FB1-880D-908EE2E5B37F"
+    }
+  },
+  {
+    "fields": {
+      "Name": "PulseFilterBar",
+      "Namespace": "components/filters",
+      "Title": "Pulse Filter Bar",
+      "Description": "Top control bar providing Federation Segment dropdown, Region selector (NA, EU, RoW), quick search input, and filter reset options (FUNC.4).",
+      "Type": "Form",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/pulse-filter-bar.spec.json"
+    },
+    "primaryKey": {
+      "ID": "29F6E6B8-351D-489E-AD4F-5A98E991EB9B"
+    }
+  },
+  {
+    "fields": {
+      "Name": "ExecutiveKpiRow",
+      "Namespace": "analytics/dashboards/kpi-cards",
+      "Title": "Executive KPI Row",
+      "Description": "Row of 4 branded executive KPI cards displaying Total Active Members, Member Organizations, Annual Dues Run-Rate, and Commercial Order Spend with contextual benchmarks (FUNC.1).",
+      "Type": "Widget",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/executive-kpi-row.spec.json"
+    },
+    "primaryKey": {
+      "ID": "35955DAE-7FDF-42CE-A94C-DBCDA0A5FCB0"
+    }
+  },
+  {
+    "fields": {
+      "Name": "RevenueStreamChart",
+      "Namespace": "analytics/charts/finance/revenue",
+      "Title": "Revenue Stream Chart",
+      "Description": "Interactive multi-bar chart visualizing revenue distribution across Membership Tiers (Individual, SmallBusiness, Corporate) and Commercial order transactions (FUNC.3) wrapped in ExportableData.",
+      "Type": "Chart",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/revenue-stream-chart.spec.json"
+    },
+    "primaryKey": {
+      "ID": "249F8D18-5E9C-4B72-98EB-A923C8C96A95"
+    }
+  },
+  {
+    "fields": {
+      "Name": "FinancialFilterBar",
+      "Namespace": "finance/filters",
+      "Title": "Financial Filter Bar",
+      "Description": "Executive filter bar providing date range presets, order status multi-selection, order type selector, and overdue only toggle.",
+      "Type": "Form",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/financial-filter-bar.spec.json"
+    },
+    "primaryKey": {
+      "ID": "C2880B14-1A1B-48E8-B951-87FECFFFF9E0"
+    }
+  },
+  {
+    "fields": {
+      "Name": "ExecutiveKPIRow",
+      "Namespace": "analytics/dashboards/finance/kpi-cards",
+      "Title": "Executive KPI Row",
+      "Description": "Row of 4 executive financial KPI cards displaying Gross Invoiced, Cash Collected, Outstanding AR, and Overdue AR with comparative context.",
+      "Type": "Widget",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/finance-executive-kpi-row.spec.json"
+    },
+    "primaryKey": {
+      "ID": "952586C5-AE30-4600-810D-18276AB50794"
+    }
+  },
+  {
+    "fields": {
+      "Name": "RevenueCashTrendChart",
+      "Namespace": "analytics/charts/finance/revenue",
+      "Title": "Revenue vs Cash Trend Chart",
+      "Description": "Grouped dual-measure time-series chart displaying Gross Revenue vs Cash Collected by month, wrapped in ExportableData.",
+      "Type": "Chart",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/revenue-cash-trend-chart.spec.json"
+    },
+    "primaryKey": {
+      "ID": "B02E493D-D1BF-4057-BD64-31AE68910584"
+    }
+  },
+  {
+    "fields": {
+      "Name": "ProductCategoryRankings",
+      "Namespace": "analytics/charts/product-mix",
+      "Title": "Product Category Rankings",
+      "Description": "Ranked horizontal category bar chart displaying revenue and volume by product category with interactive cross-filter drill, wrapped in ExportableData.",
+      "Type": "Chart",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/product-category-rankings.spec.json"
+    },
+    "primaryKey": {
+      "ID": "50B39DF5-7805-496D-A083-DD4FEA9B6710"
+    }
+  },
+  {
+    "fields": {
+      "Name": "GrowthEventFilterBar",
+      "Namespace": "analytics/filters/events",
+      "Title": "Growth & Event Filter Bar",
+      "Description": "Toolbar containing multi-dimensional dropdown filters (Year, Region, Segment, Category, Result) and a one-click Reset Filters action button.",
+      "Type": "Form",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/growth-event-filter-bar.spec.json"
+    },
+    "primaryKey": {
+      "ID": "56E60238-CB36-4D17-9E98-A98694805FE1"
+    }
+  },
+  {
+    "fields": {
+      "Name": "GrowthEventKpiRow",
+      "Namespace": "components/kpi-cards",
+      "Title": "Growth & Event KPI Row",
+      "Description": "Four-tile executive KPI row displaying Active Members (with YoY growth), Course Enrollments (with completion rate), World Cheese Cup Competition Entries, and Medals Awarded (with podium rate and medal tier breakdown).",
+      "Type": "Widget",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/growth-event-kpi-row.spec.json"
+    },
+    "primaryKey": {
+      "ID": "326103D7-5379-428D-9484-38F6D29EB56E"
+    }
+  },
+  {
+    "fields": {
+      "Name": "TemporalTrendsChart",
+      "Namespace": "analytics/charts/membership",
+      "Title": "Temporal Trends Chart",
+      "Description": "Interactive grouped temporal bar visualization comparing annual New Member Acquisitions against Course Enrollments across 2019-2026, wrapped in ExportableData.",
+      "Type": "Widget",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/temporal-trends-chart.spec.json"
+    },
+    "primaryKey": {
+      "ID": "ABFCD85D-1F13-48CA-9DF9-CB719AF4A4F1"
+    }
+  },
+  {
+    "fields": {
+      "Name": "MedalDistributionChart",
+      "Namespace": "analytics/charts/events",
+      "Title": "Medal Distribution Chart",
+      "Description": "Interactive stacked horizontal bar chart displaying competition entry medal outcomes (Gold, Silver, Bronze, None) across competition categories, wrapped in ExportableData.",
+      "Type": "Widget",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/medal-distribution-chart.spec.json"
+    },
+    "primaryKey": {
+      "ID": "831B6501-0439-46EA-962A-06A8B77D971F"
+    }
+  },
+  {
+    "fields": {
+      "Name": "ExecutiveMembershipRevenuePulse",
+      "Namespace": "analytics/dashboards/membership-revenue",
+      "Title": "Executive Membership & Revenue Pulse",
+      "Description": "Executive Membership & Revenue Pulse",
+      "Type": "Dashboard",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/executive-membership-revenue-pulse.spec.json"
+    },
+    "primaryKey": {
+      "ID": "75850005-0001-4000-8000-000000000001"
+    }
+  },
+  {
+    "fields": {
+      "Name": "CFOReceivablesRevenueBreakdown",
+      "Namespace": "analytics/dashboards/finance",
+      "Title": "CFO Receivables & Revenue Breakdown",
+      "Description": "CFO Receivables & Revenue Breakdown",
+      "Type": "Dashboard",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/cfo-receivables-revenue-breakdown.spec.json"
+    },
+    "primaryKey": {
+      "ID": "75850005-0001-4000-8000-000000000002"
+    }
+  },
+  {
+    "fields": {
+      "Name": "MemberGrowthEventsOverview",
+      "Namespace": "analytics/dashboards/events",
+      "Title": "Member Growth & Events Overview",
+      "Description": "Member Growth & Events Overview",
+      "Type": "Dashboard",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "ApprovalComments": "Approved live @Skip generated component for MoreCheese role dashboards",
+      "DeveloperName": "Skip AI",
+      "DeveloperEmail": "skip@askskip.ai",
+      "DeveloperOrganization": "MemberJunction",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard",
+        "home"
+      ],
+      "Specification": "@file:spec/member-growth-events-overview.spec.json"
+    },
+    "primaryKey": {
+      "ID": "75850005-0001-4000-8000-000000000003"
+    }
+  }
+]
