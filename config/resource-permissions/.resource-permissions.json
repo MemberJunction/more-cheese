@@ -38,7 +38,7 @@
   {
     "fields": {
       "ResourceTypeID": "@lookup:MJ: Resource Types.Name=User Views",
-      "ResourceRecordID": "@lookup:MJ: User Views.Name=testing view part 2",
+      "ResourceRecordID": "D78F3FFA-B2F2-4CB0-9CE7-AFE1E1FF22D0",
       "Type": "Role",
       "RoleID": "@lookup:MJ: Roles.Name=UI",
       "PermissionLevel": "View",
@@ -47,6 +47,9 @@
     },
     "primaryKey": {
       "ID": "B3035CFE-243C-4157-8CE1-D0B9444BB31A"
+    },
+    "deleteRecord": {
+      "delete": true
     }
   }
 ]
