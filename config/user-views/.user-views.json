@@ -20,10 +20,10 @@
       "SortState": null,
       "Thumbnail": null,
       "CardState": null,
-      "DisplayState": "{\"defaultMode\": \"grid\", \"viewTypeConfigs\": [{\"viewTypeId\": \"ecc439a3-2042-4b01-80b0-c64d267684ba\", \"config\": {\"renderMode\": \"point\"}}]}",
+      "DisplayState": "{\"defaultMode\": \"map\", \"viewTypeConfigs\": [{\"viewTypeId\": \"ecc439a3-2042-4b01-80b0-c64d267684ba\", \"config\": {\"renderMode\": \"point\"}}]}",
       "ViewTypeID": "@lookup:MJ: View Types.Name=Map",
       "DisplayStateObject": {
-        "defaultMode": "grid",
+        "defaultMode": "map",
         "viewTypeConfigs": [
           {
             "viewTypeId": "ecc439a3-2042-4b01-80b0-c64d267684ba",
@@ -59,10 +59,10 @@
       "SortState": null,
       "Thumbnail": null,
       "CardState": null,
-      "DisplayState": "{\"defaultMode\": \"grid\", \"viewTypeConfigs\": [{\"viewTypeId\": \"ecc439a3-2042-4b01-80b0-c64d267684ba\", \"config\": {\"renderMode\": \"choropleth\"}}]}",
+      "DisplayState": "{\"defaultMode\": \"map\", \"viewTypeConfigs\": [{\"viewTypeId\": \"ecc439a3-2042-4b01-80b0-c64d267684ba\", \"config\": {\"renderMode\": \"choropleth\"}}]}",
       "ViewTypeID": "@lookup:MJ: View Types.Name=Map",
       "DisplayStateObject": {
-        "defaultMode": "grid",
+        "defaultMode": "map",
         "viewTypeConfigs": [
           {
             "viewTypeId": "ecc439a3-2042-4b01-80b0-c64d267684ba",
@@ -99,10 +99,13 @@
       "Thumbnail": null,
       "CardState": null,
       "DisplayState": null,
-      "ViewTypeID": null
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Grid"
     },
     "primaryKey": {
       "ID": "D78F3FFA-B2F2-4CB0-9CE7-AFE1E1FF22D0"
+    },
+    "deleteRecord": {
+      "delete": true
     }
   }
 ]
