@@ -989,9 +989,9 @@
   {
     "fields": {
       "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
-      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Tasks: Meeting Notes",
-      "Name": "MoreCheese — Governance Meeting Notes Semantic Clusters (K-Means)",
-      "Description": "2D K-Means semantic cluster analysis of ICF committee governance meeting notes and decisions (k=6) with convex hulls, semantic labels, outlier callouts, and cluster drill-down.",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ: Queries",
+      "Name": "MoreCheese — Analytics Queries Semantic Clusters (K-Means)",
+      "Description": "2D K-Means semantic cluster analysis of ICF analytics, member-intelligence, and golden SQL queries (k=5) with convex hulls, LLM semantic labels, outlier callouts, and Save Cluster as List.",
       "CategoryID": null,
       "IsShared": true,
       "IsDefault": false,
@@ -1007,7 +1007,7 @@
             "viewTypeId": "@lookup:MJ: View Types.Name=Cluster",
             "config": {
               "algorithm": "kmeans",
-              "k": 6,
+              "k": 5,
               "dimensions": 2,
               "colorBy": "cluster",
               "maxRecords": 500,
