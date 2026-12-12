@@ -1,0 +1,1137 @@
+[
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "MoreCheese — High-Value Orders Ledger (Grid)",
+      "Description": "2025–2026 orders at or above $250 with pinned OrderNumber & financial columns, sticky column totals footer, inline editing, and status/value conditional formatting.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "OrderDate >= '2025-01-01' AND TotalGross >= 250",
+      "CustomWhereClause": true,
+      "SortState": "[{\"field\": \"TotalGross\", \"dir\": \"desc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "enableInlineEdit": true,
+              "showTotalsFooter": true,
+              "pinnedLeftFields": [
+                "OrderNumber"
+              ],
+              "pinnedRightFields": [
+                "TotalGross",
+                "Balance"
+              ],
+              "columnSummaries": {
+                "OrderNumber": "count",
+                "TotalGross": "sum",
+                "AmountPaid": "sum",
+                "Balance": "sum"
+              },
+              "conditionalFormatRules": [
+                {
+                  "id": "status-confirmed",
+                  "field": "Status",
+                  "style": "badge",
+                  "op": "eq",
+                  "value": "Confirmed",
+                  "tone": "success"
+                },
+                {
+                  "id": "status-quoted",
+                  "field": "Status",
+                  "style": "badge",
+                  "op": "eq",
+                  "value": "Quoted",
+                  "tone": "info"
+                },
+                {
+                  "id": "status-voided",
+                  "field": "Status",
+                  "style": "badge",
+                  "op": "eq",
+                  "value": "Voided",
+                  "tone": "error"
+                },
+                {
+                  "id": "balance-open",
+                  "field": "Balance",
+                  "style": "text_color",
+                  "op": "gt",
+                  "value": 0,
+                  "tone": "warning"
+                },
+                {
+                  "id": "gross-heatmap",
+                  "field": "TotalGross",
+                  "style": "heatmap",
+                  "op": "gt",
+                  "value": 500,
+                  "tone": "brand"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "B4D2E7AA-3728-4981-B218-506E8010C7EC"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "MoreCheese — Overdue Receivables & Collections (Grid)",
+      "Description": "Compact collections worklist of confirmed overdue orders with pinned OrderNumber & BillToPerson, balance severity badges, gross progress bars, and sticky sum totals.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "Status = 'Confirmed' AND IsOverdue = 1 AND Balance > 0",
+      "CustomWhereClause": true,
+      "SortState": "[{\"field\": \"Balance\", \"dir\": \"desc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "compact",
+              "showTotalsFooter": true,
+              "pinnedLeftFields": [
+                "OrderNumber",
+                "BillToPerson"
+              ],
+              "columnSummaries": {
+                "OrderNumber": "count",
+                "TotalGross": "sum",
+                "AmountPaid": "sum",
+                "Balance": "sum"
+              },
+              "conditionalFormatRules": [
+                {
+                  "id": "balance-high",
+                  "field": "Balance",
+                  "style": "badge",
+                  "op": "gt",
+                  "value": 300,
+                  "tone": "error"
+                },
+                {
+                  "id": "balance-mid",
+                  "field": "Balance",
+                  "style": "badge",
+                  "op": "between",
+                  "value": 100,
+                  "maxValue": 300,
+                  "tone": "warning"
+                },
+                {
+                  "id": "gross-bar",
+                  "field": "TotalGross",
+                  "style": "progress_bar",
+                  "op": "gt",
+                  "value": 0,
+                  "tone": "brand"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "5E014ACB-6A52-4496-A5D6-FF33A4C78FB1"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Organizations",
+      "Name": "MoreCheese — Member Organizations Showcase (Magazine Cards)",
+      "Description": "Editorial magazine gallery of active ICF creameries, retailers, and partner organizations featuring hero logos, active member headcount KPIs, and multi-select batch actions.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "Status = 'Active'",
+      "CustomWhereClause": true,
+      "SortState": "[{\"field\": \"ActivePersonCount\", \"dir\": \"desc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Cards",
+      "DisplayState": {
+        "defaultMode": "cards",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Cards",
+            "config": {
+              "layout": "magazine",
+              "coverField": "LogoURL",
+              "titleField": "Name",
+              "subtitleField": "OrganizationType",
+              "metricField": "ActivePersonCount",
+              "metricFormat": "integer",
+              "badgeField": "Status",
+              "descriptionField": "LegalName",
+              "footerFields": [
+                "PrimaryAddressCity",
+                "PrimaryAddressCountry",
+                "WebsiteDomain"
+              ],
+              "showQuickActions": true,
+              "enableMultiSelect": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "1A343988-E988-464C-865F-5635D0AA1ED8"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Products",
+      "Name": "MoreCheese — ICF Product & Membership Catalog (Masonry Cards)",
+      "Description": "Section-grouped masonry catalog of ICF memberships, conference passes, certifications, and publications with currency list pricing and SKU metadata.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "Status = 'Active'",
+      "CustomWhereClause": true,
+      "SortState": "[{\"field\": \"StandaloneSellingPrice\", \"dir\": \"desc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Cards",
+      "DisplayState": {
+        "defaultMode": "cards",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Cards",
+            "config": {
+              "layout": "masonry",
+              "titleField": "Name",
+              "subtitleField": "ProductCategory",
+              "metricField": "StandaloneSellingPrice",
+              "metricFormat": "currency",
+              "badgeField": "ProductType",
+              "descriptionField": "Description",
+              "footerFields": [
+                "SKU",
+                "RevenueRecognitionType",
+                "SubscriptionType"
+              ],
+              "groupByField": "ProductCategory",
+              "showQuickActions": true,
+              "enableMultiSelect": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "7E5BD2BD-8CE2-4092-A1A8-CA3627B9D3F0"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Sales: Deals",
+      "Name": "MoreCheese — Sponsorship & Exhibitor Deals Pipeline (Kanban)",
+      "Description": "Interactive sponsorship and pavilion deals board grouped by PipelineStage with DealType swimlanes, currency Amount rollups, WIP limits, win probability bars, and target close dates.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Kanban",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Kanban",
+            "config": {
+              "groupByField": "PipelineStage",
+              "swimlaneField": "DealType",
+              "summaryField": "Amount",
+              "summaryOp": "sum",
+              "summaryFormat": "currency",
+              "titleField": "Name",
+              "subtitleField": "Account",
+              "badgeField": "DealStatusType",
+              "dueDateField": "ExpectedCloseDate",
+              "progressField": "Probability",
+              "sortByField": "Amount",
+              "sortDirection": "desc",
+              "wipLimits": {
+                "Prospecting": 5,
+                "Qualification": 4,
+                "Sponsor Prospectus Sent": 5,
+                "Contract & Pavilion Review": 3
+              },
+              "includeUnassignedColumn": false,
+              "enableQuickAdd": true,
+              "allowCardDrag": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "F0C8EEDB-F059-426A-8D1A-62BBB3C49B02"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Tasks: Tasks",
+      "Name": "MoreCheese — Operations & Renewal Tasks Board (Kanban)",
+      "Description": "2026 ICF operations and member renewal tasks organized by Status with Priority swimlanes, estimated hours rollup, WIP limits, due date highlights, and completion progress.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "StartedAt >= '2026-01-01'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Kanban",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Kanban",
+            "config": {
+              "groupByField": "Status",
+              "swimlaneField": "Priority",
+              "summaryField": "HoursEstimated",
+              "summaryOp": "sum",
+              "summaryFormat": "number",
+              "titleField": "Name",
+              "subtitleField": "Type",
+              "badgeField": "Priority",
+              "avatarField": "CreatedByPerson",
+              "dueDateField": "DueAt",
+              "priorityField": "Priority",
+              "progressField": "PercentComplete",
+              "sortByField": "DueAt",
+              "sortDirection": "asc",
+              "wipLimits": {
+                "Open": 20,
+                "InProgress": 15
+              },
+              "includeUnassignedColumn": false,
+              "enableQuickAdd": true,
+              "allowCardDrag": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "840FBD0A-1A4A-4847-BB64-A8E1BD39E950"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "MoreCheese — 2026 Order Revenue Pipeline (Kanban)",
+      "Description": "2026 ICF orders grouped by Status with Origin channel swimlanes, Sum(TotalGross) currency column totals, due dates, and WIP thresholds on open drafts and quotes.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "OrderDate >= '2026-01-01'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Kanban",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Kanban",
+            "config": {
+              "groupByField": "Status",
+              "swimlaneField": "Origin",
+              "summaryField": "TotalGross",
+              "summaryOp": "sum",
+              "summaryFormat": "currency",
+              "titleField": "OrderNumber",
+              "subtitleField": "BillToPerson",
+              "badgeField": "OrderType",
+              "dueDateField": "DueDate",
+              "sortByField": "TotalGross",
+              "sortDirection": "desc",
+              "wipLimits": {
+                "Draft": 250,
+                "Quoted": 150
+              },
+              "includeUnassignedColumn": false,
+              "enableQuickAdd": false,
+              "allowCardDrag": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "9831F81D-7F9A-4276-A7CD-C136116BA0BA"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "MoreCheese — Monthly Order Revenue & Avg Ticket (Combo Chart)",
+      "Description": "Dual-axis Combo Bar+Line chart of 2025–2026 confirmed orders plotting monthly Gross Revenue bars alongside Average Order Value trend line with click-to-drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "OrderDate >= '2025-01-01' AND Status = 'Confirmed'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+            "config": {
+              "chartType": "combo",
+              "categoryField": "OrderDate",
+              "dateBucket": "month",
+              "valueField": "TotalGross",
+              "op": "sum",
+              "secondaryValueField": "TotalGross",
+              "secondaryOp": "avg",
+              "secondaryLabel": "Avg Order Value",
+              "sortBy": "category",
+              "valueFormat": "currency",
+              "legendPosition": "bottom",
+              "showDataLabels": false
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "E0C1E3C7-F988-4C60-9FD2-2D43FE12502D"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Member Profiles",
+      "Name": "MoreCheese — Member Segments Distribution (Donut Chart)",
+      "Description": "Donut chart with center total KPI showing International Cheese Federation member count breakdown across Producer, Retailer, Enthusiast, Supplier, and Educator segments.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+            "config": {
+              "chartType": "donut",
+              "categoryField": "Segment",
+              "op": "count",
+              "sortBy": "value_desc",
+              "topN": 8,
+              "groupOther": true,
+              "groupOverflowLabel": "Other",
+              "legendPosition": "right",
+              "showDataLabels": true,
+              "valueFormat": "integer"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "0791E449-ABD6-46B2-8F5F-C3CF8970EA04"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Member Renewal Signals",
+      "Name": "MoreCheese — Member Tenure vs. Lifetime Spend (Scatter Chart)",
+      "Description": "Scatter correlation of Member Tenure (Days) vs. Total Order Spend segmented by Membership Tier with OLS linear regression trendline.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "TotalOrderSpend > 0 AND TenureDays > 0",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+            "config": {
+              "chartType": "scatter",
+              "categoryField": "TenureDays",
+              "valueField": "TotalOrderSpend",
+              "seriesField": "MembershipTier",
+              "op": "sum",
+              "showTrendline": true,
+              "legendPosition": "right",
+              "valueFormat": "currency"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "C10931C4-1F3B-4F4C-85A7-5B165E114FD1"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "MoreCheese — Order Revenue by Type, Status & Quarter (Pivot Heatmap)",
+      "Description": "Multi-level financial cross-tabulation (OrderType -> Status by Quarter) with heatmap shading, parent subtotals, % of Row share, and USD currency formatting.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "OrderDate >= '2025-01-01'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Pivot",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Pivot",
+            "config": {
+              "rowFields": [
+                "OrderType",
+                "Status"
+              ],
+              "columnFields": [
+                "OrderDate"
+              ],
+              "dateBuckets": {
+                "OrderDate": "quarter"
+              },
+              "values": [
+                {
+                  "field": "TotalGross",
+                  "op": "sum",
+                  "label": "Gross Revenue",
+                  "format": "currency",
+                  "currencyCode": "USD",
+                  "decimals": 0
+                },
+                {
+                  "field": "TotalGross",
+                  "op": "sum",
+                  "label": "% of Row",
+                  "showAs": "percent_of_row",
+                  "format": "percent",
+                  "decimals": 1
+                },
+                {
+                  "field": "ID",
+                  "op": "count",
+                  "label": "Orders",
+                  "format": "integer"
+                }
+              ],
+              "showGrandTotals": true,
+              "showSubtotals": true,
+              "cellVisualization": "heatmap"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "59DBD858-2A9F-454B-8D6A-AD0E1D3323DF"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Competition Entries",
+      "Name": "MoreCheese — Competition Medals by Style & Outcome (Pivot Data Bars)",
+      "Description": "World Cheese Cup 2022+ cross-tab of Cheese Style Category against Medal Result featuring inline proportional Data Bars, % of Row distribution, and cell drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "EntryYear >= 2022",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Pivot",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Pivot",
+            "config": {
+              "rowFields": [
+                "Category"
+              ],
+              "columnFields": [
+                "Result"
+              ],
+              "values": [
+                {
+                  "field": "ID",
+                  "op": "count",
+                  "label": "Entries",
+                  "format": "integer"
+                },
+                {
+                  "field": "ID",
+                  "op": "count",
+                  "label": "Share of Style",
+                  "showAs": "percent_of_row",
+                  "format": "percent",
+                  "decimals": 1
+                }
+              ],
+              "showGrandTotals": true,
+              "showSubtotals": false,
+              "cellVisualization": "databars"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "3B32517C-E293-4609-99BF-BAB782D9A516"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "Name": "MoreCheese — Global ICF Members Directory (Cluster Map)",
+      "Description": "Clustered world map of geocoded ICF members color-coded by PrimaryJobFunction with spatial health telemetry and interactive area lasso drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "PrimaryAddressLatitude IS NOT NULL",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Map",
+      "DisplayState": {
+        "defaultMode": "map",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Map",
+            "config": {
+              "renderMode": "cluster",
+              "colorByField": "PrimaryJobFunction",
+              "labelField": "DisplayName",
+              "latitudeField": "PrimaryAddressLatitude",
+              "longitudeField": "PrimaryAddressLongitude",
+              "regionField": "PrimaryAddressCountry",
+              "clusterEnabled": true,
+              "showUnmappedIndicator": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "8EE55413-2021-4531-948E-F9D3C4B74A1C"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Organizations",
+      "Name": "MoreCheese — Creameries & Partner Organizations (Points Map)",
+      "Description": "Geospatial point map of geocoded ICF creameries, cheese schools, and retailers color-coded by OrganizationType and weighted by ActivePersonCount.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "PrimaryAddressLatitude IS NOT NULL",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Map",
+      "DisplayState": {
+        "defaultMode": "map",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Map",
+            "config": {
+              "renderMode": "point",
+              "colorByField": "OrganizationType",
+              "labelField": "Name",
+              "metricField": "ActivePersonCount",
+              "latitudeField": "PrimaryAddressLatitude",
+              "longitudeField": "PrimaryAddressLongitude",
+              "regionField": "PrimaryAddressCountry",
+              "showUnmappedIndicator": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "75CC800B-A32D-41A3-8EC8-C0A9D0D9175D"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "Name": "MoreCheese — Global Member Density by Country (Choropleth Map)",
+      "Description": "Regional choropleth map aggregating geocoded ICF members by country with SeniorityLevel legend slicing and geocoding health pill.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "PrimaryAddressCountry IS NOT NULL",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Map",
+      "DisplayState": {
+        "defaultMode": "map",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Map",
+            "config": {
+              "renderMode": "choropleth",
+              "colorByField": "SeniorityLevel",
+              "labelField": "DisplayName",
+              "latitudeField": "PrimaryAddressLatitude",
+              "longitudeField": "PrimaryAddressLongitude",
+              "regionField": "PrimaryAddressCountry",
+              "showUnmappedIndicator": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "940048CF-01B3-434D-B30B-27AFF099BD45"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "MoreCheese — Order Fulfillment Schedule (Gantt Timeline)",
+      "Description": "Zoomable Gantt timeline spanning OrderDate to DueDate for Summer 2026 orders grouped into Status swimlanes with Today marker.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "OrderDate >= '2026-06-01' AND DueDate IS NOT NULL",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Timeline",
+      "DisplayState": {
+        "defaultMode": "timeline",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Timeline",
+            "config": {
+              "layoutMode": "gantt",
+              "dateFieldName": "OrderDate",
+              "endDateFieldName": "DueDate",
+              "swimlaneField": "Status",
+              "colorByField": "OrderType",
+              "zoomLevel": "month",
+              "sortOrder": "asc",
+              "allowDragReschedule": false,
+              "showTodayMarker": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "D2D7D8DF-7278-490F-91AF-A8405949056B"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Tasks: Tasks",
+      "Name": "MoreCheese — 2026 Operations Tasks Schedule (Gantt Timeline)",
+      "Description": "Gantt swimlane schedule of 2026 ICF operations tasks from StartedAt to DueAt grouped by Priority with PercentComplete progress overlays and drag-to-reschedule.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "StartedAt >= '2026-01-01' AND DueAt IS NOT NULL",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Timeline",
+      "DisplayState": {
+        "defaultMode": "timeline",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Timeline",
+            "config": {
+              "layoutMode": "gantt",
+              "dateFieldName": "StartedAt",
+              "endDateFieldName": "DueAt",
+              "swimlaneField": "Priority",
+              "colorByField": "Status",
+              "progressField": "PercentComplete",
+              "zoomLevel": "month",
+              "sortOrder": "asc",
+              "allowDragReschedule": true,
+              "showTodayMarker": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "7444A4E9-760D-4307-8E89-EEA7747EDFB0"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Advocacy Actions",
+      "Name": "MoreCheese — ICF Advocacy & Policy Activity Feed (Timeline)",
+      "Description": "Chronological activity feed of 2025–2026 member policy actions (testimony, coalition meetings, petitions, and letter campaigns) segmented by month.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "ActionDate >= '2025-01-01'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Timeline",
+      "DisplayState": {
+        "defaultMode": "timeline",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Timeline",
+            "config": {
+              "layoutMode": "feed",
+              "dateFieldName": "ActionDate",
+              "colorByField": "Kind",
+              "orientation": "vertical",
+              "sortOrder": "desc",
+              "segmentGrouping": "month"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "737C7A1F-27C3-46C6-9564-9FEA3DC02FE3"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Voting: Elections",
+      "Name": "MoreCheese — 2026 Governance Elections Calendar (Month)",
+      "Description": "Month calendar displaying 2026 chapter and board elections as continuous multi-day spanning bars from OpensAt through ClosesAt with mini-month navigator and Status color coding.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "OpensAt >= '2026-01-01'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Calendar",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Calendar",
+            "config": {
+              "startFieldName": "OpensAt",
+              "endFieldName": "ClosesAt",
+              "mode": "month",
+              "colorByField": "Status",
+              "titleField": "Name",
+              "showMiniMonth": true,
+              "allowDragReschedule": false,
+              "enableQuickCreate": false,
+              "maxEventsPerDayCell": 4
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "D935ED1E-16AB-4435-AD00-D2B98853B90F"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Tasks: Meetings",
+      "Name": "MoreCheese — Committee Governance Meetings (Agenda Calendar)",
+      "Description": "Agenda calendar of 2026–2027 ICF committee meetings with mini-month jump navigation, Status pills, drag-to-reschedule, and quick-create support.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "StartsAt >= '2026-01-01'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Calendar",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Calendar",
+            "config": {
+              "startFieldName": "StartsAt",
+              "endFieldName": "EndsAt",
+              "mode": "agenda",
+              "colorByField": "Status",
+              "titleField": "Name",
+              "showMiniMonth": true,
+              "allowDragReschedule": true,
+              "enableQuickCreate": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "112BCFEE-4BE4-4357-89A8-290B52B0EEF8"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "Name": "MoreCheese — ICF People Semantic Clusters (K-Means)",
+      "Description": "2D K-Means semantic embedding scatter over active ICF members (k=6) with convex hull overlays, LLM semantic cluster naming, outlier callouts, and Save Cluster as List.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "Status = 'Active'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Cluster",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Cluster",
+            "config": {
+              "algorithm": "kmeans",
+              "k": 6,
+              "dimensions": 2,
+              "colorBy": "cluster",
+              "maxRecords": 500,
+              "nameClusters": true,
+              "showConvexHulls": true,
+              "showOutlierCallouts": true,
+              "showSemanticLabels": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "58A12227-1677-4F53-BA23-749ED304E09E"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Organizations",
+      "Name": "MoreCheese — Member Organizations Semantic Clusters (K-Means)",
+      "Description": "2D K-Means semantic cluster analysis of active ICF creameries, dairy institutes, and retailers (k=5) with convex hulls, semantic labels, and cluster drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "Status = 'Active'",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Cluster",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Cluster",
+            "config": {
+              "algorithm": "kmeans",
+              "k": 5,
+              "dimensions": 2,
+              "colorBy": "cluster",
+              "maxRecords": 500,
+              "nameClusters": true,
+              "showConvexHulls": true,
+              "showOutlierCallouts": true,
+              "showSemanticLabels": true
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "FCBA7A37-BBE0-4A77-902B-21CECE855176"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "Name": "MoreCheese — Artisan Cheese Job Titles Cloud (Tag Cloud)",
+      "Description": "Frequency-weighted interactive word cloud of ICF member roles (Head Cheesemaker, Affineur, Cheesemonger, Herd Manager, Creamery Manager) with click-to-drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "Title IS NOT NULL",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=TagCloud",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=TagCloud",
+            "config": {
+              "sourceMode": "field",
+              "fieldName": "Title",
+              "weightOp": "count",
+              "maxTags": 50,
+              "minFrequency": 5,
+              "colorScheme": "categorical"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "519FDC29-66B7-4D25-9DED-118D723F0FFE"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Member Renewal Signals",
+      "Name": "MoreCheese — Spend-Weighted Member Segments (Tag Cloud)",
+      "Description": "Revenue-weighted tag cloud sizing ICF member segments by cumulative TotalOrderSpend with sequential intensity coloring and segment drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "TotalOrderSpend > 0",
+      "CustomWhereClause": true,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=TagCloud",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=TagCloud",
+            "config": {
+              "sourceMode": "field",
+              "fieldName": "MemberSegment",
+              "weightField": "TotalOrderSpend",
+              "weightOp": "sum",
+              "maxTags": 30,
+              "minFrequency": 1,
+              "colorScheme": "sequential"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "96198EA9-6E72-44BA-8ABA-ABA8A9B0BDFF"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Competition Entries",
+      "Name": "MoreCheese — Competition Artisan Cheeses Cloud (Tag Cloud)",
+      "Description": "Interactive brand-colored word cloud of World Cheese Cup artisan cheese entries sized by competition frequency with click-to-drill-down.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "ViewTypeID": "@lookup:MJ: View Types.Name=TagCloud",
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=TagCloud",
+            "config": {
+              "sourceMode": "field",
+              "fieldName": "ProductName",
+              "weightOp": "count",
+              "maxTags": 50,
+              "minFrequency": 1,
+              "colorScheme": "brand"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "DBD07318-AB6C-4928-9CA4-34A992866150"
+    }
+  }
+]
