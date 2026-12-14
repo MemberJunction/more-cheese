@@ -392,6 +392,42 @@
       "directory": "credentials",
       "removed": "2026-12-14",
       "reason": "Retire the demo Skip registry credential from the source seed. Local dashboard components require no registry. Preserve any credential already installed and leave private Skip authoring keys untouched."
+    },
+    {
+      "id": "367C6BFD-C095-4DDF-AF06-5C110E7D972A",
+      "directory": "resource-permissions",
+      "removed": "2026-12-14",
+      "reason": "Retire the system-issued UI role Edit grant for the CEO dashboard. The demo template now owns it and each presenter gets a personal copy."
+    },
+    {
+      "id": "F8C9AC85-D7F3-4FA9-9AFF-413608142CBA",
+      "directory": "resource-permissions",
+      "removed": "2026-12-14",
+      "reason": "Retire the system-issued UI role Edit grant for the CFO dashboard. The demo template now owns it and each presenter gets a personal copy."
+    },
+    {
+      "id": "252A26D6-D84B-4497-A048-E44618189A41",
+      "directory": "resource-permissions",
+      "removed": "2026-12-14",
+      "reason": "Retire the system-issued UI role Edit grant for the VP Membership & Events dashboard. The demo template now owns it and each presenter gets a personal copy."
+    },
+    {
+      "id": "C2BBAE9E-2BBC-46A4-B1E2-2C19236FFF16",
+      "directory": "resource-permissions",
+      "removed": "2026-12-14",
+      "reason": "Retire the system-issued UI role Edit grant for the IT & AI Platform Admin dashboard. The demo template now owns it and each presenter gets a personal copy."
+    },
+    {
+      "id": "216FBD8A-DDD1-4DF3-9476-A3B92FA4E17B",
+      "directory": "resource-permissions",
+      "removed": "2026-12-14",
+      "reason": "Retire the system-issued UI role Edit grant for the Data & AI Analyst dashboard. The demo template now owns it and each presenter gets a personal copy."
+    },
+    {
+      "id": "C2F7FE79-B123-4C21-B39A-C36DE5098B48",
+      "directory": "resource-permissions",
+      "removed": "2026-12-14",
+      "reason": "Retire the system-issued UI role Edit grant for the Power User dashboard. The demo template now owns it and each presenter gets a personal copy."
     }
   ]
 }

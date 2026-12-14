@@ -3,7 +3,7 @@
     "fields": {
       "Name": "MoreCheese Role Dashboards",
       "Description": "Role-based executive, finance, membership, platform admin, analyst, and daily member services dashboards for the International Cheese Federation (MoreCheese) demo.",
-      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+      "UserID": "@lookup:MJ: Users.Email=demo.user@morecheese.org"
     },
     "primaryKey": {
       "ID": "C55ADAA2-6F38-48F7-8E29-B13DD4D014DF"

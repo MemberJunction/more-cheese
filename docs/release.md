@@ -75,6 +75,19 @@ Run the usual logged config push on that same database without forcing updates. 
 captured dashboard SQL once in the consolidated seed alongside the sync logs. Check for
 duplicate dashboard updates before packaging. Installers and upgrades run migrations only.
 
+### Verify the presenter Home switcher
+
+On a disposable host with the candidate seed applied, clone `demo.user@morecheese.org` to
+a new email using the [presenter setup](../README.md#-the-demo-user-and-your-own-login).
+The clone summary should show 10 dashboards, 2 dashboard categories and 10 category links.
+Check **Home → gear → Switch Dashboard** as the new presenter. Count the ten choices in
+the picker separately from the shortcut tiles. Open **CEO — Executive Association Pulse**,
+wait for the data, reload and return to **Default Home**.
+
+Keep both dashboard categories and all ten dashboards under the demo template. The
+system account can share the underlying saved views, but a grant from that account to
+edit a template-owned dashboard fails the owner check and rolls back the sync.
+
 ### Check the consolidated seed
 
 This repo's seed is **several files, not one**: `generated/` is ~88 MB, so the seed ships as

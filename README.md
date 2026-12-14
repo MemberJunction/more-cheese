@@ -219,6 +219,16 @@ as a copy of it:
 
 - **Later, for anyone:** `mj user clone --from demo.user@morecheese.org --email them@example.com --first Them --last Name`
 
+With the next configuration seed, a new presenter can open **Home → gear → Switch Dashboard**
+and choose any of the ten pinned dashboards. Try **CEO — Executive Association Pulse**, then
+select **Default Home** to return. The four classic dashboards and six role dashboards are
+personal copies. Editing one leaves the template and other presenters' dashboards unchanged.
+
+Installing again with an existing email skips cloning. An upgrade preserves earlier copies,
+pins and Home selections. To give an existing account a missing dashboard, have its owner
+share the dashboard or its category directly with that user. Pinning a shortcut alone does
+not give the user access through **Switch Dashboard**.
+
 The copy is always a new user, so use an email that doesn't have one yet. Don't sign in as the
 template itself: Explorer shows a red banner if you do, because whatever you change there is
 copied to every new user.

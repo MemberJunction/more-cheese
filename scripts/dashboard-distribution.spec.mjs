@@ -255,16 +255,50 @@ test('the Skip authoring client is still installed for users with their own key'
     assert.equal(manifest.dependencies['skip-client'].repository, 'https://github.com/BlueCypress/Skip-Client-Open-App');
 });
 
-test('a new presenter inherits ten distinct dashboard pins backed by the install seed', () => {
+// The grid displays pins even if their targets aren't copied. Switch Dashboard
+// needs the new presenter to own the Config dashboards referenced by those pins.
+test('the template owns every pinned dashboard, its category and its library link', () => {
+    const { email } = json('../mj-app.json').templateUser;
+    assert.ok(records('users').some(row => row.fields.Email === email && row.fields.IsTemplate && row.fields.IsActive));
+    const owner = '@lookup:MJ: Users.Email=' + email;
     const settings = records('user-settings').find(row => row.fields.Setting === 'HomeApp.PinnedItems'
-        && row.fields.UserID === '@lookup:MJ: Users.Email=demo.user@morecheese.org');
+        && row.fields.UserID === owner);
+    assert.ok(settings, 'Missing template Home pins');
     const pins = JSON.parse(settings.fields.Value).filter(pin => pin.ResourceType === 'Dashboards');
     const targets = new Set(pins.map(pin => pin.Configuration.dashboardId.toUpperCase()));
     assert.equal(targets.size, pins.length);
-    for (const dashboard of records('dashboards')) {
-        assert.ok(targets.has(dashboard.primaryKey.ID.toUpperCase()), 'Missing dashboard pin for ' + dashboard.fields.Name);
-    }
     assert.ok(targets.size >= 10);
+    for (const pin of pins) {
+        assert.equal(pin.Configuration.recordId.toUpperCase(), pin.Configuration.dashboardId.toUpperCase(), pin.DisplayName);
+    }
+    const dashboards = records('dashboards');
+    const categories = new Set(records('dashboard-categories').filter(row => row.fields.UserID === owner)
+        .map(row => row.primaryKey.ID.toUpperCase()));
+    const links = records('dashboard-category-links').filter(row => row.fields.UserID === owner);
+    // Clones reuse names, so sync must reference the original IDs unambiguously.
+    for (const { fields } of dashboards) {
+        assert.equal(fields.UserID, owner, 'Dashboard would be left behind on clone: ' + fields.Name);
+        assert.equal(fields.Type, 'Config', fields.Name);
+        assert.ok(categories.has(fields.CategoryID.toUpperCase()), 'Missing template category for ' + fields.Name);
+    }
+    for (const { fields } of links) {
+        assert.ok(categories.has(fields.DashboardCategoryID.toUpperCase()), 'Missing link category for ' + fields.DisplayName);
+    }
+    assert.deepEqual(new Set(dashboards.map(row => row.primaryKey.ID.toUpperCase())), targets);
+    assert.deepEqual(new Set(links.map(row => row.fields.DashboardID.toUpperCase())), targets);
+});
+
+test('system sync shares the saved views without trying to grant edits on presenter dashboards', () => {
+    const views = json('user-views/.role-dashboard-views.json');
+    const permissions = json('resource-permissions/.role-dashboard-permissions.json');
+    for (const { fields } of permissions) {
+        assert.equal(fields.ResourceTypeID, '@lookup:MJ: Resource Types.Name=User Views');
+        assert.equal(fields.RoleID, '@lookup:MJ: Roles.Name=UI');
+        assert.equal(fields.PermissionLevel, 'View');
+        assert.equal(fields.Status, 'Approved');
+    }
+    assert.deepEqual(new Set(permissions.map(row => row.fields.ResourceRecordID.toUpperCase())),
+        new Set(views.map(row => row.primaryKey.ID.toUpperCase())));
 });
 
 test('release capture maps MJ procedures separately from the app schema', () => {
