@@ -5,7 +5,11 @@
   },
   "sqlLogging": {
     "outputDirectory": "../migrations/codegen/generated",
-    "formatAsMigration": true
+    "formatAsMigration": true,
+    "schemaPlaceholders": [
+      { "schema": "__mj", "placeholder": "${mjSchema}" },
+      { "schema": "morecheese_members", "placeholder": "${flyway:defaultSchema}" }
+    ]
   },
   "directoryOrder": [
     "companies",

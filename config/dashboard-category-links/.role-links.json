@@ -1,0 +1,74 @@
+[
+  {
+    "primaryKey": {
+      "ID": "8EF76B97-A52D-49D5-8E40-E99350A2699C"
+    },
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=demo.user@morecheese.org",
+      "DashboardCategoryID": "8D2F4A61-3B7C-4E9D-A5F1-2C6B8E0D4A93",
+      "DashboardID": "75850004-0001-4000-8000-000000000001",
+      "DisplayName": "CEO — Executive Association Pulse",
+      "Sequence": 5
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "6B12AF87-364C-491B-88B3-F975E074A39A"
+    },
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=demo.user@morecheese.org",
+      "DashboardCategoryID": "8D2F4A61-3B7C-4E9D-A5F1-2C6B8E0D4A93",
+      "DashboardID": "75850004-0001-4000-8000-000000000002",
+      "DisplayName": "CFO — Revenue & Orders Workbench",
+      "Sequence": 6
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "BD085491-D19A-4B95-AADD-DB5E6D15FC61"
+    },
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=demo.user@morecheese.org",
+      "DashboardCategoryID": "8D2F4A61-3B7C-4E9D-A5F1-2C6B8E0D4A93",
+      "DashboardID": "75850004-0001-4000-8000-000000000003",
+      "DisplayName": "VP Membership & Events — Growth Hub",
+      "Sequence": 7
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "B461B2D3-2481-4BF5-8DD1-18F65D37FAD7"
+    },
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=demo.user@morecheese.org",
+      "DashboardCategoryID": "8D2F4A61-3B7C-4E9D-A5F1-2C6B8E0D4A93",
+      "DashboardID": "75850004-0001-4000-8000-000000000004",
+      "DisplayName": "IT & AI Platform Admin — Operations Cockpit",
+      "Sequence": 8
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "80D98FEB-38E1-46A3-ABB3-E640B2E2786C"
+    },
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=demo.user@morecheese.org",
+      "DashboardCategoryID": "8D2F4A61-3B7C-4E9D-A5F1-2C6B8E0D4A93",
+      "DashboardID": "75850004-0001-4000-8000-000000000005",
+      "DisplayName": "Data & AI Analyst — Multi-Pane Workbench",
+      "Sequence": 9
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "32D32724-EA4B-4019-8B40-3494CF5CF180"
+    },
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=demo.user@morecheese.org",
+      "DashboardCategoryID": "8D2F4A61-3B7C-4E9D-A5F1-2C6B8E0D4A93",
+      "DashboardID": "75850004-0001-4000-8000-000000000006",
+      "DisplayName": "Power User — Daily Member Services Home",
+      "Sequence": 10
+    }
+  }
+]

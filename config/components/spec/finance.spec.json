@@ -1,0 +1,115 @@
+{
+  "name": "FinanceAnalytics",
+  "title": "Finance Analytics",
+  "description": "Monthly gross sales, year-over-year comparisons, net sales by product category, membership revenue and average spend by join year.",
+  "properties": [
+    {
+      "name": "metric",
+      "type": "string",
+      "required": false,
+      "defaultValue": "category",
+      "description": "Select monthly, annual, category, dues, duesTrend or lifetime."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Optional CSS class name for styling the root container."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Optional inline CSS styles for host panel integration."
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": 5000,
+      "description": "Number of rows requested per page."
+    }
+  ],
+  "events": [
+    {
+      "name": "onItemSelect",
+      "description": "Fires when a user clicks or highlights an individual metric bar, category row, or cohort card.",
+      "parameters": [
+        {
+          "name": "item",
+          "type": "{ key: string; label: string; primaryValue: number; secondaryValue?: number; percentage?: number }",
+          "description": "The selected data point payload."
+        }
+      ]
+    }
+  ],
+  "location": "embedded",
+  "version": "1.0.0",
+  "namespace": "MoreCheese/analytics",
+  "type": "dashboard",
+  "category": "Analytics",
+  "usageExample": "<FinanceAnalytics utilities={utilities} />",
+  "dependencies": [],
+  "libraries": [],
+  "code": "@file:../code/finance.js",
+  "dataRequirements": {
+    "mode": "views",
+    "entities": [
+      {
+        "name": "MoreCheese: Member Profiles",
+        "displayFields": [
+          "ID",
+          "JoinDate",
+          "PersonID"
+        ],
+        "sortFields": [
+          "ID"
+        ]
+      },
+      {
+        "name": "MJ_BizApps_Orders: Order Headers",
+        "displayFields": [
+          "ID",
+          "OrderDate",
+          "TotalGross",
+          "BillToPersonID"
+        ],
+        "sortFields": [
+          "ID"
+        ],
+        "filterFields": [
+          "Status",
+          "OrderType"
+        ]
+      },
+      {
+        "name": "MJ_BizApps_Orders: Products",
+        "displayFields": [
+          "ID",
+          "ProductCategory",
+          "Name"
+        ],
+        "sortFields": [
+          "ID"
+        ]
+      },
+      {
+        "name": "MJ_BizApps_Orders: Order Lines",
+        "displayFields": [
+          "ID",
+          "OrderHeaderID",
+          "ProductID",
+          "LineTotalNet"
+        ],
+        "sortFields": [
+          "ID"
+        ],
+        "filterFields": [
+          "IsRollupParent"
+        ]
+      }
+    ]
+  },
+  "functionalRequirements": "# FinanceAnalytics\n\nA standalone, compact, and responsive embedded analytics dashboard component for More Cheese that renders dedicated financial visualizations based on a host-configured `metric` prop.",
+  "technicalDesign": "Page eligible sale orders and sum gross by UTC month. Join non-rollup lines by ID for category, dues and duesTrend. Membership revenue includes all categories containing membership. Average gross spend includes members with no orders."
+}

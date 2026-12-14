@@ -1,0 +1,123 @@
+{
+  "name": "EventsLearning",
+  "title": "Events & Learning Analytics",
+  "description": "Event schedules, quarterly check-ins, monthly completions, enrollment rankings and course duration.",
+  "properties": [
+    {
+      "name": "metric",
+      "type": "string",
+      "required": false,
+      "defaultValue": "events",
+      "description": "Select events, attendance, completions, courses or duration."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Optional host container CSS class name."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Optional inline CSS styles passed to the root container."
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": 1000,
+      "description": "Profiles or records requested per page."
+    }
+  ],
+  "events": [
+    {
+      "name": "onMetricLoaded",
+      "description": "Fired when active metric query and aggregation completes successfully.",
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "{ metric: string; totalRecords: number; aggregatedCount: number }",
+          "description": "Summary metadata of the fetched and processed metric dataset."
+        }
+      ]
+    },
+    {
+      "name": "onItemClick",
+      "description": "Fired when an operational record or chart item is selected by the user.",
+      "parameters": [
+        {
+          "name": "item",
+          "type": "{ metric: string; id?: string; label: string; value?: number }",
+          "description": "Contextual details of the clicked event, cohort, or chart bar."
+        }
+      ]
+    }
+  ],
+  "location": "embedded",
+  "version": "1.0.0",
+  "namespace": "MoreCheese/analytics",
+  "type": "dashboard",
+  "category": "Analytics",
+  "usageExample": "<EventsLearning utilities={utilities} />",
+  "dependencies": [],
+  "libraries": [],
+  "code": "@file:../code/learning.js",
+  "dataRequirements": {
+    "mode": "views",
+    "entities": [
+      {
+        "name": "MJ_BizApps_Orders: Event Products",
+        "displayFields": [
+          "ID",
+          "EventStartsAt",
+          "Name",
+          "Capacity"
+        ],
+        "sortFields": [
+          "ID"
+        ]
+      },
+      {
+        "name": "MJ_BizApps_Orders: Event Order Lines",
+        "displayFields": [
+          "ID",
+          "CheckInAt"
+        ],
+        "sortFields": [
+          "ID"
+        ],
+        "filterFields": [
+          "AttendanceStatus",
+          "CheckInAt"
+        ]
+      },
+      {
+        "name": "MoreCheese: Course Enrollments",
+        "displayFields": [
+          "ID",
+          "CompletedOn",
+          "Course"
+        ],
+        "sortFields": [
+          "ID"
+        ],
+        "filterFields": [
+          "CompletedOn"
+        ]
+      },
+      {
+        "name": "MoreCheese: Courses",
+        "displayFields": [
+          "ID",
+          "DurationWeeks"
+        ],
+        "sortFields": [
+          "ID"
+        ]
+      }
+    ]
+  },
+  "functionalRequirements": "# EventsLearning\n\nA versatile embedded dashboard component designed for More Cheese operations that renders one of five distinct analytical panels based on a host-provided `metric` prop, covering event schedules, attendance metrics, completion trends, course popularity, and offering durations.",
+  "technicalDesign": "The host selects the metric with a string property. Page through the required views using stable ID order and project only necessary fields. Group and render the selected metric in React with no remote components."
+}

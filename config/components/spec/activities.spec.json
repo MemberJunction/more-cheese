@@ -1,0 +1,69 @@
+{
+  "name": "MemberActivity",
+  "title": "Member Activity Dashboard",
+  "description": "Standalone, host-configurable embedded activity visualizer rendering either email outcome distributions or deduplicated monthly member activity trends.",
+  "properties": [
+    {
+      "name": "metric",
+      "type": "string",
+      "defaultValue": "timeline",
+      "required": false,
+      "description": "Controls the active visualization mode. When 'email', displays Email Activity by Outcome distribution. When 'timeline' (default), displays Member Activity Timeline monthly trends."
+    }
+  ],
+  "events": [],
+  "location": "embedded",
+  "version": "1.0.0",
+  "namespace": "MoreCheese/analytics",
+  "type": "dashboard",
+  "category": "Analytics",
+  "usageExample": "<MemberActivity utilities={utilities} />",
+  "dependencies": [],
+  "libraries": [],
+  "code": "@file:../code/activities.js",
+  "dataRequirements": {
+    "mode": "views",
+    "entities": [
+      {
+        "name": "MoreCheese: Member Profiles",
+        "displayFields": [
+          "ID",
+          "PersonID"
+        ],
+        "sortFields": [
+          "ID"
+        ]
+      },
+      {
+        "name": "MJ_BizApps_Common: Activities",
+        "displayFields": [
+          "ID",
+          "StartedAt",
+          "Outcome"
+        ],
+        "sortFields": [
+          "ID"
+        ],
+        "filterFields": [
+          "ActivityType"
+        ]
+      },
+      {
+        "name": "MJ_BizApps_Common: Activity Links",
+        "displayFields": [
+          "ID",
+          "ActivityID",
+          "RecordUUID"
+        ],
+        "sortFields": [
+          "ID"
+        ],
+        "filterFields": [
+          "Entity"
+        ]
+      }
+    ]
+  },
+  "functionalRequirements": "Show monthly activity counts for members and a separate distribution of email outcomes. Display loading, empty and retry states.",
+  "technicalDesign": "Use projected, ordered RunView pages. Group email outcomes or join member profile IDs to dated activities through person links, counting each linked activity once per UTC month."
+}

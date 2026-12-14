@@ -1,0 +1,18 @@
+{
+  "name": "OrganizationActivityRankingView",
+  "title": "Organization Activity Ranking",
+  "description": "View Organization Activity Ranking using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Organization Activity Ranking using the embedded More Cheese component.",
+  "technicalDesign": "Render the local MemberSignals Dashboard component with the organizations metric selected.",
+  "usageExample": "<OrganizationActivityRankingView />",
+  "code": "function OrganizationActivityRankingView(props) { return React.createElement(props.components.MemberSignals, { ...props, metric: \"organizations\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/signals.spec.json"
+  ]
+}

@@ -8,7 +8,7 @@
     ],
     "fields": {
       "Name": "More Cheese Shared Key",
-      "Description": "Encrypts the read-only demo credentials More Cheese ships (Dropbox, Skip component registry). The More Cheese team shares the key with everyone installing More Cheese; set it as MORECHEESE_SHARED_KEY in MJAPI's environment.",
+      "Description": "Protects the read-only demo Dropbox OAuth credential. Set MORECHEESE_SHARED_KEY in the MJAPI environment to enable the Knowledge Hub Dropbox source. Pinned dashboards do not require this key.",
       "EncryptionKeySourceID": "@lookup:MJ: Encryption Key Sources.Name=Environment Variable",
       "EncryptionAlgorithmID": "@lookup:MJ: Encryption Algorithms.Name=AES-256-GCM",
       "KeyLookupValue": "MORECHEESE_SHARED_KEY",

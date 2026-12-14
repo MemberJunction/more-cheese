@@ -54,6 +54,29 @@ The recipe is [`migrations/_README.md`](../migrations/_README.md) and the captur
 [`codegen-and-metadata-migrations.md`](template-docs/codegen-and-metadata-migrations.md) — read it
 there, it is not duplicated here.
 
+### Capture classic dashboard updates before config sync
+
+Use a disposable SQL Server build database with published seeds applied, including v1.2 Part 5.
+Hold back unreleased seeds. From the built MJ checkout, confirm the configured scratch database
+by name and choose a new absolute output path outside the normal sync logs.
+
+```sh
+node ../more-cheese/scripts/capture-dashboard-layouts.mjs \
+  --disposable-db MJ_MoreCheese_ReleaseScratch_42 --output /tmp/more-cheese-layouts.sql
+```
+
+Allowed names are `MJ_MoreCheese_ReleaseScratch_` plus an alphanumeric suffix or
+`MJPerf_Dash<digits>_<hex>`. The helper validates the four existing classic dashboards as
+their synthetic template owner and saves only changed layouts and descriptions. It never
+creates dashboards. A matching database produces no file. Keep the first successful capture.
+If a save or verification fails, rebuild the scratch database before retrying.
+
+Run the usual logged config push on that same database without forcing updates. Include the
+captured dashboard SQL once in the consolidated seed alongside the sync logs. Check for
+duplicate dashboard updates before packaging. Installers and upgrades run migrations only.
+
+### Check the consolidated seed
+
 This repo's seed is **several files, not one**: `generated/` is ~88 MB, so the seed ships as
 `V<stamp>__v1.2.x__Metadata_Sync_PartNofM.sql` parts. `check:seed-cadence` enforces that they form
 one complete generation — one stamp, a gapless `1of M … M of M` run — because the way a part goes

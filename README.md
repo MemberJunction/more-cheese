@@ -119,7 +119,7 @@ flowchart TD
 
 | Setup Path | Best For | Entry Command | Full Instructions |
 |---|---|---|---|
-| **Path A — OpenApp Install** | Adding More Cheese to an existing MJ host | `npx mj app install more-cheese` | [SHOWCASE_GUIDE §3 Path A](docs/SHOWCASE_GUIDE.md#path-a--one-command-openapp-install-mj-app-install) |
+| **Path A — OpenApp Install** | Adding More Cheese to an existing MJ host | `mj app install https://github.com/MemberJunction/more-cheese` | [SHOWCASE_GUIDE §3 Path A](docs/SHOWCASE_GUIDE.md#path-a--one-command-openapp-install-mj-app-install) |
 | **Path B — Full 17-App Dev Rig** | Running all 17 BizApps + Spaces + Elections + Community + Artifacts from `next` | `scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com` | [SHOWCASE_GUIDE §3 Path B](docs/SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--17-sibling-bizapps) |
 | **Path C — Loom World Simulation** | Extending causal rules, appending monthly cycles & running all 21 CI gates | `npm run validate:loom && npm run generate` | [SHOWCASE_GUIDE §3 Path C](docs/SHOWCASE_GUIDE.md#path-c--re-running--extending-the-loom-causal-simulation--21-validation-gates) |
 
@@ -225,24 +225,21 @@ copied to every new user.
 
 ---
 
-## 🔑 Shared demo credentials
+## 🔑 Optional Dropbox access
 
-More Cheese ships a few **read-only, demo-only** credentials so a fresh install works end to end:
+The pinned dashboards load their components from local `MJ: Components` records. They need neither a Skip API key nor `MORECHEESE_SHARED_KEY`.
 
-| Credential | What it unlocks |
-|---|---|
-| `Dropbox OAuth` | The demo Dropbox (`vault/internal`) as a Knowledge Hub source |
-| `Component Registry: Skip` | The Skip components the pinned dashboards are built from |
+The installer includes Skip Client so presenters can use a private Skip API key to create new components. The dashboard layouts and the seeded conversation links use embedded code from the release seed. Opening those components requires no connection to the Skip registry. Historical artifact versions and personal dashboard copies from earlier releases are preserved.
 
-They are in `config/credentials`, **encrypted with the More Cheese Shared Key** (`config/encryption-keys`), never in plain text and never with any one install's own key.
-
-**The key is meant to be shared with everyone who installs More Cheese.** Until the More Cheese portal is ready (#137), get it from the More Cheese team. Put it in MJAPI's environment (`packages/MJAPI/.env`), then restart MJAPI:
+Knowledge Hub uses the read-only `Dropbox OAuth` credential in `config/credentials` to access the demo Dropbox drive (`vault/internal`). The More Cheese Shared Key (`config/encryption-keys`) protects this credential. To enable the drive, get the key from the More Cheese team (#137), add it to `packages/MJAPI/.env` and restart MJAPI.
 
 ```bash
 MORECHEESE_SHARED_KEY=<the key from the More Cheese team>
 ```
 
-Without it More Cheese still installs and runs. The shipped credentials stay encrypted (MJAPI logs one warning naming `MORECHEESE_SHARED_KEY`), so Knowledge Hub has no Dropbox source and the Skip dashboards can't load their components. An install that has its own Skip component registry key (`REGISTRY_API_KEY_SKIP`, or a Skip API key the Skip client uses for the registry) uses that instead.
+Without the key, MJAPI logs a warning and the Dropbox source stays unavailable.
+
+On upgrades, leave existing Skip credentials and host registry overrides in place. Older releases may have seeded a Skip credential, and other apps or authoring tools may still use it.
 
 ### For maintainers: adding or rotating a shared credential
 
@@ -250,8 +247,8 @@ Everyone with the key can read every credential under it, so **only read-only, d
 
 ```bash
 node scripts/seal-credential.mjs new-key        # once: a new key, which the More Cheese team then hands out
-# values file: the credential type's fields, e.g. {"apiKey":"…"}. Keep it outside the repo.
-MORECHEESE_SHARED_KEY=<key> npm run seal:credential -- --name "Component Registry: Skip" --values-file ~/skip.json
+# Keep the JSON file containing the credential fields outside the repo.
+MORECHEESE_SHARED_KEY=<key> npm run seal:credential -- --name "Dropbox OAuth" --values-file ~/dropbox.json
 MORECHEESE_SHARED_KEY=<key> node scripts/seal-credential.mjs verify   # lists field names, never values
 ```
 
@@ -311,22 +308,22 @@ More Cheese follows MemberJunction's **Publish-Then-No-Breaking-Changes Policy**
    NODE_OPTIONS=--max-old-space-size=16384 npx mj sync push --dir ./metadata --format=json
    ```
 
-> **Note on metadata roots**: In `mj-app.json`, `metadata.directory` specifies `generated` for OpenApp manifest validation. The `config/` tree holds Explorer-authored queries, conversations, and Sonar models, while `metadata/` holds ML training pipelines, record processes, the `16` native `MJ Docs`/`MJ Slides`/`MJ Sheets` showcase artifacts (`metadata/artifacts/`), and the **6 MoreCheese Role Dashboards** with their **17 self-contained `@Skip` `MJ: Components`** and **6 saved `MJ: User Views`** (`metadata/components/`, `metadata/user-views/`, `metadata/dashboard-categories/`, `metadata/dashboards/`, `metadata/resource-permissions/`).
+> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds ML training pipelines, record processes, showcase views and 16 native MJ Docs, Slides and Sheets artifacts.
 
-### 📊 Role-Based Dashboards, Self-Contained `@Skip` Components & Saved Views (`metadata/`)
+### 📊 Role dashboards, local components and saved views (`config/`)
 
 More Cheese ships **6 role-tailored `MJ: Dashboards`** under the **`MoreCheese Role Dashboards`** category, backed by **6 saved multi-type `MJ: User Views`** (Chart, Kanban, Pivot, Cards, Grid), **9 curated SQL queries** (from `config/queries/`), and **3 live self-contained `@Skip`-generated `MJ: Components`** (`17` component records total including sub-components and embedded `Generic/UI/*` base components — zero external component registry dependency):
 
 | Role Dashboard | Layout Mode | Key Live Panels & Capabilities |
 |---|---|---|
-| **CEO — Executive Association Pulse** | Card Grid | Live `@Skip` `ExecutiveMembershipRevenuePulse` hero, Members by Segment (Pie Chart), Total Revenue by Product Category, Membership Status Overview, Notifications, My Applications |
-| **CFO — Revenue & Orders Workbench** | Card Grid | Live `@Skip` `CFOReceivablesRevenueBreakdown` hero, Orders by Status & Type (Pivot), Revenue by Category, Outstanding Receivables KPI, Member LTV by Cohort, Overdue Balances |
-| **VP Membership & Events — Growth Hub** | Card Grid | Live `@Skip` `MemberGrowthEventsOverview` hero, Competition Entries by Style (Bar Chart), Members by Segment (Pie Chart), Event Attendance, Certified Retention, Member Organizations (Cards) |
+| **CEO — Executive Association Pulse** | Card Grid | Local `ExecutiveMembershipRevenuePulse` hero, Members by Segment (Pie Chart), Total Revenue by Product Category, Membership Status Overview, Notifications, My Applications |
+| **CFO — Revenue & Orders Workbench** | Card Grid | Local `CFOReceivablesRevenueBreakdown` hero, Orders by Status & Type (Pivot), Revenue by Category, Outstanding Receivables KPI, Member LTV by Cohort, Overdue Balances |
+| **VP Membership & Events — Growth Hub** | Card Grid | Local `MemberGrowthEventsOverview` hero, Competition Entries by Style (Bar Chart), Members by Segment (Pie Chart), Event Attendance, Certified Retention, Member Organizations (Cards) |
 | **IT & AI Platform Admin — Operations Cockpit** | Card Grid | System Health & Diagnostics, Scheduling Health, AI Agent Activity, Actions Summary, AI Models Catalog, Platform Users Directory |
 | **Data & AI Analyst — Multi-Pane Workbench** | Golden Layout (2×2 dockable) | Tabbed SQL queries (Cohort LTV, Course Performance, Top Courses, Committee Counts) paired with live Pie Chart, Pivot, Bar Chart, and Course Enrollments Grid views |
 | **Power User — Daily Member Services Home** | Card Grid | Pinned Shortcuts & Dashboards, Order Pipeline (Kanban), Data Explorer Entities, New Members — Non-English Speakers onboarding queue, My Applications |
 
-All `17` component specifications live externalized under `metadata/components/spec/*.spec.json` (`SourceRegistryID: null`, `Location: "embedded"`, `Status: "Published"`, `ApprovalStatus: "Approved"`), and `metadata/.mj-sync.json` orders pushes (`components` → `user-views` → `dashboard-categories` → `dashboards` → `resource-permissions`) so foreign keys resolve cleanly in a single `mj sync push --dir ./metadata`.
+All 17 role dashboard component specifications live under `config/components/spec/`. Each has embedded code and a published, approved component record with `SourceRegistryID: null`. The push order in `config/.mj-sync.json` loads views, queries, categories and components before dashboards, then adds category links and sharing permissions.
 
 ### Building the full demo database (Spaces, committees, voting, community & artifacts)
 

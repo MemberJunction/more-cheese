@@ -1,0 +1,18 @@
+{
+  "name": "MembershipRevenueByProductView",
+  "title": "Membership Revenue by Product",
+  "description": "View Membership Revenue by Product using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Membership Revenue by Product using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Finance Analytics component with the dues metric selected.",
+  "usageExample": "<MembershipRevenueByProductView />",
+  "code": "function MembershipRevenueByProductView(props) { return React.createElement(props.components.FinanceAnalytics, { ...props, metric: \"dues\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/finance.spec.json"
+  ]
+}

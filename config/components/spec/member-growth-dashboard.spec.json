@@ -1,0 +1,79 @@
+{
+  "name": "MemberGrowthDashboard",
+  "title": "Member Growth Dashboard",
+  "description": "Responsive dashboard visualizing cumulative federation member profiles across the last five observed join years with proportional horizontal progress bars, annual acquisition counts, and historical baseline KPI cards.",
+  "properties": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Member Growth by Join Year",
+      "description": "Header title displayed at the top of the dashboard"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "defaultValue": "",
+      "description": "Descriptive subtitle explaining the dashboard timeframe and context"
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": 1000,
+      "description": "Batch page size for sequential RunView ingestion against MoreCheese: Member Profiles"
+    }
+  ],
+  "events": [
+    {
+      "name": "onDataLoaded",
+      "description": "Fires when all member profile batches are completely loaded and aggregated",
+      "parameters": [
+        {
+          "name": "summary",
+          "type": "{ historicalBaseline: number, fiveYearAdditions: number, currentTotal: number, yearsCount: number }",
+          "description": "Summary aggregate statistics computed from all member records"
+        }
+      ]
+    },
+    {
+      "name": "onError",
+      "description": "Fires when RunView ingestion encounters an unrecoverable network or database error",
+      "parameters": [
+        {
+          "name": "error",
+          "type": "string",
+          "description": "User-facing error message description"
+        }
+      ]
+    }
+  ],
+  "location": "embedded",
+  "version": "1.0.0",
+  "namespace": "MoreCheese/analytics",
+  "type": "dashboard",
+  "category": "Analytics",
+  "usageExample": "<MemberGrowthDashboard utilities={utilities} />",
+  "dependencies": [],
+  "libraries": [],
+  "code": "@file:../code/member-growth-dashboard.js",
+  "dataRequirements": {
+    "mode": "views",
+    "entities": [
+      {
+        "name": "MoreCheese: Member Profiles",
+        "displayFields": [
+          "ID",
+          "JoinDate"
+        ],
+        "sortFields": [
+          "ID"
+        ],
+        "filterFields": []
+      }
+    ]
+  },
+  "functionalRequirements": "# MemberGrowth Dashboard\n\nA responsive, standalone React dashboard component visualizing cumulative member profiles over the last five observed join years with horizontal bars, annual join counts, and complete historical baseline totals.",
+  "technicalDesign": "Read profile join dates in stable ID order and accumulate valid UTC join years before selecting the last five years. Render the baseline, total, additions and scaled bars using local React functions."
+}

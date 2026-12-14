@@ -386,6 +386,12 @@
       "directory": "resource-permissions",
       "removed": "2026-10-09",
       "reason": "User view on the retired MoreCheese event / membership-period entity (and its resource permission). The retire migration deletes these rows on every install, so the config copy could never resolve its EntityID lookup and broke `mj sync push --dir config`."
+    },
+    {
+      "id": "2A57B546-B17A-4EB1-AC02-E92F7F46E435",
+      "directory": "credentials",
+      "removed": "2026-12-14",
+      "reason": "Retire the demo Skip registry credential from the source seed. Local dashboard components require no registry. Preserve any credential already installed and leave private Skip authoring keys untouched."
     }
   ]
 }

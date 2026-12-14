@@ -1,0 +1,18 @@
+{
+  "name": "CourseCompletionTrendsView",
+  "title": "Course Completion Trends",
+  "description": "View Course Completion Trends using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Course Completion Trends using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Events & Learning Analytics component with the completions metric selected.",
+  "usageExample": "<CourseCompletionTrendsView />",
+  "code": "function CourseCompletionTrendsView(props) { return React.createElement(props.components.EventsLearning, { ...props, metric: \"completions\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/learning.spec.json"
+  ]
+}

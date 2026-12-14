@@ -1,0 +1,18 @@
+{
+  "name": "MonthlySalesAndOrdersView",
+  "title": "Monthly Sales and Orders",
+  "description": "View Monthly Sales and Orders using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Monthly Sales and Orders using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Finance Analytics component with the monthly metric selected.",
+  "usageExample": "<MonthlySalesAndOrdersView />",
+  "code": "function MonthlySalesAndOrdersView(props) { return React.createElement(props.components.FinanceAnalytics, { ...props, metric: \"monthly\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/finance.spec.json"
+  ]
+}

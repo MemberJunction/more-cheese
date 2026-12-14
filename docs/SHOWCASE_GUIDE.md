@@ -164,15 +164,15 @@ npx mj app install https://github.com/MemberJunction/more-cheese
 > npx mj user clone --from demo.user@morecheese.org --email member@your-org.example --first Jordan --last Patel
 > ```
 
-#### Optional: Unlock Shared Demo Credentials (`MORECHEESE_SHARED_KEY`)
+#### Optional Dropbox access (`MORECHEESE_SHARED_KEY`)
 
-More Cheese ships two **read-only, demo-scoped** encrypted credentials (`Dropbox OAuth` for Knowledge Hub's `vault/internal` source and `Component Registry: Skip` for pinned Skip dashboards) sealed with the More Cheese Shared Key. Add the shared key to `packages/MJAPI/.env` and restart `MJAPI`:
+The install includes Skip Client. A presenter can configure a private Skip API key later for live authoring. The pinned dashboards use local `MJ: Components` records and run without a Skip API key or the More Cheese Shared Key. To enable Knowledge Hub's `vault/internal` Dropbox source, add the shared key for the read-only `Dropbox OAuth` credential to `packages/MJAPI/.env` and restart MJAPI.
 
 ```bash
 MORECHEESE_SHARED_KEY=<shared-demo-key>
 ```
 
-Without it, More Cheese still installs and runs cleanly; only the demo Dropbox drive and Skip registry components remain locked.
+Without the shared key, only the demo Dropbox drive stays locked.
 
 ---
 
@@ -654,7 +654,7 @@ More Cheese bundles curated analytical queries directly in `config/queries/` (wi
 | `data/domain.json`, `data/ruleset/`, `data/banks/`, `data/catalogs/` | Declarative Loom world definition: ICF chapters, creamery personas, product catalog, causal lifecycle curves, and gendered DiceBear ToonHead avatar palettes. |
 | `data/spaces/`, `data/elections/`, `data/community/`, `data/plans/` | Deterministic declarative plans compiled into collaboration Spaces, cryptographic Elections, Community Forums, and Strategic Plans. |
 | `generated/` + `generated/checkpoint.json` | Accumulative Loom output (`125` directories, `230,540` verified FKs) plus continuity checkpoint enabling `base ⊆ head` monthly runs. |
-| `config/` | Explorer-authored dashboards, curated SQL queries, Sonar scoring models, template user (`demo.user@morecheese.org`), and sealed read-only demo credentials. |
+| `config/` | Explorer-authored dashboards, curated SQL queries, Sonar scoring models, template user (`demo.user@morecheese.org`), and a sealed read-only Dropbox credential. |
 | `metadata/artifacts/` | Source markdown and structured JSON definitions for all `16` native `MJ Docs`, `MJ Slides`, and `MJ Sheets` artifacts. |
 | `content/blog/` & `vault/internal/` | `1,213` public federation articles (backing the Astro site under `site/`) and `2,272` internal ICF staff memos (backing Knowledge Hub / Dropbox ingestion). |
 | `scripts/` | `build-demo-db.sh`, `load-spaces.mjs`, `load-elections.mjs`, `load-community.mjs`, `link-showcase-artifacts.mjs`, `capture-readme-screenshots.mjs`, and all `21` CI verification gates. |
