@@ -3483,12 +3483,12 @@ SET
   @CanAccess_207fd640b7de = 1
 SET
   @CanAdmin_207fd640b7de = 0
-EXEC [${mjSchema}].spCreateApplicationRole @ID = @ID_207fd640b7de,
+IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[ApplicationRole] WHERE [ID] = @ID_207fd640b7de OR ([ApplicationID] = @ApplicationID_207fd640b7de AND [RoleID] = @RoleID_207fd640b7de))
+  EXEC [${mjSchema}].spCreateApplicationRole @ID = @ID_207fd640b7de,
   @ApplicationID = @ApplicationID_207fd640b7de,
   @RoleID = @RoleID_207fd640b7de,
   @CanAccess = @CanAccess_207fd640b7de,
   @CanAdmin = @CanAdmin_207fd640b7de;
-
 GO
 
 -- Save MJ: Application Roles (core SP call only)
@@ -3507,12 +3507,12 @@ SET
   @CanAccess_a75451dee0c8 = 1
 SET
   @CanAdmin_a75451dee0c8 = 0
-EXEC [${mjSchema}].spCreateApplicationRole @ID = @ID_a75451dee0c8,
+IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[ApplicationRole] WHERE [ID] = @ID_a75451dee0c8 OR ([ApplicationID] = @ApplicationID_a75451dee0c8 AND [RoleID] = @RoleID_a75451dee0c8))
+  EXEC [${mjSchema}].spCreateApplicationRole @ID = @ID_a75451dee0c8,
   @ApplicationID = @ApplicationID_a75451dee0c8,
   @RoleID = @RoleID_a75451dee0c8,
   @CanAccess = @CanAccess_a75451dee0c8,
   @CanAdmin = @CanAdmin_a75451dee0c8;
-
 GO
 
 -- Save MJ: User Views (core SP call only)
@@ -15539,7 +15539,7 @@ SET
 SET
   @QueryID_67da2ce16a8d = '153A7F37-6B1A-4BE6-8BF1-61B40DD598C1'
 SET
-  @EntityID_67da2ce16a8d = 'E7D9813E-3C34-4233-AFCC-4CB76CFE081C'
+  @EntityID_67da2ce16a8d = '87EF481F-8E24-4863-B5DE-1E31B17E89F3'
 SET
   @DetectionMethod_67da2ce16a8d = N'AI'
 SET
@@ -15563,7 +15563,7 @@ SET
 SET
   @QueryID_06529fe5481e = '153A7F37-6B1A-4BE6-8BF1-61B40DD598C1'
 SET
-  @EntityID_06529fe5481e = 'F7DEBA2D-4E28-4C6E-971B-6099217FAB29'
+  @EntityID_06529fe5481e = 'D8B37817-4EB1-414C-9273-5977AB80DB63'
 SET
   @DetectionMethod_06529fe5481e = N'AI'
 SET
@@ -73360,7 +73360,7 @@ SET
 SET
   @QueryID_cb9b731c92da = '916AE9E7-9E7B-4632-AF98-AE032A210FE9'
 SET
-  @EntityID_cb9b731c92da = 'E7D9813E-3C34-4233-AFCC-4CB76CFE081C'
+  @EntityID_cb9b731c92da = '87EF481F-8E24-4863-B5DE-1E31B17E89F3'
 SET
   @DetectionMethod_cb9b731c92da = N'AI'
 SET
@@ -73384,7 +73384,7 @@ SET
 SET
   @QueryID_ef63f7d0ac4d = '916AE9E7-9E7B-4632-AF98-AE032A210FE9'
 SET
-  @EntityID_ef63f7d0ac4d = 'F7DEBA2D-4E28-4C6E-971B-6099217FAB29'
+  @EntityID_ef63f7d0ac4d = 'D8B37817-4EB1-414C-9273-5977AB80DB63'
 SET
   @DetectionMethod_ef63f7d0ac4d = N'AI'
 SET
@@ -95862,7 +95862,7 @@ SET
 SET
   @QueryID_de2af903d1cf = 'CC391293-12F2-42F4-AE52-9A52A82F6E40'
 SET
-  @EntityID_de2af903d1cf = 'E7D9813E-3C34-4233-AFCC-4CB76CFE081C'
+  @EntityID_de2af903d1cf = '87EF481F-8E24-4863-B5DE-1E31B17E89F3'
 SET
   @DetectionMethod_de2af903d1cf = N'AI'
 SET
@@ -95886,7 +95886,7 @@ SET
 SET
   @QueryID_6043cf469d9b = 'CC391293-12F2-42F4-AE52-9A52A82F6E40'
 SET
-  @EntityID_6043cf469d9b = 'F7DEBA2D-4E28-4C6E-971B-6099217FAB29'
+  @EntityID_6043cf469d9b = 'D8B37817-4EB1-414C-9273-5977AB80DB63'
 SET
   @DetectionMethod_6043cf469d9b = N'AI'
 SET
@@ -117870,7 +117870,6 @@ DECLARE @ID_a39b9f496018 UNIQUEIDENTIFIER,
 @ExternalID_a39b9f496018 NVARCHAR(500),
 @Name_a39b9f496018 NVARCHAR(255),
 @Description_a39b9f496018 NVARCHAR(MAX),
-@Type_a39b9f496018 NVARCHAR(50),
 @IsArchived_a39b9f496018 BIT,
 @LinkedEntityID_a39b9f496018 UNIQUEIDENTIFIER,
 @LinkedRecordID_a39b9f496018 NVARCHAR(500),
@@ -117897,8 +117896,6 @@ SET
 SET
   @Description_a39b9f496018 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_a39b9f496018 = N'Skip'
-SET
   @IsArchived_a39b9f496018 = 0
 SET
   @Status_a39b9f496018 = N'Available'
@@ -117915,7 +117912,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_a39b9f496018,
   @Description = @Description_a39b9f496018,
-  @Type = @Type_a39b9f496018,
   @IsArchived = @IsArchived_a39b9f496018,
   @LinkedEntityID = @LinkedEntityID_a39b9f496018,
   @LinkedEntityID_Clear = 1,
@@ -118159,7 +118155,6 @@ DECLARE @ID_d005013f1638 UNIQUEIDENTIFIER,
 @ExternalID_d005013f1638 NVARCHAR(500),
 @Name_d005013f1638 NVARCHAR(255),
 @Description_d005013f1638 NVARCHAR(MAX),
-@Type_d005013f1638 NVARCHAR(50),
 @IsArchived_d005013f1638 BIT,
 @LinkedEntityID_d005013f1638 UNIQUEIDENTIFIER,
 @LinkedRecordID_d005013f1638 NVARCHAR(500),
@@ -118186,8 +118181,6 @@ SET
 SET
   @Description_d005013f1638 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_d005013f1638 = N'Skip'
-SET
   @IsArchived_d005013f1638 = 0
 SET
   @Status_d005013f1638 = N'Available'
@@ -118204,7 +118197,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_d005013f1638,
   @Description = @Description_d005013f1638,
-  @Type = @Type_d005013f1638,
   @IsArchived = @IsArchived_d005013f1638,
   @LinkedEntityID = @LinkedEntityID_d005013f1638,
   @LinkedEntityID_Clear = 1,
@@ -118448,7 +118440,6 @@ DECLARE @ID_d9b141c01567 UNIQUEIDENTIFIER,
 @ExternalID_d9b141c01567 NVARCHAR(500),
 @Name_d9b141c01567 NVARCHAR(255),
 @Description_d9b141c01567 NVARCHAR(MAX),
-@Type_d9b141c01567 NVARCHAR(50),
 @IsArchived_d9b141c01567 BIT,
 @LinkedEntityID_d9b141c01567 UNIQUEIDENTIFIER,
 @LinkedRecordID_d9b141c01567 NVARCHAR(500),
@@ -118475,8 +118466,6 @@ SET
 SET
   @Description_d9b141c01567 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_d9b141c01567 = N'Skip'
-SET
   @IsArchived_d9b141c01567 = 0
 SET
   @Status_d9b141c01567 = N'Available'
@@ -118493,7 +118482,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_d9b141c01567,
   @Description = @Description_d9b141c01567,
-  @Type = @Type_d9b141c01567,
   @IsArchived = @IsArchived_d9b141c01567,
   @LinkedEntityID = @LinkedEntityID_d9b141c01567,
   @LinkedEntityID_Clear = 1,
@@ -118737,7 +118725,6 @@ DECLARE @ID_4ebab79b5587 UNIQUEIDENTIFIER,
 @ExternalID_4ebab79b5587 NVARCHAR(500),
 @Name_4ebab79b5587 NVARCHAR(255),
 @Description_4ebab79b5587 NVARCHAR(MAX),
-@Type_4ebab79b5587 NVARCHAR(50),
 @IsArchived_4ebab79b5587 BIT,
 @LinkedEntityID_4ebab79b5587 UNIQUEIDENTIFIER,
 @LinkedRecordID_4ebab79b5587 NVARCHAR(500),
@@ -118764,8 +118751,6 @@ SET
 SET
   @Description_4ebab79b5587 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_4ebab79b5587 = N'Skip'
-SET
   @IsArchived_4ebab79b5587 = 0
 SET
   @Status_4ebab79b5587 = N'Available'
@@ -118782,7 +118767,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_4ebab79b5587,
   @Description = @Description_4ebab79b5587,
-  @Type = @Type_4ebab79b5587,
   @IsArchived = @IsArchived_4ebab79b5587,
   @LinkedEntityID = @LinkedEntityID_4ebab79b5587,
   @LinkedEntityID_Clear = 1,
@@ -119026,7 +119010,6 @@ DECLARE @ID_b9d9f80aa6cb UNIQUEIDENTIFIER,
 @ExternalID_b9d9f80aa6cb NVARCHAR(500),
 @Name_b9d9f80aa6cb NVARCHAR(255),
 @Description_b9d9f80aa6cb NVARCHAR(MAX),
-@Type_b9d9f80aa6cb NVARCHAR(50),
 @IsArchived_b9d9f80aa6cb BIT,
 @LinkedEntityID_b9d9f80aa6cb UNIQUEIDENTIFIER,
 @LinkedRecordID_b9d9f80aa6cb NVARCHAR(500),
@@ -119053,8 +119036,6 @@ SET
 SET
   @Description_b9d9f80aa6cb = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_b9d9f80aa6cb = N'Skip'
-SET
   @IsArchived_b9d9f80aa6cb = 0
 SET
   @Status_b9d9f80aa6cb = N'Available'
@@ -119071,7 +119052,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_b9d9f80aa6cb,
   @Description = @Description_b9d9f80aa6cb,
-  @Type = @Type_b9d9f80aa6cb,
   @IsArchived = @IsArchived_b9d9f80aa6cb,
   @LinkedEntityID = @LinkedEntityID_b9d9f80aa6cb,
   @LinkedEntityID_Clear = 1,
@@ -119315,7 +119295,6 @@ DECLARE @ID_e54f6a394775 UNIQUEIDENTIFIER,
 @ExternalID_e54f6a394775 NVARCHAR(500),
 @Name_e54f6a394775 NVARCHAR(255),
 @Description_e54f6a394775 NVARCHAR(MAX),
-@Type_e54f6a394775 NVARCHAR(50),
 @IsArchived_e54f6a394775 BIT,
 @LinkedEntityID_e54f6a394775 UNIQUEIDENTIFIER,
 @LinkedRecordID_e54f6a394775 NVARCHAR(500),
@@ -119342,8 +119321,6 @@ SET
 SET
   @Description_e54f6a394775 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_e54f6a394775 = N'Skip'
-SET
   @IsArchived_e54f6a394775 = 0
 SET
   @Status_e54f6a394775 = N'Available'
@@ -119360,7 +119337,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_e54f6a394775,
   @Description = @Description_e54f6a394775,
-  @Type = @Type_e54f6a394775,
   @IsArchived = @IsArchived_e54f6a394775,
   @LinkedEntityID = @LinkedEntityID_e54f6a394775,
   @LinkedEntityID_Clear = 1,
@@ -119604,7 +119580,6 @@ DECLARE @ID_ea131d05c92f UNIQUEIDENTIFIER,
 @ExternalID_ea131d05c92f NVARCHAR(500),
 @Name_ea131d05c92f NVARCHAR(255),
 @Description_ea131d05c92f NVARCHAR(MAX),
-@Type_ea131d05c92f NVARCHAR(50),
 @IsArchived_ea131d05c92f BIT,
 @LinkedEntityID_ea131d05c92f UNIQUEIDENTIFIER,
 @LinkedRecordID_ea131d05c92f NVARCHAR(500),
@@ -119631,8 +119606,6 @@ SET
 SET
   @Description_ea131d05c92f = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_ea131d05c92f = N'Skip'
-SET
   @IsArchived_ea131d05c92f = 0
 SET
   @Status_ea131d05c92f = N'Available'
@@ -119649,7 +119622,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_ea131d05c92f,
   @Description = @Description_ea131d05c92f,
-  @Type = @Type_ea131d05c92f,
   @IsArchived = @IsArchived_ea131d05c92f,
   @LinkedEntityID = @LinkedEntityID_ea131d05c92f,
   @LinkedEntityID_Clear = 1,
@@ -119893,7 +119865,6 @@ DECLARE @ID_e5bf87420a62 UNIQUEIDENTIFIER,
 @ExternalID_e5bf87420a62 NVARCHAR(500),
 @Name_e5bf87420a62 NVARCHAR(255),
 @Description_e5bf87420a62 NVARCHAR(MAX),
-@Type_e5bf87420a62 NVARCHAR(50),
 @IsArchived_e5bf87420a62 BIT,
 @LinkedEntityID_e5bf87420a62 UNIQUEIDENTIFIER,
 @LinkedRecordID_e5bf87420a62 NVARCHAR(500),
@@ -119920,8 +119891,6 @@ SET
 SET
   @Description_e5bf87420a62 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_e5bf87420a62 = N'Skip'
-SET
   @IsArchived_e5bf87420a62 = 0
 SET
   @Status_e5bf87420a62 = N'Available'
@@ -119938,7 +119907,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_e5bf87420a62,
   @Description = @Description_e5bf87420a62,
-  @Type = @Type_e5bf87420a62,
   @IsArchived = @IsArchived_e5bf87420a62,
   @LinkedEntityID = @LinkedEntityID_e5bf87420a62,
   @LinkedEntityID_Clear = 1,
@@ -120182,7 +120150,6 @@ DECLARE @ID_1e095783dafe UNIQUEIDENTIFIER,
 @ExternalID_1e095783dafe NVARCHAR(500),
 @Name_1e095783dafe NVARCHAR(255),
 @Description_1e095783dafe NVARCHAR(MAX),
-@Type_1e095783dafe NVARCHAR(50),
 @IsArchived_1e095783dafe BIT,
 @LinkedEntityID_1e095783dafe UNIQUEIDENTIFIER,
 @LinkedRecordID_1e095783dafe NVARCHAR(500),
@@ -120209,8 +120176,6 @@ SET
 SET
   @Description_1e095783dafe = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_1e095783dafe = N'Skip'
-SET
   @IsArchived_1e095783dafe = 0
 SET
   @Status_1e095783dafe = N'Available'
@@ -120227,7 +120192,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_1e095783dafe,
   @Description = @Description_1e095783dafe,
-  @Type = @Type_1e095783dafe,
   @IsArchived = @IsArchived_1e095783dafe,
   @LinkedEntityID = @LinkedEntityID_1e095783dafe,
   @LinkedEntityID_Clear = 1,
@@ -120471,7 +120435,6 @@ DECLARE @ID_91b51c5a3adb UNIQUEIDENTIFIER,
 @ExternalID_91b51c5a3adb NVARCHAR(500),
 @Name_91b51c5a3adb NVARCHAR(255),
 @Description_91b51c5a3adb NVARCHAR(MAX),
-@Type_91b51c5a3adb NVARCHAR(50),
 @IsArchived_91b51c5a3adb BIT,
 @LinkedEntityID_91b51c5a3adb UNIQUEIDENTIFIER,
 @LinkedRecordID_91b51c5a3adb NVARCHAR(500),
@@ -120498,8 +120461,6 @@ SET
 SET
   @Description_91b51c5a3adb = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_91b51c5a3adb = N'Skip'
-SET
   @IsArchived_91b51c5a3adb = 0
 SET
   @Status_91b51c5a3adb = N'Available'
@@ -120516,7 +120477,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_91b51c5a3adb,
   @Description = @Description_91b51c5a3adb,
-  @Type = @Type_91b51c5a3adb,
   @IsArchived = @IsArchived_91b51c5a3adb,
   @LinkedEntityID = @LinkedEntityID_91b51c5a3adb,
   @LinkedEntityID_Clear = 1,
@@ -120760,7 +120720,6 @@ DECLARE @ID_06377050fb3f UNIQUEIDENTIFIER,
 @ExternalID_06377050fb3f NVARCHAR(500),
 @Name_06377050fb3f NVARCHAR(255),
 @Description_06377050fb3f NVARCHAR(MAX),
-@Type_06377050fb3f NVARCHAR(50),
 @IsArchived_06377050fb3f BIT,
 @LinkedEntityID_06377050fb3f UNIQUEIDENTIFIER,
 @LinkedRecordID_06377050fb3f NVARCHAR(500),
@@ -120787,8 +120746,6 @@ SET
 SET
   @Description_06377050fb3f = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_06377050fb3f = N'Skip'
-SET
   @IsArchived_06377050fb3f = 0
 SET
   @Status_06377050fb3f = N'Available'
@@ -120805,7 +120762,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_06377050fb3f,
   @Description = @Description_06377050fb3f,
-  @Type = @Type_06377050fb3f,
   @IsArchived = @IsArchived_06377050fb3f,
   @LinkedEntityID = @LinkedEntityID_06377050fb3f,
   @LinkedEntityID_Clear = 1,
@@ -121049,7 +121005,6 @@ DECLARE @ID_0cdb76964dbf UNIQUEIDENTIFIER,
 @ExternalID_0cdb76964dbf NVARCHAR(500),
 @Name_0cdb76964dbf NVARCHAR(255),
 @Description_0cdb76964dbf NVARCHAR(MAX),
-@Type_0cdb76964dbf NVARCHAR(50),
 @IsArchived_0cdb76964dbf BIT,
 @LinkedEntityID_0cdb76964dbf UNIQUEIDENTIFIER,
 @LinkedRecordID_0cdb76964dbf NVARCHAR(500),
@@ -121076,8 +121031,6 @@ SET
 SET
   @Description_0cdb76964dbf = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_0cdb76964dbf = N'Skip'
-SET
   @IsArchived_0cdb76964dbf = 0
 SET
   @Status_0cdb76964dbf = N'Available'
@@ -121094,7 +121047,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_0cdb76964dbf,
   @Description = @Description_0cdb76964dbf,
-  @Type = @Type_0cdb76964dbf,
   @IsArchived = @IsArchived_0cdb76964dbf,
   @LinkedEntityID = @LinkedEntityID_0cdb76964dbf,
   @LinkedEntityID_Clear = 1,
@@ -121338,7 +121290,6 @@ DECLARE @ID_f18e528643f7 UNIQUEIDENTIFIER,
 @ExternalID_f18e528643f7 NVARCHAR(500),
 @Name_f18e528643f7 NVARCHAR(255),
 @Description_f18e528643f7 NVARCHAR(MAX),
-@Type_f18e528643f7 NVARCHAR(50),
 @IsArchived_f18e528643f7 BIT,
 @LinkedEntityID_f18e528643f7 UNIQUEIDENTIFIER,
 @LinkedRecordID_f18e528643f7 NVARCHAR(500),
@@ -121365,8 +121316,6 @@ SET
 SET
   @Description_f18e528643f7 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_f18e528643f7 = N'Skip'
-SET
   @IsArchived_f18e528643f7 = 0
 SET
   @Status_f18e528643f7 = N'Available'
@@ -121383,7 +121332,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_f18e528643f7,
   @Description = @Description_f18e528643f7,
-  @Type = @Type_f18e528643f7,
   @IsArchived = @IsArchived_f18e528643f7,
   @LinkedEntityID = @LinkedEntityID_f18e528643f7,
   @LinkedEntityID_Clear = 1,
@@ -121627,7 +121575,6 @@ DECLARE @ID_ccf19c5c8804 UNIQUEIDENTIFIER,
 @ExternalID_ccf19c5c8804 NVARCHAR(500),
 @Name_ccf19c5c8804 NVARCHAR(255),
 @Description_ccf19c5c8804 NVARCHAR(MAX),
-@Type_ccf19c5c8804 NVARCHAR(50),
 @IsArchived_ccf19c5c8804 BIT,
 @LinkedEntityID_ccf19c5c8804 UNIQUEIDENTIFIER,
 @LinkedRecordID_ccf19c5c8804 NVARCHAR(500),
@@ -121654,8 +121601,6 @@ SET
 SET
   @Description_ccf19c5c8804 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_ccf19c5c8804 = N'Skip'
-SET
   @IsArchived_ccf19c5c8804 = 0
 SET
   @Status_ccf19c5c8804 = N'Available'
@@ -121672,7 +121617,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_ccf19c5c8804,
   @Description = @Description_ccf19c5c8804,
-  @Type = @Type_ccf19c5c8804,
   @IsArchived = @IsArchived_ccf19c5c8804,
   @LinkedEntityID = @LinkedEntityID_ccf19c5c8804,
   @LinkedEntityID_Clear = 1,
@@ -121916,7 +121860,6 @@ DECLARE @ID_fe7e32716710 UNIQUEIDENTIFIER,
 @ExternalID_fe7e32716710 NVARCHAR(500),
 @Name_fe7e32716710 NVARCHAR(255),
 @Description_fe7e32716710 NVARCHAR(MAX),
-@Type_fe7e32716710 NVARCHAR(50),
 @IsArchived_fe7e32716710 BIT,
 @LinkedEntityID_fe7e32716710 UNIQUEIDENTIFIER,
 @LinkedRecordID_fe7e32716710 NVARCHAR(500),
@@ -121943,8 +121886,6 @@ SET
 SET
   @Description_fe7e32716710 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_fe7e32716710 = N'Skip'
-SET
   @IsArchived_fe7e32716710 = 0
 SET
   @Status_fe7e32716710 = N'Available'
@@ -121961,7 +121902,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_fe7e32716710,
   @Description = @Description_fe7e32716710,
-  @Type = @Type_fe7e32716710,
   @IsArchived = @IsArchived_fe7e32716710,
   @LinkedEntityID = @LinkedEntityID_fe7e32716710,
   @LinkedEntityID_Clear = 1,
@@ -122205,7 +122145,6 @@ DECLARE @ID_54bbbc4b7eaf UNIQUEIDENTIFIER,
 @ExternalID_54bbbc4b7eaf NVARCHAR(500),
 @Name_54bbbc4b7eaf NVARCHAR(255),
 @Description_54bbbc4b7eaf NVARCHAR(MAX),
-@Type_54bbbc4b7eaf NVARCHAR(50),
 @IsArchived_54bbbc4b7eaf BIT,
 @LinkedEntityID_54bbbc4b7eaf UNIQUEIDENTIFIER,
 @LinkedRecordID_54bbbc4b7eaf NVARCHAR(500),
@@ -122232,8 +122171,6 @@ SET
 SET
   @Description_54bbbc4b7eaf = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_54bbbc4b7eaf = N'Skip'
-SET
   @IsArchived_54bbbc4b7eaf = 0
 SET
   @Status_54bbbc4b7eaf = N'Available'
@@ -122250,7 +122187,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_54bbbc4b7eaf,
   @Description = @Description_54bbbc4b7eaf,
-  @Type = @Type_54bbbc4b7eaf,
   @IsArchived = @IsArchived_54bbbc4b7eaf,
   @LinkedEntityID = @LinkedEntityID_54bbbc4b7eaf,
   @LinkedEntityID_Clear = 1,
@@ -122494,7 +122430,6 @@ DECLARE @ID_641af3c317e5 UNIQUEIDENTIFIER,
 @ExternalID_641af3c317e5 NVARCHAR(500),
 @Name_641af3c317e5 NVARCHAR(255),
 @Description_641af3c317e5 NVARCHAR(MAX),
-@Type_641af3c317e5 NVARCHAR(50),
 @IsArchived_641af3c317e5 BIT,
 @LinkedEntityID_641af3c317e5 UNIQUEIDENTIFIER,
 @LinkedRecordID_641af3c317e5 NVARCHAR(500),
@@ -122521,8 +122456,6 @@ SET
 SET
   @Description_641af3c317e5 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_641af3c317e5 = N'Skip'
-SET
   @IsArchived_641af3c317e5 = 0
 SET
   @Status_641af3c317e5 = N'Available'
@@ -122539,7 +122472,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_641af3c317e5,
   @Description = @Description_641af3c317e5,
-  @Type = @Type_641af3c317e5,
   @IsArchived = @IsArchived_641af3c317e5,
   @LinkedEntityID = @LinkedEntityID_641af3c317e5,
   @LinkedEntityID_Clear = 1,
@@ -122783,7 +122715,6 @@ DECLARE @ID_80e56991e860 UNIQUEIDENTIFIER,
 @ExternalID_80e56991e860 NVARCHAR(500),
 @Name_80e56991e860 NVARCHAR(255),
 @Description_80e56991e860 NVARCHAR(MAX),
-@Type_80e56991e860 NVARCHAR(50),
 @IsArchived_80e56991e860 BIT,
 @LinkedEntityID_80e56991e860 UNIQUEIDENTIFIER,
 @LinkedRecordID_80e56991e860 NVARCHAR(500),
@@ -122810,8 +122741,6 @@ SET
 SET
   @Description_80e56991e860 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_80e56991e860 = N'Skip'
-SET
   @IsArchived_80e56991e860 = 0
 SET
   @Status_80e56991e860 = N'Available'
@@ -122828,7 +122757,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_80e56991e860,
   @Description = @Description_80e56991e860,
-  @Type = @Type_80e56991e860,
   @IsArchived = @IsArchived_80e56991e860,
   @LinkedEntityID = @LinkedEntityID_80e56991e860,
   @LinkedEntityID_Clear = 1,
@@ -123072,7 +123000,6 @@ DECLARE @ID_dbcda627de10 UNIQUEIDENTIFIER,
 @ExternalID_dbcda627de10 NVARCHAR(500),
 @Name_dbcda627de10 NVARCHAR(255),
 @Description_dbcda627de10 NVARCHAR(MAX),
-@Type_dbcda627de10 NVARCHAR(50),
 @IsArchived_dbcda627de10 BIT,
 @LinkedEntityID_dbcda627de10 UNIQUEIDENTIFIER,
 @LinkedRecordID_dbcda627de10 NVARCHAR(500),
@@ -123099,8 +123026,6 @@ SET
 SET
   @Description_dbcda627de10 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_dbcda627de10 = N'Skip'
-SET
   @IsArchived_dbcda627de10 = 0
 SET
   @Status_dbcda627de10 = N'Available'
@@ -123117,7 +123042,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_dbcda627de10,
   @Description = @Description_dbcda627de10,
-  @Type = @Type_dbcda627de10,
   @IsArchived = @IsArchived_dbcda627de10,
   @LinkedEntityID = @LinkedEntityID_dbcda627de10,
   @LinkedEntityID_Clear = 1,
@@ -123361,7 +123285,6 @@ DECLARE @ID_40d7202a69a2 UNIQUEIDENTIFIER,
 @ExternalID_40d7202a69a2 NVARCHAR(500),
 @Name_40d7202a69a2 NVARCHAR(255),
 @Description_40d7202a69a2 NVARCHAR(MAX),
-@Type_40d7202a69a2 NVARCHAR(50),
 @IsArchived_40d7202a69a2 BIT,
 @LinkedEntityID_40d7202a69a2 UNIQUEIDENTIFIER,
 @LinkedRecordID_40d7202a69a2 NVARCHAR(500),
@@ -123388,8 +123311,6 @@ SET
 SET
   @Description_40d7202a69a2 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_40d7202a69a2 = N'Skip'
-SET
   @IsArchived_40d7202a69a2 = 0
 SET
   @Status_40d7202a69a2 = N'Available'
@@ -123406,7 +123327,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_40d7202a69a2,
   @Description = @Description_40d7202a69a2,
-  @Type = @Type_40d7202a69a2,
   @IsArchived = @IsArchived_40d7202a69a2,
   @LinkedEntityID = @LinkedEntityID_40d7202a69a2,
   @LinkedEntityID_Clear = 1,
@@ -123650,7 +123570,6 @@ DECLARE @ID_6b4434b91f19 UNIQUEIDENTIFIER,
 @ExternalID_6b4434b91f19 NVARCHAR(500),
 @Name_6b4434b91f19 NVARCHAR(255),
 @Description_6b4434b91f19 NVARCHAR(MAX),
-@Type_6b4434b91f19 NVARCHAR(50),
 @IsArchived_6b4434b91f19 BIT,
 @LinkedEntityID_6b4434b91f19 UNIQUEIDENTIFIER,
 @LinkedRecordID_6b4434b91f19 NVARCHAR(500),
@@ -123677,8 +123596,6 @@ SET
 SET
   @Description_6b4434b91f19 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_6b4434b91f19 = N'Skip'
-SET
   @IsArchived_6b4434b91f19 = 0
 SET
   @Status_6b4434b91f19 = N'Available'
@@ -123695,7 +123612,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_6b4434b91f19,
   @Description = @Description_6b4434b91f19,
-  @Type = @Type_6b4434b91f19,
   @IsArchived = @IsArchived_6b4434b91f19,
   @LinkedEntityID = @LinkedEntityID_6b4434b91f19,
   @LinkedEntityID_Clear = 1,
@@ -123939,7 +123855,6 @@ DECLARE @ID_dca8fd98b67f UNIQUEIDENTIFIER,
 @ExternalID_dca8fd98b67f NVARCHAR(500),
 @Name_dca8fd98b67f NVARCHAR(255),
 @Description_dca8fd98b67f NVARCHAR(MAX),
-@Type_dca8fd98b67f NVARCHAR(50),
 @IsArchived_dca8fd98b67f BIT,
 @LinkedEntityID_dca8fd98b67f UNIQUEIDENTIFIER,
 @LinkedRecordID_dca8fd98b67f NVARCHAR(500),
@@ -123966,8 +123881,6 @@ SET
 SET
   @Description_dca8fd98b67f = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_dca8fd98b67f = N'Skip'
-SET
   @IsArchived_dca8fd98b67f = 0
 SET
   @Status_dca8fd98b67f = N'Available'
@@ -123984,7 +123897,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_dca8fd98b67f,
   @Description = @Description_dca8fd98b67f,
-  @Type = @Type_dca8fd98b67f,
   @IsArchived = @IsArchived_dca8fd98b67f,
   @LinkedEntityID = @LinkedEntityID_dca8fd98b67f,
   @LinkedEntityID_Clear = 1,
@@ -124228,7 +124140,6 @@ DECLARE @ID_cbac4a0b65b6 UNIQUEIDENTIFIER,
 @ExternalID_cbac4a0b65b6 NVARCHAR(500),
 @Name_cbac4a0b65b6 NVARCHAR(255),
 @Description_cbac4a0b65b6 NVARCHAR(MAX),
-@Type_cbac4a0b65b6 NVARCHAR(50),
 @IsArchived_cbac4a0b65b6 BIT,
 @LinkedEntityID_cbac4a0b65b6 UNIQUEIDENTIFIER,
 @LinkedRecordID_cbac4a0b65b6 NVARCHAR(500),
@@ -124255,8 +124166,6 @@ SET
 SET
   @Description_cbac4a0b65b6 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_cbac4a0b65b6 = N'Skip'
-SET
   @IsArchived_cbac4a0b65b6 = 0
 SET
   @Status_cbac4a0b65b6 = N'Available'
@@ -124273,7 +124182,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_cbac4a0b65b6,
   @Description = @Description_cbac4a0b65b6,
-  @Type = @Type_cbac4a0b65b6,
   @IsArchived = @IsArchived_cbac4a0b65b6,
   @LinkedEntityID = @LinkedEntityID_cbac4a0b65b6,
   @LinkedEntityID_Clear = 1,
@@ -124517,7 +124425,6 @@ DECLARE @ID_8a30c0dc222e UNIQUEIDENTIFIER,
 @ExternalID_8a30c0dc222e NVARCHAR(500),
 @Name_8a30c0dc222e NVARCHAR(255),
 @Description_8a30c0dc222e NVARCHAR(MAX),
-@Type_8a30c0dc222e NVARCHAR(50),
 @IsArchived_8a30c0dc222e BIT,
 @LinkedEntityID_8a30c0dc222e UNIQUEIDENTIFIER,
 @LinkedRecordID_8a30c0dc222e NVARCHAR(500),
@@ -124544,8 +124451,6 @@ SET
 SET
   @Description_8a30c0dc222e = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_8a30c0dc222e = N'Skip'
-SET
   @IsArchived_8a30c0dc222e = 0
 SET
   @Status_8a30c0dc222e = N'Available'
@@ -124562,7 +124467,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_8a30c0dc222e,
   @Description = @Description_8a30c0dc222e,
-  @Type = @Type_8a30c0dc222e,
   @IsArchived = @IsArchived_8a30c0dc222e,
   @LinkedEntityID = @LinkedEntityID_8a30c0dc222e,
   @LinkedEntityID_Clear = 1,
@@ -124806,7 +124710,6 @@ DECLARE @ID_95afd0dc1100 UNIQUEIDENTIFIER,
 @ExternalID_95afd0dc1100 NVARCHAR(500),
 @Name_95afd0dc1100 NVARCHAR(255),
 @Description_95afd0dc1100 NVARCHAR(MAX),
-@Type_95afd0dc1100 NVARCHAR(50),
 @IsArchived_95afd0dc1100 BIT,
 @LinkedEntityID_95afd0dc1100 UNIQUEIDENTIFIER,
 @LinkedRecordID_95afd0dc1100 NVARCHAR(500),
@@ -124833,8 +124736,6 @@ SET
 SET
   @Description_95afd0dc1100 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_95afd0dc1100 = N'Skip'
-SET
   @IsArchived_95afd0dc1100 = 0
 SET
   @Status_95afd0dc1100 = N'Available'
@@ -124851,7 +124752,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_95afd0dc1100,
   @Description = @Description_95afd0dc1100,
-  @Type = @Type_95afd0dc1100,
   @IsArchived = @IsArchived_95afd0dc1100,
   @LinkedEntityID = @LinkedEntityID_95afd0dc1100,
   @LinkedEntityID_Clear = 1,
@@ -125531,7 +125431,6 @@ DECLARE @UserID_d005013f1638 UNIQUEIDENTIFIER,
 @ExternalID_d005013f1638 NVARCHAR(500),
 @Name_d005013f1638 NVARCHAR(255),
 @Description_d005013f1638 NVARCHAR(MAX),
-@Type_d005013f1638 NVARCHAR(50),
 @IsArchived_d005013f1638 BIT,
 @LinkedEntityID_d005013f1638 UNIQUEIDENTIFIER,
 @LinkedRecordID_d005013f1638 NVARCHAR(500),
@@ -125557,8 +125456,6 @@ SET
 SET
   @Description_d005013f1638 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_d005013f1638 = N'Skip'
-SET
   @IsArchived_d005013f1638 = 0
 SET
   @Status_d005013f1638 = N'Available'
@@ -125576,7 +125473,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_d005013f1638,
   @Description = @Description_d005013f1638,
-  @Type = @Type_d005013f1638,
   @IsArchived = @IsArchived_d005013f1638,
   @LinkedEntityID = @LinkedEntityID_d005013f1638,
   @LinkedEntityID_Clear = 1,
@@ -125614,7 +125510,6 @@ DECLARE @UserID_a39b9f496018 UNIQUEIDENTIFIER,
 @ExternalID_a39b9f496018 NVARCHAR(500),
 @Name_a39b9f496018 NVARCHAR(255),
 @Description_a39b9f496018 NVARCHAR(MAX),
-@Type_a39b9f496018 NVARCHAR(50),
 @IsArchived_a39b9f496018 BIT,
 @LinkedEntityID_a39b9f496018 UNIQUEIDENTIFIER,
 @LinkedRecordID_a39b9f496018 NVARCHAR(500),
@@ -125640,8 +125535,6 @@ SET
 SET
   @Description_a39b9f496018 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_a39b9f496018 = N'Skip'
-SET
   @IsArchived_a39b9f496018 = 0
 SET
   @Status_a39b9f496018 = N'Available'
@@ -125659,7 +125552,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_a39b9f496018,
   @Description = @Description_a39b9f496018,
-  @Type = @Type_a39b9f496018,
   @IsArchived = @IsArchived_a39b9f496018,
   @LinkedEntityID = @LinkedEntityID_a39b9f496018,
   @LinkedEntityID_Clear = 1,
@@ -125697,7 +125589,6 @@ DECLARE @UserID_d9b141c01567 UNIQUEIDENTIFIER,
 @ExternalID_d9b141c01567 NVARCHAR(500),
 @Name_d9b141c01567 NVARCHAR(255),
 @Description_d9b141c01567 NVARCHAR(MAX),
-@Type_d9b141c01567 NVARCHAR(50),
 @IsArchived_d9b141c01567 BIT,
 @LinkedEntityID_d9b141c01567 UNIQUEIDENTIFIER,
 @LinkedRecordID_d9b141c01567 NVARCHAR(500),
@@ -125723,8 +125614,6 @@ SET
 SET
   @Description_d9b141c01567 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_d9b141c01567 = N'Skip'
-SET
   @IsArchived_d9b141c01567 = 0
 SET
   @Status_d9b141c01567 = N'Available'
@@ -125742,7 +125631,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_d9b141c01567,
   @Description = @Description_d9b141c01567,
-  @Type = @Type_d9b141c01567,
   @IsArchived = @IsArchived_d9b141c01567,
   @LinkedEntityID = @LinkedEntityID_d9b141c01567,
   @LinkedEntityID_Clear = 1,
@@ -125780,7 +125668,6 @@ DECLARE @UserID_4ebab79b5587 UNIQUEIDENTIFIER,
 @ExternalID_4ebab79b5587 NVARCHAR(500),
 @Name_4ebab79b5587 NVARCHAR(255),
 @Description_4ebab79b5587 NVARCHAR(MAX),
-@Type_4ebab79b5587 NVARCHAR(50),
 @IsArchived_4ebab79b5587 BIT,
 @LinkedEntityID_4ebab79b5587 UNIQUEIDENTIFIER,
 @LinkedRecordID_4ebab79b5587 NVARCHAR(500),
@@ -125806,8 +125693,6 @@ SET
 SET
   @Description_4ebab79b5587 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_4ebab79b5587 = N'Skip'
-SET
   @IsArchived_4ebab79b5587 = 0
 SET
   @Status_4ebab79b5587 = N'Available'
@@ -125825,7 +125710,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_4ebab79b5587,
   @Description = @Description_4ebab79b5587,
-  @Type = @Type_4ebab79b5587,
   @IsArchived = @IsArchived_4ebab79b5587,
   @LinkedEntityID = @LinkedEntityID_4ebab79b5587,
   @LinkedEntityID_Clear = 1,
@@ -125863,7 +125747,6 @@ DECLARE @UserID_b9d9f80aa6cb UNIQUEIDENTIFIER,
 @ExternalID_b9d9f80aa6cb NVARCHAR(500),
 @Name_b9d9f80aa6cb NVARCHAR(255),
 @Description_b9d9f80aa6cb NVARCHAR(MAX),
-@Type_b9d9f80aa6cb NVARCHAR(50),
 @IsArchived_b9d9f80aa6cb BIT,
 @LinkedEntityID_b9d9f80aa6cb UNIQUEIDENTIFIER,
 @LinkedRecordID_b9d9f80aa6cb NVARCHAR(500),
@@ -125889,8 +125772,6 @@ SET
 SET
   @Description_b9d9f80aa6cb = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_b9d9f80aa6cb = N'Skip'
-SET
   @IsArchived_b9d9f80aa6cb = 0
 SET
   @Status_b9d9f80aa6cb = N'Available'
@@ -125908,7 +125789,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_b9d9f80aa6cb,
   @Description = @Description_b9d9f80aa6cb,
-  @Type = @Type_b9d9f80aa6cb,
   @IsArchived = @IsArchived_b9d9f80aa6cb,
   @LinkedEntityID = @LinkedEntityID_b9d9f80aa6cb,
   @LinkedEntityID_Clear = 1,
@@ -125946,7 +125826,6 @@ DECLARE @UserID_e54f6a394775 UNIQUEIDENTIFIER,
 @ExternalID_e54f6a394775 NVARCHAR(500),
 @Name_e54f6a394775 NVARCHAR(255),
 @Description_e54f6a394775 NVARCHAR(MAX),
-@Type_e54f6a394775 NVARCHAR(50),
 @IsArchived_e54f6a394775 BIT,
 @LinkedEntityID_e54f6a394775 UNIQUEIDENTIFIER,
 @LinkedRecordID_e54f6a394775 NVARCHAR(500),
@@ -125972,8 +125851,6 @@ SET
 SET
   @Description_e54f6a394775 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_e54f6a394775 = N'Skip'
-SET
   @IsArchived_e54f6a394775 = 0
 SET
   @Status_e54f6a394775 = N'Available'
@@ -125991,7 +125868,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_e54f6a394775,
   @Description = @Description_e54f6a394775,
-  @Type = @Type_e54f6a394775,
   @IsArchived = @IsArchived_e54f6a394775,
   @LinkedEntityID = @LinkedEntityID_e54f6a394775,
   @LinkedEntityID_Clear = 1,
@@ -126029,7 +125905,6 @@ DECLARE @UserID_ea131d05c92f UNIQUEIDENTIFIER,
 @ExternalID_ea131d05c92f NVARCHAR(500),
 @Name_ea131d05c92f NVARCHAR(255),
 @Description_ea131d05c92f NVARCHAR(MAX),
-@Type_ea131d05c92f NVARCHAR(50),
 @IsArchived_ea131d05c92f BIT,
 @LinkedEntityID_ea131d05c92f UNIQUEIDENTIFIER,
 @LinkedRecordID_ea131d05c92f NVARCHAR(500),
@@ -126055,8 +125930,6 @@ SET
 SET
   @Description_ea131d05c92f = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_ea131d05c92f = N'Skip'
-SET
   @IsArchived_ea131d05c92f = 0
 SET
   @Status_ea131d05c92f = N'Available'
@@ -126074,7 +125947,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_ea131d05c92f,
   @Description = @Description_ea131d05c92f,
-  @Type = @Type_ea131d05c92f,
   @IsArchived = @IsArchived_ea131d05c92f,
   @LinkedEntityID = @LinkedEntityID_ea131d05c92f,
   @LinkedEntityID_Clear = 1,
@@ -126112,7 +125984,6 @@ DECLARE @UserID_e5bf87420a62 UNIQUEIDENTIFIER,
 @ExternalID_e5bf87420a62 NVARCHAR(500),
 @Name_e5bf87420a62 NVARCHAR(255),
 @Description_e5bf87420a62 NVARCHAR(MAX),
-@Type_e5bf87420a62 NVARCHAR(50),
 @IsArchived_e5bf87420a62 BIT,
 @LinkedEntityID_e5bf87420a62 UNIQUEIDENTIFIER,
 @LinkedRecordID_e5bf87420a62 NVARCHAR(500),
@@ -126138,8 +126009,6 @@ SET
 SET
   @Description_e5bf87420a62 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_e5bf87420a62 = N'Skip'
-SET
   @IsArchived_e5bf87420a62 = 0
 SET
   @Status_e5bf87420a62 = N'Available'
@@ -126157,7 +126026,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_e5bf87420a62,
   @Description = @Description_e5bf87420a62,
-  @Type = @Type_e5bf87420a62,
   @IsArchived = @IsArchived_e5bf87420a62,
   @LinkedEntityID = @LinkedEntityID_e5bf87420a62,
   @LinkedEntityID_Clear = 1,
@@ -126195,7 +126063,6 @@ DECLARE @UserID_1e095783dafe UNIQUEIDENTIFIER,
 @ExternalID_1e095783dafe NVARCHAR(500),
 @Name_1e095783dafe NVARCHAR(255),
 @Description_1e095783dafe NVARCHAR(MAX),
-@Type_1e095783dafe NVARCHAR(50),
 @IsArchived_1e095783dafe BIT,
 @LinkedEntityID_1e095783dafe UNIQUEIDENTIFIER,
 @LinkedRecordID_1e095783dafe NVARCHAR(500),
@@ -126221,8 +126088,6 @@ SET
 SET
   @Description_1e095783dafe = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_1e095783dafe = N'Skip'
-SET
   @IsArchived_1e095783dafe = 0
 SET
   @Status_1e095783dafe = N'Available'
@@ -126240,7 +126105,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_1e095783dafe,
   @Description = @Description_1e095783dafe,
-  @Type = @Type_1e095783dafe,
   @IsArchived = @IsArchived_1e095783dafe,
   @LinkedEntityID = @LinkedEntityID_1e095783dafe,
   @LinkedEntityID_Clear = 1,
@@ -126278,7 +126142,6 @@ DECLARE @UserID_91b51c5a3adb UNIQUEIDENTIFIER,
 @ExternalID_91b51c5a3adb NVARCHAR(500),
 @Name_91b51c5a3adb NVARCHAR(255),
 @Description_91b51c5a3adb NVARCHAR(MAX),
-@Type_91b51c5a3adb NVARCHAR(50),
 @IsArchived_91b51c5a3adb BIT,
 @LinkedEntityID_91b51c5a3adb UNIQUEIDENTIFIER,
 @LinkedRecordID_91b51c5a3adb NVARCHAR(500),
@@ -126304,8 +126167,6 @@ SET
 SET
   @Description_91b51c5a3adb = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_91b51c5a3adb = N'Skip'
-SET
   @IsArchived_91b51c5a3adb = 0
 SET
   @Status_91b51c5a3adb = N'Available'
@@ -126323,7 +126184,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_91b51c5a3adb,
   @Description = @Description_91b51c5a3adb,
-  @Type = @Type_91b51c5a3adb,
   @IsArchived = @IsArchived_91b51c5a3adb,
   @LinkedEntityID = @LinkedEntityID_91b51c5a3adb,
   @LinkedEntityID_Clear = 1,
@@ -126361,7 +126221,6 @@ DECLARE @UserID_06377050fb3f UNIQUEIDENTIFIER,
 @ExternalID_06377050fb3f NVARCHAR(500),
 @Name_06377050fb3f NVARCHAR(255),
 @Description_06377050fb3f NVARCHAR(MAX),
-@Type_06377050fb3f NVARCHAR(50),
 @IsArchived_06377050fb3f BIT,
 @LinkedEntityID_06377050fb3f UNIQUEIDENTIFIER,
 @LinkedRecordID_06377050fb3f NVARCHAR(500),
@@ -126387,8 +126246,6 @@ SET
 SET
   @Description_06377050fb3f = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_06377050fb3f = N'Skip'
-SET
   @IsArchived_06377050fb3f = 0
 SET
   @Status_06377050fb3f = N'Available'
@@ -126406,7 +126263,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_06377050fb3f,
   @Description = @Description_06377050fb3f,
-  @Type = @Type_06377050fb3f,
   @IsArchived = @IsArchived_06377050fb3f,
   @LinkedEntityID = @LinkedEntityID_06377050fb3f,
   @LinkedEntityID_Clear = 1,
@@ -126444,7 +126300,6 @@ DECLARE @UserID_f18e528643f7 UNIQUEIDENTIFIER,
 @ExternalID_f18e528643f7 NVARCHAR(500),
 @Name_f18e528643f7 NVARCHAR(255),
 @Description_f18e528643f7 NVARCHAR(MAX),
-@Type_f18e528643f7 NVARCHAR(50),
 @IsArchived_f18e528643f7 BIT,
 @LinkedEntityID_f18e528643f7 UNIQUEIDENTIFIER,
 @LinkedRecordID_f18e528643f7 NVARCHAR(500),
@@ -126470,8 +126325,6 @@ SET
 SET
   @Description_f18e528643f7 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_f18e528643f7 = N'Skip'
-SET
   @IsArchived_f18e528643f7 = 0
 SET
   @Status_f18e528643f7 = N'Available'
@@ -126489,7 +126342,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_f18e528643f7,
   @Description = @Description_f18e528643f7,
-  @Type = @Type_f18e528643f7,
   @IsArchived = @IsArchived_f18e528643f7,
   @LinkedEntityID = @LinkedEntityID_f18e528643f7,
   @LinkedEntityID_Clear = 1,
@@ -126527,7 +126379,6 @@ DECLARE @UserID_0cdb76964dbf UNIQUEIDENTIFIER,
 @ExternalID_0cdb76964dbf NVARCHAR(500),
 @Name_0cdb76964dbf NVARCHAR(255),
 @Description_0cdb76964dbf NVARCHAR(MAX),
-@Type_0cdb76964dbf NVARCHAR(50),
 @IsArchived_0cdb76964dbf BIT,
 @LinkedEntityID_0cdb76964dbf UNIQUEIDENTIFIER,
 @LinkedRecordID_0cdb76964dbf NVARCHAR(500),
@@ -126553,8 +126404,6 @@ SET
 SET
   @Description_0cdb76964dbf = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_0cdb76964dbf = N'Skip'
-SET
   @IsArchived_0cdb76964dbf = 0
 SET
   @Status_0cdb76964dbf = N'Available'
@@ -126572,7 +126421,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_0cdb76964dbf,
   @Description = @Description_0cdb76964dbf,
-  @Type = @Type_0cdb76964dbf,
   @IsArchived = @IsArchived_0cdb76964dbf,
   @LinkedEntityID = @LinkedEntityID_0cdb76964dbf,
   @LinkedEntityID_Clear = 1,
@@ -126610,7 +126458,6 @@ DECLARE @UserID_ccf19c5c8804 UNIQUEIDENTIFIER,
 @ExternalID_ccf19c5c8804 NVARCHAR(500),
 @Name_ccf19c5c8804 NVARCHAR(255),
 @Description_ccf19c5c8804 NVARCHAR(MAX),
-@Type_ccf19c5c8804 NVARCHAR(50),
 @IsArchived_ccf19c5c8804 BIT,
 @LinkedEntityID_ccf19c5c8804 UNIQUEIDENTIFIER,
 @LinkedRecordID_ccf19c5c8804 NVARCHAR(500),
@@ -126636,8 +126483,6 @@ SET
 SET
   @Description_ccf19c5c8804 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_ccf19c5c8804 = N'Skip'
-SET
   @IsArchived_ccf19c5c8804 = 0
 SET
   @Status_ccf19c5c8804 = N'Available'
@@ -126655,7 +126500,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_ccf19c5c8804,
   @Description = @Description_ccf19c5c8804,
-  @Type = @Type_ccf19c5c8804,
   @IsArchived = @IsArchived_ccf19c5c8804,
   @LinkedEntityID = @LinkedEntityID_ccf19c5c8804,
   @LinkedEntityID_Clear = 1,
@@ -126693,7 +126537,6 @@ DECLARE @UserID_fe7e32716710 UNIQUEIDENTIFIER,
 @ExternalID_fe7e32716710 NVARCHAR(500),
 @Name_fe7e32716710 NVARCHAR(255),
 @Description_fe7e32716710 NVARCHAR(MAX),
-@Type_fe7e32716710 NVARCHAR(50),
 @IsArchived_fe7e32716710 BIT,
 @LinkedEntityID_fe7e32716710 UNIQUEIDENTIFIER,
 @LinkedRecordID_fe7e32716710 NVARCHAR(500),
@@ -126719,8 +126562,6 @@ SET
 SET
   @Description_fe7e32716710 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_fe7e32716710 = N'Skip'
-SET
   @IsArchived_fe7e32716710 = 0
 SET
   @Status_fe7e32716710 = N'Available'
@@ -126738,7 +126579,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_fe7e32716710,
   @Description = @Description_fe7e32716710,
-  @Type = @Type_fe7e32716710,
   @IsArchived = @IsArchived_fe7e32716710,
   @LinkedEntityID = @LinkedEntityID_fe7e32716710,
   @LinkedEntityID_Clear = 1,
@@ -126776,7 +126616,6 @@ DECLARE @UserID_641af3c317e5 UNIQUEIDENTIFIER,
 @ExternalID_641af3c317e5 NVARCHAR(500),
 @Name_641af3c317e5 NVARCHAR(255),
 @Description_641af3c317e5 NVARCHAR(MAX),
-@Type_641af3c317e5 NVARCHAR(50),
 @IsArchived_641af3c317e5 BIT,
 @LinkedEntityID_641af3c317e5 UNIQUEIDENTIFIER,
 @LinkedRecordID_641af3c317e5 NVARCHAR(500),
@@ -126802,8 +126641,6 @@ SET
 SET
   @Description_641af3c317e5 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_641af3c317e5 = N'Skip'
-SET
   @IsArchived_641af3c317e5 = 0
 SET
   @Status_641af3c317e5 = N'Available'
@@ -126821,7 +126658,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_641af3c317e5,
   @Description = @Description_641af3c317e5,
-  @Type = @Type_641af3c317e5,
   @IsArchived = @IsArchived_641af3c317e5,
   @LinkedEntityID = @LinkedEntityID_641af3c317e5,
   @LinkedEntityID_Clear = 1,
@@ -126859,7 +126695,6 @@ DECLARE @UserID_54bbbc4b7eaf UNIQUEIDENTIFIER,
 @ExternalID_54bbbc4b7eaf NVARCHAR(500),
 @Name_54bbbc4b7eaf NVARCHAR(255),
 @Description_54bbbc4b7eaf NVARCHAR(MAX),
-@Type_54bbbc4b7eaf NVARCHAR(50),
 @IsArchived_54bbbc4b7eaf BIT,
 @LinkedEntityID_54bbbc4b7eaf UNIQUEIDENTIFIER,
 @LinkedRecordID_54bbbc4b7eaf NVARCHAR(500),
@@ -126885,8 +126720,6 @@ SET
 SET
   @Description_54bbbc4b7eaf = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_54bbbc4b7eaf = N'Skip'
-SET
   @IsArchived_54bbbc4b7eaf = 0
 SET
   @Status_54bbbc4b7eaf = N'Available'
@@ -126904,7 +126737,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_54bbbc4b7eaf,
   @Description = @Description_54bbbc4b7eaf,
-  @Type = @Type_54bbbc4b7eaf,
   @IsArchived = @IsArchived_54bbbc4b7eaf,
   @LinkedEntityID = @LinkedEntityID_54bbbc4b7eaf,
   @LinkedEntityID_Clear = 1,
@@ -126942,7 +126774,6 @@ DECLARE @UserID_80e56991e860 UNIQUEIDENTIFIER,
 @ExternalID_80e56991e860 NVARCHAR(500),
 @Name_80e56991e860 NVARCHAR(255),
 @Description_80e56991e860 NVARCHAR(MAX),
-@Type_80e56991e860 NVARCHAR(50),
 @IsArchived_80e56991e860 BIT,
 @LinkedEntityID_80e56991e860 UNIQUEIDENTIFIER,
 @LinkedRecordID_80e56991e860 NVARCHAR(500),
@@ -126968,8 +126799,6 @@ SET
 SET
   @Description_80e56991e860 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_80e56991e860 = N'Skip'
-SET
   @IsArchived_80e56991e860 = 0
 SET
   @Status_80e56991e860 = N'Available'
@@ -126987,7 +126816,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_80e56991e860,
   @Description = @Description_80e56991e860,
-  @Type = @Type_80e56991e860,
   @IsArchived = @IsArchived_80e56991e860,
   @LinkedEntityID = @LinkedEntityID_80e56991e860,
   @LinkedEntityID_Clear = 1,
@@ -127025,7 +126853,6 @@ DECLARE @UserID_dbcda627de10 UNIQUEIDENTIFIER,
 @ExternalID_dbcda627de10 NVARCHAR(500),
 @Name_dbcda627de10 NVARCHAR(255),
 @Description_dbcda627de10 NVARCHAR(MAX),
-@Type_dbcda627de10 NVARCHAR(50),
 @IsArchived_dbcda627de10 BIT,
 @LinkedEntityID_dbcda627de10 UNIQUEIDENTIFIER,
 @LinkedRecordID_dbcda627de10 NVARCHAR(500),
@@ -127051,8 +126878,6 @@ SET
 SET
   @Description_dbcda627de10 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_dbcda627de10 = N'Skip'
-SET
   @IsArchived_dbcda627de10 = 0
 SET
   @Status_dbcda627de10 = N'Available'
@@ -127070,7 +126895,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_dbcda627de10,
   @Description = @Description_dbcda627de10,
-  @Type = @Type_dbcda627de10,
   @IsArchived = @IsArchived_dbcda627de10,
   @LinkedEntityID = @LinkedEntityID_dbcda627de10,
   @LinkedEntityID_Clear = 1,
@@ -127108,7 +126932,6 @@ DECLARE @UserID_40d7202a69a2 UNIQUEIDENTIFIER,
 @ExternalID_40d7202a69a2 NVARCHAR(500),
 @Name_40d7202a69a2 NVARCHAR(255),
 @Description_40d7202a69a2 NVARCHAR(MAX),
-@Type_40d7202a69a2 NVARCHAR(50),
 @IsArchived_40d7202a69a2 BIT,
 @LinkedEntityID_40d7202a69a2 UNIQUEIDENTIFIER,
 @LinkedRecordID_40d7202a69a2 NVARCHAR(500),
@@ -127134,8 +126957,6 @@ SET
 SET
   @Description_40d7202a69a2 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_40d7202a69a2 = N'Skip'
-SET
   @IsArchived_40d7202a69a2 = 0
 SET
   @Status_40d7202a69a2 = N'Available'
@@ -127153,7 +126974,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_40d7202a69a2,
   @Description = @Description_40d7202a69a2,
-  @Type = @Type_40d7202a69a2,
   @IsArchived = @IsArchived_40d7202a69a2,
   @LinkedEntityID = @LinkedEntityID_40d7202a69a2,
   @LinkedEntityID_Clear = 1,
@@ -127191,7 +127011,6 @@ DECLARE @UserID_dca8fd98b67f UNIQUEIDENTIFIER,
 @ExternalID_dca8fd98b67f NVARCHAR(500),
 @Name_dca8fd98b67f NVARCHAR(255),
 @Description_dca8fd98b67f NVARCHAR(MAX),
-@Type_dca8fd98b67f NVARCHAR(50),
 @IsArchived_dca8fd98b67f BIT,
 @LinkedEntityID_dca8fd98b67f UNIQUEIDENTIFIER,
 @LinkedRecordID_dca8fd98b67f NVARCHAR(500),
@@ -127217,8 +127036,6 @@ SET
 SET
   @Description_dca8fd98b67f = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_dca8fd98b67f = N'Skip'
-SET
   @IsArchived_dca8fd98b67f = 0
 SET
   @Status_dca8fd98b67f = N'Available'
@@ -127236,7 +127053,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_dca8fd98b67f,
   @Description = @Description_dca8fd98b67f,
-  @Type = @Type_dca8fd98b67f,
   @IsArchived = @IsArchived_dca8fd98b67f,
   @LinkedEntityID = @LinkedEntityID_dca8fd98b67f,
   @LinkedEntityID_Clear = 1,
@@ -127274,7 +127090,6 @@ DECLARE @UserID_8a30c0dc222e UNIQUEIDENTIFIER,
 @ExternalID_8a30c0dc222e NVARCHAR(500),
 @Name_8a30c0dc222e NVARCHAR(255),
 @Description_8a30c0dc222e NVARCHAR(MAX),
-@Type_8a30c0dc222e NVARCHAR(50),
 @IsArchived_8a30c0dc222e BIT,
 @LinkedEntityID_8a30c0dc222e UNIQUEIDENTIFIER,
 @LinkedRecordID_8a30c0dc222e NVARCHAR(500),
@@ -127300,8 +127115,6 @@ SET
 SET
   @Description_8a30c0dc222e = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_8a30c0dc222e = N'Skip'
-SET
   @IsArchived_8a30c0dc222e = 0
 SET
   @Status_8a30c0dc222e = N'Available'
@@ -127319,7 +127132,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_8a30c0dc222e,
   @Description = @Description_8a30c0dc222e,
-  @Type = @Type_8a30c0dc222e,
   @IsArchived = @IsArchived_8a30c0dc222e,
   @LinkedEntityID = @LinkedEntityID_8a30c0dc222e,
   @LinkedEntityID_Clear = 1,
@@ -127357,7 +127169,6 @@ DECLARE @UserID_6b4434b91f19 UNIQUEIDENTIFIER,
 @ExternalID_6b4434b91f19 NVARCHAR(500),
 @Name_6b4434b91f19 NVARCHAR(255),
 @Description_6b4434b91f19 NVARCHAR(MAX),
-@Type_6b4434b91f19 NVARCHAR(50),
 @IsArchived_6b4434b91f19 BIT,
 @LinkedEntityID_6b4434b91f19 UNIQUEIDENTIFIER,
 @LinkedRecordID_6b4434b91f19 NVARCHAR(500),
@@ -127383,8 +127194,6 @@ SET
 SET
   @Description_6b4434b91f19 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_6b4434b91f19 = N'Skip'
-SET
   @IsArchived_6b4434b91f19 = 0
 SET
   @Status_6b4434b91f19 = N'Available'
@@ -127402,7 +127211,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_6b4434b91f19,
   @Description = @Description_6b4434b91f19,
-  @Type = @Type_6b4434b91f19,
   @IsArchived = @IsArchived_6b4434b91f19,
   @LinkedEntityID = @LinkedEntityID_6b4434b91f19,
   @LinkedEntityID_Clear = 1,
@@ -127440,7 +127248,6 @@ DECLARE @UserID_95afd0dc1100 UNIQUEIDENTIFIER,
 @ExternalID_95afd0dc1100 NVARCHAR(500),
 @Name_95afd0dc1100 NVARCHAR(255),
 @Description_95afd0dc1100 NVARCHAR(MAX),
-@Type_95afd0dc1100 NVARCHAR(50),
 @IsArchived_95afd0dc1100 BIT,
 @LinkedEntityID_95afd0dc1100 UNIQUEIDENTIFIER,
 @LinkedRecordID_95afd0dc1100 NVARCHAR(500),
@@ -127466,8 +127273,6 @@ SET
 SET
   @Description_95afd0dc1100 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_95afd0dc1100 = N'Skip'
-SET
   @IsArchived_95afd0dc1100 = 0
 SET
   @Status_95afd0dc1100 = N'Available'
@@ -127485,7 +127290,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_95afd0dc1100,
   @Description = @Description_95afd0dc1100,
-  @Type = @Type_95afd0dc1100,
   @IsArchived = @IsArchived_95afd0dc1100,
   @LinkedEntityID = @LinkedEntityID_95afd0dc1100,
   @LinkedEntityID_Clear = 1,
@@ -127523,7 +127327,6 @@ DECLARE @UserID_cbac4a0b65b6 UNIQUEIDENTIFIER,
 @ExternalID_cbac4a0b65b6 NVARCHAR(500),
 @Name_cbac4a0b65b6 NVARCHAR(255),
 @Description_cbac4a0b65b6 NVARCHAR(MAX),
-@Type_cbac4a0b65b6 NVARCHAR(50),
 @IsArchived_cbac4a0b65b6 BIT,
 @LinkedEntityID_cbac4a0b65b6 UNIQUEIDENTIFIER,
 @LinkedRecordID_cbac4a0b65b6 NVARCHAR(500),
@@ -127549,8 +127352,6 @@ SET
 SET
   @Description_cbac4a0b65b6 = N'Skip analytics conversation from the More Cheese suite'
 SET
-  @Type_cbac4a0b65b6 = N'Skip'
-SET
   @IsArchived_cbac4a0b65b6 = 0
 SET
   @Status_cbac4a0b65b6 = N'Available'
@@ -127568,7 +127369,6 @@ SET
   @ExternalID_Clear = 1,
   @Name = @Name_cbac4a0b65b6,
   @Description = @Description_cbac4a0b65b6,
-  @Type = @Type_cbac4a0b65b6,
   @IsArchived = @IsArchived_cbac4a0b65b6,
   @LinkedEntityID = @LinkedEntityID_cbac4a0b65b6,
   @LinkedEntityID_Clear = 1,

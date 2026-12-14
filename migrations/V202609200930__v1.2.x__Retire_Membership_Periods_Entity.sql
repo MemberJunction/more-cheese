@@ -16,17 +16,43 @@
 
 DECLARE @entityId UNIQUEIDENTIFIER = '16538F9B-E025-460D-9505-BD03A7648EC5';
 
--- 1. ML model bindings
+-- 1. ML feature values, scoring runs, and model bindings
+IF OBJECT_ID('${mjSchema}.FeatureValue', 'U') IS NOT NULL
+    DELETE FROM [${mjSchema}].[FeatureValue]
+    WHERE [EntityID] = @entityId
+       OR [RecordProcessID] IN (SELECT [ID] FROM [${mjSchema}].[RecordProcess] WHERE [EntityID] = @entityId)
+       OR [MLModelID] IN (SELECT [ID] FROM [${mjSchema}].[MLModel] WHERE [PipelineID] IN (SELECT [ID] FROM [${mjSchema}].[MLTrainingPipeline] WHERE [TargetEntityID] = @entityId))
+       OR [MLModelScoringBindingID] IN (
+            SELECT [ID] FROM [${mjSchema}].[MLModelScoringBinding]
+            WHERE [TargetEntityID] = @entityId
+               OR [MLTrainingPipelineID] IN (SELECT [ID] FROM [${mjSchema}].[MLTrainingPipeline] WHERE [TargetEntityID] = @entityId)
+       );
+
+IF OBJECT_ID('${mjSchema}.MLScoringRun', 'U') IS NOT NULL
+    DELETE FROM [${mjSchema}].[MLScoringRun]
+    WHERE [ScopeEntityID] = @entityId
+       OR [ModelID] IN (SELECT [ID] FROM [${mjSchema}].[MLModel] WHERE [PipelineID] IN (SELECT [ID] FROM [${mjSchema}].[MLTrainingPipeline] WHERE [TargetEntityID] = @entityId))
+       OR [MLModelScoringBindingID] IN (
+            SELECT [ID] FROM [${mjSchema}].[MLModelScoringBinding]
+            WHERE [TargetEntityID] = @entityId
+               OR [MLTrainingPipelineID] IN (SELECT [ID] FROM [${mjSchema}].[MLTrainingPipeline] WHERE [TargetEntityID] = @entityId)
+       );
+
 IF OBJECT_ID('${mjSchema}.MLModelScoringBinding', 'U') IS NOT NULL
     DELETE FROM [${mjSchema}].[MLModelScoringBinding] 
     WHERE [TargetEntityID] = @entityId 
-       OR [MLModelID] IN (SELECT ID FROM [${mjSchema}].[MLModel] WHERE PipelineID IN (SELECT ID FROM [${mjSchema}].[MLTrainingPipeline] WHERE TargetEntityID = @entityId));
+       OR [MLTrainingPipelineID] IN (SELECT [ID] FROM [${mjSchema}].[MLTrainingPipeline] WHERE [TargetEntityID] = @entityId);
 
--- 2. ML training runs
+-- 2. ML training runs and models (clear circular TrainingRunID / ResultingModelID refs first if present)
+IF OBJECT_ID('${mjSchema}.MLModel', 'U') IS NOT NULL
+    UPDATE [${mjSchema}].[MLModel]
+    SET [TrainingRunID] = NULL
+    WHERE [PipelineID] IN (SELECT [ID] FROM [${mjSchema}].[MLTrainingPipeline] WHERE [TargetEntityID] = @entityId);
+
 IF OBJECT_ID('${mjSchema}.MLTrainingRun', 'U') IS NOT NULL
     DELETE FROM [${mjSchema}].[MLTrainingRun] 
-    WHERE PipelineID IN (SELECT ID FROM [${mjSchema}].[MLTrainingPipeline] WHERE TargetEntityID = @entityId)
-       OR ResultingModelID IN (SELECT ID FROM [${mjSchema}].[MLModel] WHERE PipelineID IN (SELECT ID FROM [${mjSchema}].[MLTrainingPipeline] WHERE TargetEntityID = @entityId));
+    WHERE [PipelineID] IN (SELECT [ID] FROM [${mjSchema}].[MLTrainingPipeline] WHERE [TargetEntityID] = @entityId)
+       OR [ResultingModelID] IN (SELECT [ID] FROM [${mjSchema}].[MLModel] WHERE [PipelineID] IN (SELECT [ID] FROM [${mjSchema}].[MLTrainingPipeline] WHERE [TargetEntityID] = @entityId));
 
 -- 3. ML models
 IF OBJECT_ID('${mjSchema}.MLModel', 'U') IS NOT NULL
@@ -39,10 +65,18 @@ IF OBJECT_ID('${mjSchema}.MLTrainingPipeline', 'U') IS NOT NULL
 
 -- 5. Process runs and details
 IF OBJECT_ID('${mjSchema}.ProcessRunDetail', 'U') IS NOT NULL
-    DELETE FROM [${mjSchema}].[ProcessRunDetail] WHERE [EntityID] = @entityId;
+    DELETE FROM [${mjSchema}].[ProcessRunDetail]
+    WHERE [EntityID] = @entityId
+       OR [ProcessRunID] IN (
+            SELECT [ID] FROM [${mjSchema}].[ProcessRun]
+            WHERE [EntityID] = @entityId
+               OR [RecordProcessID] IN (SELECT [ID] FROM [${mjSchema}].[RecordProcess] WHERE [EntityID] = @entityId)
+       );
 
 IF OBJECT_ID('${mjSchema}.ProcessRun', 'U') IS NOT NULL
-    DELETE FROM [${mjSchema}].[ProcessRun] WHERE [EntityID] = @entityId;
+    DELETE FROM [${mjSchema}].[ProcessRun]
+    WHERE [EntityID] = @entityId
+       OR [RecordProcessID] IN (SELECT [ID] FROM [${mjSchema}].[RecordProcess] WHERE [EntityID] = @entityId);
 
 -- 5b. Record process watermarks
 IF OBJECT_ID('${mjSchema}.RecordProcessWatermark', 'U') IS NOT NULL
@@ -84,6 +118,23 @@ IF OBJECT_ID('${mjSchema}.EntityPermission', 'U') IS NOT NULL
 -- 13. Entity field values (value list constraints)
 IF OBJECT_ID('${mjSchema}.EntityFieldValue', 'U') IS NOT NULL
     DELETE FROM [${mjSchema}].[EntityFieldValue] WHERE [EntityFieldID] IN (SELECT ID FROM [${mjSchema}].[EntityField] WHERE EntityID = @entityId);
+
+-- 13b. Entity indexes and index fields (MJ 6.3+)
+IF OBJECT_ID('${mjSchema}.EntityIndexField', 'U') IS NOT NULL
+    DELETE FROM [${mjSchema}].[EntityIndexField]
+    WHERE [EntityIndexID] IN (SELECT [ID] FROM [${mjSchema}].[EntityIndex] WHERE [EntityID] = @entityId)
+       OR [EntityFieldID] IN (SELECT [ID] FROM [${mjSchema}].[EntityField] WHERE [EntityID] = @entityId);
+
+IF OBJECT_ID('${mjSchema}.EntityIndex', 'U') IS NOT NULL
+    DELETE FROM [${mjSchema}].[EntityIndex] WHERE [EntityID] = @entityId;
+
+IF OBJECT_ID('${mjSchema}.EntityUniqueKeyField', 'U') IS NOT NULL
+    DELETE FROM [${mjSchema}].[EntityUniqueKeyField]
+    WHERE [EntityUniqueKeyID] IN (SELECT [ID] FROM [${mjSchema}].[EntityUniqueKey] WHERE [EntityID] = @entityId)
+       OR [EntityFieldID] IN (SELECT [ID] FROM [${mjSchema}].[EntityField] WHERE [EntityID] = @entityId);
+
+IF OBJECT_ID('${mjSchema}.EntityUniqueKey', 'U') IS NOT NULL
+    DELETE FROM [${mjSchema}].[EntityUniqueKey] WHERE [EntityID] = @entityId;
 
 -- 14. Entity fields
 IF OBJECT_ID('${mjSchema}.EntityField', 'U') IS NOT NULL
