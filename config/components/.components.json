@@ -1,0 +1,122 @@
+[
+  {
+    "fields": {
+      "Name": "MemberGrowthDashboard",
+      "Namespace": "MoreCheese/analytics",
+      "Title": "Member Growth Dashboard",
+      "Description": "Responsive dashboard visualizing cumulative federation member profiles across the last five observed join years with proportional horizontal progress bars, annual acquisition counts, and historical baseline KPI cards.",
+      "FunctionalRequirements": "# MemberGrowth Dashboard\n\nA responsive, standalone React dashboard component visualizing cumulative member profiles over the last five observed join years with horizontal bars, annual join counts, and complete historical baseline totals.",
+      "TechnicalDesign": "Read profile join dates in stable ID order and accumulate valid UTC join years before selecting the last five years. Render the baseline, total, additions and scaled bars using local React functions.",
+      "Type": "Dashboard",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard"
+      ],
+      "Specification": "@file:spec/member-growth-dashboard.spec.json"
+    },
+    "primaryKey": {
+      "ID": "BFDB3BDC-CF29-4C41-9FA6-0769ED1BFEAC"
+    }
+  },
+  {
+    "fields": {
+      "Name": "EventsLearning",
+      "Namespace": "MoreCheese/analytics",
+      "Title": "Events & Learning Analytics",
+      "Description": "Event schedules, quarterly check-ins, monthly completions, enrollment rankings and course duration.",
+      "FunctionalRequirements": "# EventsLearning\n\nA versatile embedded dashboard component designed for More Cheese operations that renders one of five distinct analytical panels based on a host-provided `metric` prop, covering event schedules, attendance metrics, completion trends, course popularity, and offering durations.",
+      "TechnicalDesign": "The host selects the metric with a string property. Page through the required views using stable ID order and project only necessary fields. Group and render the selected metric in React with no remote components.",
+      "Type": "Dashboard",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard"
+      ],
+      "Specification": "@file:spec/learning.spec.json"
+    },
+    "primaryKey": {
+      "ID": "BCD245E8-BFA6-45CE-9860-360B593B77DF"
+    }
+  },
+  {
+    "fields": {
+      "Name": "MemberActivity",
+      "Namespace": "MoreCheese/analytics",
+      "Title": "Member Activity Dashboard",
+      "Description": "Standalone, host-configurable embedded activity visualizer rendering either email outcome distributions or deduplicated monthly member activity trends.",
+      "FunctionalRequirements": "Show monthly activity counts for members and a separate distribution of email outcomes. Display loading, empty and retry states.",
+      "TechnicalDesign": "Use projected, ordered RunView pages. Group email outcomes or join member profile IDs to dated activities through person links, counting each linked activity once per UTC month.",
+      "Type": "Dashboard",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard"
+      ],
+      "Specification": "@file:spec/activities.spec.json"
+    },
+    "primaryKey": {
+      "ID": "0555B102-B216-4D8C-9E9B-2AB02194A95D"
+    }
+  },
+  {
+    "fields": {
+      "Name": "FinanceAnalytics",
+      "Namespace": "MoreCheese/analytics",
+      "Title": "Finance Analytics",
+      "Description": "Monthly gross sales, year-over-year comparisons, net sales by product category, membership revenue and average spend by join year.",
+      "FunctionalRequirements": "# FinanceAnalytics\n\nA standalone, compact, and responsive embedded analytics dashboard component for More Cheese that renders dedicated financial visualizations based on a host-configured `metric` prop.",
+      "TechnicalDesign": "Page eligible sale orders and sum gross by UTC month. Join non-rollup lines by ID for category, dues and duesTrend. Membership revenue includes all categories containing membership. Average gross spend includes members with no orders.",
+      "Type": "Dashboard",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard"
+      ],
+      "Specification": "@file:spec/finance.spec.json"
+    },
+    "primaryKey": {
+      "ID": "C10657C1-1741-4184-B20B-D649ED7CF443"
+    }
+  },
+  {
+    "fields": {
+      "Name": "MemberSignals",
+      "Namespace": "MoreCheese/analytics",
+      "Title": "MemberSignals Dashboard",
+      "Description": "Member activity, participation by tier, regional drill-downs and searchable member and organization rankings.",
+      "FunctionalRequirements": "# MemberSignals Dashboard\n\nA standalone, host-driven embedded React dashboard component for More Cheese that delivers 9 distinct engagement, participation, and demographic analytical modes optimized for compact 310px host panels.",
+      "TechnicalDesign": "The host selects the metric with a string property. Page through the required views using stable ID order and project only necessary fields. Group and render the selected metric in React with no remote components.",
+      "Type": "Dashboard",
+      "Version": "1.0.0",
+      "VersionSequence": 1,
+      "Status": "Published",
+      "ApprovalStatus": "Approved",
+      "SourceRegistryID": null,
+      "ExecutionMode": "Runtime",
+      "SupportedSurfaces": [
+        "dashboard"
+      ],
+      "Specification": "@file:spec/signals.spec.json"
+    },
+    "primaryKey": {
+      "ID": "0E47DAA1-7FE2-465D-9088-6A011F7E6A70"
+    }
+  }
+]

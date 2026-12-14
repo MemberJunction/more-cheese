@@ -1,0 +1,18 @@
+{
+  "name": "CohortLifetimeValueView",
+  "title": "Cohort Lifetime Value",
+  "description": "View Cohort Lifetime Value using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Cohort Lifetime Value using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Finance Analytics component with the lifetime metric selected.",
+  "usageExample": "<CohortLifetimeValueView />",
+  "code": "function CohortLifetimeValueView(props) { return React.createElement(props.components.FinanceAnalytics, { ...props, metric: \"lifetime\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/finance.spec.json"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "name": "MemberSignals",
+  "title": "MemberSignals Dashboard",
+  "description": "Member activity, participation by tier, regional drill-downs and searchable member and organization rankings.",
+  "properties": [
+    {
+      "name": "metric",
+      "type": "string",
+      "defaultValue": "regions",
+      "description": "Host analytical mode selector: 'regions', 'matrix', 'journey', 'ranking', 'top', 'organizations', 'regionalMembers', 'eventsOnly', or 'tiers'.",
+      "required": false
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": 5000,
+      "description": "Number of rows requested per page."
+    }
+  ],
+  "events": [
+    {
+      "name": "onMemberSelect",
+      "description": "Fires when a member card or row is clicked for profile inspection.",
+      "parameters": [
+        {
+          "name": "memberId",
+          "type": "string",
+          "description": "The unique identifier (ID) of the selected member profile."
+        }
+      ]
+    },
+    {
+      "name": "onRegionSelect",
+      "description": "Fires when a geographic region is toggled in regional drill-down modes.",
+      "parameters": [
+        {
+          "name": "region",
+          "type": "string",
+          "description": "Selected region identifier ('NA', 'EU', 'RoW', or null)."
+        }
+      ]
+    }
+  ],
+  "location": "embedded",
+  "version": "1.0.0",
+  "namespace": "MoreCheese/analytics",
+  "type": "dashboard",
+  "category": "Analytics",
+  "usageExample": "<MemberSignals utilities={utilities} />",
+  "dependencies": [],
+  "libraries": [],
+  "code": "@file:../code/signals.js",
+  "dataRequirements": {
+    "mode": "views",
+    "entities": [
+      {
+        "name": "MoreCheese: Member Profiles",
+        "displayFields": [
+          "ID",
+          "Region",
+          "PersonID",
+          "Person",
+          "Organization"
+        ],
+        "sortFields": [
+          "ID"
+        ]
+      },
+      {
+        "name": "MoreCheese: Member Renewal Signals",
+        "displayFields": [
+          "ID",
+          "PersonID",
+          "MembershipTier",
+          "EventsAttendedCount",
+          "CoursesCompletedCount",
+          "OrdersCount",
+          "CoursesEnrolledCount"
+        ],
+        "sortFields": [
+          "ID"
+        ]
+      }
+    ]
+  },
+  "functionalRequirements": "# MemberSignals Dashboard\n\nA standalone, host-driven embedded React dashboard component for More Cheese that delivers 9 distinct engagement, participation, and demographic analytical modes optimized for compact 310px host panels.",
+  "technicalDesign": "The host selects the metric with a string property. Page through the required views using stable ID order and project only necessary fields. Group and render the selected metric in React with no remote components."
+}

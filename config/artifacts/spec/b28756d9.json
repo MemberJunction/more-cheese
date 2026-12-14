@@ -1,0 +1,18 @@
+{
+  "name": "QuarterlyEventAttendanceView",
+  "title": "Quarterly Event Attendance",
+  "description": "View Quarterly Event Attendance using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Quarterly Event Attendance using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Events & Learning Analytics component with the attendance metric selected.",
+  "usageExample": "<QuarterlyEventAttendanceView />",
+  "code": "function QuarterlyEventAttendanceView(props) { return React.createElement(props.components.EventsLearning, { ...props, metric: \"attendance\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/learning.spec.json"
+  ]
+}

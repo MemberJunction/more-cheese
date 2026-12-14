@@ -1,0 +1,18 @@
+{
+  "name": "EmailEngagementView",
+  "title": "Email Engagement",
+  "description": "View Email Engagement using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Email Engagement using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Member Activity Dashboard component with the email metric selected.",
+  "usageExample": "<EmailEngagementView />",
+  "code": "function EmailEngagementView(props) { return React.createElement(props.components.MemberActivity, { ...props, metric: \"email\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/activities.spec.json"
+  ]
+}

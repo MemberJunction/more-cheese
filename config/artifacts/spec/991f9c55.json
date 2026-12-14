@@ -1,0 +1,18 @@
+{
+  "name": "EngagementScoreLeaderboardView",
+  "title": "Engagement Score Leaderboard",
+  "description": "View Engagement Score Leaderboard using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Engagement Score Leaderboard using the embedded More Cheese component.",
+  "technicalDesign": "Render the local MemberSignals Dashboard component with the ranking metric selected.",
+  "usageExample": "<EngagementScoreLeaderboardView />",
+  "code": "function EngagementScoreLeaderboardView(props) { return React.createElement(props.components.MemberSignals, { ...props, metric: \"ranking\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/signals.spec.json"
+  ]
+}

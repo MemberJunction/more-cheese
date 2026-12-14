@@ -1,0 +1,18 @@
+{
+  "name": "RevenueByProductCategoryView",
+  "title": "Revenue by Product Category",
+  "description": "View Revenue by Product Category using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Revenue by Product Category using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Finance Analytics component with the category metric selected.",
+  "usageExample": "<RevenueByProductCategoryView />",
+  "code": "function RevenueByProductCategoryView(props) { return React.createElement(props.components.FinanceAnalytics, { ...props, metric: \"category\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/finance.spec.json"
+  ]
+}

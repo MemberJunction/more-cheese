@@ -1,0 +1,18 @@
+{
+  "name": "CourseOfferingsByDurationView",
+  "title": "Course Offerings by Duration",
+  "description": "View Course Offerings by Duration using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Course Offerings by Duration using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Events & Learning Analytics component with the duration metric selected.",
+  "usageExample": "<CourseOfferingsByDurationView />",
+  "code": "function CourseOfferingsByDurationView(props) { return React.createElement(props.components.EventsLearning, { ...props, metric: \"duration\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/learning.spec.json"
+  ]
+}

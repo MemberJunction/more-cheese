@@ -374,7 +374,7 @@
     "artifacts": {
       "tier": "config",
       "classification": "config",
-      "reason": "Skip dashboard artifacts (component payloads) referenced by the staged conversations"
+      "reason": "Embedded analytics component versions referenced by the seeded conversations"
     },
     "conversations": {
       "tier": "config",
@@ -421,10 +421,15 @@
       "classification": "config",
       "reason": "Dashboard folder for the demo"
     },
+    "components": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Local components and embedded dependencies for the demo dashboards"
+    },
     "dashboards": {
       "tier": "config",
       "classification": "config",
-      "reason": "Config dashboards composed from the staged Skip artifacts"
+      "reason": "Demo dashboards composed from local components, views and queries"
     },
     "dashboard-category-links": {
       "tier": "config",
@@ -459,12 +464,12 @@
     "credentials": {
       "tier": "config",
       "classification": "config",
-      "reason": "Read-only demo credentials (Dropbox, Skip component registry), Values sealed with the More Cheese Shared Key so any install given that key can use them; scripts/seal-credential.mjs check gates that nothing ships unsealed"
+      "reason": "Read-only demo Dropbox OAuth credential sealed with the More Cheese Shared Key and checked by scripts/seal-credential.mjs"
     },
     "user-settings": {
       "tier": "config",
       "classification": "config",
-      "reason": "Home-screen pins for the demo user (HomeApp.PinnedItems): Conversations plus the four Skip dashboards, so a fresh install opens to them"
+      "reason": "Home-screen pins for the demo user (HomeApp.PinnedItems): Conversations, four classic dashboards and six role dashboards"
     },
     "tags": {
       "tier": "config",

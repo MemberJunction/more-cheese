@@ -1,0 +1,18 @@
+{
+  "name": "MembershipRevenueTrendsView",
+  "title": "Membership Revenue Trends",
+  "description": "View Membership Revenue Trends using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Membership Revenue Trends using the embedded More Cheese component.",
+  "technicalDesign": "Render the local Finance Analytics component with the duesTrend metric selected.",
+  "usageExample": "<MembershipRevenueTrendsView />",
+  "code": "function MembershipRevenueTrendsView(props) { return React.createElement(props.components.FinanceAnalytics, { ...props, metric: \"duesTrend\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/finance.spec.json"
+  ]
+}

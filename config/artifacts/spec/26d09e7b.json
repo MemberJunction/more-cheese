@@ -1,0 +1,18 @@
+{
+  "name": "MemberProfilesByTierView",
+  "title": "Member Profiles by Tier",
+  "description": "View Member Profiles by Tier using the embedded More Cheese component.",
+  "location": "embedded",
+  "type": "dashboard",
+  "category": "Analytics",
+  "properties": [],
+  "events": [],
+  "libraries": [],
+  "functionalRequirements": "View Member Profiles by Tier using the embedded More Cheese component.",
+  "technicalDesign": "Render the local MemberSignals Dashboard component with the tiers metric selected.",
+  "usageExample": "<MemberProfilesByTierView />",
+  "code": "function MemberProfilesByTierView(props) { return React.createElement(props.components.MemberSignals, { ...props, metric: \"tiers\" }); }",
+  "dependencies": [
+    "@file:../../components/spec/signals.spec.json"
+  ]
+}

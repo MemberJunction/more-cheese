@@ -74,11 +74,11 @@ test('the gate flags credentials that are plaintext or sealed with another key',
 
 test('sealing a credential writes its Values and activates it, leaving the others alone', () => {
     const key = randomBytes(32);
-    const root = fakeRepo([credential('Component Registry: Skip', '{}'), credential('Dropbox OAuth', '{}')]);
-    sealCredential(root, 'Component Registry: Skip', { apiKey: 'demo' }, key);
-    const [skip, dropbox] = JSON.parse(readFileSync(path.join(root, CREDENTIAL_SEED), 'utf8'));
-    assert.equal(JSON.parse(openValue(skip.fields.Values, key)).apiKey, 'demo');
-    assert.equal(skip.fields.IsActive, true);
+    const root = fakeRepo([credential('Test service', '{}'), credential('Dropbox OAuth', '{}')]);
+    sealCredential(root, 'Test service', { apiKey: 'demo' }, key);
+    const [service, dropbox] = JSON.parse(readFileSync(path.join(root, CREDENTIAL_SEED), 'utf8'));
+    assert.equal(JSON.parse(openValue(service.fields.Values, key)).apiKey, 'demo');
+    assert.equal(service.fields.IsActive, true);
     assert.deepEqual(dropbox.fields, { Name: 'Dropbox OAuth', Values: '{}', IsActive: false });
     assert.throws(() => sealCredential(root, 'Nope', { apiKey: 'x' }, key), /no credential named/);
     assert.throws(() => sealCredential(root, 'Dropbox OAuth', 'not an object', key), /JSON object/);

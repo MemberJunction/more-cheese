@@ -6,7 +6,11 @@
   "sqlLogging": {
     "enabled": true,
     "outputDirectory": "../migrations/codegen/config",
-    "formatAsMigration": true
+    "formatAsMigration": true,
+    "schemaPlaceholders": [
+      { "schema": "__mj", "placeholder": "${mjSchema}" },
+      { "schema": "morecheese_members", "placeholder": "${flyway:defaultSchema}" }
+    ]
   },
   "directoryOrder": [
     "users",
@@ -40,7 +44,6 @@
     "content-item-tags",
     "application-roles",
     "user-views",
-    "resource-permissions",
     "projects",
     "query-categories",
     "queries",
@@ -51,8 +54,10 @@
     "file-storage-accounts",
     "file-storage-account-permissions",
     "dashboard-categories",
+    "components",
     "dashboards",
     "dashboard-category-links",
+    "resource-permissions",
     "user-settings"
   ]
 }
