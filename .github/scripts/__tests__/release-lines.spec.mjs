@@ -25,6 +25,21 @@ test('a well-formed two-line record is valid', () => {
   assert.deepEqual(ValidateRecord(r), []);
 });
 
+test('a line releasing through main may use branch "next" and a prerelease mjVersion', () => {
+  const r = record({
+    '6.1': line('6.1', { status: 'lts', mjVersion: '6.1.6', appMajor: 1 }),
+    '6.3': line('6.3', { branch: 'next', mjVersion: '6.3.0-edge.4', appMajor: 7, releasesThrough: 'main' }),
+  });
+  assert.deepEqual(ValidateRecord(r), []);
+  assert.equal(ResolveBranch(r, 'next').mjRange, '>=6.3.0-edge.4 <6.4.0');
+  assert.equal(MainLine(r).branch, 'next');
+  const badBranch = record({
+    '6.1': line('6.1', { branch: 'next', status: 'lts', releasesThrough: 'branch' }),
+    '6.3': line('6.3', { releasesThrough: 'main' }),
+  });
+  assert.ok(ValidateRecord(badBranch).some((p) => p.includes('branch must be "lts/6.1"')));
+});
+
 test('exactly one line releases through main, and it is the newest', () => {
   assert.equal(ValidateRecord(record({ '6.1': line('6.1') })).length, 1);
   const twoMains = record({ '6.1': line('6.1', { releasesThrough: 'main' }), '6.2': line('6.2', { releasesThrough: 'main' }) });
@@ -56,6 +71,36 @@ test('an LTS line never reopens, and a line keeps its MJ version and major', () 
   assert.deepEqual(ValidateTransition(record({ '6.1': line('6.1', { releasesThrough: 'main' }) }), frozen), []);
 });
 
+test('direct-cut path: next line graduates mjVersion forward and cuts one-way to lts/X.Y', () => {
+  const edge4 = record({
+    '6.1': line('6.1', { status: 'lts', mjVersion: '6.1.6', appMajor: 1 }),
+    '6.3': line('6.3', { branch: 'next', status: 'open', mjVersion: '6.3.0-edge.4', appMajor: 7, releasesThrough: 'main' }),
+  });
+  const edge5 = record({
+    '6.1': line('6.1', { status: 'lts', mjVersion: '6.1.6', appMajor: 1 }),
+    '6.3': line('6.3', { branch: 'next', status: 'open', mjVersion: '6.3.0-edge.5', appMajor: 7, releasesThrough: 'main' }),
+  });
+  const gaOnNext = record({
+    '6.1': line('6.1', { status: 'lts', mjVersion: '6.1.6', appMajor: 1 }),
+    '6.3': line('6.3', { branch: 'next', status: 'open', mjVersion: '6.3.0', appMajor: 7, releasesThrough: 'main' }),
+  });
+  const directCut = record({
+    '6.1': line('6.1', { status: 'lts', mjVersion: '6.1.6', appMajor: 1 }),
+    '6.3': line('6.3', { branch: 'lts/6.3', status: 'lts', mjVersion: '6.3.0', appMajor: 7, releasesThrough: 'branch' }),
+    '6.4': line('6.4', { branch: 'next', status: 'open', mjVersion: '6.4.0-edge.1', appMajor: 8, releasesThrough: 'main' }),
+  });
+
+  assert.deepEqual(ValidateRecord(edge4), []);
+  assert.deepEqual(ValidateTransition(edge4, edge5), []);
+  assert.deepEqual(ValidateTransition(edge4, gaOnNext), []);
+  assert.deepEqual(ValidateTransition(edge5, gaOnNext), []);
+  assert.deepEqual(ValidateRecord(directCut), []);
+  assert.deepEqual(ValidateTransition(gaOnNext, directCut), []);
+  assert.deepEqual(ValidateTransition(edge4, directCut), []);
+  assert.ok(ValidateTransition(gaOnNext, edge4).some((p) => p.includes('mjVersion changed')));
+  assert.ok(ValidateTransition(edge5, edge4).some((p) => p.includes('mjVersion changed')));
+});
+
 test('resolving a branch gives the dist-tag and MJ range', () => {
   const r = record({ '6.1': line('6.1', { mjVersion: '6.1.6' }), '6.2': line('6.2', { releasesThrough: 'main' }) });
   const old = ResolveBranch(r, 'lts/6.1');
@@ -74,6 +119,15 @@ test('MJ line pin: versions inside the line', () => {
   assert.equal(InLine('6.1.5', l), false, 'below the floor');
   assert.equal(InLine('6.2.0', l), false, 'past the line');
   assert.equal(InLine('6.2.0-edge.1', l), false, 'an Edge prerelease');
+
+  const edgeLine = { key: '6.3', branch: 'next', mjVersion: '6.3.0-edge.4' };
+  assert.equal(InLine('6.3.0-edge.4', edgeLine), true);
+  assert.equal(InLine('6.3.0-edge.5', edgeLine), true);
+  assert.equal(InLine('6.3.0', edgeLine), true);
+  assert.equal(InLine('6.3.0-edge.3', edgeLine), false, 'below edge floor');
+  assert.equal(InLine('6.4.0-edge.1', edgeLine), false, 'past edge minor');
+  assert.deepEqual(CheckManifest({ peerDependencies: { '@memberjunction/core': '>=6.3.0-edge.4 <6.4.0' }, devDependencies: { '@memberjunction/core': '^6.3.0-edge.4' } }, edgeLine), []);
+  assert.equal(CheckManifest({ peerDependencies: { '@memberjunction/core': '^6.3.0-edge.4' } }, edgeLine).length, 1, 'caret peer must be rejected');
 });
 
 test('MJ line pin: peers must be the line range; dev pins inside the line', () => {

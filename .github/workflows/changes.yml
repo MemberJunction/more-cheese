@@ -109,11 +109,11 @@ jobs:
       - name: Detect whether this PR touches a Metadata_Sync seed
         id: pr_seed
         run: |
-          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- 'migrations/*Metadata_Sync*.sql' | grep -q .; then
+          if git diff --diff-filter=A --name-only "origin/${{ github.base_ref }}...HEAD" -- 'migrations/*Metadata_Sync*.sql' | grep -q .; then
             echo "touched=true" >> "$GITHUB_OUTPUT"
           else
             echo "touched=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::This PR adds or changes no Metadata_Sync seed — seed cadence and coverage are release gates (release-prep.yml, publish.yml) and are skipped here."
+            echo "::notice::This PR adds no new Metadata_Sync seed — seed cadence and coverage are release gates (release-prep.yml, publish.yml) and are skipped here."
           fi
 
       - name: Release seed cadence (one generation, complete part set)

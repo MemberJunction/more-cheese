@@ -1,6 +1,6 @@
 {
   "name": "@mj-biz-apps/more-cheese-server",
-  "version": "1.3.2",
+  "version": "7.0.0",
   "type": "module",
   "description": "Server bootstrap for the MoreCheese demo app, loaded by MJAPI at startup via the manifest's startupExport.",
   "main": "dist/index.js",
@@ -15,15 +15,15 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@mj-biz-apps/more-cheese-entities": "1.3.2",
+    "@mj-biz-apps/more-cheese-entities": "7.0.0",
     "class-validator": "^0.14.3"
   },
   "peerDependencies": {
-    "@memberjunction/ai-betty-bot": "^6.3.0-edge.1",
-    "@memberjunction/core": "^6.3.0-edge.1",
-    "@memberjunction/global": "^6.3.0-edge.1",
-    "@memberjunction/server": "^6.3.0-edge.1",
-    "@memberjunction/sqlserver-dataprovider": "^6.3.0-edge.1"
+    "@memberjunction/ai-betty-bot": "^6.3.0-edge.4",
+    "@memberjunction/core": "^6.3.0-edge.4",
+    "@memberjunction/global": "^6.3.0-edge.4",
+    "@memberjunction/server": "^6.3.0-edge.4",
+    "@memberjunction/sqlserver-dataprovider": "^6.3.0-edge.4"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

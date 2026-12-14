@@ -102,21 +102,41 @@ export function planNextVersion({ currentVersion, releaseTags, hasMajorChangeset
         return { version: next.major, bump: 'major', firstRelease: false, notices: ['major changeset found'] };
     }
 
-    const releases = (releaseTags ?? []).filter((t) => RELEASE_TAG_RE.test(t));
-    const baseline = `v${currentVersion}`;
+    const releases = (releaseTags ?? [])
+        .filter((t) => RELEASE_TAG_RE.test(t))
+        .sort((a, b) => {
+            const [, am, an, ap] = RELEASE_TAG_RE.exec(a).map(Number);
+            const [, bm, bn, bp] = RELEASE_TAG_RE.exec(b).map(Number);
+            return am - bm || an - bn || ap - bp;
+        });
+    let baseline = `v${currentVersion}`;
     const firstRelease = releases.length === 0;
 
     if (!firstRelease && !releases.includes(baseline)) {
-        // A repo that has released before is missing the tag for the version it claims
-        // to be at. That is a release-setup error — NOT a first release — and guessing
-        // here is how a wrong number gets published. Stop, and say what to look at.
-        throw new Error(
-            `packages/Entities/package.json is at ${currentVersion}, but tag ${baseline} does not exist ` +
-            `while ${releases.length} other release tag(s) do (newest: ${releases[releases.length - 1]}).\n` +
-            'There is no baseline to measure new migrations against, so the expected bump cannot be derived.\n' +
-            'Check that the clone is not shallow and that tags were fetched (actions/checkout needs ' +
-            'fetch-depth: 0 and fetch-tags: true), then confirm the tag was pushed for that release.',
-        );
+        const [, curMaj, curMin, curPat] = SEMVER_RE.exec(currentVersion).map(Number);
+        const newestTag = releases[releases.length - 1];
+        const [, newMaj] = RELEASE_TAG_RE.exec(newestTag).map(Number);
+        // When `next` pre-aligns its package manifests to a new X.0.0 release-line major
+        // (e.g. 1.3.2 -> 7.0.0 to match the v7 Open Apps on MJ 6.3) before v7.0.0 is tagged,
+        // measure new migrations against the newest prior release tag rather than failing.
+        if (curMaj > newMaj && curMin === 0 && curPat === 0) {
+            baseline = newestTag;
+            notices.push(
+                `packages/Entities/package.json is pre-aligned to new major ${currentVersion} ahead of ${newestTag}; ` +
+                `measuring new migrations against ${newestTag}.`,
+            );
+        } else {
+            // A repo that has released before is missing the tag for the version it claims
+            // to be at. That is a release-setup error — NOT a first release — and guessing
+            // here is how a wrong number gets published. Stop, and say what to look at.
+            throw new Error(
+                `packages/Entities/package.json is at ${currentVersion}, but tag ${baseline} does not exist ` +
+                `while ${releases.length} other release tag(s) do (newest: ${newestTag}).\n` +
+                'There is no baseline to measure new migrations against, so the expected bump cannot be derived.\n' +
+                'Check that the clone is not shallow and that tags were fetched (actions/checkout needs ' +
+                'fetch-depth: 0 and fetch-tags: true), then confirm the tag was pushed for that release.',
+            );
+        }
     }
 
     if (firstRelease) {
@@ -204,6 +224,9 @@ function runSelfTest() {
     check('released repo missing v<current> -> error', () =>
         version({ currentVersion: '1.9.0', releaseTags: ['v1.1.0', 'v1.2.0'], hasMajorChangeset: false, listNewMigrations: none }),
         'THREW: packages/Entities/package.json is at 1.9.0, but tag v1.9.0 does not exist while 2 other release tag(s) do (newest: v1.2.0).');
+    check('pre-aligned X.0.0 major floor diffs against newest prior release tag', () =>
+        version({ currentVersion: '7.0.0', releaseTags: ['v1.2.0', 'v1.3.2'], hasMajorChangeset: false,
+                  listNewMigrations: (baseline) => (baseline === 'v1.3.2' ? migrations : []) }), '7.1.0');
 
     // Major wins over everything, and never needs a baseline.
     check('major changeset -> major, first release', () =>
