@@ -164,6 +164,8 @@ npx mj app install https://github.com/MemberJunction/more-cheese
 > npx mj user clone --from demo.user@morecheese.org --email member@your-org.example --first Jordan --last Patel
 > ```
 
+Each new presenter's Home opens with **Conversations** and the six role dashboards pinned, each with a thumbnail, in persona order: **CEO — Executive Association Pulse**, **CFO — Revenue & Orders Workbench**, **VP Membership & Events — Growth Hub**, **IT & AI Platform Admin — Operations Cockpit**, **Data & AI Analyst — Multi-Pane Workbench** and **Power User — Daily Member Services Home**. **Home → gear → Switch Dashboard** lists the same six.
+
 #### Optional Dropbox access (`MORECHEESE_SHARED_KEY`)
 
 The install includes Skip Client. A presenter can configure a private Skip API key later for live authoring. The pinned dashboards use local `MJ: Components` records and run without a Skip API key or the More Cheese Shared Key. To enable Knowledge Hub's `vault/internal` Dropbox source, add the shared key for the read-only `Dropbox OAuth` credential to `packages/MJAPI/.env` and restart MJAPI.

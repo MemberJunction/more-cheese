@@ -65,7 +65,7 @@
 -- used database (not a pristine canary — that is the blind spot caliber's rewrite exists to remove)
 -- before the release.
 --
--- Seed provenance (3732 distinct records deleted; 3763 declared across
+-- Seed provenance (3724 distinct records deleted; 3755 declared across
 -- 46 directories, 30 of them declared in two directories and inserted once,
 -- 1 MJ core row deactivated in place rather than deleted):
 --   1425 from config/content-item-tags
@@ -89,8 +89,8 @@
 --     21 from config/user-views
 --     20 from config/sonar-score-bands
 --     19 from config/user-applications
---     10 from config/dashboard-category-links
---     10 from config/dashboards
+--      6 from config/dashboard-category-links
+--      6 from config/dashboards
 --      5 from config/scheduled-jobs
 --      5 from config/sonar-score-band-sets
 --      5 from config/sonar-score-models
@@ -2150,20 +2150,12 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Credentials', '7A1E4C2B-5D3F-4E8A-9B6C-2F0D8E1A3C55'),
     ('MJ: Dashboard Categories', '8D2F4A61-3B7C-4E9D-A5F1-2C6B8E0D4A93'),
     ('MJ: Dashboard Categories', 'C55ADAA2-6F38-48F7-8E29-B13DD4D014DF'),
-    ('MJ: Dashboard Category Links', 'C3E5A7B9-1D2F-4A6C-8E0B-4F6D8A2C1E75'),
-    ('MJ: Dashboard Category Links', 'BC0DB1F0-35C8-560D-A69D-FCD66A992D2B'),
-    ('MJ: Dashboard Category Links', '335DDC9D-47FF-5E8B-B003-0D3EB857A5AE'),
-    ('MJ: Dashboard Category Links', '72877428-C78B-5065-95D6-E4236226DD81'),
     ('MJ: Dashboard Category Links', '8EF76B97-A52D-49D5-8E40-E99350A2699C'),
     ('MJ: Dashboard Category Links', '6B12AF87-364C-491B-88B3-F975E074A39A'),
     ('MJ: Dashboard Category Links', 'BD085491-D19A-4B95-AADD-DB5E6D15FC61'),
     ('MJ: Dashboard Category Links', 'B461B2D3-2481-4BF5-8DD1-18F65D37FAD7'),
     ('MJ: Dashboard Category Links', '80D98FEB-38E1-46A3-ABB3-E640B2E2786C'),
     ('MJ: Dashboard Category Links', '32D32724-EA4B-4019-8B40-3494CF5CF180'),
-    ('MJ: Dashboards', '5A7C9E21-4D6B-4F83-B2E7-9C1D3F5A7B60'),
-    ('MJ: Dashboards', '9F177261-C909-52F2-8ACF-475613ABFB49'),
-    ('MJ: Dashboards', '82858464-5FFD-5DF7-A79E-E6DADD0652CA'),
-    ('MJ: Dashboards', '74420F91-79C0-59FF-8E4B-C4A4AFDC4C83'),
     ('MJ: Dashboards', '75850004-0001-4000-8000-000000000001'),
     ('MJ: Dashboards', '75850004-0001-4000-8000-000000000002'),
     ('MJ: Dashboards', '75850004-0001-4000-8000-000000000003'),
@@ -2639,9 +2631,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Tags', '2CE87D0A-1844-4FC4-A953-667432836D29'),
     ('MJ: Tags', '99286342-4C8B-4F06-B0A8-DDBC8CC704D7'),
     ('MJ: Tags', '4794C4D1-897B-4E1F-9AE5-2FDBA6F1D7F4'),
-    ('MJ: Tags', 'B8F1B45C-D3CF-4C3B-B329-F42D14DC5400');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Tags', 'B8F1B45C-D3CF-4C3B-B329-F42D14DC5400'),
     ('MJ: Tags', '1EB66732-42DD-420B-B91F-09D123BFA251'),
     ('MJ: Tags', '6A44AD2F-CD39-4806-85AA-3116AD21B1B8'),
     ('MJ: Tags', 'BB0CB8C7-1E75-4D8B-9E32-A879ADA1F0F8'),
@@ -2649,7 +2639,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Tags', '2B72E660-27D1-4E6B-8523-13BFE632A470'),
     ('MJ: Tags', '9BF09C55-1C63-41E6-AB53-41D5F3078C7D'),
     ('MJ: Tags', 'EF12B8B5-21A1-4AE1-97FE-0B61D29301A4'),
-    ('MJ: Tags', '68EE637E-EF4F-460F-B721-9731E3322D9A'),
+    ('MJ: Tags', '68EE637E-EF4F-460F-B721-9731E3322D9A');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Tags', '0053AAC6-4069-4DE2-8617-B71D3380418C'),
     ('MJ: Tags', '0F0501CF-4980-4936-B823-6F687EDB15DA'),
     ('MJ: Tags', '5C70890E-A870-43D6-99BD-D09A6B747EBA'),
@@ -3141,9 +3133,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: User Roles', 'AAB313A8-1999-5FBB-B2D8-986944C08AE6'),
     ('MJ: User Roles', 'E089BA56-7CDE-527F-B3B3-D9CEB0AB21C0'),
     ('MJ: User Roles', 'A7E66787-BBF2-581D-B697-CF7FCF787CFE'),
-    ('MJ: User Roles', '37A126CD-1380-5742-B728-AC39B8E1BE71');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: User Roles', '37A126CD-1380-5742-B728-AC39B8E1BE71'),
     ('MJ: User Roles', '774BE473-9D14-5B0C-B306-2521B828ED39'),
     ('MJ: User Roles', '0DCB759C-5307-58B2-9CFA-7329582C949E'),
     ('MJ: User Roles', 'B4828B66-0BE8-526D-BCD7-C298163F7FFF'),
@@ -3151,7 +3141,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: User Roles', '058C1EE1-B63B-5AC8-8F82-48B78A150FE4'),
     ('MJ: User Roles', '20440745-45EC-55FB-9DE0-2505655CBE0F'),
     ('MJ: User Roles', '512A6DE7-8DFD-5C09-8BED-4EDB95D5EC1E'),
-    ('MJ: User Roles', '24B1E443-D5CA-5F5B-951D-D528D4512344'),
+    ('MJ: User Roles', '24B1E443-D5CA-5F5B-951D-D528D4512344');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: User Roles', 'D57704EB-98EF-595B-8CE8-60F17E6B377A'),
     ('MJ: User Roles', '1BC426EB-4BD5-5B43-9FB2-CBBEEFA3FA09'),
     ('MJ: User Roles', 'C9C05599-89B9-50AE-8E0A-7F194C8F29B5'),
@@ -3643,9 +3635,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Users', 'AA2F7AC7-C0B6-5650-96FD-F52275F96CB2'),
     ('MJ: Users', 'E7F326EC-E487-5D16-8211-D24622B548EB'),
     ('MJ: Users', '01642069-8338-54A6-8A79-71658DE36DB1'),
-    ('MJ: Users', 'CCE4729F-02D9-5FBA-977B-BC3B889E2D28');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Users', 'CCE4729F-02D9-5FBA-977B-BC3B889E2D28'),
     ('MJ: Users', '058EC9A4-56BA-58C7-BDBB-85AAA9BA032E'),
     ('MJ: Users', '9FC2B4A2-5D28-5E91-9901-39655C8BF31C'),
     ('MJ: Users', '92C289A5-368A-5E1F-917C-CBE003EF269A'),
@@ -3653,7 +3643,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Users', '4628D95A-E7E7-5051-B07E-A3A4E88AEEB8'),
     ('MJ: Users', '80B1C40F-33CF-5D06-89CF-793B8E02AAF5'),
     ('MJ: Users', '6F5AAFC2-B5A3-5A1D-B227-4A5B1423FC97'),
-    ('MJ: Users', '365B48D6-4216-53A6-88A4-5EE6BC5DBBA9'),
+    ('MJ: Users', '365B48D6-4216-53A6-88A4-5EE6BC5DBBA9');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Users', '2E9AE288-E94E-57B9-8AA1-DF072F8325FF'),
     ('MJ: Users', 'B12D696D-F233-571F-BC37-F3B9952D0B50'),
     ('MJ: Users', '1694B93D-FD5C-5A26-B06F-FFC2B6BF9548'),

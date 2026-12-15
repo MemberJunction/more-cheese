@@ -54,37 +54,26 @@ The recipe is [`migrations/_README.md`](../migrations/_README.md) and the captur
 [`codegen-and-metadata-migrations.md`](template-docs/codegen-and-metadata-migrations.md) — read it
 there, it is not duplicated here.
 
-### Capture classic dashboard updates before config sync
+### Classic dashboards are retired
 
-Use a disposable SQL Server build database with published seeds applied, including v1.2 Part 5.
-Hold back unreleased seeds. From the built MJ checkout, confirm the configured scratch database
-by name and choose a new absolute output path outside the normal sync logs.
-
-```sh
-node ../more-cheese/scripts/capture-dashboard-layouts.mjs \
-  --disposable-db MJ_MoreCheese_ReleaseScratch_42 --output /tmp/more-cheese-layouts.sql
-```
-
-Allowed names are `MJ_MoreCheese_ReleaseScratch_` plus an alphanumeric suffix or
-`MJPerf_Dash<digits>_<hex>`. The helper validates the four existing classic dashboards as
-their synthetic template owner and saves only changed layouts and descriptions. It never
-creates dashboards. A matching database produces no file. Keep the first successful capture.
-If a save or verification fails, rebuild the scratch database before retrying.
-
-Run the usual logged config push on that same database without forcing updates. Include the
-captured dashboard SQL once in the consolidated seed alongside the sync logs. Check for
-duplicate dashboard updates before packaging. Installers and upgrades run migrations only.
+The four classic v1.2 dashboards no longer ship in `config/`.
+`V202612151800__v7.1.x_Retire_Classic_Dashboards.sql` deletes the template's seeded originals,
+with their category links, permissions and dashboard state, before the next seed applies. Apply
+it on the build database before the logged config push, so the push neither recreates nor
+updates them. Presenters' personal copies have their own IDs and are preserved. The five
+`MoreCheese/analytics` components stay because seeded conversations open them.
 
 ### Verify the presenter Home switcher
 
 On a disposable host with the candidate seed applied, clone `demo.user@morecheese.org` to
 a new email using the [presenter setup](../README.md#-the-demo-user-and-your-own-login).
-The clone summary should show 10 dashboards, 2 dashboard categories and 10 category links.
-Check **Home → gear → Switch Dashboard** as the new presenter. Count the ten choices in
-the picker separately from the shortcut tiles. Open **CEO — Executive Association Pulse**,
+The clone summary should show 6 dashboards, 2 dashboard categories and 6 category links.
+Check the Home pins as the new presenter: **Conversations** and the six role dashboards in
+persona order, each with a thumbnail. Count the six choices in **Home → gear → Switch
+Dashboard** separately from the shortcut tiles. Open **CEO — Executive Association Pulse**,
 wait for the data, reload and return to **Default Home**.
 
-Keep both dashboard categories and all ten dashboards under the demo template. The
+Keep both dashboard categories and all six dashboards under the demo template. The
 system account can share the underlying saved views, but a grant from that account to
 edit a template-owned dashboard fails the owner check and rolls back the sync.
 
