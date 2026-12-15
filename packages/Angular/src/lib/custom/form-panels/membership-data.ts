@@ -21,7 +21,7 @@ export interface MemberProfileRow {
 }
 
 /** Predictive Studio feature attribution driver. */
-export interface PredictionDriver {
+export interface PredictionDriver {  // case-violation-ok-legacy-back-compat: Legacy exported type contract (>14d) — renaming breaks consumers
     name: string;
     importance: number;
     relativePct: number;
@@ -47,7 +47,7 @@ export interface PersonPredictionInfo {
 }
 
 /** Historical scoring run record for a person. */
-export interface PredictionHistoryItem {
+export interface PredictionHistoryItem {  // case-violation-ok-legacy-back-compat: Legacy exported type contract (>14d) — renaming breaks consumers
     id: string;
     completedAt: string | null;
     formattedDate: string;
