@@ -115,6 +115,102 @@
       "entity": "MJ_BizApps_Tasks: Meetings",
       "schema": "__mj_BizAppsTasks",
       "shippedBy": "bizapps-tasks 7.0.0 (V202611171200__v1.14.x__Meetings.sql)"
+    },
+    {
+      "id": "5F214F43-109C-407D-B505-7B0B3B72ACB5",
+      "entity": "MJ_BizApps_Common: Relationship Types",
+      "schema": "__mj_BizAppsCommon",
+      "shippedBy": "bizapps-common 7.0.2 (B202602271452__v1.0.x_Schema_and_Tables.sql)"
+    },
+    {
+      "id": "C6DB9AD8-11EA-451B-B0E1-71D7BFD894B8",
+      "entity": "MJ_BizApps_Forms: Forms",
+      "schema": "__mj_BizAppsForms",
+      "shippedBy": "bizapps-forms 7.1.0 (B202606281200__v0.1.x_Schema_and_Tables.sql)"
+    },
+    {
+      "id": "C396B99F-0677-47F8-BAEF-BCB08DE5CF97",
+      "entity": "MJ_BizApps_Forms: Form Questions",
+      "schema": "__mj_BizAppsForms",
+      "shippedBy": "bizapps-forms 7.1.0 (B202606281200__v0.1.x_Schema_and_Tables.sql)"
+    },
+    {
+      "id": "D03BCDF5-0B32-4EA8-88E8-F73D70A90810",
+      "entity": "MJ_BizApps_Forms: Form Response Answers",
+      "schema": "__mj_BizAppsForms",
+      "shippedBy": "bizapps-forms 7.1.0 (B202606281200__v0.1.x_Schema_and_Tables.sql)"
+    },
+    {
+      "id": "65E7DAD5-9930-4140-9A38-2184EB0097DA",
+      "entity": "MJ_BizApps_Issues: Issues",
+      "schema": "__mj_BizAppsIssues",
+      "shippedBy": "bizapps-issues 7.1.0 (B202606091000__v1.0.x_Schema_and_Tables.sql)"
+    },
+    {
+      "id": "83A06268-2C96-400F-9CC8-21EEEF6654D1",
+      "entity": "MJ_BizApps_Orders: Payment Lines",
+      "schema": "__mj_BizAppsOrders",
+      "shippedBy": "bizapps-orders 7.0.0 (V202607061432__v0.1.x__Tables_and_Objects.sql)"
+    },
+    {
+      "id": "B090A662-A97A-4748-B109-2FA716C14651",
+      "entity": "MJ_BizApps_Orders: Event Products",
+      "schema": "__mj_BizAppsOrders",
+      "shippedBy": "bizapps-orders 7.0.0 (V202607061432__v0.1.x__Tables_and_Objects.sql)"
+    },
+    {
+      "id": "CE97BF15-F7C6-4C50-A744-A89C714A4DDD",
+      "entity": "MJ_BizApps_Orders: Payment Headers",
+      "schema": "__mj_BizAppsOrders",
+      "shippedBy": "bizapps-orders 7.0.0 (V202607061432__v0.1.x__Tables_and_Objects.sql)"
+    },
+    {
+      "id": "90A1060F-35D6-44A7-9076-A9053BBF60E6",
+      "entity": "MJ_BizApps_Orders: Event Order Lines",
+      "schema": "__mj_BizAppsOrders",
+      "shippedBy": "bizapps-orders 7.0.0 (V202607061432__v0.1.x__Tables_and_Objects.sql)"
+    },
+    {
+      "id": "B6923104-236C-4100-BA23-C4AC354B47A8",
+      "entity": "MJ_BizApps_Referrals: Jurisdictions",
+      "schema": "__mj_BizAppsReferrals",
+      "shippedBy": "bizapps-referrals 6.3.0-edge.1 (V202611131600__v1.0.x__Initial_Referrals_Schema.sql)"
+    },
+    {
+      "id": "530174B2-654E-4E14-BF28-3EF29AC9833D",
+      "entity": "MJ_BizApps_Sales: Sales Contacts",
+      "schema": "__mj_BizAppsSales",
+      "shippedBy": "bizapps-sales 7.1.0 (V202608042101__v0.1.x__Tables_and_Objects.sql)"
+    },
+    {
+      "id": "32F2A760-5BFC-4AF6-BB18-11EF10DD254C",
+      "entity": "MJ_BizApps_Sonar: Scores",
+      "schema": "__mj_BizAppsSonar",
+      "shippedBy": "bizapps-sonar 7.0.0 (V202606121005__v0.1.x_Initial_Schema.sql)"
+    },
+    {
+      "id": "EF29D394-6120-4356-BAEA-A66D36F6580B",
+      "entity": "MJ_BizApps_Sonar: Score Band Sets",
+      "schema": "__mj_BizAppsSonar",
+      "shippedBy": "bizapps-sonar 7.0.0 (V202606121005__v0.1.x_Initial_Schema.sql)"
+    },
+    {
+      "id": "25AAF1B7-F32B-44BE-A815-D9F1D9A71A0A",
+      "entity": "MJ_BizApps_Sonar: Score Bands",
+      "schema": "__mj_BizAppsSonar",
+      "shippedBy": "bizapps-sonar 7.0.0 (V202606121005__v0.1.x_Initial_Schema.sql)"
+    },
+    {
+      "id": "01BC22BE-E8C3-4C17-912B-FC2AF1E2DC03",
+      "entity": "MJ_BizApps_Sonar: Factors",
+      "schema": "__mj_BizAppsSonar",
+      "shippedBy": "bizapps-sonar 7.0.0 (V202606121005__v0.1.x_Initial_Schema.sql)"
+    },
+    {
+      "id": "5B986A39-E155-4EB8-9AFD-C1BD6A43548C",
+      "entity": "MJ_BizApps_Sonar: Score Factor Contributions",
+      "schema": "__mj_BizAppsSonar",
+      "shippedBy": "bizapps-sonar 7.0.0 (V202606121005__v0.1.x_Initial_Schema.sql)"
     }
   ]
 }
