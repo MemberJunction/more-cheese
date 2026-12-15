@@ -428,6 +428,54 @@
       "directory": "resource-permissions",
       "removed": "2026-12-14",
       "reason": "Retire the system-issued UI role Edit grant for the Power User dashboard. The demo template now owns it and each presenter gets a personal copy."
+    },
+    {
+      "id": "5A7C9E21-4D6B-4F83-B2E7-9C1D3F5A7B60",
+      "directory": "dashboards",
+      "removed": "2026-12-15",
+      "reason": "Retire the \"Membership Analytics\" classic dashboard. The six role dashboards are the presenter Home showcase; V202612151800__v7.1.x_Retire_Classic_Dashboards.sql removes the v1.2 seeded original from hosts. Presenter copies are preserved."
+    },
+    {
+      "id": "9F177261-C909-52F2-8ACF-475613ABFB49",
+      "directory": "dashboards",
+      "removed": "2026-12-15",
+      "reason": "Retire the \"Revenue and Finance\" classic dashboard. The six role dashboards are the presenter Home showcase; V202612151800__v7.1.x_Retire_Classic_Dashboards.sql removes the v1.2 seeded original from hosts. Presenter copies are preserved."
+    },
+    {
+      "id": "82858464-5FFD-5DF7-A79E-E6DADD0652CA",
+      "directory": "dashboards",
+      "removed": "2026-12-15",
+      "reason": "Retire the \"Events and Learning\" classic dashboard. The six role dashboards are the presenter Home showcase; V202612151800__v7.1.x_Retire_Classic_Dashboards.sql removes the v1.2 seeded original from hosts. Presenter copies are preserved."
+    },
+    {
+      "id": "74420F91-79C0-59FF-8E4B-C4A4AFDC4C83",
+      "directory": "dashboards",
+      "removed": "2026-12-15",
+      "reason": "Retire the \"Member Engagement\" classic dashboard. The six role dashboards are the presenter Home showcase; V202612151800__v7.1.x_Retire_Classic_Dashboards.sql removes the v1.2 seeded original from hosts. Presenter copies are preserved."
+    },
+    {
+      "id": "C3E5A7B9-1D2F-4A6C-8E0B-4F6D8A2C1E75",
+      "directory": "dashboard-category-links",
+      "removed": "2026-12-15",
+      "reason": "Retire the \"More Cheese\" category link for the classic \"Membership Analytics\" dashboard, removed with it by V202612151800__v7.1.x_Retire_Classic_Dashboards.sql."
+    },
+    {
+      "id": "BC0DB1F0-35C8-560D-A69D-FCD66A992D2B",
+      "directory": "dashboard-category-links",
+      "removed": "2026-12-15",
+      "reason": "Retire the \"More Cheese\" category link for the classic \"Revenue and Finance\" dashboard, removed with it by V202612151800__v7.1.x_Retire_Classic_Dashboards.sql."
+    },
+    {
+      "id": "335DDC9D-47FF-5E8B-B003-0D3EB857A5AE",
+      "directory": "dashboard-category-links",
+      "removed": "2026-12-15",
+      "reason": "Retire the \"More Cheese\" category link for the classic \"Events and Learning\" dashboard, removed with it by V202612151800__v7.1.x_Retire_Classic_Dashboards.sql."
+    },
+    {
+      "id": "72877428-C78B-5065-95D6-E4236226DD81",
+      "directory": "dashboard-category-links",
+      "removed": "2026-12-15",
+      "reason": "Retire the \"More Cheese\" category link for the classic \"Member Engagement\" dashboard, removed with it by V202612151800__v7.1.x_Retire_Classic_Dashboards.sql."
     }
   ]
 }
