@@ -32,7 +32,7 @@ const STATUS_TONE: Record<MembershipStatusRow['MembershipStatus'], StaffCell['To
     'Never Purchased': 'muted',
 };
 
-function CountBy<T>(rows: T[], key: (row: T) => string): Map<string, number> {
+function countBy<T>(rows: T[], key: (row: T) => string): Map<string, number> {
     const counts = new Map<string, number>();
     for (const row of rows) {
         const k = key(row).toUpperCase();
@@ -42,7 +42,7 @@ function CountBy<T>(rows: T[], key: (row: T) => string): Map<string, number> {
 }
 
 /** Headline figures: current members, certifications held, competition entries, conference attendance, renewal outlook. */
-function BuildFigures(staff: OrganizationStaffMember[], data: StaffMembershipData): StaffFigure[] {
+function buildFigures(staff: OrganizationStaffMember[], data: StaffMembershipData): StaffFigure[] {
     const current = data.Memberships.filter(m => m.MembershipStatus === 'Current').length;
     const lapsed = data.Memberships.filter(m => m.MembershipStatus === 'Lapsed').length;
     const held = data.Certifications.filter(c => c.Status === 'Awarded').length;
@@ -60,9 +60,9 @@ function BuildFigures(staff: OrganizationStaffMember[], data: StaffMembershipDat
 }
 
 /** Per-person cells: membership status, AI renewal probability, certifications held. */
-function BuildCells(staff: OrganizationStaffMember[], data: StaffMembershipData): Map<string, Record<string, StaffCell>> {
+function buildCells(staff: OrganizationStaffMember[], data: StaffMembershipData): Map<string, Record<string, StaffCell>> {
     const statusByPerson = new Map(data.Memberships.map(m => [m.PersonID.toUpperCase(), m]));
-    const certs = CountBy(data.Certifications.filter(c => c.Status === 'Awarded'), c => c.PersonID);
+    const certs = countBy(data.Certifications.filter(c => c.Status === 'Awarded'), c => c.PersonID);
     const cells = new Map<string, Record<string, StaffCell>>();
     for (const member of staff) {
         const key = member.PersonID.toUpperCase();
@@ -84,13 +84,13 @@ function BuildCells(staff: OrganizationStaffMember[], data: StaffMembershipData)
 /** More Cheese's contribution to the Staff section, from already-loaded rows (pure; unit-tested). */
 export function BuildStaffMembershipContribution(staff: OrganizationStaffMember[], data: StaffMembershipData): StaffContribution {
     return {
-        Figures: BuildFigures(staff, data),
+        Figures: buildFigures(staff, data),
         Columns: [
             { Key: 'membership', Header: 'Membership' },
             { Key: 'renewal', Header: 'AI renewal' },
             { Key: 'certs', Header: 'Certs' },
         ],
-        Cells: BuildCells(staff, data),
+        Cells: buildCells(staff, data),
     };
 }
 
@@ -123,12 +123,12 @@ export function QuotedIDs(ids: string[]): string {
     }).join(',');
 }
 
-function IsRunQueryProvider(provider: IMetadataProvider): provider is IMetadataProvider & IRunQueryProvider {
+function isRunQueryProvider(provider: IMetadataProvider): provider is IMetadataProvider & IRunQueryProvider {
     return typeof (provider as Partial<IRunQueryProvider>).RunQuery === 'function';
 }
 
 /** Valid registrations only: Confirmed order, not a refund, not refunded (same rule as "Member Event Attendance"). */
-function ValidAttendanceFilter(provider?: IMetadataProvider): string {
+function validAttendanceFilter(provider?: IMetadataProvider): string {
     const orders = EntityViewRef('MJ_BizApps_Orders: Order Headers', provider);
     return `AttendanceStatus = 'Attended' AND OrderHeaderID IN (SELECT oh.ID FROM ${orders} oh WHERE oh.Status = 'Confirmed' AND oh.ReversesOrderHeaderID IS NULL AND NOT EXISTS (SELECT 1 FROM ${orders} r WHERE r.ReversesOrderHeaderID = oh.ID AND r.Status = 'Confirmed')) AND ReversesOrderLineID IS NULL`;
 }
@@ -145,12 +145,12 @@ export class MoreCheeseStaffContributor extends OrganizationStaffContributor {
         const org = QuotedIDs([request.OrganizationID]);
         const provider = request.Provider;
         const rv = provider ? RunView.FromMetadataProvider(provider) : new RunView();
-        const rq = provider && IsRunQueryProvider(provider) ? new RunQuery(provider) : new RunQuery();
+        const rq = provider && isRunQueryProvider(provider) ? new RunQuery(provider) : new RunQuery();
         const [views, status] = await Promise.all([
             rv.RunViews([
                 { EntityName: 'MoreCheese: Member Certifications', ExtraFilter: `PersonID IN (${ids})`, Fields: ['PersonID', 'Status'], ResultType: 'simple' },
                 { EntityName: 'MoreCheese: Competition Entries', ExtraFilter: `OrganizationID = ${org}`, Fields: ['Result'], ResultType: 'simple' },
-                { EntityName: 'MJ_BizApps_Orders: Event Order Lines', ExtraFilter: `PersonID IN (${ids}) AND ${ValidAttendanceFilter(provider)}`, Fields: ['PersonID'], ResultType: 'simple' },
+                { EntityName: 'MJ_BizApps_Orders: Event Order Lines', ExtraFilter: `PersonID IN (${ids}) AND ${validAttendanceFilter(provider)}`, Fields: ['PersonID'], ResultType: 'simple' },
                 { EntityName: 'MoreCheese: Member Profiles', ExtraFilter: `PersonID IN (${ids})`, Fields: ['ID', 'PersonID'], ResultType: 'simple' },
             ]),
             rq.RunQuery({ QueryName: MEMBERSHIP_STATUS_QUERY, Parameters: { OrganizationID: request.OrganizationID } }),
