@@ -19,7 +19,26 @@ MoreCheese previously modeled membership spans using an intermediate synthetic t
 
 ---
 
-## 2. Person Membership Panel (`PersonMembershipPanel`)
+## 2. Predictive Studio Models (PS Model Rebuild)
+
+MoreCheese's predictive models were rebuilt with the Predictive Studio Model Development Agent on the fully loaded MoreCheese database (`MJ_PS_MC_rebuild`) and verified against the holdout and smoke-scoring gates.
+
+### Shipped Model: Member Renewal Risk (M1)
+- **Target Entity & Variable**: `MoreCheese: Member Renewal Signals` · `RenewalOutcome within 1 days` (binary classification: `Lapsed` vs. `Renewed`).
+- **Pipeline**: `Identify members at risk of not renewing their membership at their next renew…` (`88F21AF6-E859-49A9-96BF-52E1F49D7C50`, Logistic Regression; Prediction Unit `2CD30970-BB54-4E0F-B275-84017F882EBE`; Evaluation Protocol `E5523668-B92C-4527-8DCE-1961A3804C95`).
+- **Auto-Train Scoring Record Process**: `MoreCheese: Score Member Renewal Signals (PS)` (`A93F4310-3A1A-409C-BA17-9522AF747A8F`) runs daily (`0 3 * * *` UTC) on `MoreCheese: Member Renewal Signals` and opts in to `Configuration.autoTrain`, which trains, evaluates, publishes, and binds the model on each installing database (feature name `Identify members at risk of not renewing their membership at their next renew… (PS)`). No `MJ: ML Models` row or artifact ships in metadata.
+- **Features Used (12 features)**: `MembershipTier`, `MemberSegment`, `MemberRegion`, `TenureDays`, `PriorTermsCount`, `OrdersCount`, `TotalOrderSpend`, `DaysSinceLastOrder`, `EventsAttendedCount`, `DaysSinceLastEvent`, `CoursesEnrolledCount`, `CoursesCompletedCount`. (`DuesAmount` was excluded pre-approval after the initial unsteered attempt triggered a 76.9% single-feature dominance / calibration hold.)
+- **Holdout Metrics**: `AUC = 0.753` (`0.7530`), `calibration-slope = 1.04` (`1.0375`), `log-loss = 0.4439` (`log-loss gain vs flat guess = 0.0950`), `accuracy = 0.8032`, `brier = 0.1456`.
+- **Smoke Verification**: Binding `BFEFE1F9-0B75-4A46-A838-752B808A9F00` scored all **2,392** members (`processed = 2,392`, `success = 2,392`, `error = 0`, `FeatureValue = 2,392`).
+
+### Retired Models (No Replacement Shipped)
+The legacy `ml-training-pipelines` file is removed from metadata and the prior `MoreCheese: Score Member Renewal Risk` Record Process (`CE98BCA3-DB7E-4244-80F6-7C4646763E5D`) is disabled (`Status: "Disabled"`, `ScheduleEnabled: false`):
+- **Event No-Show Propensity (M2, retired)**: `MJ_BizApps_Orders: Event Order Lines` · `CheckInAt is set within 1 days`. Declined (`decline-no-signal`) because candidate features did not beat the base rate (`log-loss` improvement `0.0019`, 95% CI `-0.0003` to `0.0041`; initial attempt also hit gate `no-signal` at `0.0022 [-0.0028, 0.0072]`).
+- **Course Completion Risk (M3, retired)**: `MoreCheese: Course Enrollments` · `CompletedOn`. The initial attempt was withheld at the gate (`calibration-held`, `slope = 0.5707` outside `0.8–1.2` with `EnrolledOn` 100.0% dominance); after excluding `EnrolledOn` pre-approval, the agent declined (`decline-no-signal`) because the remaining features did not beat the base rate (`log-loss` improvement `0.0000`, 95% CI `-0.0000` to `0.0000`).
+
+---
+
+## 3. Person Membership Panel (`PersonMembershipPanel`)
 
 The `PersonMembershipPanel` in `packages/Angular/src/lib/custom/form-panels/` decorates the canonical `Person` entity record form with an association-specific intelligence cockpit:
 
@@ -33,7 +52,7 @@ The `PersonMembershipPanel` in `packages/Angular/src/lib/custom/form-panels/` de
 
 ---
 
-## 3. Two-Way Deep Linking & Origin Tracking
+## 4. Two-Way Deep Linking & Origin Tracking
 
 MoreCheese fully leverages MemberJunction's bidirectional navigation and origin crumb architecture:
 
@@ -48,7 +67,7 @@ MoreCheese fully leverages MemberJunction's bidirectional navigation and origin 
 
 ---
 
-## 4. Verification & Testing
+## 5. Verification & Testing
 
 Unit tests in `packages/Angular/src/lib/custom/form-panels/person-membership-renewal-risk.test.ts` verify:
 - Accurate membership determination from orders and line items.
