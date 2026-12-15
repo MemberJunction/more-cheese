@@ -229,7 +229,8 @@
     "orders": {
       "tier": "generated",
       "classification": "loom",
-      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+      "reason": "Synthetic world model entity governed and validated by Loom domain config",
+      "serverCreatedRows": "Sales drafts an order when a deal is won, and the deal points at it"
     },
     "organization-profiles": {
       "tier": "generated",
@@ -504,7 +505,8 @@
     "meeting-attendees": {
       "tier": "generated",
       "classification": "loom",
-      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+      "reason": "Synthetic world model entity governed and validated by Loom domain config",
+      "serverCreatedRows": "Tasks seats a meeting's organizer as an attendee when the meeting is created"
     },
     "meeting-links": {
       "tier": "generated",

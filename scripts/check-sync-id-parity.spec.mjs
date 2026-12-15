@@ -37,15 +37,16 @@ const ENTITY = 'MoreCheese: People';
  * `dirs` maps a loom directory to `{ entity, records }`, where each record is the `primaryKey` object
  * as `generated/` writes it. `seed` is the Metadata_Sync SQL; pass `null` for a repo with none.
  */
-function fixture({ dirs = {}, seed = '' } = {}) {
+function fixture({ dirs = {}, seed = '', otherTrees = {} } = {}) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-id-parity-'));
     roots.push(root);
     fs.mkdirSync(path.join(root, 'data'), { recursive: true });
     fs.mkdirSync(path.join(root, 'migrations'), { recursive: true });
 
     const directories = {};
-    for (const [dir, { entity, records, omitSyncConfig }] of Object.entries(dirs)) {
+    for (const [dir, { entity, records, omitSyncConfig, serverCreatedRows }] of Object.entries(dirs)) {
         directories[dir] = { tier: 'generated', classification: 'loom', reason: 'Loom-generated' };
+        if (serverCreatedRows) directories[dir].serverCreatedRows = serverCreatedRows;
         const folder = path.join(root, 'generated', dir);
         fs.mkdirSync(folder, { recursive: true });
         if (!omitSyncConfig) {
@@ -55,6 +56,13 @@ function fixture({ dirs = {}, seed = '' } = {}) {
             path.join(folder, `.${dir}.json`),
             JSON.stringify(records.map((primaryKey) => ({ primaryKey, fields: { Name: 'x' } })), null, 2),
         );
+    }
+    // `otherTrees` maps a path under the repo root (e.g. 'config/artifacts') to the records written there:
+    // keys declared outside the loom directory being checked.
+    for (const [rel, records] of Object.entries(otherTrees)) {
+        const folder = path.join(root, rel);
+        fs.mkdirSync(folder, { recursive: true });
+        fs.writeFileSync(path.join(folder, `.${path.basename(rel)}.json`), JSON.stringify(records, null, 2));
     }
     fs.writeFileSync(path.join(root, 'data/ownership.json'), JSON.stringify({ version: 1, directories }));
     if (seed !== null) {
@@ -195,6 +203,109 @@ test('every field of a composite primary key has to match', () => {
     const run = runGate(drifted);
     assert.equal(run.status, 1);
     assert.match(run.stderr, /extra=1 missing=1/);
+});
+
+// ── What a seed cut on top of earlier seeds inserts (#170) ─────────────────────────────────────
+
+// The seed logs the entity as MJ names it, and a directory's .mj-sync.json may spell it in another
+// case (`Plan SWOT Items` against `Plan Swot Items`). MJ resolves either; a case-sensitive gate saw
+// every one of the directory's keys as missing.
+test('entity name casing does not decide parity', () => {
+    const root = fixture({
+        dirs: { swot: { entity: 'MJ_BizApps_Planning: Plan Swot Items', records: [{ ID: ID_A }] } },
+        seed: saveBlocks('MJ_BizApps_Planning: Plan SWOT Items', [{ ID: ID_A }]),
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 0, run.stderr);
+});
+
+// An IS-A child's save writes its parent row under the parent entity, with the child's key: the
+// seed's Organizations include every Sales Account, which generated/sales-accounts declares.
+test('a key saved under a parent entity is owned by the directory that declares the child', () => {
+    const root = fixture({
+        dirs: {
+            organizations: { entity: 'MJ_BizApps_Common: Organizations', records: [{ ID: ID_A }] },
+            'sales-accounts': { entity: 'MJ_BizApps_Sales: Sales Accounts', records: [{ ID: ID_B }] },
+        },
+        seed:
+            saveBlocks('MJ_BizApps_Common: Organizations', [{ ID: ID_A }, { ID: ID_B }]) +
+            saveBlocks('MJ_BizApps_Sales: Sales Accounts', [{ ID: ID_B }]),
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /✓ organizations .*1 more declared by another directory/);
+});
+
+// One entity can live in several trees: MJ: Artifacts sits in generated/, config/ and metadata/.
+test('a key declared in config/ or metadata/ is not extra to the loom directory', () => {
+    const root = fixture({
+        dirs: { 'minute-artifacts': { entity: 'MJ: Artifacts', records: [{ ID: ID_A }] } },
+        otherTrees: { 'metadata/artifacts': [{ primaryKey: { ID: ID_B }, fields: { Name: 'y' } }] },
+        seed: saveBlocks('MJ: Artifacts', [{ ID: ID_A }, { ID: ID_B }]),
+    });
+    assert.equal(runGate(root).status, 0, runGate(root).stderr);
+});
+
+// The v7.0.x seed deletes the legacy meeting rows the v1.2.x seed inserted. What a host ends with is
+// what counts, so a later DELETE takes the key back out.
+test('a key a later seed deletes is no longer inserted', () => {
+    const root = fixture({
+        dirs: { attendees: { entity: 'MJ_BizApps_Tasks: Meeting Attendees', records: [{ ID: ID_A }] } },
+        seed:
+            saveBlocks('MJ_BizApps_Tasks: Meeting Attendees', [{ ID: ID_A }, { ID: ID_B }]) +
+            `DELETE FROM [__mj_BizAppsTasks].[MeetingAttendee] WHERE [ID] IN ('${ID_B.toLowerCase()}');\nGO\n`,
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /1 inserted key\(s\) removed again by a later seed's DELETE/);
+});
+
+// The mirror: deleting a key the directory still holds leaves the host without it.
+test('a deleted key the directory still holds is missing', () => {
+    const root = fixture({
+        dirs: { attendees: { entity: 'MJ_BizApps_Tasks: Meeting Attendees', records: [{ ID: ID_A }] } },
+        seed:
+            saveBlocks('MJ_BizApps_Tasks: Meeting Attendees', [{ ID: ID_A }]) +
+            `DELETE FROM [__mj_BizAppsTasks].[MeetingAttendee] WHERE [ID] IN ('${ID_A}');\nGO\n`,
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, /extra=0 missing=1/);
+});
+
+// Rows the app's server writes during the push (Tasks seats the organizer) are owned by that rule,
+// stated in the ownership manifest; they are reported with the reason instead of failing.
+test('a directory that names serverCreatedRows reports its unowned rows instead of failing', () => {
+    const root = fixture({
+        dirs: {
+            attendees: {
+                entity: 'MJ_BizApps_Tasks: Meeting Attendees',
+                records: [{ ID: ID_A }],
+                serverCreatedRows: 'Tasks seats the organizer',
+            },
+        },
+        seed: saveBlocks('MJ_BizApps_Tasks: Meeting Attendees', [{ ID: ID_A }, { ID: ID_B }]),
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /1 written by the app's server: Tasks seats the organizer/);
+});
+
+// serverCreatedRows excuses extras only. A key the directory holds and no seed inserts still fails.
+test('serverCreatedRows does not excuse a missing key', () => {
+    const root = fixture({
+        dirs: {
+            orders: {
+                entity: 'MJ_BizApps_Orders: Order Headers',
+                records: [{ ID: ID_A }, { ID: ID_B }],
+                serverCreatedRows: 'Sales drafts an order',
+            },
+        },
+        seed: saveBlocks('MJ_BizApps_Orders: Order Headers', [{ ID: ID_A }]),
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, /extra=0 missing=1/);
 });
 
 test('a directory the manifest does not classify as loom is not checked', () => {
