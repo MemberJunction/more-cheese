@@ -864,6 +864,81 @@
       "tier": "generated",
       "classification": "frozen",
       "reason": "reference taxonomy (reviewer round-1 C3 Option A; pending owner confirmation) — Tasks Meeting lifecycle bootstrap pass creating InProgress meetings before agenda items; finalized to Completed by meetings"
+    },
+    "brands": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "International Cheese Federation (ICF) brand record for Web Studio public pages"
+    },
+    "brand-kits": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "ICF Artisan Heritage Brand Kit (WCAG 2.1 AA palette, typography, editorial voice, NeverInvent guardrails)"
+    },
+    "brand-kit-versions": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Immutable Brand Kit version history (v1–v3) for ICF Artisan Heritage Brand Kit"
+    },
+    "brand-kits-publish": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Second pass setting CurrentPublishedVersionID on ICF Artisan Heritage Brand Kit after Brand Kit Versions exist"
+    },
+    "files": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Backing MJ: Files records for bespoke ICF SVG brand kit logos"
+    },
+    "brand-kit-assets": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Primary and light-reversed SVG logo assets for ICF Artisan Heritage Brand Kit"
+    },
+    "page-domains": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Verified ICF public pages domain (icf.worldcheese-demo.example)"
+    },
+    "split-tests": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Active ICF Web Studio split tests (World Cheese Congress Hero CTA & Membership Renewal Framing)"
+    },
+    "split-test-variants": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Control and treatment variants for the ICF Web Studio split tests"
+    },
+    "split-test-goals": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Primary conversion goals and guardrail thresholds for the ICF Web Studio split tests"
+    },
+    "pages": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Seven ICF Web Studio landing pages (Congress 2027, Certification, Renewal, Awards, Producers, Masterclasses, Trade Summit)"
+    },
+    "page-versions": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Versioned PageVersion SpecJSON records for the seven ICF Web Studio landing pages"
+    },
+    "pages-publish": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Second pass setting CurrentPublishedVersionID on published ICF Pages after Page Versions exist"
+    },
+    "page-domains-default": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Second pass setting DefaultPageID on icf.worldcheese-demo.example to World Cheese Congress 2027"
+    },
+    "split-tests-owner": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Second pass binding OwnerEntityID and OwnerRecordID on ICF Split Tests to their target MJ: Pages records"
     }
   }
 }

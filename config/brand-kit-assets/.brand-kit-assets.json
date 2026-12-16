@@ -1,0 +1,50 @@
+[
+  {
+    "primaryKey": {
+      "ID": "0DAFCB7D-E80A-5936-B5EC-9FC47FC11D90"
+    },
+    "fields": {
+      "BrandKitID": "D862EB80-5635-5870-A342-C85C173EF39B",
+      "Name": "ICF Primary Logo",
+      "AssetType": "Logo",
+      "FileID": "BFEFAC22-287E-5194-B7F1-B6DF332135C2",
+      "Usage": "Default ICF mark on Crisp White and Creamery Parchment canvases",
+      "IsPrimary": true,
+      "Sequence": 1,
+      "IsGenerationReference": true,
+      "Configuration": {
+        "ColorScheme": "light",
+        "AltText": "International Cheese Federation primary logo",
+        "Dimensions": {
+          "Width": 360,
+          "Height": 88
+        },
+        "PublicURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iSW50ZXJuYXRpb25hbCBDaGVlc2UgRmVkZXJhdGlvbiI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSI4OCIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyIDEwKSI+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjM0IiByPSIzMSIgZmlsbD0iIzE3MzA0QSIvPgogICAgPGNpcmNsZSBjeD0iMzQiIGN5PSIzNCIgcj0iMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0MyN0QxQSIgc3Ryb2tlLXdpZHRoPSIxLjc1IiBzdHJva2UtZGFzaGFycmF5PSIzIDIuNSIvPgogICAgPHBhdGggZD0iTTM0IDM0IEw1NSAyNCBBMjMgMjMgMCAxIDAgNTMgNDcgWiIgZmlsbD0iI0ZBRjZFRSIvPgogICAgPHBhdGggZD0iTTM3IDM0IEw1OSAyNCBBMjMgMjMgMCAwIDEgNTcgNDYgWiIgZmlsbD0iI0MyN0QxQSIvPgogICAgPGNpcmNsZSBjeD0iMjciIGN5PSIyNCIgcj0iMi42IiBmaWxsPSIjMTczMDRBIiBvcGFjaXR5PSIwLjIyIi8+CiAgICA8Y2lyY2xlIGN4PSIyMiIgY3k9IjM3IiByPSIzLjQiIGZpbGw9IiMxNzMwNEEiIG9wYWNpdHk9IjAuMjIiLz4KICAgIDxjaXJjbGUgY3g9IjMzIiBjeT0iNDUiIHI9IjIuMSIgZmlsbD0iIzE3MzA0QSIgb3BhY2l0eT0iMC4yMiIvPgogICAgPHBhdGggZD0iTTEzIDU1IEMyMiA2MywgNDYgNjMsIDU1IDU1IiBmaWxsPSJub25lIiBzdHJva2U9IiNDMjdEMUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjkyIiB5PSI0MCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBFMUEyQiIgbGV0dGVyLXNwYWNpbmc9IjAuMyI+SW50ZXJuYXRpb25hbDwvdGV4dD4KICA8dGV4dCB4PSI5MyIgeT0iNjIiIGZvbnQtZmFtaWx5PSInQXZlbmlyIE5leHQnLCAnSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMi41IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMi44IiBmaWxsPSIjQzI3RDFBIj5DSEVFU0UgRkVERVJBVElPTjwvdGV4dD4KPC9zdmc+"
+      }
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "FF5A2C6C-1B13-5F68-A90D-3DD15AB6ABEA"
+    },
+    "fields": {
+      "BrandKitID": "D862EB80-5635-5870-A342-C85C173EF39B",
+      "Name": "ICF Reversed Light Logo",
+      "AssetType": "Logo",
+      "FileID": "40FC11D7-DD5A-5290-9EA9-A32060EF7A75",
+      "Usage": "Reversed emblem and wordmark for Aged-Slate Navy headers and dark hero bands",
+      "IsPrimary": false,
+      "Sequence": 2,
+      "IsGenerationReference": true,
+      "Configuration": {
+        "ColorScheme": "dark",
+        "AltText": "International Cheese Federation light reversed logo",
+        "Dimensions": {
+          "Width": 360,
+          "Height": 88
+        },
+        "PublicURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iSW50ZXJuYXRpb25hbCBDaGVlc2UgRmVkZXJhdGlvbiBSZXZlcnNlZCBMb2dvIj4KICA8cmVjdCB3aWR0aD0iMzYwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIgMTApIj4KICAgIDxjaXJjbGUgY3g9IjM0IiBjeT0iMzQiIHI9IjMxIiBmaWxsPSIjMEUxQTJCIiBzdHJva2U9IiNGQUY2RUUiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjM0IiByPSIyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTA5QTJFIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyAyLjUiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNCBMNTUgMjQgQTIzIDIzIDAgMSAwIDUzIDQ3IFoiIGZpbGw9IiNGRkZGRkYiLz4KICAgIDxwYXRoIGQ9Ik0zNyAzNCBMNTkgMjQgQTIzIDIzIDAgMCAxIDU3IDQ2IFoiIGZpbGw9IiNFMDlBMkUiLz4KICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iMjQiIHI9IjIuNiIgZmlsbD0iIzE3MzA0QSIgb3BhY2l0eT0iMC4yNSIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIzNyIgcj0iMy40IiBmaWxsPSIjMTczMDRBIiBvcGFjaXR5PSIwLjI1Ii8+CiAgICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjQ1IiByPSIyLjEiIGZpbGw9IiMxNzMwNEEiIG9wYWNpdHk9IjAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0xMyA1NSBDMjIgNjMsIDQ2IDYzLCA1NSA1NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTA5QTJFIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8dGV4dCB4PSI5MiIgeT0iNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCAnVGltZXMgTmV3IFJvbWFuJywgc2VyaWYiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGRkZGRkYiIGxldHRlci1zcGFjaW5nPSIwLjMiPkludGVybmF0aW9uYWw8L3RleHQ+CiAgPHRleHQgeD0iOTMiIHk9IjYyIiBmb250LWZhbWlseT0iJ0F2ZW5pciBOZXh0JywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjIuOCIgZmlsbD0iI0UwOUEyRSI+Q0hFRVNFIEZFREVSQVRJT048L3RleHQ+Cjwvc3ZnPg=="
+      }
+    }
+  }
+]

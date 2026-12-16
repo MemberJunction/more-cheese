@@ -1,0 +1,28 @@
+[
+  {
+    "primaryKey": {
+      "ID": "BFEFAC22-287E-5194-B7F1-B6DF332135C2"
+    },
+    "fields": {
+      "Name": "icf-primary-logo.svg",
+      "Description": "International Cheese Federation primary emblem & serif wordmark (light canvas)",
+      "ProviderID": "@lookup:MJ: File Storage Providers.Name=External URL",
+      "ContentType": "image/svg+xml",
+      "ProviderKey": "web-studio/icf-primary-logo.svg",
+      "Status": "Uploaded"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "40FC11D7-DD5A-5290-9EA9-A32060EF7A75"
+    },
+    "fields": {
+      "Name": "icf-light-logo.svg",
+      "Description": "International Cheese Federation reversed emblem & wordmark (dark headers & footers)",
+      "ProviderID": "@lookup:MJ: File Storage Providers.Name=External URL",
+      "ContentType": "image/svg+xml",
+      "ProviderKey": "web-studio/icf-light-logo.svg",
+      "Status": "Uploaded"
+    }
+  }
+]

@@ -1,0 +1,179 @@
+[
+  {
+    "primaryKey": {
+      "ID": "1C559133-6EFC-58C9-B71B-40240FF961B1"
+    },
+    "fields": {
+      "PageID": "1BA94DF4-96CF-5D8C-A6C3-C5AE688D4A03",
+      "VersionNumber": 1,
+      "Status": "Superseded",
+      "PinnedBrandKitVersionID": "C8AEE8A9-B480-54B2-A86C-854BF824B31C",
+      "Title": "World Cheese Congress 2027 — Zurich",
+      "MetaDescription": "Initial announcement for the 2027 ICF World Cheese Congress in Zurich.",
+      "SpecJSON": "@file:specs/congress-2027-v1.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60
+      },
+      "PublishedAt": "2026-09-10T09:00:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "D86066B0-D543-57D3-992E-309A3EF985D4"
+    },
+    "fields": {
+      "PageID": "1BA94DF4-96CF-5D8C-A6C3-C5AE688D4A03",
+      "VersionNumber": 2,
+      "Status": "Superseded",
+      "PinnedBrandKitVersionID": "8A36AF9B-1622-5836-961A-F20C7A98E488",
+      "Title": "World Cheese Congress 2027 — Zurich | International Cheese Federation",
+      "MetaDescription": "Join 3,200+ master cheesemakers and 18 PDO/AOP tasting pavilions at Kongresshaus Zurich.",
+      "SpecJSON": "@file:specs/congress-2027-v2.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60
+      },
+      "PublishedAt": "2026-10-20T11:30:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "33D52136-80E1-52EF-ADEA-19F682F25AE5"
+    },
+    "fields": {
+      "PageID": "1BA94DF4-96CF-5D8C-A6C3-C5AE688D4A03",
+      "VersionNumber": 3,
+      "Status": "Published",
+      "PinnedBrandKitVersionID": "A73B31F5-33A1-5464-B7E6-B9DC587CC781",
+      "Title": "World Cheese Congress 2027 — Zurich | International Cheese Federation",
+      "MetaDescription": "48 nations, 3,200+ master cheesemakers, 420 artisan tastings, and 18 PDO/AOP pavilions in Zurich, October 14–17, 2027.",
+      "SpecJSON": "@file:specs/congress-2027-v3.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60,
+        "EnableBeacon": true
+      },
+      "PublishedAt": "2026-11-18T11:00:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "14DBB968-3330-51B4-8ABA-95495735696D"
+    },
+    "fields": {
+      "PageID": "04A2C1BB-0797-5B7B-A9BF-684DB7F7D2EF",
+      "VersionNumber": 1,
+      "Status": "Published",
+      "PinnedBrandKitVersionID": "A73B31F5-33A1-5464-B7E6-B9DC587CC781",
+      "Title": "ICF Certified Cheese Master Program | International Cheese Federation",
+      "MetaDescription": "Three-tier professional credentialing for Certified Associates, Affineurs, and Master Cheesemakers.",
+      "SpecJSON": "@file:specs/certification-v1.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60,
+        "EnableBeacon": true
+      },
+      "PublishedAt": "2026-11-19T14:00:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "811CB44C-3B9D-52CB-8E14-F0D599CF92CB"
+    },
+    "fields": {
+      "PageID": "DC1A6C9C-8A46-5BAE-9F77-8421BBFFF478",
+      "VersionNumber": 1,
+      "Status": "Published",
+      "PinnedBrandKitVersionID": "A73B31F5-33A1-5464-B7E6-B9DC587CC781",
+      "Title": "2027 ICF Guild Membership Renewal | International Cheese Federation",
+      "MetaDescription": "Renew your 2027 ICF guild standing for voting eligibility, food-safety bulletins, and Congress discounts.",
+      "SpecJSON": "@file:specs/renew-2027-v1.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60,
+        "EnableBeacon": true
+      },
+      "PublishedAt": "2026-11-22T10:00:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "E462E4C2-0189-564B-B057-BA90FB35EFE0"
+    },
+    "fields": {
+      "PageID": "EF184383-8C44-55DD-999C-4ED4A3CE06F2",
+      "VersionNumber": 1,
+      "Status": "Published",
+      "PinnedBrandKitVersionID": "A73B31F5-33A1-5464-B7E6-B9DC587CC781",
+      "Title": "World Cheese Awards 2027 — Enter Your Wheel | International Cheese Federation",
+      "MetaDescription": "Submit your wheels to the 2027 blind-judged World Cheese Awards in Zurich.",
+      "SpecJSON": "@file:specs/awards-2027-v1.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60,
+        "EnableBeacon": true
+      },
+      "PublishedAt": "2026-11-24T15:00:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "D4AB6622-5F2F-525C-B41A-686DB2917724"
+    },
+    "fields": {
+      "PageID": "259FFF70-2910-572F-9CE9-6BC4991C3D22",
+      "VersionNumber": 1,
+      "Status": "Published",
+      "PinnedBrandKitVersionID": "A73B31F5-33A1-5464-B7E6-B9DC587CC781",
+      "Title": "Global Artisan Producers Directory | International Cheese Federation",
+      "MetaDescription": "Explore 641 accredited creameries and cooperative cheese producers across 48 countries.",
+      "SpecJSON": "@file:specs/producers-v1.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60,
+        "EnableBeacon": true
+      },
+      "PublishedAt": "2026-11-25T16:00:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "B8A57EE6-64F5-597C-A00E-AD60BE4BCB2F"
+    },
+    "fields": {
+      "PageID": "25E99B36-B2EA-5E66-BE02-AA4EA2E47E97",
+      "VersionNumber": 1,
+      "Status": "Published",
+      "PinnedBrandKitVersionID": "A73B31F5-33A1-5464-B7E6-B9DC587CC781",
+      "Title": "Alpine Cave Aging Masterclass Series | International Cheese Federation",
+      "MetaDescription": "Hands-on affinage and cave microclimate intensives in Madison, Lyon, Parma, and Zurich.",
+      "SpecJSON": "@file:specs/masterclasses-v1.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60,
+        "EnableBeacon": true
+      },
+      "PublishedAt": "2026-11-28T13:00:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "7942A241-D7E9-518E-BFC7-620AAF60A79D"
+    },
+    "fields": {
+      "PageID": "7752D95A-B27A-50DB-BB3A-FB886E02BCF3",
+      "VersionNumber": 1,
+      "Status": "Draft",
+      "PinnedBrandKitVersionID": "A73B31F5-33A1-5464-B7E6-B9DC587CC781",
+      "Title": "2027 Dairy Trade & Sustainability Summit | International Cheese Federation",
+      "MetaDescription": "Upcoming Q3 2027 international dairy trade and sustainability forum.",
+      "SpecJSON": "@file:specs/trade-summit-v1.json",
+      "Configuration": {
+        "CacheTTLSeconds": 60
+      },
+      "PublishedAt": null,
+      "PublishedByUserID": null
+    }
+  }
+]

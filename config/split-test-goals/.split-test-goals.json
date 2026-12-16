@@ -1,0 +1,96 @@
+[
+  {
+    "primaryKey": {
+      "ID": "34FF35FA-997D-502B-925C-EF34C146478C"
+    },
+    "fields": {
+      "SplitTestID": "2FFF6755-3B91-5A65-BAF6-C379D8C8F5E0",
+      "Name": "Form Submit",
+      "GoalRole": "Primary",
+      "GoalKind": "Engagement Event",
+      "Direction": "Maximize",
+      "GuardrailKillThreshold": null,
+      "Configuration": {
+        "EventType": "Form Submit",
+        "Channel": "Web"
+      }
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "904A80F7-1228-5A4A-A3B6-7FD814C996C0"
+    },
+    "fields": {
+      "SplitTestID": "2FFF6755-3B91-5A65-BAF6-C379D8C8F5E0",
+      "Name": "Bounce rate",
+      "GoalRole": "Guardrail",
+      "GoalKind": "Engagement Event",
+      "Direction": "Minimize",
+      "GuardrailKillThreshold": 0.65,
+      "Configuration": {
+        "EventType": "Custom",
+        "Channel": "Web",
+        "Custom": {
+          "EventName": "bounce"
+        }
+      }
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "2D13F71C-47BA-5F48-AA6E-6660793686EA"
+    },
+    "fields": {
+      "SplitTestID": "2FFF6755-3B91-5A65-BAF6-C379D8C8F5E0",
+      "Name": "Checkout errors",
+      "GoalRole": "Guardrail",
+      "GoalKind": "Engagement Event",
+      "Direction": "Minimize",
+      "GuardrailKillThreshold": 0.02,
+      "Configuration": {
+        "EventType": "Custom",
+        "Channel": "Product",
+        "Custom": {
+          "EventName": "checkout-error"
+        }
+      }
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "F5DF570B-CCD1-5156-862E-BB3CCB220B3E"
+    },
+    "fields": {
+      "SplitTestID": "10DCECD9-DDC4-574D-BD76-C9F141834A49",
+      "Name": "Checkout Complete",
+      "GoalRole": "Primary",
+      "GoalKind": "Engagement Event",
+      "Direction": "Maximize",
+      "GuardrailKillThreshold": null,
+      "Configuration": {
+        "EventType": "Checkout Complete",
+        "Channel": "Product"
+      }
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "C4878F36-7975-5081-94ED-07BA526CC316"
+    },
+    "fields": {
+      "SplitTestID": "10DCECD9-DDC4-574D-BD76-C9F141834A49",
+      "Name": "Bounce rate",
+      "GoalRole": "Guardrail",
+      "GoalKind": "Engagement Event",
+      "Direction": "Minimize",
+      "GuardrailKillThreshold": 0.65,
+      "Configuration": {
+        "EventType": "Custom",
+        "Channel": "Web",
+        "Custom": {
+          "EventName": "bounce"
+        }
+      }
+    }
+  }
+]

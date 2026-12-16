@@ -1,0 +1,50 @@
+[
+  {
+    "primaryKey": {
+      "ID": "2FFF6755-3B91-5A65-BAF6-C379D8C8F5E0"
+    },
+    "fields": {
+      "Name": "World Cheese Congress 2027 — Hero CTA",
+      "Slug": "icf-congress-2027-hero-cta",
+      "Description": "Thompson Sampling optimization comparing direct pass reservation vs early-bird tasting framing on /congress-2027.",
+      "TargetKind": "Page",
+      "OwnerEntityID": null,
+      "OwnerRecordID": null,
+      "PartitionStrategy": "Thompson Sampling",
+      "AllocationMode": "Percentage",
+      "HoldoutPct": 0,
+      "AttributionWindowHours": 168,
+      "MinSampleSizePerVariant": 500,
+      "ConfidenceThreshold": 0.95,
+      "Status": "Running",
+      "WinnerVariantID": null,
+      "KillReason": null,
+      "StartedAt": "2026-11-18T12:00:00.000Z",
+      "EndedAt": null
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "10DCECD9-DDC4-574D-BD76-C9F141834A49"
+    },
+    "fields": {
+      "Name": "ICF Membership Renewal — Value Framing",
+      "Slug": "icf-renewal-2027-value-framing",
+      "Description": "Comparing standard annual renewal CTA against guild-benefits retention framing on /renew-2027.",
+      "TargetKind": "Page",
+      "OwnerEntityID": null,
+      "OwnerRecordID": null,
+      "PartitionStrategy": "Thompson Sampling",
+      "AllocationMode": "Percentage",
+      "HoldoutPct": 0,
+      "AttributionWindowHours": 168,
+      "MinSampleSizePerVariant": 400,
+      "ConfidenceThreshold": 0.95,
+      "Status": "Running",
+      "WinnerVariantID": null,
+      "KillReason": null,
+      "StartedAt": "2026-11-22T12:00:00.000Z",
+      "EndedAt": null
+    }
+  }
+]
