@@ -200,5 +200,92 @@
         ]
       }
     }
-  ]
+  ],
+  "VariantOverrides": {
+    "B": {
+      "Title": "World Cheese Awards 2027 — Compete for Super Gold in Zurich | International Cheese Federation",
+      "BlockPropOverrides": {
+        "nav": {
+          "CtaLabel": "Compete for Super Gold"
+        },
+        "hero": {
+          "Eyebrow": "Super Gold Jury Spotlight · Kongresshaus Zurich",
+          "Headline": "Compete for Super Gold in Zurich",
+          "Subheadline": "Every wheel scoring 97+ advances to the live Super Gold final, judged on the Kongresshaus main stage by the 16-member international Super Jury before 3,200 Congress delegates.",
+          "CtaLabel": "Compete for Super Gold in Zurich"
+        },
+        "entry": {
+          "Headline": "Enter Your Wheel for the Super Gold Round"
+        }
+      }
+    },
+    "C": {
+      "Title": "World Cheese Awards 2027 — Enter with Free Cold-Chain Concierge | International Cheese Federation",
+      "BlockPropOverrides": {
+        "nav": {
+          "CtaLabel": "Enter with Free Cold-Chain"
+        },
+        "hero": {
+          "Eyebrow": "Cold-Chain Logistics Guarantee",
+          "Headline": "Enter with Free Cold-Chain Concierge",
+          "Subheadline": "Every 2027 entry includes temperature-logged collection, veterinary export paperwork, and custody at our Basel refrigerated hub until judging — at no extra cost to your creamery.",
+          "CtaLabel": "Enter with Free Cold-Chain Concierge"
+        },
+        "entry": {
+          "Headline": "Register Your Wheel — Cold-Chain Collection Included"
+        }
+      }
+    },
+    "D": {
+      "Title": "World Cheese Awards 2027 — Enter 3 Wheels, Save 25% | International Cheese Federation",
+      "BlockPropOverrides": {
+        "nav": {
+          "CtaLabel": "Enter 3 Wheels, Save 25%"
+        },
+        "hero": {
+          "Eyebrow": "Early-Bird Multi-Wheel Bundle",
+          "Headline": "Enter 3 Wheels, Save 25%",
+          "Subheadline": "Register three or more wheels across any of the 98 judging classes before the early-bird deadline and the bundle discount is applied to every entry fee automatically.",
+          "CtaLabel": "Enter 3 Wheels, Save 25%"
+        },
+        "entry": {
+          "Headline": "Register Your Early-Bird Multi-Wheel Entries"
+        }
+      }
+    },
+    "E": {
+      "Title": "World Cheese Awards 2027 — Join 260 Accredited Creameries | International Cheese Federation",
+      "BlockPropOverrides": {
+        "nav": {
+          "CtaLabel": "Join the Guild Entrants"
+        },
+        "hero": {
+          "Eyebrow": "Peer Guild Spotlight",
+          "Headline": "Join 260 Accredited Creameries Already Entered",
+          "Subheadline": "Producers from 48 cheese-making nations have registered for Zurich 2027 — from Alpine cooperatives to West Cork farmhouses. Put your wheel on the same blind-judged table.",
+          "CtaLabel": "Join 260 Accredited Creameries"
+        },
+        "entry": {
+          "Headline": "Add Your Creamery to the 2027 Entrant Roll"
+        }
+      }
+    },
+    "F": {
+      "Title": "World Cheese Awards 2027 — Start 2-Minute Wheel Submission | International Cheese Federation",
+      "BlockPropOverrides": {
+        "nav": {
+          "CtaLabel": "Start 2-Minute Entry"
+        },
+        "hero": {
+          "Eyebrow": "Quick Entry Checklist",
+          "Headline": "Start Your 2-Minute Wheel Submission",
+          "Subheadline": "Five fields: creamery, contact email, cheese name, milk and class, maturation notes. Shipping labels and customs instructions follow by email.",
+          "CtaLabel": "Start 2-Minute Wheel Submission"
+        },
+        "entry": {
+          "Headline": "2-Minute Wheel Submission"
+        }
+      }
+    }
+  }
 }

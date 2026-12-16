@@ -4,20 +4,28 @@
  * International Cheese Federation (ICF) Web Studio showcase in `more-cheese`.
  *
  * Declarative ICF Web Studio records (Brand, Brand Kit, Brand Kit Versions, SVG Assets,
- * Page Domain, 7 ICF Pages, Page Versions, 2 Running Split Tests, Variants, and Goals)
+ * Page Domain, 7 ICF Pages, Page Versions, 3 Running Split Tests, Variants, and Goals)
  * live under `config/` and are pushed first with `mj sync push`.
  *
  * This script populates the high-volume, time-relative operational tables against the
  * database using parameterized SQL `MERGE` upserts (including `MJ: Engagement Events`,
  * which has `AllowCreateAPI = false`):
- *   - ~1,480 synthetic ICF Visitors (named ICF personas + anonymous + unconsented + crawlers)
- *   - ~1,440 Split Test Assignments across the 2 running ICF Thompson Sampling tests
- *   - ~3,600+ Engagement Events spanning 28 days across all published ICF pages
- *   - Split Test Snapshots computed with 10,000-draw Beta-Binomial posteriors
+ *   - ~8,500 synthetic ICF Visitors (named ICF personas + anonymous + unconsented + crawlers)
+ *   - ~8,500 Split Test Assignments across the 3 running ICF Thompson Sampling tests:
+ *       two 2-arm tests (/congress-2027, /renew-2027) and the 6-arm (A–F) World Cheese
+ *       Awards 2027 entry-funnel experiment on /awards-2027, whose seeded history adapts from
+ *       near-uniform exploration on day 1 to the winner-heavy TrafficWeight split by day 26
+ *       (an illustrative simulation of Thompson Sampling convergence — see AdaptiveArmShares;
+ *       live traffic is allocated by MJ's real BanditAllocator, not by this script)
+ *   - ~24,000 Engagement Events spanning 28 days across all published ICF pages
+ *   - Split Test Snapshots (3 tests × goals × arms) from 10,000-draw Beta-Binomial posteriors,
+ *     counted with MJ's live attribution rules (goal = EventType + Channel; the visitor's own
+ *     exposed arm; 0 ≤ OccurredAt − FirstExposedAt ≤ AttributionWindowHours)
  *
  * Strictly additive: deterministic UUIDs scoped to `more-cheese-icf-web-studio:*`, and
  * stale-event pruning scopes strictly to `PageURL LIKE 'https://icf.worldcheese-demo.example/%'`.
- * Never touches `MoreCheese` dashboards or any other tenant/world data.
+ * Never touches `MoreCheese` dashboards or any other tenant/world data. Before writing any
+ * operational row it verifies every ICF split test, variant, and goal from `config/` exists.
  *
  * Usage:
  *   node scripts/seed-web-studio-icf.mjs --mj ../MJ
@@ -36,6 +44,8 @@ const DAY_MS = 86_400_000;
 const MINUTE_MS = 60_000;
 const MAX_PARAMS_PER_STATEMENT = 2000;
 const SNAPSHOT_MONTE_CARLO_SAMPLES = 10_000;
+/** MJ's DEFAULT_GUARDRAIL_MIN_SAMPLE_SIZE: guardrails ignore arms with fewer exposed subjects. */
+const GUARDRAIL_MIN_SAMPLE_SIZE = 100;
 
 export const ICF_DOMAIN = 'icf.worldcheese-demo.example';
 
@@ -76,20 +86,32 @@ export const ICF_WORLD = Object.freeze({
     producers: { ID: id('page:producers'), Slug: 'producers' },
     masterclasses: { ID: id('page:masterclasses'), Slug: 'masterclasses' },
   },
+  // Each test mirrors its config/split-tests row (AllocationMode … ConfidenceThreshold); goals
+  // mirror config/split-test-goals. A goal's CustomEventName is the Properties.EventName the
+  // seed stamps on its Custom events (Configuration.Custom.EventName) — descriptive only, since
+  // MJ matches goals on EventType + Channel (see EventMatchesICFGoal).
   tests: {
     congress: {
       ID: id('split-test:congress-2027-hero'),
       Slug: 'icf-congress-2027-hero-cta',
       StartedDaysAgo: 28,
       PageKey: 'congress',
+      MinSampleSizePerVariant: 500,
+      AllocationMode: 'Percentage',
+      HoldoutPct: 0,
+      AttributionWindowHours: 168,
+      ConfidenceThreshold: 0.95,
+      // TrafficWeight mirrors config/ (the declared allocation); TrafficShare is the simulated
+      // 28-day realized split the legacy 2-arm generator draws from. They differ on purpose
+      // for congress — changing TrafficShare would re-roll every seeded congress row.
       Variants: [
-        { ID: id('split-test-variant:congress:A'), Key: 'A', IsControl: true, TrafficShare: 0.35, ConversionRate: 0.092 },
-        { ID: id('split-test-variant:congress:B'), Key: 'B', IsControl: false, TrafficShare: 0.65, ConversionRate: 0.156 },
+        { ID: id('split-test-variant:congress:A'), Key: 'A', Name: 'Reserve Congress Pass', IsControl: true, TrafficWeight: 30, TrafficShare: 0.35, ConversionRate: 0.092 },
+        { ID: id('split-test-variant:congress:B'), Key: 'B', Name: 'Claim Early-Bird Tasting Pass', IsControl: false, TrafficWeight: 70, TrafficShare: 0.65, ConversionRate: 0.156 },
       ],
       Goals: [
-        { ID: id('split-test-goal:congress:form-submit'), Name: 'Form Submit', Role: 'Primary', Direction: 'Maximize', EventType: 'Form Submit', Channel: 'Web', Threshold: null },
-        { ID: id('split-test-goal:congress:bounce'), Name: 'Bounce rate', Role: 'Guardrail', Direction: 'Minimize', EventType: 'Custom', Channel: 'Web', Threshold: 0.65 },
-        { ID: id('split-test-goal:congress:checkout-error'), Name: 'Checkout errors', Role: 'Guardrail', Direction: 'Minimize', EventType: 'Custom', Channel: 'Product', Threshold: 0.02 },
+        { ID: id('split-test-goal:congress:form-submit'), Name: 'Form Submit', GoalKind: 'Engagement Event', Role: 'Primary', Direction: 'Maximize', EventType: 'Form Submit', Channel: 'Web', CustomEventName: null, Threshold: null },
+        { ID: id('split-test-goal:congress:bounce'), Name: 'Bounce rate', GoalKind: 'Engagement Event', Role: 'Guardrail', Direction: 'Minimize', EventType: 'Custom', Channel: 'Web', CustomEventName: 'bounce', Threshold: 0.65 },
+        { ID: id('split-test-goal:congress:checkout-error'), Name: 'Checkout errors', GoalKind: 'Engagement Event', Role: 'Guardrail', Direction: 'Minimize', EventType: 'Custom', Channel: 'Product', CustomEventName: 'checkout-error', Threshold: 0.02 },
       ],
       TrafficCount: 1650,
     },
@@ -98,15 +120,59 @@ export const ICF_WORLD = Object.freeze({
       Slug: 'icf-renewal-2027-value-framing',
       StartedDaysAgo: 24,
       PageKey: 'renew',
+      MinSampleSizePerVariant: 400,
+      AllocationMode: 'Percentage',
+      HoldoutPct: 0,
+      AttributionWindowHours: 168,
+      ConfidenceThreshold: 0.95,
       Variants: [
-        { ID: id('split-test-variant:renewal:A'), Key: 'A', IsControl: true, TrafficShare: 0.35, ConversionRate: 0.105 },
-        { ID: id('split-test-variant:renewal:B'), Key: 'B', IsControl: false, TrafficShare: 0.65, ConversionRate: 0.195 },
+        { ID: id('split-test-variant:renewal:A'), Key: 'A', Name: 'Renew Annual Membership', IsControl: true, TrafficWeight: 35, TrafficShare: 0.35, ConversionRate: 0.105 },
+        { ID: id('split-test-variant:renewal:B'), Key: 'B', Name: 'Keep Your Master Guild Benefits', IsControl: false, TrafficWeight: 65, TrafficShare: 0.65, ConversionRate: 0.195 },
       ],
       Goals: [
-        { ID: id('split-test-goal:renewal:checkout-complete'), Name: 'Checkout Complete', Role: 'Primary', Direction: 'Maximize', EventType: 'Checkout Complete', Channel: 'Product', Threshold: null },
-        { ID: id('split-test-goal:renewal:bounce'), Name: 'Bounce rate', Role: 'Guardrail', Direction: 'Minimize', EventType: 'Custom', Channel: 'Web', Threshold: 0.65 },
+        { ID: id('split-test-goal:renewal:checkout-complete'), Name: 'Checkout Complete', GoalKind: 'Engagement Event', Role: 'Primary', Direction: 'Maximize', EventType: 'Checkout Complete', Channel: 'Product', CustomEventName: null, Threshold: null },
+        { ID: id('split-test-goal:renewal:bounce'), Name: 'Bounce rate', GoalKind: 'Engagement Event', Role: 'Guardrail', Direction: 'Minimize', EventType: 'Custom', Channel: 'Web', CustomEventName: 'bounce', Threshold: 0.65 },
       ],
       TrafficCount: 1250,
+    },
+    /**
+     * 6-arm World Cheese Awards 2027 entry-funnel experiment. The seeded history's allocation
+     * is adaptive (see AdaptiveArmShares — an illustrative simulation; live traffic uses MJ's
+     * BanditAllocator): near-uniform exploration on day 1, converging on the TrafficWeight
+     * shares by day 26. Per-arm outcome rates are fractions of EXPOSED visitors and are
+     * mutually exclusive (a visitor converts, bounces, abandons the form, or just browses).
+     * It draws from its own RNG stream (RngSeed) so the 2-arm tests' rows are unchanged.
+     */
+    awards: {
+      ID: id('split-test:awards-2027-entry-funnel'),
+      Slug: 'icf-awards-2027-entry-funnel-6-arm',
+      StartedDaysAgo: 26,
+      PageKey: 'awards',
+      MinSampleSizePerVariant: 180,
+      AllocationMode: 'Percentage',
+      HoldoutPct: 0,
+      AttributionWindowHours: 168,
+      ConfidenceThreshold: 0.95,
+      Allocation: 'Adaptive',
+      RngSeed: 20271120,
+      Variants: [
+        { ID: id('split-test-variant:awards:A'), Key: 'A', Name: 'Enter Your Wheel — Standard Form', IsControl: true, TrafficWeight: 10, ConversionRate: 0.072, BounceRate: 0.41, AbandonRate: 0.12 },
+        { ID: id('split-test-variant:awards:B'), Key: 'B', Name: 'Compete for Super Gold in Zurich', IsControl: false, TrafficWeight: 36, ConversionRate: 0.148, BounceRate: 0.29, AbandonRate: 0.07 },
+        { ID: id('split-test-variant:awards:C'), Key: 'C', Name: 'Enter with Free Cold-Chain Concierge', IsControl: false, TrafficWeight: 21, ConversionRate: 0.124, BounceRate: 0.32, AbandonRate: 0.08 },
+        { ID: id('split-test-variant:awards:D'), Key: 'D', Name: 'Enter 3 Wheels, Save 25%', IsControl: false, TrafficWeight: 15, ConversionRate: 0.101, BounceRate: 0.35, AbandonRate: 0.10 },
+        { ID: id('split-test-variant:awards:E'), Key: 'E', Name: 'Join 260 Accredited Creameries', IsControl: false, TrafficWeight: 12, ConversionRate: 0.085, BounceRate: 0.38, AbandonRate: 0.11 },
+        { ID: id('split-test-variant:awards:F'), Key: 'F', Name: 'Start 2-Minute Wheel Submission', IsControl: false, TrafficWeight: 6, ConversionRate: 0.056, BounceRate: 0.45, AbandonRate: 0.15 },
+      ],
+      Goals: [
+        { ID: id('split-test-goal:awards:wheel-entry-submitted'), Name: 'Wheel Entry Submitted', GoalKind: 'Engagement Event', Role: 'Primary', Direction: 'Maximize', EventType: 'Form Submit', Channel: 'Web', CustomEventName: null, Threshold: null },
+        { ID: id('split-test-goal:awards:bounce'), Name: 'Bounce rate', GoalKind: 'Engagement Event', Role: 'Guardrail', Direction: 'Minimize', EventType: 'Custom', Channel: 'Web', CustomEventName: 'bounce', Threshold: 0.60 },
+        { ID: id('split-test-goal:awards:form-abandonment'), Name: 'Form abandonment rate', GoalKind: 'Engagement Event', Role: 'Guardrail', Direction: 'Minimize', EventType: 'Custom', Channel: 'Product', CustomEventName: 'form-abandonment', Threshold: 0.25 },
+      ],
+      TrafficCount: 5600,
+      CrawlerCount: 2,
+      // Mirrors the published form-embed block ('entry') in config/page-versions/specs/awards-2027-v1.json.
+      FormKey: 'pk_icf_awards_2027_entry',
+      FormFields: ['CreameryName', 'Email', 'CheeseName', 'MilkAndClass', 'AgingMonths'],
     },
   },
   namedVisitors: [
@@ -118,6 +184,9 @@ export const ICF_WORLD = Object.freeze({
     { Key: 'henrik', FullName: 'Henrik Lindqvist', Email: 'henrik.lindqvist@nordic-creamery.worldcheese-demo.example', Org: 'Nordic Farmhouse Dairy Collective', IdentityConfidence: 'Verified', ResolutionSource: 'Checkout', UserLookupEmail: null, UTMSource: 'search', UTMMedium: 'cpc', Test: 'renewal' },
     { Key: 'sofia', FullName: 'Sofia Marchetti', Email: 'sofia.marchetti@valtaleggio.worldcheese-demo.example', Org: 'Caseificio Val Taleggio', IdentityConfidence: 'Self Asserted', ResolutionSource: 'Form Submit', UserLookupEmail: null, UTMSource: 'partner', UTMMedium: 'referral', Test: 'congress' },
     { Key: 'kenji', FullName: 'Kenji Takahashi', Email: 'kenji.takahashi@hokkaido-artisan.worldcheese-demo.example', Org: 'Hokkaido Meadow Creamery', IdentityConfidence: 'Enrichment Inferred', ResolutionSource: 'Enrichment Webhook', UserLookupEmail: null, UTMSource: 'linkedin', UTMMedium: 'social', Test: 'renewal' },
+    { Key: 'elodie', FullName: 'Elodie Fournier', Email: 'elodie.fournier@jura-affinage.worldcheese-demo.example', Org: 'Fromagerie du Haut-Jura Affinage', IdentityConfidence: 'Verified', ResolutionSource: 'Form Submit', UserLookupEmail: null, UTMSource: 'newsletter', UTMMedium: 'email', Test: 'awards', ArmKey: 'B', AwardsOutcome: 'convert' },
+    { Key: 'tomas', FullName: 'Tomas Oyelaran', Email: 'tomas.oyelaran@cape-highlands.worldcheese-demo.example', Org: 'Cape Highlands Creamery', IdentityConfidence: 'Self Asserted', ResolutionSource: 'Form Submit', UserLookupEmail: null, UTMSource: 'partner', UTMMedium: 'referral', Test: 'awards', ArmKey: 'C', AwardsOutcome: 'convert' },
+    { Key: 'aoife', FullName: 'Aoife Brennan', Email: 'aoife.brennan@west-cork-farmhouse.worldcheese-demo.example', Org: 'West Cork Farmhouse Cheesemakers', IdentityConfidence: 'Enrichment Inferred', ResolutionSource: 'Enrichment Webhook', UserLookupEmail: null, UTMSource: 'linkedin', UTMMedium: 'social', Test: 'awards', ArmKey: 'F', AwardsOutcome: 'abandon' },
   ],
   anonymousShowcaseCount: 6,
   unconsentedVisitors: { Unknown: 20, Denied: 8 },
@@ -205,6 +274,15 @@ const UTM_MIX = [
 
 const SECONDARY_SLUGS = ['certification', 'awards-2027', 'producers', 'masterclasses'];
 
+/** Secondary pages for a visitor whose test page is `ownSlug` — never the visitor's own test page. */
+function secondarySlugsFor(ownSlug) {
+  return SECONDARY_SLUGS.includes(ownSlug) ? [...SECONDARY_SLUGS.filter((s) => s !== ownSlug), 'congress-2027'] : SECONDARY_SLUGS;
+}
+
+function pageKeyForSlug(slug) {
+  return Object.keys(ICF_WORLD.pages).find((k) => ICF_WORLD.pages[k].Slug === slug);
+}
+
 function pickUtm(r) {
   let acc = 0;
   for (const u of UTM_MIX) {
@@ -212,6 +290,65 @@ function pickUtm(r) {
     if (r < acc) return u;
   }
   return UTM_MIX[UTM_MIX.length - 1];
+}
+
+/** Index into `weights` chosen by a single uniform draw `r` (cumulative-weight walk). */
+function pickWeighted(r, weights) {
+  const total = weights.reduce((sum, w) => sum + w, 0);
+  let acc = 0;
+  for (let i = 0; i < weights.length; i++) {
+    acc += weights[i] / total;
+    if (r < acc) return i;
+  }
+  return weights.length - 1;
+}
+
+/**
+ * Stochastic error-diffusion sampler over K categories. Each call adds `probs` to a running
+ * credit per category and draws a category in proportion to its positive credit, then charges
+ * the winner one unit. Draws look random from row to row, but the cumulative count of every
+ * category never drifts more than ~1 from `n × p` — so a deterministic demo seed lands its
+ * observed rates on target instead of on whatever a plain Bernoulli stream happened to roll.
+ */
+function createDiffusionSampler(k) {
+  const credit = new Array(k).fill(0);
+  return (probs, rand) => {
+    let total = 0;
+    for (let i = 0; i < k; i++) {
+      credit[i] += probs[i];
+      total += Math.max(0, credit[i]);
+    }
+    let x = rand() * total;
+    let pick = -1;
+    for (let i = 0; i < k; i++) {
+      const c = Math.max(0, credit[i]);
+      if (c <= 0) continue;
+      pick = i;
+      if (x < c) break;
+      x -= c;
+    }
+    credit[pick] -= 1;
+    return pick;
+  };
+}
+
+/**
+ * Adaptive (Thompson Sampling-shaped) allocation for an N-arm test at `progress` ∈ [0, 1] of
+ * the test's elapsed span: a uniform exploration split blended toward the declared
+ * TrafficWeight shares with an ease-out-cubic curve (w = 1 − (1 − p)³), so day 1 is
+ * near-uniform and the posterior-driven exploitation shares are reached by the last day.
+ *
+ * This is an ILLUSTRATIVE historical simulation of how Thompson Sampling converges — a fixed,
+ * deterministic curve chosen so the seeded 26-day history tells a readable story. It does not
+ * sample posteriors and is never used for live traffic: once seeded, new visitors to
+ * /awards-2027 are allocated by MJ's real BanditAllocator from the actual posteriors.
+ */
+export function AdaptiveArmShares(testCfg, progress) {
+  const p = Math.min(1, Math.max(0, progress));
+  const w = 1 - (1 - p) ** 3;
+  const n = testCfg.Variants.length;
+  const totalWeight = testCfg.Variants.reduce((sum, v) => sum + v.TrafficWeight, 0);
+  return testCfg.Variants.map((v) => (1 - w) / n + (w * v.TrafficWeight) / totalWeight);
 }
 
 export function BuildICFTraffic(now, refs) {
@@ -222,11 +359,26 @@ export function BuildICFTraffic(now, refs) {
 
   const at = (ms) => new Date(Math.min(now - 20_000, ms));
 
-  function addVisitorAndTestActivity(person, testCfg, assignedAt, isShowcase) {
+  // The 6-arm test runs on its own RNG stream and its own per-arm outcome samplers, so adding
+  // it leaves every 2-arm (congress / renewal) row byte-identical to the pre-6-arm seed.
+  const awardsCfg = ICF_WORLD.tests.awards;
+  const awardsRand = seededRandom(awardsCfg.RngSeed);
+  const awardsOutcomeSamplers = awardsCfg.Variants.map(() => createDiffusionSampler(4));
+  const AWARDS_OUTCOMES = ['convert', 'bounce', 'abandon', 'browse'];
+
+  function resolveArmIdx(person, testCfg, r) {
+    if (person.ArmIdx !== undefined) return person.ArmIdx;
+    if (person.Named?.ArmKey) return testCfg.Variants.findIndex((v) => v.Key === person.Named.ArmKey);
+    if (person.Named) return person.Named.Key === 'sofia' ? 0 : 1;
+    const shares = testCfg.Allocation === 'Adaptive' ? testCfg.Variants.map((v) => v.TrafficWeight) : testCfg.Variants.map((v) => v.TrafficShare);
+    return pickWeighted(r(), shares);
+  }
+
+  function addVisitorAndTestActivity(person, testCfg, assignedAt, isShowcase, r = rand) {
     const visitorID = id(`visitor:${person.Key}`);
     const pageMeta = ICF_WORLD.pages[testCfg.PageKey];
-    const utm = person.Named ? (UTM_MIX.find((u) => u.UTMSource === person.Named.UTMSource) ?? UTM_MIX[0]) : pickUtm(rand());
-    const armIdx = person.Named ? (person.Named.Key === 'sofia' ? 0 : 1) : (rand() < testCfg.Variants[0].TrafficShare ? 0 : 1);
+    const utm = person.Named ? (UTM_MIX.find((u) => u.UTMSource === person.Named.UTMSource) ?? UTM_MIX[0]) : pickUtm(r());
+    const armIdx = resolveArmIdx(person, testCfg, r);
     const variant = testCfg.Variants[armIdx];
 
     const pageUrl = `https://${ICF_DOMAIN}/${pageMeta.Slug}`;
@@ -238,7 +390,10 @@ export function BuildICFTraffic(now, refs) {
       UTMMedium: utm.UTMMedium,
       UTMCampaign: pageMeta.Slug,
     };
-    const nextSlug = SECONDARY_SLUGS[Math.floor(rand() * SECONDARY_SLUGS.length)];
+    const secondarySlugs = secondarySlugsFor(pageMeta.Slug);
+    const nextSlug = secondarySlugs[Math.floor(r() * secondarySlugs.length)];
+    // Legacy congress/renewal rows keep their historical (projected) last touch byte-for-byte;
+    // awards visitors are re-settled below from the events actually emitted.
     const lastTouch = {
       ...firstTouch,
       CapturedAt: at(assignedAt + (isShowcase ? 3 * MINUTE_MS : DAY_MS)).toISOString(),
@@ -246,7 +401,7 @@ export function BuildICFTraffic(now, refs) {
     };
 
     const linkedUserID = person.Named?.UserLookupEmail ? (refs.userIdsByEmail[person.Named.UserLookupEmail] ?? null) : null;
-    visitors.push({
+    const visitor = {
       ID: visitorID,
       VisitorKeyHash: visitorKeyHash(person.Key),
       PrincipalEntityID: linkedUserID ? refs.usersEntityID : null,
@@ -272,7 +427,30 @@ export function BuildICFTraffic(now, refs) {
       FirstSeenAt: at(assignedAt),
       LastSeenAt: at(assignedAt + (isShowcase ? 4 * MINUTE_MS : DAY_MS)),
       IsErased: false,
-    });
+    };
+    visitors.push(visitor);
+
+    const firstEventIdx = events.length;
+    addTestEvents({ person, testCfg, assignedAt, isShowcase, r, visitorID, pageMeta, pageUrl, utm, armIdx, variant, linkedUserID, nextSlug });
+    if (testCfg === awardsCfg) settleVisitorFromEvents(visitor, firstTouch, events.slice(firstEventIdx));
+  }
+
+  /**
+   * Awards only: LastSeenAt is the visitor's latest emitted event, and LastTouchAttribution
+   * points at the secondary page only when a secondary Page View was actually emitted —
+   * otherwise (bounced, unexposed, crawler, or no onward click) it stays the first touch.
+   */
+  function settleVisitorFromEvents(visitor, firstTouch, visitorEvents) {
+    const latest = visitorEvents.reduce((max, e) => (e.OccurredAt > max ? e.OccurredAt : max), visitor.FirstSeenAt);
+    const secondary = visitorEvents.find((e) => e.EventType === 'Page View' && e.SplitTestID === null && !e.IsMachineEvent);
+    visitor.LastSeenAt = latest;
+    visitor.LastTouchAttribution = JSON.stringify(
+      secondary ? { ...firstTouch, CapturedAt: secondary.OccurredAt.toISOString(), PageURL: secondary.PageURL } : firstTouch,
+    );
+  }
+
+  function addTestEvents({ person, testCfg, assignedAt, isShowcase, r, visitorID, pageMeta, pageUrl, utm, armIdx, variant, linkedUserID, nextSlug }) {
+    const isAwards = testCfg === awardsCfg;
 
     if (person.Kind === 'crawler') {
       events.push({
@@ -322,20 +500,28 @@ export function BuildICFTraffic(now, refs) {
       return;
     }
 
-    const exposed = person.Named || isShowcase ? true : rand() < 0.94;
-    const firstExposedAt = exposed ? assignedAt + (2 + rand() * 18) * 1000 : null;
+    const exposed = person.Named || isShowcase ? true : r() < 0.94;
+    const firstExposedAt = exposed ? assignedAt + (2 + r() * 18) * 1000 : null;
+    // Drawn for every exposed visitor so each test's RNG stream stays exactly as before.
+    const exposureDraw = exposed ? r() : 0;
     assignments.push({
       ID: id(`assignment:${testCfg.Slug}:${person.Key}`),
       SplitTestID: testCfg.ID,
       SplitTestVariantID: variant.ID,
       SubjectKind: 'Visitor',
       VisitorID: visitorID,
-      SubjectKey: `visitor:${visitorID.toLowerCase()}`,
+      // Awards uses MJ's canonical FormatCanonicalSubjectKey shape, `v:<visitor-id>`. Legacy
+      // congress/renewal rows keep `visitor:<visitor-id>`: they already exist in seeded databases,
+      // and changing their SubjectKey would make the (SplitTestID, SubjectKey) MERGE miss and
+      // re-INSERT the same deterministic assignment ID (a PK collision).
+      SubjectKey: isAwards ? `v:${visitorID.toLowerCase()}` : `visitor:${visitorID.toLowerCase()}`,
       AssignmentSource: 'Bandit',
       AssignedAt: at(assignedAt),
       FirstExposedAt: firstExposedAt ? at(firstExposedAt) : null,
       LastExposedAt: firstExposedAt ? at(firstExposedAt) : null,
-      ExposureCount: exposed ? 1 + Math.floor(rand() * 3) : 0,
+      // Awards emits exactly one 'Split Test Expose' event per exposed visitor, so it records
+      // exactly one exposure (LastExposedAt = FirstExposedAt). Legacy rows keep their 1–3 count.
+      ExposureCount: !exposed ? 0 : isAwards ? 1 : 1 + Math.floor(exposureDraw * 3),
     });
 
     const baseEvt = {
@@ -361,37 +547,56 @@ export function BuildICFTraffic(now, refs) {
     events.push({ ...baseEvt, ID: id(`event:${person.Key}:expose`), EventType: 'Split Test Expose', Channel: 'Web', Properties: null, OccurredAt: at(firstExposedAt) });
 
     const pace = isShowcase ? 0.08 : 1;
-    const converts = person.Named ? person.Named.Key !== 'sofia' : rand() < variant.ConversionRate;
+    let bounced = false;
 
-    if (testCfg === ICF_WORLD.tests.congress) {
-      if (converts) {
-        const submitAt = firstExposedAt + (3 + rand() * 35) * pace * MINUTE_MS;
-        events.push({ ...baseEvt, ID: id(`event:${person.Key}:form-start`), EventType: 'Form Start', Channel: 'Web', Properties: null, OccurredAt: at(submitAt - 2 * pace * MINUTE_MS) });
-        events.push({ ...baseEvt, ID: id(`event:${person.Key}:form-submit`), EventType: 'Form Submit', Channel: 'Web', Properties: JSON.stringify({ FormKey: 'pk_icf_congress_2027_registration' }), OccurredAt: at(submitAt) });
-        if (rand() < 0.38 || person.Named?.Key === 'matteo') {
-          events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-start`), EventType: 'Checkout Start', Channel: 'Product', Properties: null, OccurredAt: at(submitAt + 3 * pace * MINUTE_MS) });
-          if (rand() < 0.025) {
-            events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-err`), EventType: 'Custom', Channel: 'Product', Properties: JSON.stringify({ EventName: 'checkout-error', Code: 'card_declined' }), OccurredAt: at(submitAt + 4 * pace * MINUTE_MS) });
-          } else {
-            events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-done`), EventType: 'Checkout Complete', Channel: 'Product', Properties: JSON.stringify({ Item: 'Early-Bird Congress Pass' }), OccurredAt: at(submitAt + 5 * pace * MINUTE_MS) });
-          }
-        }
-      } else if (rand() < 0.34) {
-        events.push({ ...baseEvt, ID: id(`event:${person.Key}:bounce`), EventType: 'Custom', Channel: 'Web', Properties: JSON.stringify({ EventName: 'bounce', DwellSeconds: Math.round(4 + rand() * 8) }), OccurredAt: at(firstExposedAt + 8000) });
+    if (isAwards) {
+      const outcome = person.Named?.AwardsOutcome
+        ?? AWARDS_OUTCOMES[awardsOutcomeSamplers[armIdx]([variant.ConversionRate, variant.BounceRate, variant.AbandonRate, 1 - variant.ConversionRate - variant.BounceRate - variant.AbandonRate], r)];
+      const formKey = awardsCfg.FormKey;
+      if (outcome === 'convert') {
+        const submitAt = firstExposedAt + (4 + r() * 30) * pace * MINUTE_MS;
+        events.push({ ...baseEvt, ID: id(`event:${person.Key}:form-start`), EventType: 'Form Start', Channel: 'Web', Properties: JSON.stringify({ FormKey: formKey }), OccurredAt: at(submitAt - 3 * pace * MINUTE_MS) });
+        events.push({ ...baseEvt, ID: id(`event:${person.Key}:form-submit`), EventType: 'Form Submit', Channel: 'Web', Properties: JSON.stringify({ FormKey: formKey, MilkAndClass: ['Cow · Alpine Hard', 'Cow · Washed Rind', 'Sheep · Blue', 'Goat · Bloomy Rind', 'Buffalo · Fresh'][Math.floor(r() * 5)], Wheels: 1 + Math.floor(r() * 3) }), OccurredAt: at(submitAt) });
+      } else if (outcome === 'abandon') {
+        const startAt = firstExposedAt + (1 + r() * 6) * pace * MINUTE_MS;
+        events.push({ ...baseEvt, ID: id(`event:${person.Key}:form-start`), EventType: 'Form Start', Channel: 'Web', Properties: JSON.stringify({ FormKey: formKey }), OccurredAt: at(startAt) });
+        events.push({ ...baseEvt, ID: id(`event:${person.Key}:form-abandon`), EventType: 'Custom', Channel: 'Product', Properties: JSON.stringify({ EventName: 'form-abandonment', FormKey: formKey, LastField: awardsCfg.FormFields[Math.floor(r() * awardsCfg.FormFields.length)] }), OccurredAt: at(startAt + (2 + r() * 8) * pace * MINUTE_MS) });
+      } else if (outcome === 'bounce') {
+        bounced = true;
+        events.push({ ...baseEvt, ID: id(`event:${person.Key}:bounce`), EventType: 'Custom', Channel: 'Web', Properties: JSON.stringify({ EventName: 'bounce', DwellSeconds: Math.round(3 + r() * 9) }), OccurredAt: at(firstExposedAt + 8000) });
       }
     } else {
-      if (converts) {
-        const coAt = firstExposedAt + (4 + rand() * 25) * pace * MINUTE_MS;
-        events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-start`), EventType: 'Checkout Start', Channel: 'Product', Properties: null, OccurredAt: at(coAt - 2 * pace * MINUTE_MS) });
-        events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-done`), EventType: 'Checkout Complete', Channel: 'Product', Properties: JSON.stringify({ Plan: '2027 Master Guild Renewal' }), OccurredAt: at(coAt) });
-      } else if (rand() < 0.31) {
-        events.push({ ...baseEvt, ID: id(`event:${person.Key}:bounce`), EventType: 'Custom', Channel: 'Web', Properties: JSON.stringify({ EventName: 'bounce', DwellSeconds: Math.round(4 + rand() * 7) }), OccurredAt: at(firstExposedAt + 7500) });
+      const converts = person.Named ? person.Named.Key !== 'sofia' : r() < variant.ConversionRate;
+      if (testCfg === ICF_WORLD.tests.congress) {
+        if (converts) {
+          const submitAt = firstExposedAt + (3 + r() * 35) * pace * MINUTE_MS;
+          events.push({ ...baseEvt, ID: id(`event:${person.Key}:form-start`), EventType: 'Form Start', Channel: 'Web', Properties: null, OccurredAt: at(submitAt - 2 * pace * MINUTE_MS) });
+          events.push({ ...baseEvt, ID: id(`event:${person.Key}:form-submit`), EventType: 'Form Submit', Channel: 'Web', Properties: JSON.stringify({ FormKey: 'pk_icf_congress_2027_registration' }), OccurredAt: at(submitAt) });
+          if (r() < 0.38 || person.Named?.Key === 'matteo') {
+            events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-start`), EventType: 'Checkout Start', Channel: 'Product', Properties: null, OccurredAt: at(submitAt + 3 * pace * MINUTE_MS) });
+            if (r() < 0.025) {
+              events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-err`), EventType: 'Custom', Channel: 'Product', Properties: JSON.stringify({ EventName: 'checkout-error', Code: 'card_declined' }), OccurredAt: at(submitAt + 4 * pace * MINUTE_MS) });
+            } else {
+              events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-done`), EventType: 'Checkout Complete', Channel: 'Product', Properties: JSON.stringify({ Item: 'Early-Bird Congress Pass' }), OccurredAt: at(submitAt + 5 * pace * MINUTE_MS) });
+            }
+          }
+        } else if (r() < 0.34) {
+          events.push({ ...baseEvt, ID: id(`event:${person.Key}:bounce`), EventType: 'Custom', Channel: 'Web', Properties: JSON.stringify({ EventName: 'bounce', DwellSeconds: Math.round(4 + r() * 8) }), OccurredAt: at(firstExposedAt + 8000) });
+        }
+      } else {
+        if (converts) {
+          const coAt = firstExposedAt + (4 + r() * 25) * pace * MINUTE_MS;
+          events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-start`), EventType: 'Checkout Start', Channel: 'Product', Properties: null, OccurredAt: at(coAt - 2 * pace * MINUTE_MS) });
+          events.push({ ...baseEvt, ID: id(`event:${person.Key}:checkout-done`), EventType: 'Checkout Complete', Channel: 'Product', Properties: JSON.stringify({ Plan: '2027 Master Guild Renewal' }), OccurredAt: at(coAt) });
+        } else if (r() < 0.31) {
+          events.push({ ...baseEvt, ID: id(`event:${person.Key}:bounce`), EventType: 'Custom', Channel: 'Web', Properties: JSON.stringify({ EventName: 'bounce', DwellSeconds: Math.round(4 + r() * 7) }), OccurredAt: at(firstExposedAt + 7500) });
+        }
       }
     }
 
-    if (isShowcase || rand() < 0.32) {
-      const targetKey = nextSlug === 'certification' ? 'certification' : nextSlug === 'awards-2027' ? 'awards' : nextSlug === 'producers' ? 'producers' : 'masterclasses';
-      const secPage = ICF_WORLD.pages[targetKey];
+    // A bounced awards visitor left the site, so it gets no secondary page view.
+    if (!bounced && (isShowcase || r() < 0.32)) {
+      const secPage = ICF_WORLD.pages[pageKeyForSlug(nextSlug)];
       events.push({
         ID: id(`event:${person.Key}:secondary:${secPage.Slug}`),
         VisitorID: visitorID,
@@ -412,18 +617,33 @@ export function BuildICFTraffic(now, refs) {
         SessionID: `icf-sess-${person.Key}`,
         IsMachineEvent: false,
         Properties: null,
-        OccurredAt: at(firstExposedAt + (5 + rand() * 40) * pace * MINUTE_MS),
+        OccurredAt: at(firstExposedAt + (5 + r() * 40) * pace * MINUTE_MS),
       });
     }
   }
 
-  // Multi-day synthetic traffic for both running tests (even daily spread; stops 3h ago so showcase rows stay newest)
+  // Multi-day synthetic traffic for the 2-arm tests (even daily spread; stops 3h ago so showcase rows stay newest)
   for (const [testKey, testCfg] of Object.entries(ICF_WORLD.tests)) {
+    if (testCfg.Allocation === 'Adaptive') continue;
     const startMs = now - testCfg.StartedDaysAgo * DAY_MS;
     const spanMs = now - startMs - 3 * 60 * MINUTE_MS;
     for (let i = 0; i < testCfg.TrafficCount; i++) {
       const assignedAt = startMs + ((i + rand()) / testCfg.TrafficCount) * spanMs;
       addVisitorAndTestActivity({ Key: `${testKey}-traffic-${i}`, Kind: 'traffic' }, testCfg, assignedAt, false);
+    }
+  }
+
+  // 26-day 6-arm awards traffic: each visitor's arm comes from the adaptive share at its
+  // assignment time, drawn through an error-diffusion sampler so the realized cumulative split
+  // tracks the schedule (and every arm, even throttled F, is exposed every day).
+  {
+    const startMs = now - awardsCfg.StartedDaysAgo * DAY_MS;
+    const spanMs = now - startMs - 3 * 60 * MINUTE_MS;
+    const armSampler = createDiffusionSampler(awardsCfg.Variants.length);
+    for (let i = 0; i < awardsCfg.TrafficCount; i++) {
+      const assignedAt = startMs + ((i + awardsRand()) / awardsCfg.TrafficCount) * spanMs;
+      const armIdx = armSampler(AdaptiveArmShares(awardsCfg, (assignedAt - startMs) / spanMs), awardsRand);
+      addVisitorAndTestActivity({ Key: `awards-traffic-${i}`, Kind: 'traffic', ArmIdx: armIdx }, awardsCfg, assignedAt, false, awardsRand);
     }
   }
 
@@ -435,11 +655,24 @@ export function BuildICFTraffic(now, refs) {
     addVisitorAndTestActivity({ Key: `anon-icf-${i + 1}`, Kind: kind }, testCfg, assignedAt, true);
   }
 
-  // Most recent: Named ICF showcase visitors (newest first in Visitors stream)
-  ICF_WORLD.namedVisitors.forEach((named, idx) => {
-    const assignedAt = now - (ICF_WORLD.namedVisitors.length - idx) * 4 * MINUTE_MS;
+  // Crawlers on /awards-2027 so the 6-arm test also reports ExcludedMachineEventCount > 0
+  for (let i = 0; i < awardsCfg.CrawlerCount; i++) {
+    const assignedAt = now - (17 + i * 9) * MINUTE_MS;
+    addVisitorAndTestActivity({ Key: `crawler-awards-${i + 1}`, Kind: 'crawler' }, awardsCfg, assignedAt, true, awardsRand);
+  }
+
+  // Most recent: Named ICF showcase visitors (newest first in Visitors stream). The 2-arm
+  // personas keep their original 4-minute ladder; the awards personas sit 2 minutes between.
+  const legacyNamed = ICF_WORLD.namedVisitors.filter((n) => n.Test !== 'awards');
+  legacyNamed.forEach((named, idx) => {
+    const assignedAt = now - (legacyNamed.length - idx) * 4 * MINUTE_MS;
     const testCfg = named.Test === 'renewal' ? ICF_WORLD.tests.renewal : ICF_WORLD.tests.congress;
     addVisitorAndTestActivity({ Key: `named-${named.Key}`, Kind: 'named', Named: named }, testCfg, assignedAt, true);
+  });
+  const awardsNamed = ICF_WORLD.namedVisitors.filter((n) => n.Test === 'awards');
+  awardsNamed.forEach((named, idx) => {
+    const assignedAt = now - ((awardsNamed.length - idx) * 4 + 2) * MINUTE_MS;
+    addVisitorAndTestActivity({ Key: `named-${named.Key}`, Kind: 'named', Named: named }, awardsCfg, assignedAt, true, awardsRand);
   });
 
   // Unconsented visitors
@@ -470,34 +703,98 @@ export function BuildICFTraffic(now, refs) {
   return { Visitors: visitors, Assignments: assignments, Events: events };
 }
 
+/**
+ * Whether an engagement event satisfies a goal — exactly MJ's live matcher
+ * (`SplitTestEngine.matchesEngagementGoalConfig`): EventType and Channel must match. MJ does
+ * NOT read Properties.EventName (Configuration.Custom.EventName is descriptive), so neither do
+ * we: snapshot counts and MJ's live analytics can never diverge. Two Custom goals on one test
+ * are therefore kept apart by Channel — the spec asserts that invariant for every test.
+ */
+export function EventMatchesICFGoal(evt, goal) {
+  return evt.EventType === goal.EventType && evt.Channel === goal.Channel;
+}
+
+/**
+ * Whether a goal event is attributable to `assignment` under MJ's live rules
+ * (`SplitTestEngine.countEngagementGoalConversions`): the assignment is exposed and on `variantID`,
+ * the event's own SplitTestVariantID (when set) is that variant, and the event falls in
+ * [FirstExposedAt, FirstExposedAt + AttributionWindowHours].
+ */
+export function IsAttributableICFEvent(evt, assignment, variantID, attributionWindowHours) {
+  if (!assignment?.FirstExposedAt || assignment.SplitTestVariantID !== variantID) return false;
+  if (evt.SplitTestVariantID && evt.SplitTestVariantID !== variantID) return false;
+  const deltaMs = new Date(evt.OccurredAt).getTime() - new Date(assignment.FirstExposedAt).getTime();
+  return deltaMs >= 0 && deltaMs <= attributionWindowHours * 3_600_000;
+}
+
+/**
+ * Per test × goal × arm: Assigned, Exposed (assignments with a first exposure), and Conversions
+ * (distinct visitors with an attributable, matching, human event). Mirrors MJ: only events
+ * stamped with the test's SplitTestID are considered, machine events never count, and each
+ * event is attributed through the visitor's actual exposed assignment.
+ */
 export function CountICFGoalOutcomes(traffic) {
   const exposedByVisitor = new Map();
   for (const a of traffic.Assignments) {
     if (a.FirstExposedAt) exposedByVisitor.set(`${a.SplitTestID}:${a.VisitorID}`, a);
   }
+  const eventsByTest = new Map();
+  for (const e of traffic.Events) {
+    if (e.IsMachineEvent || !e.SplitTestID) continue;
+    if (!eventsByTest.has(e.SplitTestID)) eventsByTest.set(e.SplitTestID, []);
+    eventsByTest.get(e.SplitTestID).push(e);
+  }
   const outcomes = {};
   for (const testCfg of Object.values(ICF_WORLD.tests)) {
     outcomes[testCfg.Slug] = {};
+    const testEvents = eventsByTest.get(testCfg.ID) ?? [];
     for (const goal of testCfg.Goals) {
+      const goalEvents = testEvents.filter((e) => EventMatchesICFGoal(e, goal));
       outcomes[testCfg.Slug][goal.Name] = testCfg.Variants.map((v) => {
         const assigned = traffic.Assignments.filter((a) => a.SplitTestID === testCfg.ID && a.SplitTestVariantID === v.ID);
         const exposed = assigned.filter((a) => a.FirstExposedAt);
         const converted = new Set(
-          traffic.Events.filter(
-            (e) =>
-              !e.IsMachineEvent &&
-              e.SplitTestID === testCfg.ID &&
-              e.SplitTestVariantID === v.ID &&
-              e.EventType === goal.EventType &&
-              e.Channel === goal.Channel &&
-              exposedByVisitor.has(`${testCfg.ID}:${e.VisitorID}`),
-          ).map((e) => e.VisitorID),
+          goalEvents
+            .filter((e) => IsAttributableICFEvent(e, exposedByVisitor.get(`${testCfg.ID}:${e.VisitorID}`), v.ID, testCfg.AttributionWindowHours))
+            .map((e) => e.VisitorID),
         );
         return { Key: v.Key, IsControl: v.IsControl, VariantID: v.ID, Assigned: assigned.length, Exposed: exposed.length, Conversions: converted.size };
       });
     }
   }
   return outcomes;
+}
+
+/** One `MJ: Split Test Snapshots` row per test × goal × arm, with deterministic IDs (pure). */
+export function BuildICFSnapshotRows(outcomes, snapshotAtMs) {
+  const rows = [];
+  let gIdx = 0;
+  for (const testCfg of Object.values(ICF_WORLD.tests)) {
+    for (const goal of testCfg.Goals) {
+      const arms = outcomes[testCfg.Slug][goal.Name];
+      const stats = ComputeArmStatistics(arms, goal.Direction, ICF_WORLD.rngSeed + gIdx++);
+      for (const arm of arms) {
+        const s = stats[arm.Key];
+        rows.push({
+          ID: id(`snapshot:${testCfg.Slug}:${goal.Name}:${arm.Key}`),
+          SplitTestID: testCfg.ID,
+          SplitTestVariantID: arm.VariantID,
+          SplitTestGoalID: goal.ID,
+          AssignedCount: arm.Assigned,
+          ExposedCount: arm.Exposed,
+          ConversionsCount: arm.Conversions,
+          ValueSum: 0,
+          ConversionRate: s.Rate,
+          BayesianProbBeatBest: s.PBest,
+          FrequentistPValue: s.PValue,
+          CredibleIntervalLow: s.Low,
+          CredibleIntervalHigh: s.High,
+          SnapshotAt: new Date(snapshotAtMs),
+        });
+      }
+    }
+  }
+  return rows;
 }
 
 // ── Database Connection & SQL MERGE ───────────────────────────────────────────
@@ -666,6 +963,50 @@ export async function SyncICFConfigRecords(db) {
   }
 }
 
+/** Every split test, variant, and goal ID the seed writes against, grouped by table (pure). */
+export function RequiredICFConfigIDs() {
+  const required = { SplitTest: [], SplitTestVariant: [], SplitTestGoal: [] };
+  for (const testCfg of Object.values(ICF_WORLD.tests)) {
+    required.SplitTest.push({ ID: testCfg.ID, Label: testCfg.Slug });
+    for (const v of testCfg.Variants) required.SplitTestVariant.push({ ID: v.ID, Label: `${testCfg.Slug} ${v.Key}` });
+    for (const g of testCfg.Goals) required.SplitTestGoal.push({ ID: g.ID, Label: `${testCfg.Slug} ${g.Name}` });
+  }
+  return required;
+}
+
+/** Required config rows absent from `foundIDsByTable` (table → ID[]; compared case-insensitively). */
+export function FindMissingICFConfigIDs(foundIDsByTable) {
+  const missing = [];
+  for (const [table, rows] of Object.entries(RequiredICFConfigIDs())) {
+    const found = new Set((foundIDsByTable[table] ?? []).map((x) => String(x).toUpperCase()));
+    for (const row of rows) if (!found.has(row.ID.toUpperCase())) missing.push(`${table} ${row.Label} (${row.ID})`);
+  }
+  return missing;
+}
+
+/**
+ * Preflight: every SplitTest / SplitTestVariant / SplitTestGoal the traffic references must
+ * already exist, or the seed would write assignments, events, and snapshots pointing at rows
+ * that are not there. Runs before any operational table is touched.
+ */
+async function verifyICFConfigPresent(db) {
+  const found = {};
+  for (const [table, rows] of Object.entries(RequiredICFConfigIDs())) {
+    const result = await db.exec(
+      `SELECT CAST(ID AS NVARCHAR(36)) AS ID FROM ${db.table(table)} WHERE ID IN (SELECT CAST([value] AS UNIQUEIDENTIFIER) FROM OPENJSON(@ids))`,
+      { ids: JSON.stringify(rows.map((r) => r.ID)) },
+    );
+    found[table] = (Array.isArray(result) ? result : []).map((r) => r.ID);
+  }
+  const missing = FindMissingICFConfigIDs(found);
+  if (missing.length > 0) {
+    throw new Error(
+      `${missing.length} ICF split-test config record(s) are missing — nothing was seeded. Push config/ first ` +
+        `(\`mj sync push --dir config\` from the MJ checkout) or re-run with --with-config.\n  - ${missing.join('\n  - ')}`,
+    );
+  }
+}
+
 export async function SeedICFWebStudio(db, now = Date.now(), options = {}) {
   const anchoredNow = Math.floor(now / MINUTE_MS) * MINUTE_MS;
 
@@ -678,6 +1019,8 @@ export async function SeedICFWebStudio(db, now = Date.now(), options = {}) {
   if (!brandExists) {
     throw new Error('ICF Brand record is missing. Push config/ first (`mj sync push --dir config`) or pass --with-config.');
   }
+
+  await verifyICFConfigPresent(db);
 
   const pagesEntityID = await scalar(db, `SELECT ID FROM ${db.table('Entity')} WHERE Name = 'MJ: Pages'`);
   const usersEntityID = await scalar(db, `SELECT ID FROM ${db.table('Entity')} WHERE Name = 'MJ: Users'`);
@@ -693,7 +1036,7 @@ export async function SeedICFWebStudio(db, now = Date.now(), options = {}) {
     }
   }
 
-  // Re-anchor test StartedAt timestamps cleanly relative to `anchoredNow` so day numbers match 28-day curves
+  // Re-anchor test StartedAt timestamps cleanly relative to `anchoredNow` so day numbers match each test's 24/26/28-day curve
   for (const testCfg of Object.values(ICF_WORLD.tests)) {
     await db.exec(`UPDATE ${db.table('SplitTest')} SET StartedAt = @started WHERE ID = @id`, {
       started: new Date(anchoredNow - testCfg.StartedDaysAgo * DAY_MS),
@@ -703,7 +1046,12 @@ export async function SeedICFWebStudio(db, now = Date.now(), options = {}) {
 
   const traffic = BuildICFTraffic(anchoredNow, { pagesEntityID, usersEntityID, userIdsByEmail });
   await upsert(db, 'Visitor', traffic.Visitors);
-  await upsert(db, 'SplitTestAssignment', traffic.Assignments, ['SplitTestID', 'SubjectKey']);
+  // Legacy congress/renewal assignments keep MERGE-on-(SplitTestID, SubjectKey). Awards rows MERGE
+  // on their deterministic ID instead, so a database seeded before the awards SubjectKey moved to
+  // canonical `v:<id>` has that key rewritten in place rather than hitting a PK collision.
+  const awardsTestID = ICF_WORLD.tests.awards.ID;
+  await upsert(db, 'SplitTestAssignment', traffic.Assignments.filter((a) => a.SplitTestID !== awardsTestID), ['SplitTestID', 'SubjectKey']);
+  await upsert(db, 'SplitTestAssignment', traffic.Assignments.filter((a) => a.SplitTestID === awardsTestID));
   await upsert(db, 'EngagementEvent', traffic.Events);
 
   // Prune only stale ICF events for ICF visitors (indexed table vars avoid O(N^2) NOT IN OPENJSON scans)
@@ -723,33 +1071,7 @@ export async function SeedICFWebStudio(db, now = Date.now(), options = {}) {
   );
 
   const outcomes = CountICFGoalOutcomes(traffic);
-  const snapshotRows = [];
-  let gIdx = 0;
-  for (const testCfg of Object.values(ICF_WORLD.tests)) {
-    for (const goal of testCfg.Goals) {
-      const arms = outcomes[testCfg.Slug][goal.Name];
-      const stats = ComputeArmStatistics(arms, goal.Direction, ICF_WORLD.rngSeed + gIdx++);
-      for (const arm of arms) {
-        const s = stats[arm.Key];
-        snapshotRows.push({
-          ID: id(`snapshot:${testCfg.Slug}:${goal.Name}:${arm.Key}`),
-          SplitTestID: testCfg.ID,
-          SplitTestVariantID: arm.VariantID,
-          SplitTestGoalID: goal.ID,
-          AssignedCount: arm.Assigned,
-          ExposedCount: arm.Exposed,
-          ConversionsCount: arm.Conversions,
-          ValueSum: 0,
-          ConversionRate: s.Rate,
-          BayesianProbBeatBest: s.PBest,
-          FrequentistPValue: s.PValue,
-          CredibleIntervalLow: s.Low,
-          CredibleIntervalHigh: s.High,
-          SnapshotAt: new Date(anchoredNow),
-        });
-      }
-    }
-  }
+  const snapshotRows = BuildICFSnapshotRows(outcomes, anchoredNow);
   await upsert(db, 'SplitTestSnapshot', snapshotRows);
 
   return {
@@ -762,13 +1084,44 @@ export async function SeedICFWebStudio(db, now = Date.now(), options = {}) {
   };
 }
 
+/** MJ's guardrail rule (StatisticsEngine.EvaluateGuardrailBreaches): arms under 100 exposed never breach. */
+export function GuardrailStatus(goal, exposed, rate) {
+  if (exposed < GUARDRAIL_MIN_SAMPLE_SIZE) return `insufficient data (< ${GUARDRAIL_MIN_SAMPLE_SIZE} exposed)`;
+  const breached = goal.Direction === 'Minimize' ? rate > goal.Threshold : rate < goal.Threshold;
+  return breached ? 'BREACH' : 'healthy';
+}
+
+const guardrailStatus = (goal, arm, rate) => {
+  const status = GuardrailStatus(goal, arm.Exposed, rate);
+  return status === 'healthy' ? ' ✓ healthy' : status === 'BREACH' ? ' ✗ BREACH' : ` · ${status}`;
+};
+
+/** Per-test, per-goal, per-arm summary: exposed, conversions, rate, P(best), and guardrail status. */
+function printOutcomes(outcomes) {
+  let gIdx = 0;
+  for (const testCfg of Object.values(ICF_WORLD.tests)) {
+    console.log(`  Test [${testCfg.Slug}] — ${testCfg.Variants.length} arms, StartedDaysAgo ${testCfg.StartedDaysAgo}:`);
+    for (const goal of testCfg.Goals) {
+      const arms = outcomes[testCfg.Slug][goal.Name];
+      const stats = ComputeArmStatistics(arms, goal.Direction, ICF_WORLD.rngSeed + gIdx++);
+      const label = goal.Role === 'Guardrail' ? `${goal.Name} (guardrail, healthy while ${goal.Direction === 'Minimize' ? '≤' : '≥'} ${goal.Threshold})` : `${goal.Name} (primary)`;
+      console.log(`    ${label}:`);
+      for (const arm of arms) {
+        const s = stats[arm.Key];
+        const status = goal.Role === 'Guardrail' ? guardrailStatus(goal, arm, s.Rate) : '';
+        console.log(`      ${arm.Key}${arm.IsControl ? '*' : ' '} exposed ${String(arm.Exposed).padStart(5)} · ${goal.Role === 'Guardrail' ? 'events' : 'conv'} ${String(arm.Conversions).padStart(4)} · rate ${(s.Rate * 100).toFixed(2).padStart(6)}% · P(best) ${s.PBest.toFixed(4)}${status}`);
+      }
+    }
+  }
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.dryRun) {
     const traffic = BuildICFTraffic(Date.now(), { pagesEntityID: 'EP', usersEntityID: 'EU', userIdsByEmail: {} });
     const outcomes = CountICFGoalOutcomes(traffic);
-    console.log(`[dry-run] ICF Web Studio traffic plan: ${traffic.Visitors.length} visitors, ${traffic.Assignments.length} assignments, ${traffic.Events.length} events.`);
-    console.log(JSON.stringify(outcomes, null, 2));
+    console.log(`[dry-run] ICF Web Studio traffic plan: ${traffic.Visitors.length} visitors, ${traffic.Assignments.length} assignments, ${traffic.Events.length} events (${traffic.Events.filter((e) => e.IsMachineEvent).length} machine).`);
+    printOutcomes(outcomes);
     return;
   }
   const db = await connect(opts.mjDir);
@@ -776,12 +1129,7 @@ async function main() {
     console.log(`🧀 Seeding ICF Web Studio traffic into ${db.database} (schema ${db.schema})...`);
     const summary = await SeedICFWebStudio(db, Date.now(), { withConfig: opts.withConfig });
     console.log(`  Visitors: ${summary.Visitors} · Assignments: ${summary.Assignments} · Events: ${summary.EngagementEvents} (${summary.MachineEvents} machine) · Snapshots: ${summary.Snapshots}`);
-    for (const [slug, goals] of Object.entries(summary.Outcomes)) {
-      console.log(`  Test [${slug}]:`);
-      for (const [goalName, arms] of Object.entries(goals)) {
-        console.log(`    ${goalName}: ${arms.map((a) => `${a.Key} ${a.Conversions}/${a.Exposed}`).join(' · ')}`);
-      }
-    }
+    printOutcomes(summary.Outcomes);
     console.log(`✅ Done. SSR URL: /pages/domain/${ICF_DOMAIN}/congress-2027`);
   } finally {
     await db.close();

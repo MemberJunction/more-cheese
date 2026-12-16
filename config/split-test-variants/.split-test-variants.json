@@ -50,5 +50,83 @@
       "IsHoldout": false,
       "TrafficWeight": 65
     }
+  },
+  {
+    "primaryKey": {
+      "ID": "0F9C0C47-ADE6-528D-87F2-3612A90F39AE"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "VariantKey": "A",
+      "Name": "Enter Your Wheel — Standard Form",
+      "IsControl": true,
+      "IsHoldout": false,
+      "TrafficWeight": 10
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "52AF6371-60C5-5405-85F3-11F7176390B8"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "VariantKey": "B",
+      "Name": "Compete for Super Gold in Zurich",
+      "IsControl": false,
+      "IsHoldout": false,
+      "TrafficWeight": 36
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "E8D15BB7-F81C-58EF-9441-8D96F3DD5F9B"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "VariantKey": "C",
+      "Name": "Enter with Free Cold-Chain Concierge",
+      "IsControl": false,
+      "IsHoldout": false,
+      "TrafficWeight": 21
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "B6D290D0-387B-58A6-846C-2B27848F97C0"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "VariantKey": "D",
+      "Name": "Enter 3 Wheels, Save 25%",
+      "IsControl": false,
+      "IsHoldout": false,
+      "TrafficWeight": 15
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "0574659C-AB24-5F81-B1FA-A530E7CC6B37"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "VariantKey": "E",
+      "Name": "Join 260 Accredited Creameries",
+      "IsControl": false,
+      "IsHoldout": false,
+      "TrafficWeight": 12
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "92618C10-FDDB-57C0-A02D-666D64611E1F"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "VariantKey": "F",
+      "Name": "Start 2-Minute Wheel Submission",
+      "IsControl": false,
+      "IsHoldout": false,
+      "TrafficWeight": 6
+    }
   }
 ]
