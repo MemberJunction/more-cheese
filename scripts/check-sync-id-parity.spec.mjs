@@ -44,9 +44,10 @@ function fixture({ dirs = {}, seed = '', otherTrees = {} } = {}) {
     fs.mkdirSync(path.join(root, 'migrations'), { recursive: true });
 
     const directories = {};
-    for (const [dir, { entity, records, omitSyncConfig, serverCreatedRows }] of Object.entries(dirs)) {
+    for (const [dir, { entity, records, omitSyncConfig, serverCreatedRows, seedDeferred }] of Object.entries(dirs)) {
         directories[dir] = { tier: 'generated', classification: 'loom', reason: 'Loom-generated' };
         if (serverCreatedRows) directories[dir].serverCreatedRows = serverCreatedRows;
+        if (seedDeferred !== undefined) directories[dir].seedDeferred = seedDeferred;
         const folder = path.join(root, 'generated', dir);
         fs.mkdirSync(folder, { recursive: true });
         if (!omitSyncConfig) {
@@ -306,6 +307,50 @@ test('serverCreatedRows does not excuse a missing key', () => {
     const run = runGate(root);
     assert.equal(run.status, 1);
     assert.match(run.stderr, /extra=0 missing=1/);
+});
+
+// ── Deferred directories ────────────────────────────────────────────────────────────────────────
+
+// v7.1.x ships without the orders Loom generated since v1.3.x. A declared deferral reports the
+// missing keys with its reason instead of failing.
+test('a seedDeferred directory reports its missing keys with the reason instead of failing', () => {
+    const root = fixture({
+        dirs: { orders: { entity: ENTITY, records: [{ ID: ID_A }, { ID: ID_B }], seedDeferred: 'Loom fix pending' } },
+        seed: saveBlocks(ENTITY, [{ ID: ID_A }]),
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /orders \(.*\): 1 of 2 keys deferred from this release's seed — Loom fix pending/);
+});
+
+test('seedDeferred does not excuse an extra key', () => {
+    const root = fixture({
+        dirs: { orders: { entity: ENTITY, records: [{ ID: ID_A }], seedDeferred: 'Loom fix pending' } },
+        seed: saveBlocks(ENTITY, [{ ID: ID_B }]),
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, /extra=1 missing=1/);
+});
+
+test('a seedDeferred directory with nothing missing fails, so the entry gets removed', () => {
+    const root = fixture({
+        dirs: { orders: { entity: ENTITY, records: [{ ID: ID_A }], seedDeferred: 'Loom fix pending' } },
+        seed: saveBlocks(ENTITY, [{ ID: ID_A }]),
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, /every key already ships — remove the entry/);
+});
+
+test('a seedDeferred entry without a reason is not honoured', () => {
+    const root = fixture({
+        dirs: { orders: { entity: ENTITY, records: [{ ID: ID_A }, { ID: ID_B }], seedDeferred: ' ' } },
+        seed: saveBlocks(ENTITY, [{ ID: ID_A }]),
+    });
+    const run = runGate(root);
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, /seedDeferred without a reason/);
 });
 
 test('a directory the manifest does not classify as loom is not checked', () => {

@@ -32,7 +32,7 @@ const ID_B = 'BBBBBBBB-1111-2222-3333-444444444444';
  * SQL text. Both sync trees are created unless explicitly omitted, because a missing tree is itself
  * a reported condition and most cases are not about that.
  */
-function fixture({ trees = {}, migrations = {} } = {}) {
+function fixture({ trees = {}, migrations = {}, ownership } = {}) {
     const root = mkdtempSync(path.join(tmpdir(), 'seed-coverage-'));
     for (const tree of SYNC_TREES) {
         mkdirSync(path.join(root, tree), { recursive: true });
@@ -41,6 +41,10 @@ function fixture({ trees = {}, migrations = {} } = {}) {
             mkdirSync(path.dirname(full), { recursive: true });
             writeFileSync(full, typeof body === 'string' ? body : JSON.stringify(body, null, 2));
         }
+    }
+    if (ownership) {
+        mkdirSync(path.join(root, 'data'), { recursive: true });
+        writeFileSync(path.join(root, 'data', 'ownership.json'), JSON.stringify({ version: 1, directories: ownership }));
     }
     mkdirSync(path.join(root, 'migrations'), { recursive: true });
     for (const [name, sql] of Object.entries(migrations)) {
@@ -261,6 +265,56 @@ test('a root with neither sync tree is reported as not the repo root', () => {
 // this test checks the gate READ the real tree and its seeds, not that coverage is complete; complete
 // coverage is enforced where it belongs, when release-prep.yml and publish.yml run the gate itself.
 const repoHasSeed = readdirSync(path.join(REPO_ROOT, 'migrations')).some((f) => /Metadata[_ -]?Sync.*\.sql$/i.test(f));
+
+// ── Deferred directories ────────────────────────────────────────────────────────────────────────
+
+const deferredOrders = (seedDeferred) => ({ orders: { tier: 'generated', classification: 'loom', reason: 'Loom', seedDeferred } });
+
+// v7.1.x ships without the orders Loom generated since v1.3.x. A declared deferral moves the pending
+// ids out of the problems and into `deferred`, with a count and the reason, so the CLI still prints it.
+test('a seedDeferred directory is reported as deferred, not as a problem', () => {
+    const root = fixture({
+        trees: { generated: { 'orders/.orders.json': [record(ID_A), record(ID_B)] } },
+        migrations: { [SEED_NAME]: seed(ID_A) },
+        ownership: deferredOrders('Loom fix pending'),
+    });
+    const { problems, deferred } = findSeedCoverageGaps(root);
+    assert.deepEqual(problems, [], problems.join('\n'));
+    assert.deepEqual(deferred, [{ prefix: 'generated/orders/', pending: 1, reason: 'Loom fix pending' }]);
+});
+
+test('a deferral covers only its own directory', () => {
+    const root = fixture({
+        trees: { generated: { 'orders/.orders.json': [record(ID_A)], 'people/.people.json': [record(ID_B)] } },
+        migrations: { [SEED_NAME]: seed('CCCCCCCC-1111-2222-3333-444444444444') },
+        ownership: deferredOrders('Loom fix pending'),
+    });
+    const { problems } = findSeedCoverageGaps(root);
+    assert.equal(problems.length, 1, problems.join('\n'));
+    assert.match(problems[0], /generated\/people\/\.people\.json: 1 of 1/);
+});
+
+test('a deferral with nothing pending fails, so the entry gets removed', () => {
+    const root = fixture({
+        trees: { generated: { 'orders/.orders.json': [record(ID_A)] } },
+        migrations: { [SEED_NAME]: seed(ID_A) },
+        ownership: deferredOrders('Loom fix pending'),
+    });
+    const { problems } = findSeedCoverageGaps(root);
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /generated\/orders\/ is deferred .* every record it declares already ships/);
+});
+
+test('a deferral without a reason is not honoured', () => {
+    const root = fixture({
+        trees: { generated: { 'orders/.orders.json': [record(ID_A)] } },
+        migrations: { [SEED_NAME]: seed(ID_B) },
+        ownership: deferredOrders(''),
+    });
+    const { problems } = findSeedCoverageGaps(root);
+    assert.ok(problems.some((p) => /orders names seedDeferred without a reason/.test(p)), problems.join('\n'));
+    assert.ok(problems.some((p) => /orders\/\.orders\.json: 1 of 1/.test(p)), problems.join('\n'));
+});
 
 test('the checked-in repo is measured over a tree it actually read, in whichever seed state it is in', () => {
     const { problems, idsChecked, filesRead, seedFiles } = findSeedCoverageGaps(REPO_ROOT);

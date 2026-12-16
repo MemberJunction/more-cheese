@@ -230,7 +230,8 @@
       "tier": "generated",
       "classification": "loom",
       "reason": "Synthetic world model entity governed and validated by Loom domain config",
-      "serverCreatedRows": "Sales drafts an order when a deal is won, and the deal points at it"
+      "serverCreatedRows": "Sales drafts an order when a deal is won, and the deal points at it",
+      "seedDeferred": "v7.1.x ships without the orders and payments generated since v1.3.x: Loom's orders don't fit how bizapps-orders books them (no ConfirmedAt, discounts without an approved concession, ReversedByOrderHeaderID), so the push refuses them. Remove once Loom is fixed and a seed carries them."
     },
     "organization-profiles": {
       "tier": "generated",
@@ -245,7 +246,8 @@
     "payments": {
       "tier": "generated",
       "classification": "loom",
-      "reason": "Synthetic world model entity governed and validated by Loom domain config"
+      "reason": "Synthetic world model entity governed and validated by Loom domain config",
+      "seedDeferred": "v7.1.x ships without the orders and payments generated since v1.3.x: Loom's orders don't fit how bizapps-orders books them (no ConfirmedAt, discounts without an approved concession, ReversedByOrderHeaderID), so the push refuses them. Remove once Loom is fixed and a seed carries them."
     },
     "people": {
       "tier": "generated",

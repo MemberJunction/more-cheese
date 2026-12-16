@@ -25,6 +25,14 @@
  *     drafts an order for a won deal). They are listed, with the reason, and do not fail.
  * Entity names compare case-insensitively: a seed logs `Plan SWOT Items` for the entity the
  * directory's .mj-sync.json calls `Plan Swot Items`, and MJ resolves either.
+ *
+ * ── DEFERRED DIRECTORIES — the one exception to RULE 1 ────────────────────────────────────────
+ * A directory whose ownership entry names `seedDeferred` (a non-empty reason) ships knowingly short:
+ * the v7.1.x seed leaves out the orders and payments Loom generated since v1.3.x, because the push
+ * refuses them. Its missing keys are reported with the reason and do not fail. Its extra keys still
+ * fail under RULE 2, an entry without a reason fails, and a deferral with nothing missing fails, so
+ * the entry is removed once a seed ships the records. `check-release-seed-coverage.mjs` applies the
+ * same rule.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -303,6 +311,27 @@ for (const dir of loomDirs) {
   const serverCreated = ownership.directories[dir]?.serverCreatedRows;
   const extra = serverCreated ? [] : unowned;
   const missing = [...tree].filter((id) => !inserted.has(id));
+  if ('seedDeferred' in ownership.directories[dir]) {
+    const reason = ownership.directories[dir].seedDeferred;
+    if (typeof reason !== 'string' || reason.trim() === '') {
+      failed++;
+      console.error(`❌ ${dir}: data/ownership.json names seedDeferred without a reason, so the deferral is not honoured`);
+      continue;
+    }
+    if (missing.length === 0) {
+      failed++;
+      console.error(
+        `❌ ${dir} (${entity}): deferred in data/ownership.json (seedDeferred) but every key already ships — remove the entry`,
+      );
+      continue;
+    }
+    if (extra.length === 0) {
+      console.log(
+        `  ⚠️  ${dir} (${entity}): ${missing.length} of ${tree.size} keys deferred from this release's seed — ${reason.trim()}`,
+      );
+      continue;
+    }
+  }
   if (extra.length === 0 && missing.length === 0) {
     const notes = [];
     if (ownedElsewhere.length) notes.push(`${ownedElsewhere.length} more declared by another directory`);
