@@ -219,13 +219,19 @@ as a copy of it:
 
 - **Later, for anyone:** `mj user clone --from demo.user@morecheese.org --email them@example.com --first Them --last Name`
 
-With the next configuration seed, a new presenter can open **Home → gear → Switch Dashboard**
-and choose any of the ten pinned dashboards. Try **CEO — Executive Association Pulse**, then
-select **Default Home** to return. The four classic dashboards and six role dashboards are
-personal copies. Editing one leaves the template and other presenters' dashboards unchanged.
+With the next configuration seed, a new presenter's Home shows **Conversations** and the six
+role dashboards as pinned cards with thumbnails, in persona order: CEO, CFO, VP Membership &
+Events, IT & AI Platform Admin, Data & AI Analyst and Power User. Open **Home → gear → Switch
+Dashboard** to choose any of the six. Try **CEO — Executive Association Pulse**, then select
+**Default Home** to return. Each dashboard is a personal copy. Editing one leaves the template
+and other presenters' dashboards unchanged.
+
+The four classic v1.2 dashboards (Membership Analytics, Revenue and Finance, Events and
+Learning, Member Engagement) are retired: `V202612151800__v7.1.x_Retire_Classic_Dashboards.sql`
+removes the template's originals. Their components stay, because seeded conversations open them.
 
 Installing again with an existing email skips cloning. An upgrade preserves earlier copies,
-pins and Home selections. To give an existing account a missing dashboard, have its owner
+including a presenter's personal copies of the classic dashboards, pins and Home selections. To give an existing account a missing dashboard, have its owner
 share the dashboard or its category directly with that user. Pinning a shortcut alone does
 not give the user access through **Switch Dashboard**.
 

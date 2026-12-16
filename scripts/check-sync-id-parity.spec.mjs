@@ -246,7 +246,7 @@ test('a key declared in config/ or metadata/ is not extra to the loom directory'
     assert.equal(runGate(root).status, 0, runGate(root).stderr);
 });
 
-// The v7.0.x seed deletes the legacy meeting rows the v1.2.x seed inserted. What a host ends with is
+// The v7.1.x seed deletes the legacy meeting rows the v1.2.x seed inserted. What a host ends with is
 // what counts, so a later DELETE takes the key back out.
 test('a key a later seed deletes is no longer inserted', () => {
     const root = fixture({

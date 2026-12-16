@@ -8,6 +8,9 @@ const root = new URL('../config/', import.meta.url);
 const read = url => readFileSync(url, 'utf8');
 const json = path => JSON.parse(read(new URL(path, root)));
 const key = (namespace, name, version) => namespace + '/' + name + '@' + version;
+const ROLE_DASHBOARDS = [1, 2, 3, 4, 5, 6].map(n => '75850004-0001-4000-8000-00000000000' + n);
+const RETIRED_CLASSIC = ['5A7C9E21-4D6B-4F83-B2E7-9C1D3F5A7B60', '9F177261-C909-52F2-8ACF-475613ABFB49',
+    '82858464-5FFD-5DF7-A79E-E6DADD0652CA', '74420F91-79C0-59FF-8E4B-C4A4AFDC4C83'];
 
 function records(folder) {
     return readdirSync(new URL(folder, root))
@@ -25,10 +28,11 @@ function checkLocal(spec, url, components) {
     for (const child of spec.dependencies ?? []) checkLocal(child, url, components);
 }
 
-test('classic and role dashboards resolve components, views and queries in the release seed', () => {
+test('the six role dashboards resolve components, views and queries in the release seed', () => {
     const order = json('.mj-sync.json').directoryOrder;
     const dashboards = records('dashboards');
-    assert.ok(dashboards.length >= 10, 'Expected four classic and six role dashboards');
+    assert.deepEqual(dashboards.map(row => row.primaryKey.ID.toUpperCase()).sort(), ROLE_DASHBOARDS,
+        'Expected exactly the six role dashboards');
     const components = new Map(records('components').map(({ fields: f }) =>
         [key(f.Namespace, f.Name, f.Version), f]));
     for (const [id, f] of components) {
@@ -60,8 +64,9 @@ test('classic and role dashboards resolve components, views and queries in the r
     for (const { fields: { UIConfigDetails: layout } } of dashboards) {
         visit(typeof layout === 'string' ? JSON.parse(layout) : layout);
     }
-    assert.ok(used.has('MoreCheese/analytics/MemberGrowthDashboard@1.0.0'), 'Missing member growth panel');
-    assert.ok(used.size >= 8, 'Expected five classic and three role components');
+    for (const id of ['ExecutiveMembershipRevenuePulse', 'CFOReceivablesRevenueBreakdown', 'MemberGrowthEventsOverview']) {
+        assert.ok([...used].some(key => key.includes('/' + id + '@')), 'Missing role dashboard component ' + id);
+    }
     for (const folder of ['components', 'user-views', 'queries', 'dashboard-categories']) {
         assert.ok(order.includes(folder) && order.indexOf(folder) < order.indexOf('dashboards'), folder);
     }
@@ -129,19 +134,6 @@ test('local dashboard distribution omits the Skip registry credential', () => {
     const present = records('credentials').some(({ fields, primaryKey }) =>
         primaryKey.ID.toUpperCase() === registryID || /^component registry:\s*skip$/i.test(fields.Name));
     assert.equal(present, false, 'The local dashboard bundle must not provision the Skip registry credential');
-});
-
-test('all five Events and Learning panels resolve the matching local metric', () => {
-    const dashboard = records('dashboards').find(row => row.fields.Name === 'Events and Learning');
-    const metrics = [];
-    JSON.parse(dashboard.fields.UIConfigDetails, (key, value) => {
-        if (value?.type === 'Component') {
-            assert.equal(value.componentName, 'EventsLearning');
-            metrics.push(value.props.metric);
-        }
-        return value;
-    });
-    assert.deepEqual(metrics.sort(), ['attendance', 'completions', 'courses', 'duration', 'events']);
 });
 
 test('learning panels aggregate the selected columns and preserve non-cohort course titles', async () => {
@@ -267,7 +259,16 @@ test('the template owns every pinned dashboard, its category and its library lin
     const pins = JSON.parse(settings.fields.Value).filter(pin => pin.ResourceType === 'Dashboards');
     const targets = new Set(pins.map(pin => pin.Configuration.dashboardId.toUpperCase()));
     assert.equal(targets.size, pins.length);
-    assert.ok(targets.size >= 10);
+    assert.deepEqual([...targets].sort(), ROLE_DASHBOARDS);
+    const pinned = JSON.parse(settings.fields.Value);
+    assert.deepEqual(pinned.map(pin => pin.Sequence), pinned.map((_, index) => index), 'Pins must be numbered 0..n in order');
+    assert.equal(pinned[0].DisplayName, 'Conversations');
+    for (const pin of pins) {
+        assert.match(pin.Thumbnail ?? '', /^data:image\/jpeg;base64,/, 'Missing thumbnail for ' + pin.DisplayName);
+        const bytes = Buffer.from(pin.Thumbnail.split(',')[1], 'base64');
+        assert.ok(bytes.length > 2000 && bytes.length < 16000, 'Thumbnail size for ' + pin.DisplayName);
+        assert.equal(bytes[0], 0xff, 'Thumbnail is not a JPEG: ' + pin.DisplayName);
+    }
     for (const pin of pins) {
         assert.equal(pin.Configuration.recordId.toUpperCase(), pin.Configuration.dashboardId.toUpperCase(), pin.DisplayName);
     }
@@ -310,24 +311,37 @@ test('release capture maps MJ procedures separately from the app schema', () => 
     }
 });
 
-test('each classic dashboard panel uses its dedicated component and mode', () => {
-    const placements = {};
-    for (const row of json('dashboards/.dashboards.json')) {
-        JSON.parse(row.fields.UIConfigDetails, (key, value) => {
-            if (value?.type === 'Component') {
-                (placements[value.componentName] ??= []).push(value.props?.metric);
-            }
-            return value;
-        });
+test('the retired classic dashboards stay out of the seed while conversations keep their components', () => {
+    const retired = new Set(RETIRED_CLASSIC);
+    for (const folder of ['dashboards', 'dashboard-category-links']) {
+        for (const row of records(folder)) {
+            assert.ok(!retired.has(row.primaryKey.ID.toUpperCase()), 'Retired dashboard row in ' + folder);
+            assert.ok(!retired.has(String(row.fields.DashboardID ?? '').toUpperCase()), 'Link to a retired dashboard');
+        }
     }
-    for (const metrics of Object.values(placements)) metrics.sort();
-    assert.deepEqual(placements, {
-        MemberGrowthDashboard: [undefined],
-        EventsLearning: ['attendance', 'completions', 'courses', 'duration', 'events'],
-        MemberActivity: ['email', 'timeline'],
-        FinanceAnalytics: ['annual', 'category', 'category', 'dues', 'lifetime', 'lifetime', 'monthly'],
-        MemberSignals: ['journey', 'matrix', 'organizations', 'ranking', 'regions', 'top']
-    });
+    const removals = new Set(json('../data/pk-removals.json').removals.map(row => row.id.toUpperCase()));
+    for (const id of RETIRED_CLASSIC) assert.ok(removals.has(id), 'Undeclared removal ' + id);
+    const migration = readdirSync(new URL('../migrations/', root)).find(file => /Retire_Classic_Dashboards\.sql$/.test(file));
+    assert.ok(migration, 'Missing migration that retires the seeded classic dashboards');
+    const sql = read(new URL('../migrations/' + migration, root)).toUpperCase();
+    for (const id of RETIRED_CLASSIC) assert.ok(sql.includes(id), 'Migration does not retire ' + id);
+
+    // The five classic components no longer sit on a dashboard but still back seeded chats.
+    const dependencies = new Set();
+    for (const row of records('artifacts')) {
+        for (const { fields } of row.relatedEntities?.['MJ: Artifact Versions'] ?? []) {
+            if (fields.Content?.startsWith('@file:')) dependencies.add(new URL(fields.Content.slice(6), new URL('artifacts/', root)).href);
+        }
+    }
+    for (const file of readdirSync(new URL('artifacts/spec/', root))) {
+        for (const ref of json('artifacts/spec/' + file).dependencies ?? []) {
+            dependencies.add(new URL(ref.slice(6), new URL('artifacts/spec/', root)).href);
+        }
+    }
+    for (const { fields } of json('components/.components.json')) {
+        const spec = new URL('components/' + fields.Specification.slice(6), root).href;
+        assert.ok(dependencies.has(spec), 'Unused classic component ' + fields.Name);
+    }
 });
 
 function fixtureView(tables) {

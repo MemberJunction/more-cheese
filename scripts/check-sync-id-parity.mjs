@@ -11,14 +11,14 @@
  *
  * ── RULE 2 — every key a seed inserts is owned by something ────────────────────────────────────
  * A key a seed inserts under a loom directory's entity, that the directory does not hold, is extra
- * unless one of these accounts for it. The v7.0.x seed (#170) is the first one cut on top of earlier
+ * unless one of these accounts for it. The v7.1.x seed (#170) is the first one cut on top of earlier
  * seeds with IS-A families and server-side writes in the data, and every one of these showed up as
  * a false "extra" there:
  *   • another directory in generated/, config/ or metadata/ declares the key. An IS-A child's save
  *     writes its parent row under the parent entity (Sales Accounts → Organizations, Planning
  *     Priority Tasks → Tasks), and an entity can be split across trees (MJ: Artifacts in
  *     generated/, config/ and metadata/). Keys are UUIDs, so one declared anywhere is owned.
- *   • a later seed deletes it. The v7.0.x seed replaces the legacy meeting attendees and agenda
+ *   • a later seed deletes it. The v7.1.x seed replaces the legacy meeting attendees and agenda
  *     items the v1.2.x seed inserted, with hand-written `DELETE … WHERE [ID] IN (…)` statements.
  *   • the directory's ownership entry names `serverCreatedRows`: rows the app's own server code
  *     writes when the push saves a record (Tasks seats a meeting's organizer as an attendee; Sales
