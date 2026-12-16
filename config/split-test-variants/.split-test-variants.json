@@ -1,0 +1,54 @@
+[
+  {
+    "primaryKey": {
+      "ID": "B22C1D7A-1C23-57B4-8C4C-6BA2AEE61BE0"
+    },
+    "fields": {
+      "SplitTestID": "2FFF6755-3B91-5A65-BAF6-C379D8C8F5E0",
+      "VariantKey": "A",
+      "Name": "Reserve Congress Pass",
+      "IsControl": true,
+      "IsHoldout": false,
+      "TrafficWeight": 30
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "3E99D815-1946-5D1E-BC7E-42590795F5A0"
+    },
+    "fields": {
+      "SplitTestID": "2FFF6755-3B91-5A65-BAF6-C379D8C8F5E0",
+      "VariantKey": "B",
+      "Name": "Claim Early-Bird Tasting Pass",
+      "IsControl": false,
+      "IsHoldout": false,
+      "TrafficWeight": 70
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "257F074D-E146-58F7-9BFE-5B219DAB34FF"
+    },
+    "fields": {
+      "SplitTestID": "10DCECD9-DDC4-574D-BD76-C9F141834A49",
+      "VariantKey": "A",
+      "Name": "Renew Annual Membership",
+      "IsControl": true,
+      "IsHoldout": false,
+      "TrafficWeight": 35
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "DD910875-0339-51B2-9528-B4820AE38A77"
+    },
+    "fields": {
+      "SplitTestID": "10DCECD9-DDC4-574D-BD76-C9F141834A49",
+      "VariantKey": "B",
+      "Name": "Keep Your Master Guild Benefits",
+      "IsControl": false,
+      "IsHoldout": false,
+      "TrafficWeight": 65
+    }
+  }
+]

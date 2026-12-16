@@ -1,0 +1,126 @@
+[
+  {
+    "primaryKey": {
+      "ID": "D862EB80-5635-5870-A342-C85C173EF39B"
+    },
+    "fields": {
+      "Name": "ICF Artisan Heritage Brand Kit",
+      "Description": "Official International Cheese Federation identity: Aged-Slate Navy (#17304A), Alpine Cheddar Gold (#C27D1A), Creamery Parchment (#FAF6EE), Georgia display & Avenir Next body.",
+      "IsDefault": false,
+      "Status": "Active",
+      "BrandID": "23A30787-9B7F-5732-AD73-F944827AB615",
+      "CurrentPublishedVersionID": null,
+      "Style": {
+        "Palette": [
+          {
+            "Name": "Primary",
+            "Value": "#17304A",
+            "Usage": "Aged-Slate Navy — headers, primary buttons, and links"
+          },
+          {
+            "Name": "Accent",
+            "Value": "#C27D1A",
+            "Usage": "Alpine Cheddar Gold — award badges, countdowns, and emphasis"
+          },
+          {
+            "Name": "Background",
+            "Value": "#FFFFFF",
+            "Usage": "Crisp Dairy White page canvas"
+          },
+          {
+            "Name": "Surface",
+            "Value": "#FAF6EE",
+            "Usage": "Warm Creamery Parchment for hero banners and feature wells"
+          },
+          {
+            "Name": "Text",
+            "Value": "#0E1A2B",
+            "Usage": "Deep Cellar Ink for display headlines and body copy"
+          },
+          {
+            "Name": "Muted",
+            "Value": "#475569",
+            "Usage": "Muted Slate captions, eyebrows, and metadata"
+          },
+          {
+            "Name": "Border",
+            "Value": "#D8CFC0",
+            "Usage": "Warm Stone dividers and card outlines"
+          }
+        ],
+        "Typography": [
+          {
+            "Role": "Display",
+            "FontFamily": "Georgia",
+            "Weight": 700
+          },
+          {
+            "Role": "Headline",
+            "FontFamily": "Georgia",
+            "Weight": 700
+          },
+          {
+            "Role": "Subhead",
+            "FontFamily": "Avenir Next",
+            "Weight": 600
+          },
+          {
+            "Role": "Body",
+            "FontFamily": "Avenir Next",
+            "Weight": 400
+          },
+          {
+            "Role": "Caption",
+            "FontFamily": "Avenir Next",
+            "Weight": 400
+          }
+        ],
+        "ImageryStyle": "Editorial artisanal documentary photography and heritage creamery crests; crisp natural light in alpine caves and tasting halls."
+      },
+      "NeverInvent": [
+        "PDO, AOP, PGI, or raw-milk origin certifications not verified by the ICF Standards Registry",
+        "World Cheese Awards judging scores, Super Gold medalists, or panelist ballots",
+        "ICF member creamery headcounts, active guild rosters, or annual production tonnage",
+        "World Cheese Congress ticket pricing, early-bird tiers, or Zurich venue dates",
+        "Named master cheesemaker quotes, apprenticeships, or unconfirmed keynote speakers"
+      ],
+      "GenerationPolicy": {
+        "AllowGeneratedImages": true,
+        "AllowGeneratedVideo": true,
+        "AllowSyntheticPeople": false,
+        "MaxGenerationCostPerRun": 4,
+        "AvoidSubjects": [
+          "Generic supermarket cheese aisles",
+          "Unverified PDO/AOP seals",
+          "Real cheesemaker likenesses"
+        ]
+      },
+      "Configuration": {
+        "EditorialVoice": {
+          "ToneTraits": [
+            "Authoritative",
+            "Artisanal",
+            "Stewardly"
+          ],
+          "VoiceDescription": "Grounded in centuries of creamery craft and rigorous sensory standards — clear, welcoming, and free of promotional hype.",
+          "KeyMessagingPillars": [
+            "Provenance and PDO/AOP stewardship across 48 nations",
+            "Hands-on cave aging, food safety, and guild mentorship"
+          ],
+          "TargetAudience": "Master cheesemakers, affineurs, dairy scientists, specialty retailers, and guild educators",
+          "ReadingLevel": "Grade 10",
+          "BannedPhrases": [
+            "disrupting dairy",
+            "game-changer",
+            "once-in-a-lifetime"
+          ]
+        },
+        "WebTokens": {
+          "BorderRadiusPx": 10,
+          "ButtonStyle": "pill",
+          "Density": "comfortable"
+        }
+      }
+    }
+  }
+]

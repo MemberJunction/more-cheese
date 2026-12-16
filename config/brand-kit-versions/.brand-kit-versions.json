@@ -1,0 +1,371 @@
+[
+  {
+    "primaryKey": {
+      "ID": "C8AEE8A9-B480-54B2-A86C-854BF824B31C"
+    },
+    "fields": {
+      "BrandKitID": "D862EB80-5635-5870-A342-C85C173EF39B",
+      "VersionNumber": 1,
+      "Status": "Superseded",
+      "Configuration": {
+        "Style": {
+          "Palette": [
+            {
+              "Name": "Primary",
+              "Value": "#17304A",
+              "Usage": "Aged-Slate Navy — headers, primary buttons, and links"
+            },
+            {
+              "Name": "Accent",
+              "Value": "#C27D1A",
+              "Usage": "Alpine Cheddar Gold — award badges, countdowns, and emphasis"
+            },
+            {
+              "Name": "Background",
+              "Value": "#FFFFFF",
+              "Usage": "Crisp Dairy White page canvas"
+            },
+            {
+              "Name": "Surface",
+              "Value": "#F4F6F9",
+              "Usage": "Warm Creamery Parchment for hero banners and feature wells"
+            },
+            {
+              "Name": "Text",
+              "Value": "#0E1A2B",
+              "Usage": "Deep Cellar Ink for display headlines and body copy"
+            },
+            {
+              "Name": "Muted",
+              "Value": "#475569",
+              "Usage": "Muted Slate captions, eyebrows, and metadata"
+            },
+            {
+              "Name": "Border",
+              "Value": "#D8CFC0",
+              "Usage": "Warm Stone dividers and card outlines"
+            }
+          ],
+          "Typography": [
+            {
+              "Role": "Display",
+              "FontFamily": "Avenir Next",
+              "Weight": 700
+            },
+            {
+              "Role": "Headline",
+              "FontFamily": "Avenir Next",
+              "Weight": 700
+            },
+            {
+              "Role": "Subhead",
+              "FontFamily": "Avenir Next",
+              "Weight": 600
+            },
+            {
+              "Role": "Body",
+              "FontFamily": "Avenir Next",
+              "Weight": 400
+            },
+            {
+              "Role": "Caption",
+              "FontFamily": "Avenir Next",
+              "Weight": 400
+            }
+          ]
+        },
+        "GenerationPolicy": {
+          "AllowGeneratedImages": true,
+          "AllowGeneratedVideo": true,
+          "AllowSyntheticPeople": false,
+          "MaxGenerationCostPerRun": 4,
+          "AvoidSubjects": [
+            "Generic supermarket cheese aisles",
+            "Unverified PDO/AOP seals",
+            "Real cheesemaker likenesses"
+          ]
+        },
+        "NeverInvent": [
+          "PDO, AOP, PGI, or raw-milk origin certifications not verified by the ICF Standards Registry",
+          "World Cheese Awards judging scores, Super Gold medalists, or panelist ballots",
+          "ICF member creamery headcounts, active guild rosters, or annual production tonnage",
+          "World Cheese Congress ticket pricing, early-bird tiers, or Zurich venue dates",
+          "Named master cheesemaker quotes, apprenticeships, or unconfirmed keynote speakers"
+        ],
+        "EditorialVoice": {
+          "ToneTraits": [
+            "Authoritative",
+            "Artisanal",
+            "Stewardly"
+          ],
+          "VoiceDescription": "Grounded in centuries of creamery craft and rigorous sensory standards — clear, welcoming, and free of promotional hype.",
+          "KeyMessagingPillars": [
+            "Provenance and PDO/AOP stewardship across 48 nations",
+            "Hands-on cave aging, food safety, and guild mentorship"
+          ],
+          "TargetAudience": "Master cheesemakers, affineurs, dairy scientists, specialty retailers, and guild educators",
+          "ReadingLevel": "Grade 10",
+          "BannedPhrases": [
+            "disrupting dairy",
+            "game-changer",
+            "once-in-a-lifetime"
+          ]
+        },
+        "WebTokens": {
+          "BorderRadiusPx": 10,
+          "ButtonStyle": "rounded",
+          "Density": "comfortable"
+        }
+      },
+      "ChangeSummary": "Initial International Cheese Federation navy & gold palette with bespoke SVG emblems",
+      "PublishedAt": "2026-08-18T14:00:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "8A36AF9B-1622-5836-961A-F20C7A98E488"
+    },
+    "fields": {
+      "BrandKitID": "D862EB80-5635-5870-A342-C85C173EF39B",
+      "VersionNumber": 2,
+      "Status": "Superseded",
+      "Configuration": {
+        "Style": {
+          "Palette": [
+            {
+              "Name": "Primary",
+              "Value": "#17304A",
+              "Usage": "Aged-Slate Navy — headers, primary buttons, and links"
+            },
+            {
+              "Name": "Accent",
+              "Value": "#C27D1A",
+              "Usage": "Alpine Cheddar Gold — award badges, countdowns, and emphasis"
+            },
+            {
+              "Name": "Background",
+              "Value": "#FFFFFF",
+              "Usage": "Crisp Dairy White page canvas"
+            },
+            {
+              "Name": "Surface",
+              "Value": "#FAF6EE",
+              "Usage": "Warm Creamery Parchment for hero banners and feature wells"
+            },
+            {
+              "Name": "Text",
+              "Value": "#0E1A2B",
+              "Usage": "Deep Cellar Ink for display headlines and body copy"
+            },
+            {
+              "Name": "Muted",
+              "Value": "#475569",
+              "Usage": "Muted Slate captions, eyebrows, and metadata"
+            },
+            {
+              "Name": "Border",
+              "Value": "#D8CFC0",
+              "Usage": "Warm Stone dividers and card outlines"
+            }
+          ],
+          "Typography": [
+            {
+              "Role": "Display",
+              "FontFamily": "Georgia",
+              "Weight": 700
+            },
+            {
+              "Role": "Headline",
+              "FontFamily": "Georgia",
+              "Weight": 700
+            },
+            {
+              "Role": "Subhead",
+              "FontFamily": "Avenir Next",
+              "Weight": 600
+            },
+            {
+              "Role": "Body",
+              "FontFamily": "Avenir Next",
+              "Weight": 400
+            },
+            {
+              "Role": "Caption",
+              "FontFamily": "Avenir Next",
+              "Weight": 400
+            }
+          ]
+        },
+        "GenerationPolicy": {
+          "AllowGeneratedImages": true,
+          "AllowGeneratedVideo": true,
+          "AllowSyntheticPeople": false,
+          "MaxGenerationCostPerRun": 4,
+          "AvoidSubjects": [
+            "Generic supermarket cheese aisles",
+            "Unverified PDO/AOP seals",
+            "Real cheesemaker likenesses"
+          ]
+        },
+        "NeverInvent": [
+          "PDO, AOP, PGI, or raw-milk origin certifications not verified by the ICF Standards Registry",
+          "World Cheese Awards judging scores, Super Gold medalists, or panelist ballots",
+          "ICF member creamery headcounts, active guild rosters, or annual production tonnage",
+          "World Cheese Congress ticket pricing, early-bird tiers, or Zurich venue dates",
+          "Named master cheesemaker quotes, apprenticeships, or unconfirmed keynote speakers"
+        ],
+        "EditorialVoice": {
+          "ToneTraits": [
+            "Authoritative",
+            "Artisanal",
+            "Stewardly"
+          ],
+          "VoiceDescription": "Grounded in centuries of creamery craft and rigorous sensory standards — clear, welcoming, and free of promotional hype.",
+          "KeyMessagingPillars": [
+            "Provenance and PDO/AOP stewardship across 48 nations",
+            "Hands-on cave aging, food safety, and guild mentorship"
+          ],
+          "TargetAudience": "Master cheesemakers, affineurs, dairy scientists, specialty retailers, and guild educators",
+          "ReadingLevel": "Grade 10",
+          "BannedPhrases": [
+            "disrupting dairy",
+            "game-changer",
+            "once-in-a-lifetime"
+          ]
+        },
+        "WebTokens": {
+          "BorderRadiusPx": 10,
+          "ButtonStyle": "rounded",
+          "Density": "comfortable"
+        }
+      },
+      "ChangeSummary": "Introduced Warm Creamery Parchment (#FAF6EE) surface and Georgia editorial serif display hierarchy",
+      "PublishedAt": "2026-10-12T16:30:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "A73B31F5-33A1-5464-B7E6-B9DC587CC781"
+    },
+    "fields": {
+      "BrandKitID": "D862EB80-5635-5870-A342-C85C173EF39B",
+      "VersionNumber": 3,
+      "Status": "Published",
+      "Configuration": {
+        "Style": {
+          "Palette": [
+            {
+              "Name": "Primary",
+              "Value": "#17304A",
+              "Usage": "Aged-Slate Navy — headers, primary buttons, and links"
+            },
+            {
+              "Name": "Accent",
+              "Value": "#C27D1A",
+              "Usage": "Alpine Cheddar Gold — award badges, countdowns, and emphasis"
+            },
+            {
+              "Name": "Background",
+              "Value": "#FFFFFF",
+              "Usage": "Crisp Dairy White page canvas"
+            },
+            {
+              "Name": "Surface",
+              "Value": "#FAF6EE",
+              "Usage": "Warm Creamery Parchment for hero banners and feature wells"
+            },
+            {
+              "Name": "Text",
+              "Value": "#0E1A2B",
+              "Usage": "Deep Cellar Ink for display headlines and body copy"
+            },
+            {
+              "Name": "Muted",
+              "Value": "#475569",
+              "Usage": "Muted Slate captions, eyebrows, and metadata"
+            },
+            {
+              "Name": "Border",
+              "Value": "#D8CFC0",
+              "Usage": "Warm Stone dividers and card outlines"
+            }
+          ],
+          "Typography": [
+            {
+              "Role": "Display",
+              "FontFamily": "Georgia",
+              "Weight": 700
+            },
+            {
+              "Role": "Headline",
+              "FontFamily": "Georgia",
+              "Weight": 700
+            },
+            {
+              "Role": "Subhead",
+              "FontFamily": "Avenir Next",
+              "Weight": 600
+            },
+            {
+              "Role": "Body",
+              "FontFamily": "Avenir Next",
+              "Weight": 400
+            },
+            {
+              "Role": "Caption",
+              "FontFamily": "Avenir Next",
+              "Weight": 400
+            }
+          ]
+        },
+        "GenerationPolicy": {
+          "AllowGeneratedImages": true,
+          "AllowGeneratedVideo": true,
+          "AllowSyntheticPeople": false,
+          "MaxGenerationCostPerRun": 4,
+          "AvoidSubjects": [
+            "Generic supermarket cheese aisles",
+            "Unverified PDO/AOP seals",
+            "Real cheesemaker likenesses"
+          ]
+        },
+        "NeverInvent": [
+          "PDO, AOP, PGI, or raw-milk origin certifications not verified by the ICF Standards Registry",
+          "World Cheese Awards judging scores, Super Gold medalists, or panelist ballots",
+          "ICF member creamery headcounts, active guild rosters, or annual production tonnage",
+          "World Cheese Congress ticket pricing, early-bird tiers, or Zurich venue dates",
+          "Named master cheesemaker quotes, apprenticeships, or unconfirmed keynote speakers"
+        ],
+        "EditorialVoice": {
+          "ToneTraits": [
+            "Authoritative",
+            "Artisanal",
+            "Stewardly"
+          ],
+          "VoiceDescription": "Grounded in centuries of creamery craft and rigorous sensory standards — clear, welcoming, and free of promotional hype.",
+          "KeyMessagingPillars": [
+            "Provenance and PDO/AOP stewardship across 48 nations",
+            "Hands-on cave aging, food safety, and guild mentorship"
+          ],
+          "TargetAudience": "Master cheesemakers, affineurs, dairy scientists, specialty retailers, and guild educators",
+          "ReadingLevel": "Grade 10",
+          "BannedPhrases": [
+            "disrupting dairy",
+            "game-changer",
+            "once-in-a-lifetime"
+          ]
+        },
+        "WebTokens": {
+          "BorderRadiusPx": 10,
+          "ButtonStyle": "pill",
+          "Density": "comfortable"
+        }
+      },
+      "ChangeSummary": "v3 · WCAG 2.1 AA certified artisanal palette, pill web tokens & PDO/AOP NeverInvent guardrails for Zurich 2027",
+      "PublishedAt": "2026-11-18T10:15:00.000Z",
+      "PublishedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example"
+    }
+  }
+]

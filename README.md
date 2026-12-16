@@ -341,6 +341,25 @@ More Cheese ships **6 role-tailored `MJ: Dashboards`** under the **`MoreCheese R
 
 All 17 role dashboard component specifications live under `config/components/spec/`. Each has embedded code and a published, approved component record with `SourceRegistryID: null`. The push order in `config/.mj-sync.json` loads views, queries, categories and components before dashboards, then adds category links and sharing permissions.
 
+### 🌐 Web Studio Showcase — ICF Brand Kit, SSR Pages, Split Tests & Visitors (`config/` + `scripts/seed-web-studio-icf.mjs`)
+
+More Cheese ships a complete **International Cheese Federation (`ICF`) Web Studio** showcase built natively on MemberJunction's `Pages`, `Brand Kits`, `Split Tests`, and `Visitors` primitives:
+
+- **Declarative Configuration (`config/`)**:
+  - **Brand & Kit**: `International Cheese Federation` + `ICF Artisan Heritage Brand Kit` (`v3 · Published`, WCAG 2.1 AA verified Aged-Slate Navy `#17304A` / Alpine Cheddar Gold `#C27D1A` / Creamery Parchment `#FAF6EE`, Georgia/Avenir Next typography, custom SVG logos in `MJ: Brand Kit Assets`, and 5 `NeverInvent` guardrails).
+  - **Domain & 7 Landing Pages**: `icf.worldcheese-demo.example` serving 6 published SSR pages (`/congress-2027`, `/certification`, `/renew-2027`, `/awards-2027`, `/producers`, `/masterclasses`) plus 1 draft (`/trade-summit`), with hydrated `<mj-page-island>` forms, countdowns, and checkout cards.
+  - **2 Thompson-Sampling Split Tests**: `World Cheese Congress 2027 — Hero CTA` (`/congress-2027`) and `ICF Membership Renewal — Value Framing` (`/renew-2027`) with primary conversion goals and bounce/checkout-error guardrails.
+- **Idempotent High-Volume Traffic Seed ([`scripts/seed-web-studio-icf.mjs`](scripts/seed-web-studio-icf.mjs))**:
+  Populates ~2,942 synthetic ICF visitors, ~2,912 split-test assignments, ~8,281 28-day engagement events (including named ICF personas, unconsented visitors, and `IsMachineEvent` crawler traffic), and 10,000-draw Beta-Binomial `MJ: Split Test Snapshots`:
+
+  ```sh
+  # After pushing config/ (or pass --with-config on an existing MJAPI smoke DB):
+  node scripts/seed-web-studio-icf.mjs --mj <path-to-MJ>
+  node scripts/seed-web-studio-icf.mjs --mj <path-to-MJ> --dry-run
+  ```
+
+  Restart MJAPI (or refresh `BrandKitEngine`) after seeding so `PagesEdgeRouter` serves `/pages/domain/icf.worldcheese-demo.example/congress-2027` with the pinned ICF Brand Kit tokens. Screenshots live under [`docs/assets/web-studio/`](docs/assets/web-studio/).
+
 ### Building the full demo database (Spaces, committees, voting, community & artifacts)
 
 The full federation environment includes collaboration Spaces (chapters, committees, working groups and staff teams), `224` elections from `bizapps-voting`, `29` community forums, and `16` native Library artifacts filed into Space Libraries. Build the entire database end-to-end with:

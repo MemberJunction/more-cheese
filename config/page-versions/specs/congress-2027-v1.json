@@ -1,0 +1,85 @@
+{
+  "SchemaVersion": 1,
+  "Layout": "landing",
+  "Blocks": [
+    {
+      "ID": "nav",
+      "Type": "nav",
+      "Props": {
+        "BrandName": "International Cheese Federation",
+        "LogoURL": "data:image/png;base64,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",
+        "LogoAlt": "International Cheese Federation emblem",
+        "HomeHref": "congress-2027",
+        "Links": [
+          {
+            "Label": "Congress",
+            "Href": "congress-2027"
+          },
+          {
+            "Label": "Certification",
+            "Href": "certification"
+          },
+          {
+            "Label": "Awards",
+            "Href": "awards-2027"
+          },
+          {
+            "Label": "Producers",
+            "Href": "producers"
+          },
+          {
+            "Label": "Renewal",
+            "Href": "renew-2027"
+          }
+        ],
+        "CtaLabel": "Register Now",
+        "CtaHref": "#mjp-block-register"
+      }
+    },
+    {
+      "ID": "hero",
+      "Type": "hero",
+      "Props": {
+        "Eyebrow": "World Cheese Congress 2027",
+        "Headline": "World Cheese Congress 2027 — Zurich",
+        "Subheadline": "Four days of PDO/AOP tastings, dairy science symposia, and masterclasses.",
+        "CtaLabel": "Reserve Congress Pass",
+        "CtaHref": "#mjp-block-register"
+      }
+    },
+    {
+      "ID": "footer",
+      "Type": "footer",
+      "Props": {
+        "Text": "Stewarding artisan dairy provenance, cave affinage science, and global guild standards since 1927.",
+        "LegalName": "International Cheese Federation (ICF) · Madison, WI & Zurich Secretariat",
+        "Links": [
+          {
+            "Label": "World Cheese Congress 2027",
+            "Href": "congress-2027"
+          },
+          {
+            "Label": "Cheese Master Certification",
+            "Href": "certification"
+          },
+          {
+            "Label": "World Cheese Awards",
+            "Href": "awards-2027"
+          },
+          {
+            "Label": "Artisan Producers Directory",
+            "Href": "producers"
+          },
+          {
+            "Label": "Cave Aging Masterclasses",
+            "Href": "masterclasses"
+          },
+          {
+            "Label": "Guild Renewal",
+            "Href": "renew-2027"
+          }
+        ]
+      }
+    }
+  ]
+}

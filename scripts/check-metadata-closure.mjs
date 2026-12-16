@@ -246,6 +246,10 @@ const SECOND_PASS_DIRECTORIES = new Map([
   ['committee-terms-2023', 'committee-terms'],
   ['committee-terms-2023-close', 'committee-terms'],
   ['meetings-open', 'meetings'],
+  ['brand-kits-publish', 'brand-kits'],
+  ['pages-publish', 'pages'],
+  ['page-domains-default', 'page-domains'],
+  ['split-tests-owner', 'split-tests'],
 ]);
 let duplicatePks = 0;
 for (const [dir, pks] of primaryKeysByDir.entries()) {
