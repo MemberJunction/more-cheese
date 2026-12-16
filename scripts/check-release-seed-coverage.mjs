@@ -25,9 +25,23 @@
  * by `mj sync push` — and `config/`, the app configuration (users, roles, views, dashboards, queries,
  * conversations, artifacts, AI models, KH sources). Both reach a host only through `migrations/`, so
  * both are in scope. `data/ownership.json` classifies the directories and is the repo's own account
- * of which is which; this gate deliberately does not read it, because a record that reaches no host
- * is a defect whatever tier it sits in, and a gate that depended on a hand-maintained manifest to
- * decide what to look at would inherit the exact weakness that retired the hash manifest.
+ * of which is which; this gate does not let it decide what to look at, because a record that reaches
+ * no host is a defect whatever tier it sits in, and a gate that depended on a hand-maintained
+ * manifest to decide what to look at would inherit the exact weakness that retired the hash manifest.
+ * It reads the manifest for one thing only, below.
+ *
+ * ── DEFERRED DIRECTORIES ──────────────────────────────────────────────────────────────────────
+ * A release can ship knowingly without a directory's new records. The v7.1.x seed (#170) does: the
+ * orders and payments Loom generated since v1.3.x don't fit how bizapps-orders books them (no
+ * `ConfirmedAt`, discounts without an approved concession, a field Orders has never had), so the push
+ * refuses them, and holding the whole release for a generator fix would ship nothing. A directory's
+ * ownership entry may name `seedDeferred` with the reason. Its uncovered ids then stop failing the
+ * gate, under three conditions that keep the deferral from becoming the silent pass this gate
+ * replaced:
+ *   • it is REPORTED on every run — the directory, how many ids are pending and why — pass or fail;
+ *   • the reason is a non-empty string, or the entry itself fails;
+ *   • a deferral with nothing pending FAILS: once a seed ships the records, the entry must go, so
+ *     the next release cannot inherit an excuse for records nobody is deferring any more.
  *
  * RECORD FILES ARE DOTFILES. Every `.mj-sync.json` here declares `filePattern: "**‌/.*.json"`, so the
  * records are `.people.json`, `.7fe3b684.json` and so on. A walker that skipped dotfiles — which is
@@ -91,6 +105,28 @@ const IGNORED_DIRS = new Set(['sql_logging', '.backups', 'codegen']);
  * record demanded of the seed that `mj sync push` never pushes is a gap nobody can close.
  */
 const NOT_A_RECORD_FILE = new Set(['.mj-sync.json', 'checkpoint.json']);
+
+/**
+ * The directories `data/ownership.json` defers from this release's seed, as `<tree>/<dir>/` prefixes
+ * mapped to their reason (see DEFERRED DIRECTORIES above). An entry whose `seedDeferred` is not a
+ * non-empty string is returned as a problem rather than honoured. No manifest means no deferrals.
+ */
+function readDeferrals(repoRoot) {
+    const file = join(repoRoot, 'data', 'ownership.json');
+    const deferrals = new Map();
+    const problems = [];
+    if (!existsSync(file)) return { deferrals, problems };
+    const { directories = {} } = JSON.parse(readFileSync(file, 'utf8'));
+    for (const [dir, entry] of Object.entries(directories)) {
+        if (!('seedDeferred' in entry)) continue;
+        if (typeof entry.seedDeferred !== 'string' || entry.seedDeferred.trim() === '') {
+            problems.push(`data/ownership.json: ${dir} names seedDeferred without a reason, so the deferral is not honoured.`);
+            continue;
+        }
+        deferrals.set(`${entry.tier ?? 'generated'}/${dir}/`, entry.seedDeferred.trim());
+    }
+    return { deferrals, problems };
+}
 
 /** The machine-generated seed class. The separator is optional because `MetadataSync` is a spelling
  *  someone types, and this repo's own `check-sync-id-parity.mjs` already matches it loosely. */
@@ -199,6 +235,11 @@ export function findSeedCoverageGaps(repoRoot = REPO_ROOT) {
         };
     }
 
+    const { deferrals, problems: deferralProblems } = readDeferrals(repoRoot);
+    problems.push(...deferralProblems);
+    /** Per deferred prefix: the ids still pending, so the report can count them and a stale entry can fail. */
+    const pendingByDeferral = new Map([...deferrals.keys()].map((prefix) => [prefix, 0]));
+
     let filesRead = 0;
     const declared = new Set();
     const uncoveredByFile = [];
@@ -226,7 +267,9 @@ export function findSeedCoverageGaps(repoRoot = REPO_ROOT) {
             // alone is 22 MB, and holding every tree at once is how this stops being runnable in CI.
             if (shipped.seedFiles.length > 0) {
                 const unseen = unique.filter((id) => !shipped.shippedIds.has(id.toLowerCase()));
-                if (unseen.length > 0) uncoveredByFile.push({ shown, unseen, total: unique.length });
+                const prefix = [...deferrals.keys()].find((p) => shown.startsWith(p));
+                if (prefix) pendingByDeferral.set(prefix, pendingByDeferral.get(prefix) + unseen.length);
+                else if (unseen.length > 0) uncoveredByFile.push({ shown, unseen, total: unique.length });
             }
             void name;
         }
@@ -262,6 +305,21 @@ export function findSeedCoverageGaps(repoRoot = REPO_ROOT) {
         );
     }
 
+    const deferred = [];
+    if (shipped.seedFiles.length > 0) {
+        for (const [prefix, reason] of deferrals) {
+            const pending = pendingByDeferral.get(prefix);
+            if (pending === 0) {
+                problems.push(
+                    `${prefix} is deferred in data/ownership.json (seedDeferred) but every record it declares already ` +
+                        'ships. Remove the entry, so the next release cannot inherit a deferral nothing needs.',
+                );
+            } else {
+                deferred.push({ prefix, pending, reason });
+            }
+        }
+    }
+
     /**
      * A probe that measures nothing must not report success. A run that collected no ids at all — a
      * moved directory, a renamed `primaryKey` shape, a dotfile-skipping walk — is a defect wearing
@@ -278,11 +336,16 @@ export function findSeedCoverageGaps(repoRoot = REPO_ROOT) {
         );
     }
 
-    return { problems, filesRead, idsChecked, seedFiles: shipped.seedFiles };
+    return { problems, filesRead, idsChecked, seedFiles: shipped.seedFiles, deferred };
 }
 
 if (process.argv[1] && process.argv[1].endsWith('check-release-seed-coverage.mjs')) {
-    const { problems, filesRead, idsChecked, seedFiles } = findSeedCoverageGaps();
+    const { problems, filesRead, idsChecked, seedFiles, deferred = [] } = findSeedCoverageGaps();
+
+    // Deferred directories are printed on every run, pass or fail, so a green never hides them.
+    for (const { prefix, pending, reason } of deferred) {
+        console.log(`⚠️  ${prefix}: ${pending} declared IDs deferred from this release's seed — ${reason}`);
+    }
 
     if (problems.length > 0) {
         console.error('\n❌ Release seed coverage failed — metadata declared here reaches no host:\n');
@@ -291,8 +354,9 @@ if (process.argv[1] && process.argv[1].endsWith('check-release-seed-coverage.mjs
         process.exit(1);
     }
 
+    const pendingTotal = deferred.reduce((n, d) => n + d.pending, 0);
     console.log(
-        `✅ Release seed coverage passed — all ${idsChecked} primaryKey UUIDs across ${filesRead} record file(s) ` +
+        `✅ Release seed coverage passed — all ${idsChecked - pendingTotal} non-deferred of ${idsChecked} primaryKey UUIDs across ${filesRead} record file(s) ` +
             `in ${SYNC_TREES.join('/ and ')}/ appear in migrations/ (${seedFiles.length} seed file(s): ` +
             `${seedFiles.join(', ')}).`,
     );
