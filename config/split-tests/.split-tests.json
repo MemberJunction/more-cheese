@@ -46,5 +46,29 @@
       "StartedAt": "2026-11-22T12:00:00.000Z",
       "EndedAt": null
     }
+  },
+  {
+    "primaryKey": {
+      "ID": "8223F662-1506-5138-839B-7082B5379511"
+    },
+    "fields": {
+      "Name": "World Cheese Awards 2027 — Entry Funnel (6-Path Experiment)",
+      "Slug": "icf-awards-2027-entry-funnel-6-arm",
+      "Description": "Six-path Thompson Sampling experiment on /awards-2027 comparing the standard wheel-entry form against five framings (Super Gold in Zurich, free cold-chain concierge, 3-wheel bundle discount, accredited-creamery social proof, 2-minute quick start), guarded by bounce and form-abandonment rates.",
+      "TargetKind": "Page",
+      "OwnerEntityID": null,
+      "OwnerRecordID": null,
+      "PartitionStrategy": "Thompson Sampling",
+      "AllocationMode": "Percentage",
+      "HoldoutPct": 0,
+      "AttributionWindowHours": 168,
+      "MinSampleSizePerVariant": 180,
+      "ConfidenceThreshold": 0.95,
+      "Status": "Running",
+      "WinnerVariantID": null,
+      "KillReason": null,
+      "StartedAt": "2026-11-20T12:00:00.000Z",
+      "EndedAt": null
+    }
   }
 ]

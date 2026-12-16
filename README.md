@@ -348,9 +348,9 @@ More Cheese ships a complete **International Cheese Federation (`ICF`) Web Studi
 - **Declarative Configuration (`config/`)**:
   - **Brand & Kit**: `International Cheese Federation` + `ICF Artisan Heritage Brand Kit` (`v3 · Published`, WCAG 2.1 AA verified Aged-Slate Navy `#17304A` / Alpine Cheddar Gold `#C27D1A` / Creamery Parchment `#FAF6EE`, Georgia/Avenir Next typography, custom SVG logos in `MJ: Brand Kit Assets`, and 5 `NeverInvent` guardrails).
   - **Domain & 7 Landing Pages**: `icf.worldcheese-demo.example` serving 6 published SSR pages (`/congress-2027`, `/certification`, `/renew-2027`, `/awards-2027`, `/producers`, `/masterclasses`) plus 1 draft (`/trade-summit`), with hydrated `<mj-page-island>` forms, countdowns, and checkout cards.
-  - **2 Thompson-Sampling Split Tests**: `World Cheese Congress 2027 — Hero CTA` (`/congress-2027`) and `ICF Membership Renewal — Value Framing` (`/renew-2027`) with primary conversion goals and bounce/checkout-error guardrails.
+  - **3 Running Thompson-Sampling Split Tests**: `World Cheese Congress 2027 — Hero CTA` (`/congress-2027`, 2 arms) and `ICF Membership Renewal — Value Framing` (`/renew-2027`, 2 arms) with primary conversion goals and bounce/checkout-error guardrails, plus the **6-path `World Cheese Awards 2027 — Entry Funnel` experiment** (`/awards-2027`, arms A–F, each treatment a published `VariantOverride` of the page) whose seeded 26-day history shifts traffic from near-uniform exploration toward the clear leader B (`Compete for Super Gold in Zurich`, ~14.8% vs the ~7.2% control) and throttles the underperformer F, guarded by bounce-rate and form-abandonment thresholds. That history is an illustrative simulation of Thompson Sampling convergence; live visitors are allocated by MJ's real `BanditAllocator`.
 - **Idempotent High-Volume Traffic Seed ([`scripts/seed-web-studio-icf.mjs`](scripts/seed-web-studio-icf.mjs))**:
-  Populates ~2,942 synthetic ICF visitors, ~2,912 split-test assignments, ~8,281 28-day engagement events (including named ICF personas, unconsented visitors, and `IsMachineEvent` crawler traffic), and 10,000-draw Beta-Binomial `MJ: Split Test Snapshots`:
+  Populates ~8,547 synthetic ICF visitors, ~8,515 split-test assignments, ~24,301 engagement events over 28 days (including named ICF personas, unconsented visitors, and `IsMachineEvent` crawler traffic), and 28 10,000-draw Beta-Binomial `MJ: Split Test Snapshots` (18 of them for the 6-arm test):
 
   ```sh
   # After pushing config/ (or pass --with-config on an existing MJAPI smoke DB):
@@ -358,7 +358,7 @@ More Cheese ships a complete **International Cheese Federation (`ICF`) Web Studi
   node scripts/seed-web-studio-icf.mjs --mj <path-to-MJ> --dry-run
   ```
 
-  Restart MJAPI (or refresh `BrandKitEngine`) after seeding so `PagesEdgeRouter` serves `/pages/domain/icf.worldcheese-demo.example/congress-2027` with the pinned ICF Brand Kit tokens. Screenshots live under [`docs/assets/web-studio/`](docs/assets/web-studio/).
+  Restart MJAPI (or refresh `BrandKitEngine`) after seeding so `PagesEdgeRouter` serves `/pages/domain/icf.worldcheese-demo.example/congress-2027` with the pinned ICF Brand Kit tokens. Screenshots live under [`docs/assets/web-studio/`](docs/assets/web-studio/). The full walkthrough — paths A–F, the adaptive allocation, seeded per-arm results, and guardrails — is in [`docs/web-studio-icf-showcase.md`](docs/web-studio-icf-showcase.md).
 
 ### Building the full demo database (Spaces, committees, voting, community & artifacts)
 

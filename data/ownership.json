@@ -903,17 +903,17 @@
     "split-tests": {
       "tier": "config",
       "classification": "config",
-      "reason": "Active ICF Web Studio split tests (World Cheese Congress Hero CTA & Membership Renewal Framing)"
+      "reason": "Active ICF Web Studio Thompson Sampling split tests: World Cheese Congress Hero CTA (2-arm), Membership Renewal Framing (2-arm), and the World Cheese Awards 2027 Entry Funnel 6-path experiment (A–F)"
     },
     "split-test-variants": {
       "tier": "config",
       "classification": "config",
-      "reason": "Control and treatment variants for the ICF Web Studio split tests"
+      "reason": "Control and treatment variants for the ICF Web Studio split tests, including the six A–F paths (TrafficWeight 10/36/21/15/12/6) of the Awards 2027 entry-funnel experiment"
     },
     "split-test-goals": {
       "tier": "config",
       "classification": "config",
-      "reason": "Primary conversion goals and guardrail thresholds for the ICF Web Studio split tests"
+      "reason": "Primary conversion goals and guardrail thresholds for the ICF Web Studio split tests, including the Awards 2027 Wheel Entry Submitted primary goal and its bounce-rate (< 0.60, Web) and form-abandonment (< 0.25, Product) guardrails"
     },
     "pages": {
       "tier": "config",

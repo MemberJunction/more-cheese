@@ -92,5 +92,62 @@
         }
       }
     }
+  },
+  {
+    "primaryKey": {
+      "ID": "FD88B4EA-15B8-58EC-B5E1-367C3BAE4353"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "Name": "Wheel Entry Submitted",
+      "GoalRole": "Primary",
+      "GoalKind": "Engagement Event",
+      "Direction": "Maximize",
+      "GuardrailKillThreshold": null,
+      "Configuration": {
+        "EventType": "Form Submit",
+        "Channel": "Web"
+      }
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "E1F0B995-DD67-5A30-BA14-F2AEBAAD332D"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "Name": "Bounce rate",
+      "GoalRole": "Guardrail",
+      "GoalKind": "Engagement Event",
+      "Direction": "Minimize",
+      "GuardrailKillThreshold": 0.6,
+      "Configuration": {
+        "EventType": "Custom",
+        "Channel": "Web",
+        "Custom": {
+          "EventName": "bounce"
+        }
+      }
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "DAD4FF92-8F4F-5294-AC5E-E6FA0FD216B1"
+    },
+    "fields": {
+      "SplitTestID": "8223F662-1506-5138-839B-7082B5379511",
+      "Name": "Form abandonment rate",
+      "GoalRole": "Guardrail",
+      "GoalKind": "Engagement Event",
+      "Direction": "Minimize",
+      "GuardrailKillThreshold": 0.25,
+      "Configuration": {
+        "EventType": "Custom",
+        "Channel": "Product",
+        "Custom": {
+          "EventName": "form-abandonment"
+        }
+      }
+    }
   }
 ]
