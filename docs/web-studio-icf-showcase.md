@@ -175,3 +175,24 @@ variant, unexposed); canonical `v:` subject keys and event-settled visitor field
 preflight's missing-ID report; the persisted snapshot rows field by field; and golden counts plus a
 sha256 fingerprint proving the 2,942 congress/renewal visitors, 2,912 assignments, and 8,281
 events are byte-identical to the pre-6-arm seed.
+
+## Live Showcase Gallery (Real MJ Explorer + SSR Captures)
+
+All screenshots below are real captures from live MJ Explorer (`Web Studio`) and `PagesEdgeRouter` SSR over the seeded International Cheese Federation (`ICF`) database:
+
+### 6-Arm Thompson Sampling Split Test (`World Cheese Awards 2027 — Entry Funnel`)
+![ICF 6-Arm Split Test Dashboard](./assets/web-studio/07-icf-awards-2027-6-arm-split-test.png)
+
+### Web Studio — Pages Composer, Brand Kit & Live Visitors Stream
+![ICF Pages Composer](./assets/web-studio/03-web-studio-icf-pages-composer.png)
+
+![ICF Artisan Heritage Brand Kit](./assets/web-studio/04-web-studio-icf-brand-kit.png)
+
+![ICF Live Visitors Engagement Stream](./assets/web-studio/06-web-studio-icf-visitors.png)
+
+### Live Public SSR Landing Pages (Including Hydrated `MJ Form` + `Orders Checkout`)
+![ICF World Cheese Congress 2027 with Live MJ Form and Orders Checkout](./assets/web-studio/09-icf-congress-2027-live-form-and-checkout.png)
+
+![ICF World Cheese Awards 2027 SSR](./assets/web-studio/08-icf-awards-2027-ssr.png)
+
+![ICF Certified Cheese Master Program SSR](./assets/web-studio/02-icf-certification-ssr.png)
