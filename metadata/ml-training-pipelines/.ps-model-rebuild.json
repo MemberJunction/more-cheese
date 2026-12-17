@@ -1,0 +1,30 @@
+[
+  {
+    "fields": {
+      "Name": "Identify members at risk of not renewing their membership at their next renew…",
+      "Description": "Identify members at risk of not renewing their membership at their next renewal date so the retention team can intervene early.",
+      "Version": 1,
+      "Status": "Draft",
+      "TargetEntityID": "@lookup:MJ: Entities.Name=MoreCheese: Member Renewal Signals",
+      "TargetVariable": "RenewalOutcome within 1 days",
+      "ProblemType": "classification",
+      "AlgorithmID": "@lookup:MJ: ML Algorithms.Name=XGBoost",
+      "Hyperparameters": "{\"learning_rate\":0.05,\"max_depth\":4,\"n_estimators\":200}",
+      "SourceBindings": "[{\"Kind\":\"Entity\",\"Ref\":\"MoreCheese: Member Renewal Signals\"},{\"Kind\":\"Entity\",\"Ref\":\"MoreCheese: Member Profiles\"},{\"Kind\":\"Entity\",\"Ref\":\"MoreCheese: Advocacy Actions\"},{\"Kind\":\"Entity\",\"Ref\":\"MoreCheese: Member Certifications\"}]",
+      "FeatureSteps": "{\"Steps\":[{\"Id\":\"select-raw\",\"Kind\":\"select\",\"Columns\":[\"MembershipTier\",\"MemberSegment\",\"MemberRegion\",\"TenureDays\",\"PriorTermsCount\",\"OrdersCount\",\"TotalOrderSpend\",\"DaysSinceLastOrder\",\"EventsAttendedCount\",\"DaysSinceLastEvent\",\"CoursesEnrolledCount\",\"CoursesCompletedCount\"]},{\"Id\":\"onehot-MembershipTier\",\"Kind\":\"onehot\",\"Column\":\"MembershipTier\"},{\"Id\":\"onehot-MemberSegment\",\"Kind\":\"onehot\",\"Column\":\"MemberSegment\"},{\"Id\":\"onehot-MemberRegion\",\"Kind\":\"onehot\",\"Column\":\"MemberRegion\"}]}",
+      "AsOfStrategy": "{\"Mode\":\"none\"}",
+      "LeakageGuard": "{\"DenyFields\":[\"RenewalOutcome\",\"LastMembershipDate\",\"ReferenceDate\",\"ID\",\"PersonID\"],\"SingleFeatureDominanceThreshold\":0.6}",
+      "ValidationStrategy": "{\"Strategy\":\"kfold\",\"K\":5}",
+      "PredictionUnitID": "2CD30970-BB54-4E0F-B275-84017F882EBE",
+      "EvaluationProtocolID": "E5523668-B92C-4527-8DCE-1961A3804C95",
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "88F21AF6-E859-49A9-96BF-52E1F49D7C50"
+    },
+    "sync": {
+      "lastModified": "2026-12-15T23:22:38.157Z",
+      "checksum": "f61726c5b68dbfa181b667f204090d5fc27c4a2657068c0a40051304cdf9fb61"
+    }
+  }
+]
