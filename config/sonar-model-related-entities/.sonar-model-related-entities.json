@@ -7,7 +7,7 @@
       "ScoreModelID": "05C13018-27B8-53DE-9D1D-129E6E15DF1C",
       "RelatedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Event Order Lines",
       "Alias": "registrations",
-      "RelationshipPath": "[]",
+      "RelationshipPath": "[{\"fk\":\"PersonID\"}]",
       "JoinType": "Left"
     }
   },
@@ -79,7 +79,7 @@
       "ScoreModelID": "05C13018-27B8-53DE-9D1D-129E6E15DF1C",
       "RelatedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Event Order Lines",
       "Alias": "attendedEvents",
-      "RelationshipPath": "[]",
+      "RelationshipPath": "[{\"fk\":\"PersonID\"}]",
       "JoinType": "Left"
     }
   },
@@ -151,7 +151,7 @@
       "ScoreModelID": "FFC7F7E0-77EE-443B-B9B4-EBE016D351EE",
       "RelatedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Event Order Lines",
       "Alias": "eventRegistrations",
-      "RelationshipPath": "[]",
+      "RelationshipPath": "[{\"fk\":\"PersonID\"}]",
       "JoinType": "Left"
     }
   },
@@ -247,9 +247,9 @@
       "ScoreModelID": "AD4FA626-F6FE-4341-9216-4CF711B9FB92",
       "RelatedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Voting: Participations",
       "Alias": "votes",
-      "RelationshipPath": "[]",
+      "RelationshipPath": "[{\"fk\":\"EligibleVoterID\"}]",
       "JoinType": "Left",
-      "Description": "Ballot participations link directly to the person who voted."
+      "Description": "Ballot participations reach the voter through their Eligible Voter record (not the proxy holder)."
     }
   },
   {
