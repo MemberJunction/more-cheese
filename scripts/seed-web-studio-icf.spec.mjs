@@ -181,8 +181,10 @@ test('config/ split tests, variants, goals, owners, and page links match ICF_WOR
   const awardsRec = tests.find((t) => t.primaryKey.ID === AWARDS.ID).fields;
   assert.equal(awardsRec.Name, 'World Cheese Awards 2027 — Entry Funnel (6-Path Experiment)');
   assert.equal(awardsRec.StartedAt, '2026-11-20T12:00:00.000Z');
-  assert.equal(awardsRec.OwnerEntityID, null);
-  assert.equal(awardsRec.OwnerRecordID, null);
+  // Unowned in split-tests/ (split-tests-owner/ binds it to the page). The field is left out rather than null: MJ edge.6's
+  // push refuses an explicit null that a later folder sets on the same record as conflicting values.
+  assert.equal(awardsRec.OwnerEntityID ?? null, null);
+  assert.equal(awardsRec.OwnerRecordID ?? null, null);
   assert.equal(ICF_WORLD.pages.awards.ID, AWARDS_PAGE_ID);
 });
 
