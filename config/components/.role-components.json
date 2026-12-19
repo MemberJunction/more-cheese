@@ -110,7 +110,7 @@
   {
     "fields": {
       "Name": "ExecutiveKpiRow",
-      "Namespace": "analytics/dashboards/kpi-cards",
+      "Namespace": "Analytics/Dashboards/KPICards",
       "Title": "Executive KPI Row",
       "Description": "Row of 4 branded executive KPI cards displaying Total Active Members, Member Organizations, Annual Dues Run-Rate, and Commercial Order Spend with contextual benchmarks (FUNC.1).",
       "Type": "Widget",
@@ -191,7 +191,7 @@
   {
     "fields": {
       "Name": "ExecutiveKPIRow",
-      "Namespace": "analytics/dashboards/finance/kpi-cards",
+      "Namespace": "Analytics/Dashboards/Finance/KPICards",
       "Title": "Executive KPI Row",
       "Description": "Row of 4 executive financial KPI cards displaying Gross Invoiced, Cash Collected, Outstanding AR, and Overdue AR with comparative context.",
       "Type": "Widget",
@@ -299,7 +299,7 @@
   {
     "fields": {
       "Name": "GrowthEventKpiRow",
-      "Namespace": "components/kpi-cards",
+      "Namespace": "Components/KPICards",
       "Title": "Growth & Event KPI Row",
       "Description": "Four-tile executive KPI row displaying Active Members (with YoY growth), Course Enrollments (with completion rate), World Cheese Cup Competition Entries, and Medals Awarded (with podium rate and medal tier breakdown).",
       "Type": "Widget",
@@ -326,7 +326,7 @@
   {
     "fields": {
       "Name": "TemporalTrendsChart",
-      "Namespace": "analytics/charts/membership",
+      "Namespace": "Analytics/Charts/Membership",
       "Title": "Temporal Trends Chart",
       "Description": "Interactive grouped temporal bar visualization comparing annual New Member Acquisitions against Course Enrollments across 2019-2026, wrapped in ExportableData.",
       "Type": "Widget",
@@ -353,7 +353,7 @@
   {
     "fields": {
       "Name": "MedalDistributionChart",
-      "Namespace": "analytics/charts/events",
+      "Namespace": "Analytics/Charts/Events",
       "Title": "Medal Distribution Chart",
       "Description": "Interactive stacked horizontal bar chart displaying competition entry medal outcomes (Gold, Silver, Bronze, None) across competition categories, wrapped in ExportableData.",
       "Type": "Widget",
