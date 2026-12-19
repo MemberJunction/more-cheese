@@ -1,0 +1,435 @@
+[
+  {
+    "primaryKey": {
+      "ID": "B170A25E-E958-45DC-9A08-09464CCAA2C1"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=FIELD_SUGGESTION",
+      "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "Name": "Suggested Website for Cindervale Farm B.V.",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Organizations",
+      "LinkedRecordID": "A2AA4DC3-2FDD-5526-BD27-CDBA63E7516E",
+      "AnchorType": "Field",
+      "AnchorKey": "Website",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Website",
+        "fieldName": "Website",
+        "sectionKey": "contact",
+        "sectionDisplayName": "Contact Information",
+        "quotedValue": "(empty)"
+      },
+      "IsResolved": false,
+      "SuggestedValue": "https://www.cindervalefarm.example",
+      "Confidence": 0.94,
+      "Source": "Integration",
+      "Outcome": null
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "B9C93BF7-BD7B-4797-BDEC-DEC7BC551D69"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Database Research Agent",
+            "Message": "Matched from the European Farmstead Cooperative registry feed; awaiting confirmation that Cindervale Farm B.V. operates separately from cindervalecreamery.example.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "5D77ED95-AF38-4781-8240-2D16318F1CB1"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=FIELD_SUGGESTION",
+      "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "Name": "Suggested Phone for Pellegrini Cultures Co.",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Organizations",
+      "LinkedRecordID": "9A3DBD56-E99C-5B8C-8484-2C3924DEFE3A",
+      "AnchorType": "Field",
+      "AnchorKey": "Phone",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Phone",
+        "fieldName": "Phone",
+        "sectionKey": "contact",
+        "sectionDisplayName": "Contact Information",
+        "quotedValue": "(empty)"
+      },
+      "IsResolved": false,
+      "SuggestedValue": "+39 02 9415 8820",
+      "Confidence": 0.87,
+      "Source": "Agent",
+      "Outcome": null
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "475B3025-938B-43D9-B227-96636C04A029"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+            "Message": "Extracted from the 2026 culture supply renewal contact block — @{\"type\":\"user\",\"id\":\"AEC60CE2-171F-56A4-85B4-D85E88724414\",\"name\":\"Desmond Oyelaran\"} ready to accept once double-checked.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "4ED5C8F8-DBD2-485C-8B79-E45173F3DFAC"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=FIELD_SUGGESTION",
+      "UserID": "@lookup:MJ: Users.Email=i.halloway@morecheese.example",
+      "Name": "Suggested Bio for Henri Dubois",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "LinkedRecordID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "AnchorType": "Field",
+      "AnchorKey": "Bio",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Bio",
+        "fieldName": "Bio",
+        "sectionKey": "profile",
+        "sectionDisplayName": "Member Profile",
+        "quotedValue": "(empty)"
+      },
+      "IsResolved": false,
+      "SuggestedValue": "Affineur & Owner specializing in cave-aged alpine and washed-rind wheels; featured stop on the ICF European chapter tour recognized for disciplined aging-cave humidity management.",
+      "Confidence": 0.91,
+      "Source": "Agent",
+      "Outcome": null,
+      "EvidenceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Activities",
+      "EvidenceRecordID": "9F2ECE51-9CEB-5247-B0B5-DA51CFFDFFF1",
+      "EvidencePassageRef": "line:1"
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "4FB5DB26-E1CD-41FF-A5AD-41DAD9CCF68E"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Marketing Agent",
+            "Message": "Synthesized from the linked regional tour activity log. Ready for @{\"type\":\"user\",\"id\":\"B2D5059B-AB6B-5143-A170-5A935CAA648F\",\"name\":\"Noor Rahimi\"} to include in next month’s Member Spotlight once accepted.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "F1113994-78B4-46E3-92C5-F82039E43142"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=FIELD_SUGGESTION",
+      "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+      "Name": "Suggested Bio update for Elena Rodriguez",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "LinkedRecordID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "AnchorType": "Field",
+      "AnchorKey": "Bio",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Bio",
+        "fieldName": "Bio",
+        "sectionKey": "profile",
+        "sectionDisplayName": "Member Profile",
+        "quotedValue": "Works on sheep-milk cheeses at Crowfeather Creamery. Head cheesemaker for the last 7 years."
+      },
+      "IsResolved": false,
+      "SuggestedValue": "Head Cheesemaker at Crowfeather Creamery (7 years), specializing in sheep-milk cheeses and serving as chapter renewal contact for the regional monger roster.",
+      "Confidence": 0.89,
+      "Source": "Agent",
+      "Outcome": null,
+      "EvidenceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Activities",
+      "EvidenceRecordID": "47BAF709-A876-5007-9F17-FD2B491F87A8",
+      "EvidencePassageRef": "line:1"
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "00AF9D5F-1F8E-4AC6-B54F-D33EA803A8AE"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Database Research Agent",
+            "Message": "Preserves existing sheep-milk tenure facts and appends renewal-roster coordination confirmed in the linked anniversary call activity.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "375734A9-67AA-4841-90A4-9ACFB308C757"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=FIELD_SUGGESTION",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Name": "Suggested MissionStatement for Food Safety Committee",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "LinkedRecordID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "AnchorType": "Field",
+      "AnchorKey": "MissionStatement",
+      "AnchorMetadata": {
+        "anchorDisplayName": "MissionStatement",
+        "fieldName": "MissionStatement",
+        "sectionKey": "overview",
+        "sectionDisplayName": "Overview",
+        "quotedValue": "FSMA compliance guidance, recall readiness, and the quarterly food-safety webinar series."
+      },
+      "IsResolved": false,
+      "SuggestedValue": "FSMA compliance guidance, recall readiness, ICF-STD-101 v2.0 raw-milk hurdle equivalence stewardship, and the quarterly food-safety webinar series.",
+      "Confidence": 1,
+      "Source": "Person",
+      "Outcome": null
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "2D410ABF-0AE6-4599-8AC8-734158064ED2"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "Message": "Proposing this wording ahead of the Q4 2026 ICF-STD-101 v2.0 ballot so committee stewardship matches the published research study.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "D73E1F8B-4CCC-42A4-AAB0-8B3D373A9537"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=FIELD_SUGGESTION",
+      "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+      "Name": "Suggested Description for Awards & Competition Committee",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "LinkedRecordID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "AnchorType": "Field",
+      "AnchorKey": "Description",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Description",
+        "fieldName": "Description",
+        "sectionKey": "overview",
+        "sectionDisplayName": "Overview",
+        "quotedValue": "Judging protocol, category definitions, and stewardship of the annual cheese competition."
+      },
+      "IsResolved": false,
+      "SuggestedValue": "Judging protocol, category definitions, revised Q3 2026 charter governance, and stewardship of the annual World Cheese Cup competition.",
+      "Confidence": 0.93,
+      "Source": "Agent",
+      "Outcome": null,
+      "EvidenceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Tasks: Meeting Notes",
+      "EvidenceRecordID": "E28D1C82-ACA1-5BDD-95D1-56ABEF942850",
+      "EvidencePassageRef": "line:1"
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "CDA440F7-7577-4B7E-8EFE-32C8F9948094"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Sage",
+            "Message": "Reflects the revised charter language formally passed with quorum (19/22 present) at the Q3 2026 committee meeting.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "CEAA5B74-E10A-44DE-A4CF-5B00E6325D71"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=FIELD_SUGGESTION",
+      "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+      "Name": "Suggested NextStep for Platinum Equipment Pavilion",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Sales: Deals",
+      "LinkedRecordID": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+      "AnchorType": "Field",
+      "AnchorKey": "NextStep",
+      "AnchorMetadata": {
+        "anchorDisplayName": "NextStep",
+        "fieldName": "NextStep",
+        "sectionKey": "pipeline",
+        "sectionDisplayName": "Deal Execution",
+        "quotedValue": "Deliver Congress exhibitor welcome kit"
+      },
+      "IsResolved": false,
+      "SuggestedValue": "Collect 3-phase electrical spec and deliver Congress exhibitor welcome kit to Alpine Vat & Curd Systems",
+      "Confidence": 1,
+      "Source": "Person",
+      "Outcome": null
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "B1B3CB4E-CB36-4DC1-A79C-02B2F2E9AC8A"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+            "Message": "Adding the electrical spec step so Facilities and @{\"type\":\"user\",\"id\":\"B2D5059B-AB6B-5143-A170-5A935CAA648F\",\"name\":\"Noor Rahimi\"} track both pre-show deliverables on the won $85K deal.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "5FCC6435-E1D6-463B-AA21-14771EFE8B9A"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=FIELD_SUGGESTION",
+      "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+      "Name": "Suggested FY2027 price for Conference Registration",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Products",
+      "LinkedRecordID": "9AA3136D-3DC7-5B78-8E46-C949083E5EB0",
+      "AnchorType": "Field",
+      "AnchorKey": "StandaloneSellingPrice",
+      "AnchorMetadata": {
+        "anchorDisplayName": "StandaloneSellingPrice",
+        "fieldName": "StandaloneSellingPrice",
+        "sectionKey": "pricing",
+        "sectionDisplayName": "Pricing",
+        "quotedValue": "450"
+      },
+      "IsResolved": false,
+      "SuggestedValue": "495",
+      "Confidence": 0.84,
+      "Source": "Agent",
+      "Outcome": null
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "83D678C3-BCB8-450B-BE2B-3E46BF5F9894"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Marketing Agent",
+            "Message": "Aligns FY2027 standard rate (+10%) with catering inflation while preserving a $425 early-bird tier for micro-creameries. Requires Finance sign-off before updating active pricebooks.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  }
+]

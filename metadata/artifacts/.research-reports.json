@@ -25,7 +25,53 @@
             "ContentSizeBytes": "18019",
             "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
             "ForceToolsOnly": false,
-            "SkipEmbeddings": true
+            "SkipEmbeddings": true,
+            "Configuration": {
+              "suggestions": [
+                {
+                  "SuggestionID": "8C0AF10D-8394-4C67-8447-E67EDE10E1E7",
+                  "Domain": "document",
+                  "ArtifactID": "C10F0001-1CF0-4D0C-A001-000000000001",
+                  "Anchor": {
+                    "domain": "document",
+                    "heading": "Headline Findings",
+                    "quote": "for semi-firm washed-rind and pressed farmstead cheeses"
+                  },
+                  "OriginalSlice": "Adopting the proposed `ICF-STD-101 v2.0` Performance Equivalence Pathway for semi-firm washed-rind and pressed farmstead cheeses reduces average cave working-capital lockup by **16.5 days**, decreases cellar refrigeration energy demand by **11.2%**, and improves seasonal pasture-milk inventory velocity without any measurable increase in consumer risk (predicted illness risk $< 1.2 \\times 10^{-9}$ per serving across 100,000 Monte Carlo iterations).",
+                  "ProposedReplacement": "Adopting the proposed `ICF-STD-101 v2.0` Performance Equivalence Pathway for cooked-pressed and washed-curd farmstead cheeses reduces average cave working-capital lockup by **16.5 days**, decreases cellar refrigeration energy demand by **11.2%**, and unlocks **$18.4M** in annual sector working capital without any measurable increase in consumer risk (predicted illness risk $< 1.2 \\times 10^{-9}$ per serving across 100,000 Monte Carlo iterations).",
+                  "OriginalMarkdown": "Adopting the proposed `ICF-STD-101 v2.0` Performance Equivalence Pathway for semi-firm washed-rind and pressed farmstead cheeses reduces average cave working-capital lockup by **16.5 days**, decreases cellar refrigeration energy demand by **11.2%**, and improves seasonal pasture-milk inventory velocity without any measurable increase in consumer risk (predicted illness risk $< 1.2 \\times 10^{-9}$ per serving across 100,000 Monte Carlo iterations).",
+                  "ProposedMarkdown": "Adopting the proposed `ICF-STD-101 v2.0` Performance Equivalence Pathway for cooked-pressed and washed-curd farmstead cheeses reduces average cave working-capital lockup by **16.5 days**, decreases cellar refrigeration energy demand by **11.2%**, and unlocks **$18.4M** in annual sector working capital without any measurable increase in consumer risk (predicted illness risk $< 1.2 \\times 10^{-9}$ per serving across 100,000 Monte Carlo iterations).",
+                  "Rationale": "Aligns cheese-style eligibility with Table 2 (Section 3.1), where Washed-Rind Smear requires Enhanced Tier-1 PCR rather than the 45-day Pathway A, and echoes the $18.4M headline.",
+                  "AuthorName": "Research Agent",
+                  "AuthorID": "E614D2BF-7C52-4A71-B90A-8C8DBB55BCFB",
+                  "AuthorUserID": "E614D2BF-7C52-4A71-B90A-8C8DBB55BCFB",
+                  "IsAgent": true,
+                  "CreatedAt": "2026-11-16T14:22:00.000Z",
+                  "Status": "Pending"
+                },
+                {
+                  "SuggestionID": "1315F38A-EE62-4AF4-A986-2E7C33365FC8",
+                  "Domain": "document",
+                  "ArtifactID": "C10F0001-1CF0-4D0C-A001-000000000001",
+                  "Anchor": {
+                    "domain": "document",
+                    "heading": "5. Strategic Recommendations & Governance Roadmap",
+                    "quote": "shared chilled-mirror $a_w$ instruments and annual blind proficiency check samples"
+                  },
+                  "OriginalSlice": "Equip all 14 ICF regional chapters with shared chilled-mirror $a_w$ instruments and annual blind proficiency check samples so micro-creameries can run monthly lot verification at `< $18 per sample`.",
+                  "ProposedReplacement": "Equip all 14 ICF regional chapters with shared chilled-mirror $a_w$ instruments, calibrated spear pH probes, and annual blind proficiency check samples so micro-creameries can run monthly lot verification at `< $18 per sample` (subsidized 50% for Tier-1 farms under 15,000 kg/yr).",
+                  "OriginalMarkdown": "Equip all 14 ICF regional chapters with shared chilled-mirror $a_w$ instruments and annual blind proficiency check samples so micro-creameries can run monthly lot verification at `< $18 per sample`.",
+                  "ProposedMarkdown": "Equip all 14 ICF regional chapters with shared chilled-mirror $a_w$ instruments, calibrated spear pH probes, and annual blind proficiency check samples so micro-creameries can run monthly lot verification at `< $18 per sample` (subsidized 50% for Tier-1 farms under 15,000 kg/yr).",
+                  "Rationale": "Adds spear pH probes and the Tier-1 micro-creamery subsidy commitment discussed with the Food Safety Committee prior to the Q4 member ballot.",
+                  "AuthorName": "Marguerite Ashdown",
+                  "AuthorID": "C5045DB1-5FA7-5B3F-820E-2F9A9355643B",
+                  "AuthorUserID": "C5045DB1-5FA7-5B3F-820E-2F9A9355643B",
+                  "IsAgent": false,
+                  "CreatedAt": "2026-11-18T09:15:00.000Z",
+                  "Status": "Pending"
+                }
+              ]
+            }
           },
           "primaryKey": {
             "ID": "C10F0001-1CF0-4D0C-B001-000000000001"
@@ -63,7 +109,53 @@
             "ContentSizeBytes": "12815",
             "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
             "ForceToolsOnly": false,
-            "SkipEmbeddings": true
+            "SkipEmbeddings": true,
+            "Configuration": {
+              "suggestions": [
+                {
+                  "SuggestionID": "53ACCEDF-6E75-40C5-A3DE-041364CDC867",
+                  "Domain": "document",
+                  "ArtifactID": "C10F0001-1CF0-4D0C-A002-000000000002",
+                  "Anchor": {
+                    "domain": "document",
+                    "heading": "3. Creamery Cost Structure & Unit-Economics Evolution",
+                    "quote": "whey valorization (`-$1.10/kg` net credit for top-quartile plants"
+                  },
+                  "OriginalSlice": "Notably, **whey valorization** (`-$1.10/kg` net credit for top-quartile plants vs. `-$0.45/kg` median) and **high-solids milk genetics** (`+0.8 kg` yield per 100 L milk) deliver immediate compounding cash flow without altering artisanal craft identity.",
+                  "ProposedReplacement": "Notably, **whey valorization** (`-$1.10/kg` net credit for top-quartile plants vs. `-$0.45/kg` median; see `ICF-RES-2026-04` for unsubsidized payback audits) and **high-solids milk genetics** (`+0.8 kg` yield per 100 L milk) deliver immediate compounding cash flow without altering artisanal craft identity.",
+                  "OriginalMarkdown": "Notably, **whey valorization** (`-$1.10/kg` net credit for top-quartile plants vs. `-$0.45/kg` median) and **high-solids milk genetics** (`+0.8 kg` yield per 100 L milk) deliver immediate compounding cash flow without altering artisanal craft identity.",
+                  "ProposedMarkdown": "Notably, **whey valorization** (`-$1.10/kg` net credit for top-quartile plants vs. `-$0.45/kg` median; see `ICF-RES-2026-04` for unsubsidized payback audits) and **high-solids milk genetics** (`+0.8 kg` yield per 100 L milk) deliver immediate compounding cash flow without altering artisanal craft identity.",
+                  "Rationale": "Directly cross-references ICF-RES-2026-04 per Wei-Lin Tsai’s review comment so readers can verify unsubsidized IRR vs. grant-assisted biogas projects.",
+                  "AuthorName": "Sage",
+                  "AuthorID": "3AB78346-897F-4238-AA6A-F10A131CC691",
+                  "AuthorUserID": "3AB78346-897F-4238-AA6A-F10A131CC691",
+                  "IsAgent": true,
+                  "CreatedAt": "2026-11-17T11:05:00.000Z",
+                  "Status": "Pending"
+                },
+                {
+                  "SuggestionID": "54D45879-B8CA-47C2-855F-E79D1A38027C",
+                  "Domain": "document",
+                  "ArtifactID": "C10F0001-1CF0-4D0C-A002-000000000002",
+                  "Anchor": {
+                    "domain": "document",
+                    "heading": "5. Five-Year Outlook (2027–2031) & Strategic Imperatives for ICF",
+                    "quote": "Grow verified `ICF Marketplace` GMV to `$24M+` by FY2028"
+                  },
+                  "OriginalSlice": "Grow verified `ICF Marketplace` GMV to `$24M+` by FY2028 by pairing wholesale B2B discovery with automated `ICF-STD-101` and `ICF-STD-202` digital badges.",
+                  "ProposedReplacement": "Grow verified `ICF Marketplace` GMV from `$16.5M` (FY2027 plan) to `$24M+` by FY2028 by pairing wholesale B2B discovery with automated `ICF-STD-101 v2.0` and `ICF-STD-202` digital provenance badges.",
+                  "OriginalMarkdown": "Grow verified `ICF Marketplace` GMV to `$24M+` by FY2028 by pairing wholesale B2B discovery with automated `ICF-STD-101` and `ICF-STD-202` digital badges.",
+                  "ProposedMarkdown": "Grow verified `ICF Marketplace` GMV from `$16.5M` (FY2027 plan) to `$24M+` by FY2028 by pairing wholesale B2B discovery with automated `ICF-STD-101 v2.0` and `ICF-STD-202` digital provenance badges.",
+                  "Rationale": "Anchors the FY2028 target against the FY2027 commercial deck baseline ($16.5M GMV) and updates the standard reference to v2.0.",
+                  "AuthorName": "Marketing Agent",
+                  "AuthorID": "4A7B4F1D-C536-409F-9206-F36FDEE64EDF",
+                  "AuthorUserID": "4A7B4F1D-C536-409F-9206-F36FDEE64EDF",
+                  "IsAgent": true,
+                  "CreatedAt": "2026-11-18T15:30:00.000Z",
+                  "Status": "Pending"
+                }
+              ]
+            }
           },
           "primaryKey": {
             "ID": "C10F0001-1CF0-4D0C-B002-000000000002"
@@ -101,7 +193,32 @@
             "ContentSizeBytes": "11971",
             "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
             "ForceToolsOnly": false,
-            "SkipEmbeddings": true
+            "SkipEmbeddings": true,
+            "Configuration": {
+              "suggestions": [
+                {
+                  "SuggestionID": "ECE74244-1339-4905-A5A5-7FE0CB647255",
+                  "Domain": "document",
+                  "ArtifactID": "C10F0001-1CF0-4D0C-A003-000000000003",
+                  "Anchor": {
+                    "domain": "document",
+                    "heading": "4. Policy & Commercial Recommendations",
+                    "quote": "standardized `<= 6.0 °C` continuous transit SLA"
+                  },
+                  "OriginalSlice": "Adopt a standardized `<= 6.0 °C` continuous transit SLA across ICF-accredited importers, linking thermal-excursion alerts directly to the ICF Quality & Traceability portal.",
+                  "ProposedReplacement": "Adopt a standardized `<= 6.0 °C` continuous transit SLA (with automated `> 7.5 °C / 4h` early-warning alerts) across ICF-accredited importers, linking excursion logs directly to the ICF Quality & Traceability portal and favoring Montreal summer entry for competition wheels.",
+                  "OriginalMarkdown": "Adopt a standardized `<= 6.0 °C` continuous transit SLA across ICF-accredited importers, linking thermal-excursion alerts directly to the ICF Quality & Traceability portal.",
+                  "ProposedMarkdown": "Adopt a standardized `<= 6.0 °C` continuous transit SLA (with automated `> 7.5 °C / 4h` early-warning alerts) across ICF-accredited importers, linking excursion logs directly to the ICF Quality & Traceability portal and favoring Montreal summer entry for competition wheels.",
+                  "Rationale": "Tightens the early-warning trigger from the 18-hour audit threshold down to 4 hours so drayage teams can intervene before shelf-life halves, and captures the Montreal summer routing insight.",
+                  "AuthorName": "Research Agent",
+                  "AuthorID": "E614D2BF-7C52-4A71-B90A-8C8DBB55BCFB",
+                  "AuthorUserID": "E614D2BF-7C52-4A71-B90A-8C8DBB55BCFB",
+                  "IsAgent": true,
+                  "CreatedAt": "2026-11-19T10:12:00.000Z",
+                  "Status": "Pending"
+                }
+              ]
+            }
           },
           "primaryKey": {
             "ID": "C10F0001-1CF0-4D0C-B003-000000000003"

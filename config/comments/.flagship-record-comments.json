@@ -1,0 +1,705 @@
+[
+  {
+    "primaryKey": {
+      "ID": "C64F1D71-0828-4748-8D66-94A35D4C7966"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "Name": "Missing website on Cindervale Farm B.V.",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Organizations",
+      "LinkedRecordID": "A2AA4DC3-2FDD-5526-BD27-CDBA63E7516E",
+      "AnchorType": "Field",
+      "AnchorKey": "Website",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Website",
+        "fieldName": "Website",
+        "sectionKey": "contact",
+        "sectionDisplayName": "Contact Information",
+        "quotedValue": "(empty)"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "13B5E927-939C-4CF6-A44D-2BC8AA962B1B"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"AEC60CE2-171F-56A4-85B4-D85E88724414\",\"name\":\"Desmond Oyelaran\"} @{\"type\":\"agent\",\"id\":\"746CD1E8-CB8D-49A4-BE69-D0F208A0B462\",\"name\":\"Database Research Agent\"} — Cindervale Farm B.V. has no website URL on file, which leaves our public member directory card incomplete. Can we verify whether they share a domain with Cindervale Creamery LLC or maintain a separate B.V. site?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "A20BD824-2BC9-4EF3-B10B-A442848F2821"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Database Research Agent",
+            "Message": "Cindervale Farm B.V. (founded 2002, Sole Proprietorship) has Website = null, while Cindervale Creamery LLC (founded 2014) lists https://www.cindervalecreamery.example. Recommend keeping them distinct until confirmed — I logged a pending Field Suggestion for Website if the B.V. domain is verified.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "CBEC29A0-0082-4363-83C4-EF038FE5BA8F"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+      "Name": "Main switchboard phone verification",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Organizations",
+      "LinkedRecordID": "9A3DBD56-E99C-5B8C-8484-2C3924DEFE3A",
+      "AnchorType": "Field",
+      "AnchorKey": "Phone",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Phone",
+        "fieldName": "Phone",
+        "sectionKey": "contact",
+        "sectionDisplayName": "Contact Information",
+        "quotedValue": "(empty)"
+      },
+      "IsResolved": true,
+      "ResolvedByUserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "ResolvedAt": "2026-11-17T18:05:00.000Z"
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "48ECD9F6-9E9B-4367-9238-7CF43EFE8296"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"4DD2FE1E-65D9-52F5-9623-A4592C8BF9EC\",\"name\":\"Wei-Lin Tsai\"} — Pellegrini Cultures Co. Inc. is missing a primary phone number ahead of the 2027 supplier directory print run. Can Operations confirm the Milan switchboard line?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "82C2D0B9-CEDB-4EE5-A10F-458D7B316A92"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+            "Message": "Confirmed via their culture supply renewal packet and posted as a pending Field Suggestion (+39 02 9415 8820) for one-click review. Resolving this discussion thread so only the field suggestion remains open.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "9E11B628-8CF6-4A66-8ED5-B7D356AAC156"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "Name": "Sister entity vs. duplicate check (Cindervale Farm)",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: Organizations",
+      "LinkedRecordID": "AD5DFFC3-1933-5CA8-83FA-45F9D84FE586",
+      "AnchorType": "Record",
+      "AnchorKey": "record",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Record"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "3A7B9D59-E623-4A3B-B104-3E7FACFDE5B6"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"C5045DB1-5FA7-5B3F-820E-2F9A9355643B\",\"name\":\"Marguerite Ashdown\"} @{\"type\":\"agent\",\"id\":\"746CD1E8-CB8D-49A4-BE69-D0F208A0B462\",\"name\":\"Database Research Agent\"} — flagging a potential duplicate review: Cindervale Creamery LLC (2014) and Cindervale Farm B.V. (2002) both appear in our active roster. Should these stay separate parent/sister records?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "AF131E96-05F2-4714-9208-BE6095D8D54A"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Database Research Agent",
+            "Message": "Keep them separate for now: different legal entity forms (LLC vs. B.V.), different founding dates (2014 vs. 2002), and distinct contact records. Consider linking them via an Organization Relationship edge once tax IDs are confirmed.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "EFCCD558-5F33-4FA7-9B04-6EB8CEBDA0A7"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+      "Name": "Confirm Title & chapter renewal role",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "LinkedRecordID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "AnchorType": "Field",
+      "AnchorKey": "Title",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Title",
+        "fieldName": "Title",
+        "sectionKey": "profile",
+        "sectionDisplayName": "Profile",
+        "quotedValue": "Head Cheesemaker"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "346E7F01-B087-4016-83D7-BC2D762B90BF"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"4DD2FE1E-65D9-52F5-9623-A4592C8BF9EC\",\"name\":\"Wei-Lin Tsai\"} — Elena Rodriguez just wrapped her 7th year as Head Cheesemaker at Crowfeather Creamery and confirmed the monger roster on our anniversary renewal call. Should we update her Bio to reflect her chapter renewal liaison role?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "91C096CB-0411-4B85-807E-271FF26A9844"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+            "Message": "Good catch! I queued an agent-backed Bio suggestion referencing the renewal activity note so we don't lose that context before the Q1 committee cycle.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "8FDEFDBA-AE4F-4234-B60A-5E46CA20F75A"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=i.halloway@morecheese.example",
+      "Name": "Regional tour highlights for Member Spotlight",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
+      "LinkedRecordID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "AnchorType": "Section",
+      "AnchorKey": "profile",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Member Profile",
+        "sectionKey": "profile",
+        "sectionDisplayName": "Member Profile"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "01623CCB-BDEC-45B3-82E0-17CEDC7AC306"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=i.halloway@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"B2D5059B-AB6B-5143-A170-5A935CAA648F\",\"name\":\"Noor Rahimi\"} @{\"type\":\"agent\",\"id\":\"4A7B4F1D-C536-409F-9206-F36FDEE64EDF\",\"name\":\"Marketing Agent\"} — Henri Dubois’s profile currently has no Bio, yet he hosted our recent regional affineur tour where his aging caves stood out for humidity discipline. Could we draft a short speaker bio for the newsletter spotlight?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "312E389F-9887-4061-ADA4-0CBBC8EB5C73"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Marketing Agent",
+            "Message": "Drafted a concise bio highlighting Henri’s affineur & owner background and optimal cave humidity practices from the regional tour activity note. Submitted as a pending Field Suggestion on Bio for editorial approval.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "682EF93D-B3FC-4645-B4A5-CF832C108F3C"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Name": "Add ICF-STD-101 v2.0 to Mission Statement",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "LinkedRecordID": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "AnchorType": "Field",
+      "AnchorKey": "MissionStatement",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Mission Statement",
+        "fieldName": "MissionStatement",
+        "sectionKey": "overview",
+        "sectionDisplayName": "Overview",
+        "quotedValue": "FSMA compliance guidance, recall readiness, and the quarterly food-safety webinar series."
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "F041E09B-9311-4AF7-8828-480B828A8E75"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"AEC60CE2-171F-56A4-85B4-D85E88724414\",\"name\":\"Desmond Oyelaran\"} @{\"type\":\"agent\",\"id\":\"3AB78346-897F-4238-AA6A-F10A131CC691\",\"name\":\"Sage\"} — with the 38-creamery raw-milk aging study heading to Q4 member ballot, should we explicitly add ICF-STD-101 v2.0 hurdle equivalence stewardship to this committee’s mission statement?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "17CAAD6F-3A9D-4131-B849-866762498E4D"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Sage",
+            "Message": "Yes — adding ICF-STD-101 v2.0 stewardship closes the governance gap flagged in the study’s Section 5 roadmap and aligns the public charter URL with the committee’s 2027 mandate.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "A5C58E04-8EA1-4C26-90D8-70330B9046C4"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+      "Name": "Q3 2026 revised charter language adopted",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=Committees: Committees",
+      "LinkedRecordID": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "AnchorType": "Section",
+      "AnchorKey": "governance",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Governance & Charter",
+        "sectionKey": "governance",
+        "sectionDisplayName": "Governance & Charter"
+      },
+      "IsResolved": true,
+      "ResolvedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "ResolvedAt": "2026-11-15T20:10:00.000Z"
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "CE0275BD-EA44-4E61-B669-9D9DD231D701"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"C5045DB1-5FA7-5B3F-820E-2F9A9355643B\",\"name\":\"Marguerite Ashdown\"} — confirming for the record: the Q3 2026 meeting reached quorum (19/22 members present) and formally passed the motion to adopt the revised charter language.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "A9B024BE-C7C8-4AA5-A20F-FB0289329B9E"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "Message": "Thanks @{\"type\":\"user\",\"id\":\"E2DD1B07-031D-5CE3-932D-52A81912D3C1\",\"name\":\"Ruben Castellanos\"}! We have a pending Description suggestion referencing that exact Q3 meeting note so the directory reflects the updated charter and World Cheese Cup stewardship. Closing this thread.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "EA752D5E-FED1-4D0A-A773-97BA39F42D4C"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+      "Name": "Platinum Pavilion electrical spec & welcome kit",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Sales: Deals",
+      "LinkedRecordID": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+      "AnchorType": "Field",
+      "AnchorKey": "NextStep",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Next Step",
+        "fieldName": "NextStep",
+        "sectionKey": "pipeline",
+        "sectionDisplayName": "Deal Execution",
+        "quotedValue": "Deliver Congress exhibitor welcome kit"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "E0ECA76D-52E9-4D01-9E37-D032DD6E1B92"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"D4FB2DCA-6394-5205-A44F-D3C8C2D68C45\",\"name\":\"Ingrid Halloway\"} @{\"type\":\"user\",\"id\":\"B2D5059B-AB6B-5143-A170-5A935CAA648F\",\"name\":\"Noor Rahimi\"} — Alpine Vat & Curd Systems signed the $85K Platinum Equipment Pavilion renewal (ICF-SPN-2026-001). Before we ship the exhibitor welcome kit, we need their 3-phase power load sheet for the Congress floorplan.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "583D87BC-81D7-4E57-81B3-0E37093C9F1F"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=n.rahimi@morecheese.example",
+            "Message": "I’ll include the electrical spec intake form in the welcome email packet and flag the Finance team once the floorplan slot is locked.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "4237D387-F460-4788-83C8-74038B89F5CE"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+      "Name": "Pre-launch check on Open ballot & OpensAt",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Voting: Elections",
+      "LinkedRecordID": "7EDAF3B2-2050-5601-B5CF-E4A5E58C127C",
+      "AnchorType": "Record",
+      "AnchorKey": "record",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Record"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "5EBAE2E6-406E-46A5-B537-11A84D5D8B4A"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"C5045DB1-5FA7-5B3F-820E-2F9A9355643B\",\"name\":\"Marguerite Ashdown\"} @{\"type\":\"agent\",\"id\":\"3AB78346-897F-4238-AA6A-F10A131CC691\",\"name\":\"Sage\"} — this subcommittee motion (shifting affineur rind & paste balance weight from 25% to 30%) is still in Draft with SecrecyMode = Open and OpensAt = 2026-11-02. Are we ready to certify the voter roll?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "A0AA539E-C912-4ADB-B521-56129D8C25AA"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Sage",
+            "Message": "Because SecrecyMode is Open and ResultsTiming is AfterClose, make sure voter instructions explicitly note individual votes are visible to subcommittee members after tallying. Also confirm the OpensAt window aligns with the current committee roster before moving Status out of Draft.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "93B66A43-FBDD-4A9E-A6C2-A75A0CC367AA"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+      "Name": "FY2027 conference registration tier review",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Products",
+      "LinkedRecordID": "9AA3136D-3DC7-5B78-8E46-C949083E5EB0",
+      "AnchorType": "Field",
+      "AnchorKey": "StandaloneSellingPrice",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Standalone Selling Price",
+        "fieldName": "StandaloneSellingPrice",
+        "sectionKey": "pricing",
+        "sectionDisplayName": "Pricing",
+        "quotedValue": "450"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "3E68B1F2-EA28-40CB-B0CB-D752372429A9"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"E2DD1B07-031D-5CE3-932D-52A81912D3C1\",\"name\":\"Ruben Castellanos\"} @{\"type\":\"agent\",\"id\":\"4A7B4F1D-C536-409F-9206-F36FDEE64EDF\",\"name\":\"Marketing Agent\"} — StandaloneSellingPrice is currently $450. Given venue catering inflation for the 2027 World Cheese Congress, should we test a $495 standard rate while holding Tier-1 micro-creameries at $425 early-bird?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "3B915C63-A5C6-4191-A05B-13125DE8B9B6"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Marketing Agent",
+            "Message": "A $495 standard rate (+10%) paired with a protected $425 early-bird for Tier-1 farms preserves our inclusion pledge while adding ~$85K projected event margin across expected attendance. Logged as a pending Field Suggestion for Finance review.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "804AC3C6-F05A-4952-AEBF-2A3D8F6090C5"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "Name": "Zero-balance reconciliation check ($1,180.00)",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "LinkedRecordID": "8208875D-FF6B-55DA-BD7B-4FBE673F027F",
+      "AnchorType": "Record",
+      "AnchorKey": "record",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Record"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "80F7A492-F419-49A2-BE86-F0FF7EC7CF63"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"AEC60CE2-171F-56A4-85B4-D85E88724414\",\"name\":\"Desmond Oyelaran\"} @{\"type\":\"agent\",\"id\":\"746CD1E8-CB8D-49A4-BE69-D0F208A0B462\",\"name\":\"Database Research Agent\"} — flagging ORD-D-ICF-100127-P4 for quick audit sign-off: Online Sale of 3 artisan items ($97 + $83 + $1,000 = $1,180.00), Status = Confirmed, Balance = $0, FulfillmentStatus = Fulfilled. Can we replace the generic \"Artisan item\" line descriptions on future online orders?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "834A71DC-9841-4F2F-98FC-84563F86E23E"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Database Research Agent",
+            "Message": "Financials reconcile cleanly (TotalGross $1,180 = AmountPaid $1,180, Balance $0, zero tax across all 3 lines). Good catch on line descriptions — mapping product names directly into Order Line Description will improve member receipt clarity and support analytics.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  }
+]
