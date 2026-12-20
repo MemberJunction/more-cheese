@@ -65,8 +65,8 @@
 -- used database (not a pristine canary — that is the blind spot caliber's rewrite exists to remove)
 -- before the release.
 --
--- Seed provenance (3771 distinct records deleted; 3813 declared across
--- 61 directories, 41 of them declared in two directories and inserted once,
+-- Seed provenance (3820 distinct records deleted; 3862 declared across
+-- 63 directories, 41 of them declared in two directories and inserted once,
 -- 1 MJ core row deactivated in place rather than deleted):
 --   1425 from config/content-item-tags
 --    585 from config/user-roles
@@ -81,6 +81,7 @@
 --     43 from config/queries
 --     34 from config/sonar-factors
 --     34 from config/sonar-model-factors
+--     33 from config/comments
 --     25 from config/conversations-owner
 --     25 from config/sonar-model-related-entities
 --     23 from config/conversation-detail-artifacts
@@ -89,6 +90,7 @@
 --     21 from config/user-views
 --     20 from config/sonar-score-bands
 --     19 from config/user-applications
+--     16 from config/field-suggestions
 --     10 from config/split-test-variants
 --      9 from config/page-versions
 --      8 from config/split-test-goals
@@ -228,6 +230,39 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Brand Kit Versions', 'A73B31F5-33A1-5464-B7E6-B9DC587CC781'),
     ('MJ: Brand Kits', 'D862EB80-5635-5870-A342-C85C173EF39B'),
     ('MJ: Brands', '23A30787-9B7F-5732-AD73-F944827AB615'),
+    ('MJ: Comments', 'C64F1D71-0828-4748-8D66-94A35D4C7966'),
+    ('MJ: Comments', '13B5E927-939C-4CF6-A44D-2BC8AA962B1B'),
+    ('MJ: Comments', 'A20BD824-2BC9-4EF3-B10B-A442848F2821'),
+    ('MJ: Comments', 'CBEC29A0-0082-4363-83C4-EF038FE5BA8F'),
+    ('MJ: Comments', '48ECD9F6-9E9B-4367-9238-7CF43EFE8296'),
+    ('MJ: Comments', '82C2D0B9-CEDB-4EE5-A10F-458D7B316A92'),
+    ('MJ: Comments', '9E11B628-8CF6-4A66-8ED5-B7D356AAC156'),
+    ('MJ: Comments', '3A7B9D59-E623-4A3B-B104-3E7FACFDE5B6'),
+    ('MJ: Comments', 'AF131E96-05F2-4714-9208-BE6095D8D54A'),
+    ('MJ: Comments', 'EFCCD558-5F33-4FA7-9B04-6EB8CEBDA0A7'),
+    ('MJ: Comments', '346E7F01-B087-4016-83D7-BC2D762B90BF'),
+    ('MJ: Comments', '91C096CB-0411-4B85-807E-271FF26A9844'),
+    ('MJ: Comments', '8FDEFDBA-AE4F-4234-B60A-5E46CA20F75A'),
+    ('MJ: Comments', '01623CCB-BDEC-45B3-82E0-17CEDC7AC306'),
+    ('MJ: Comments', '312E389F-9887-4061-ADA4-0CBBC8EB5C73'),
+    ('MJ: Comments', '682EF93D-B3FC-4645-B4A5-CF832C108F3C'),
+    ('MJ: Comments', 'F041E09B-9311-4AF7-8828-480B828A8E75'),
+    ('MJ: Comments', '17CAAD6F-3A9D-4131-B849-866762498E4D'),
+    ('MJ: Comments', 'A5C58E04-8EA1-4C26-90D8-70330B9046C4'),
+    ('MJ: Comments', 'CE0275BD-EA44-4E61-B669-9D9DD231D701'),
+    ('MJ: Comments', 'A9B024BE-C7C8-4AA5-A20F-FB0289329B9E'),
+    ('MJ: Comments', 'EA752D5E-FED1-4D0A-A773-97BA39F42D4C'),
+    ('MJ: Comments', 'E0ECA76D-52E9-4D01-9E37-D032DD6E1B92'),
+    ('MJ: Comments', '583D87BC-81D7-4E57-81B3-0E37093C9F1F'),
+    ('MJ: Comments', '4237D387-F460-4788-83C8-74038B89F5CE'),
+    ('MJ: Comments', '5EBAE2E6-406E-46A5-B537-11A84D5D8B4A'),
+    ('MJ: Comments', 'A0AA539E-C912-4ADB-B521-56129D8C25AA'),
+    ('MJ: Comments', '93B66A43-FBDD-4A9E-A6C2-A75A0CC367AA'),
+    ('MJ: Comments', '3E68B1F2-EA28-40CB-B0CB-D752372429A9'),
+    ('MJ: Comments', '3B915C63-A5C6-4191-A05B-13125DE8B9B6'),
+    ('MJ: Comments', '804AC3C6-F05A-4952-AEBF-2A3D8F6090C5'),
+    ('MJ: Comments', '80F7A492-F419-49A2-BE86-F0FF7EC7CF63'),
+    ('MJ: Comments', '834A71DC-9841-4F2F-98FC-84563F86E23E'),
     ('MJ: Components', 'BFDB3BDC-CF29-4C41-9FA6-0769ED1BFEAC'),
     ('MJ: Components', 'BCD245E8-BFA6-45CE-9860-360B593B77DF'),
     ('MJ: Components', '0555B102-B216-4D8C-9E9B-2AB02194A95D'),
@@ -613,7 +648,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', '1DD407A9-7CC4-45E4-99E0-13633698BF49'),
     ('MJ: Content Item Tags', '1E147F04-91E2-42CF-B11C-0B937CF57948'),
     ('MJ: Content Item Tags', '1ECE397F-461F-4970-99C2-5FE1D3C27E9B'),
-    ('MJ: Content Item Tags', '1F285777-8DC4-4567-8FDC-96D49A15CC44'),
+    ('MJ: Content Item Tags', '1F285777-8DC4-4567-8FDC-96D49A15CC44');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', '1F692BCB-F817-40F3-880D-1E2BD288EF3A'),
     ('MJ: Content Item Tags', '1F86DDA7-988D-4F8D-8AEF-39E1198C39BE'),
     ('MJ: Content Item Tags', '1F95DC69-6AE3-4236-87F2-1CCA5A5F7A70'),
@@ -646,9 +683,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', '245D88D5-3B82-4548-BDA4-E7E7329875E9'),
     ('MJ: Content Item Tags', '249BB853-90F2-40F0-8D53-FE7CAB4C51D9'),
     ('MJ: Content Item Tags', '24A92114-2D40-4E9B-864E-A053189E698B'),
-    ('MJ: Content Item Tags', '24F04718-938C-47AF-8629-972A59D94C9A');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Content Item Tags', '24F04718-938C-47AF-8629-972A59D94C9A'),
     ('MJ: Content Item Tags', '24F30881-D6F4-4E59-B5AA-605CB3E060C4'),
     ('MJ: Content Item Tags', '24F4D147-EA95-4613-8A86-1CB1443816D4'),
     ('MJ: Content Item Tags', '2587B26F-CCC5-43FF-8A74-3EA1201C1C37'),
@@ -1115,7 +1150,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', '74D0D202-FF48-4167-B80F-4308B0777AB9'),
     ('MJ: Content Item Tags', '75E9588C-3146-469A-A635-D3C155D8135F'),
     ('MJ: Content Item Tags', '764D8672-D615-4307-B0C7-A3EB706CF7A0'),
-    ('MJ: Content Item Tags', '77151C3D-E4E2-40CD-8D7A-E49FE0080585'),
+    ('MJ: Content Item Tags', '77151C3D-E4E2-40CD-8D7A-E49FE0080585');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', '774A6E90-A4EE-422B-97E2-6312FE630EBC'),
     ('MJ: Content Item Tags', '777E93CE-1697-4F93-BCE6-189435AEAF89'),
     ('MJ: Content Item Tags', '778D2111-5F24-48EE-83C8-75366EC9C7AB'),
@@ -1148,9 +1185,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', '7E60D021-E437-4C07-AF58-D1BC78E4AF16'),
     ('MJ: Content Item Tags', '7EAC8D81-9662-410F-8B72-0CD57C11DC59'),
     ('MJ: Content Item Tags', '7EC04EA1-2842-486B-9DAD-0E6FA6CE55DF'),
-    ('MJ: Content Item Tags', '7EC2FE48-7CB4-48CE-B308-F9F08FB89843');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Content Item Tags', '7EC2FE48-7CB4-48CE-B308-F9F08FB89843'),
     ('MJ: Content Item Tags', '7EC5DBCE-3421-497A-8A99-18BC315915AC'),
     ('MJ: Content Item Tags', '7F27024A-E6FD-4041-BB72-51588496F873'),
     ('MJ: Content Item Tags', '7F434536-E4D6-4F8F-A701-1365FE9C4AEC'),
@@ -1617,7 +1652,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', 'CFD0C425-676F-4848-94FB-8F2BDF51DDAC'),
     ('MJ: Content Item Tags', 'D004CDA4-597C-489D-B933-B6C761DA92F5'),
     ('MJ: Content Item Tags', 'D054611F-B7D7-4566-B28A-8837B1465990'),
-    ('MJ: Content Item Tags', 'D06894D5-BBE3-48C4-A804-5807DB4BE38E'),
+    ('MJ: Content Item Tags', 'D06894D5-BBE3-48C4-A804-5807DB4BE38E');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', 'D0B52CEA-F814-4FC9-A112-DB55D7B2B85B'),
     ('MJ: Content Item Tags', 'D0E03BAC-7D94-494D-BB29-86BBEFA0BCDA'),
     ('MJ: Content Item Tags', 'D0E797B8-1879-4E6D-B0C6-38DC1EE22541'),
@@ -1650,9 +1687,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Content Item Tags', 'D6781FAB-F889-4FD5-AF34-7D6CE349BF04'),
     ('MJ: Content Item Tags', 'D6AE822A-F23D-492D-ABB4-8783280FD265'),
     ('MJ: Content Item Tags', 'D6D06B06-7629-466B-B74F-39C27F7C3EF2'),
-    ('MJ: Content Item Tags', 'D6F59FA1-56FF-42EC-BC0E-F0D7F8011011');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Content Item Tags', 'D6F59FA1-56FF-42EC-BC0E-F0D7F8011011'),
     ('MJ: Content Item Tags', 'D72C594B-D47E-476E-8505-F8E707ACB668'),
     ('MJ: Content Item Tags', 'D73FB86D-73EA-4E0F-BC08-A4496848C020'),
     ('MJ: Content Item Tags', 'D75E2080-2997-4147-AE25-F1CD282F21CE'),
@@ -2119,7 +2154,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Conversations', '447E68E1-2D14-4821-B042-F4E3838EC1EE'),
     ('MJ: Conversations', 'A1BBBE70-F4F5-491A-BA8B-30200C820E93'),
     ('MJ: Conversations', '5E3BAEC5-AFAE-4F17-8C4B-E18A552EE7C3'),
-    ('MJ: Conversations', '9A521F2E-D481-402D-B38E-CBA74B5928A4'),
+    ('MJ: Conversations', '9A521F2E-D481-402D-B38E-CBA74B5928A4');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Conversations', 'ADBDF56E-E73F-41BC-81BD-242E4829F3E8'),
     ('MJ: Conversations', '651BA430-DAF2-49E4-902A-230A12706B20'),
     ('MJ: Conversations', 'C2365FCF-FF5E-46FE-86F0-E33B0D1B965C'),
@@ -2152,9 +2189,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Conversations', 'DCED1448-B9CD-406B-9B31-58FC8B2C213D'),
     ('MJ: Conversations', 'C21478C2-882F-485D-B41B-A3D1776214DE'),
     ('MJ: Conversations', 'CABDEACA-5C4C-4CB4-A0D5-E3589C9FA871'),
-    ('MJ: Conversations', '3A459751-772F-45A7-819A-5A3E9E78E4EE');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Conversations', '3A459751-772F-45A7-819A-5A3E9E78E4EE'),
     ('MJ: Conversations', 'FFFCBFB5-6E36-4610-A3F8-EBB5AD7A00DE'),
     ('MJ: Conversations', 'EB78F09B-E6C3-4FFC-B755-9C1F6CFB3983'),
     ('MJ: Conversations', '82727168-7E30-4A1F-890B-D2C17E5FB1D9'),
@@ -2243,6 +2278,22 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Entity Documents', '1BCD53D7-638C-43AA-A35B-6F0D239FC557'),
     ('MJ: Entity Documents', '03790917-5B5D-40A8-BC0F-0949E836C89C'),
     ('MJ: Entity Documents', 'E58FAF59-25EA-4868-8ADB-9C1CE1745B87'),
+    ('MJ: Field Suggestions', 'B170A25E-E958-45DC-9A08-09464CCAA2C1'),
+    ('MJ: Field Suggestions', 'B9C93BF7-BD7B-4797-BDEC-DEC7BC551D69'),
+    ('MJ: Field Suggestions', '5D77ED95-AF38-4781-8240-2D16318F1CB1'),
+    ('MJ: Field Suggestions', '475B3025-938B-43D9-B227-96636C04A029'),
+    ('MJ: Field Suggestions', '4ED5C8F8-DBD2-485C-8B79-E45173F3DFAC'),
+    ('MJ: Field Suggestions', '4FB5DB26-E1CD-41FF-A5AD-41DAD9CCF68E'),
+    ('MJ: Field Suggestions', 'F1113994-78B4-46E3-92C5-F82039E43142'),
+    ('MJ: Field Suggestions', '00AF9D5F-1F8E-4AC6-B54F-D33EA803A8AE'),
+    ('MJ: Field Suggestions', '375734A9-67AA-4841-90A4-9ACFB308C757'),
+    ('MJ: Field Suggestions', '2D410ABF-0AE6-4599-8AC8-734158064ED2'),
+    ('MJ: Field Suggestions', 'D73E1F8B-4CCC-42A4-AAB0-8B3D373A9537'),
+    ('MJ: Field Suggestions', 'CDA440F7-7577-4B7E-8EFE-32C8F9948094'),
+    ('MJ: Field Suggestions', 'CEAA5B74-E10A-44DE-A4CF-5B00E6325D71'),
+    ('MJ: Field Suggestions', 'B1B3CB4E-CB36-4DC1-A79C-02B2F2E9AC8A'),
+    ('MJ: Field Suggestions', '5FCC6435-E1D6-463B-AA21-14771EFE8B9A'),
+    ('MJ: Field Suggestions', '83D678C3-BCB8-450B-BE2B-3E46BF5F9894'),
     ('MJ: File Storage Account Permissions', '79A45295-2080-56FD-93A4-D995CA5382E7'),
     ('MJ: File Storage Account Permissions', '0ADD75FF-B902-55D7-81AB-DC6535E81749'),
     ('MJ: File Storage Accounts', '636E204B-12CB-4D67-A861-09DA9C825BA3'),
@@ -2605,7 +2656,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Tags', 'B72B022E-BF23-4679-B0BF-FE019CD81F9E'),
     ('MJ: Tags', 'E8395B0F-463E-490F-9242-5774EE010CE9'),
     ('MJ: Tags', '11A77C04-1F0F-4314-BC96-AC6E321E67CC'),
-    ('MJ: Tags', '1D9569F0-34FD-488E-A82C-F47D5C64F0EC'),
+    ('MJ: Tags', '1D9569F0-34FD-488E-A82C-F47D5C64F0EC');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Tags', '1671BA40-8CE0-4924-BF6C-D0EBB943C939'),
     ('MJ: Tags', 'DAA6A8B1-B67F-423E-B882-171CE8C7B8AD'),
     ('MJ: Tags', '56F0C288-1D9E-43EB-B937-C748B92674FE'),
@@ -2654,9 +2707,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Tags', '16C74C89-C651-42AF-B7B0-FB4FA9F1DCD1'),
     ('MJ: Tags', '45EAF467-88B9-4123-B6D2-1428444ED985'),
     ('MJ: Tags', '055889A1-A800-45E9-B31C-176049BFE13A'),
-    ('MJ: Tags', '399D344B-C810-4166-9FAF-B5FE0112D6C7');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Tags', '399D344B-C810-4166-9FAF-B5FE0112D6C7'),
     ('MJ: Tags', 'AC9749AC-7584-44BA-A005-A625B9F21290'),
     ('MJ: Tags', '2692C222-50BD-4F53-8C0B-DF7B9017C98D'),
     ('MJ: Tags', 'CB0167D5-C696-4191-B346-F9F821FB151B'),
@@ -3107,7 +3158,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: User Roles', 'DD9C91B3-A98B-5BA8-986C-48B5958FFAD3'),
     ('MJ: User Roles', '8EE2D4C4-973C-5A44-AA17-698A9C205D81'),
     ('MJ: User Roles', '7EE5CEB4-84D7-5846-B4BB-498096E4FD4D'),
-    ('MJ: User Roles', '85824B01-F3C8-55B2-983B-01DE38F03766'),
+    ('MJ: User Roles', '85824B01-F3C8-55B2-983B-01DE38F03766');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: User Roles', 'ECE71276-DA39-5A5E-A04A-A87746503E91'),
     ('MJ: User Roles', '57F599AD-B3CB-5BD7-8E15-C30ED61C36F2'),
     ('MJ: User Roles', 'F0E683BC-7286-544F-B5A6-524193ECF54D'),
@@ -3156,9 +3209,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: User Roles', 'B961BEAD-A8BC-5BEB-BBFB-0AA783B14A56'),
     ('MJ: User Roles', 'B9E7DDB4-673B-5511-B875-F6F11CDB81A4'),
     ('MJ: User Roles', '18B3CE16-5F13-5290-8230-82EA49CDFCE2'),
-    ('MJ: User Roles', 'CEC5A61D-C6DA-53CA-9391-71C3C320AD49');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: User Roles', 'CEC5A61D-C6DA-53CA-9391-71C3C320AD49'),
     ('MJ: User Roles', '4F852DE3-E5DA-5A83-A8FC-BB03B7DFFA35'),
     ('MJ: User Roles', 'B40FD1E6-3142-5F81-BE18-D1F8CF5E97BC'),
     ('MJ: User Roles', '3C6E6EE9-AC60-51A8-AA3A-2F5F5274DD9D'),
@@ -3609,7 +3660,9 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Users', '1179A881-E04A-5F6C-B3F3-D1012F1251BF'),
     ('MJ: Users', 'D8358483-F1DC-575F-899D-2D1BD7C36BFC'),
     ('MJ: Users', 'E169C7DE-625F-5408-A682-AD1007D4A939'),
-    ('MJ: Users', 'A32B93AA-945D-53A9-9155-A278176DF084'),
+    ('MJ: Users', 'A32B93AA-945D-53A9-9155-A278176DF084');
+
+INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Users', '371E91ED-5136-56A6-855A-363FA75E9185'),
     ('MJ: Users', '8F742F19-3394-5FA5-9D6F-18EAB7DC1CD2'),
     ('MJ: Users', '6A47C6ED-601F-5907-9E69-AA7FBB5573D4'),
@@ -3658,9 +3711,7 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Users', '4E59C6FC-39B5-572A-8390-F7E60C1F5DD6'),
     ('MJ: Users', 'B24D83EC-C5BD-50E5-A537-F10FADF2B8BB'),
     ('MJ: Users', 'BF021AF3-1ACA-587B-AB2A-0D79D4ED96B8'),
-    ('MJ: Users', 'E539B7A1-1AFD-550B-B6F8-DEA3273B233D');
-
-INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Users', 'E539B7A1-1AFD-550B-B6F8-DEA3273B233D'),
     ('MJ: Users', '7BF167D4-F18A-5824-ACC5-D117D725938D'),
     ('MJ: Users', '4CD56C1F-AD2F-598C-A4B2-20692F0C1ED1'),
     ('MJ: Users', 'B383D7ED-A421-59EC-81E4-3CCEB613B751'),

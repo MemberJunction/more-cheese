@@ -63,7 +63,37 @@
             "ContentSizeBytes": "17042",
             "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
             "ForceToolsOnly": false,
-            "SkipEmbeddings": true
+            "SkipEmbeddings": true,
+            "Configuration": {
+              "suggestions": [
+                {
+                  "SuggestionID": "D3898B7E-E822-4129-8FE0-828C3E99120A",
+                  "Domain": "slides",
+                  "ArtifactID": "C10F0002-1CF0-451D-A002-000000000002",
+                  "Anchor": {
+                    "domain": "slides",
+                    "slideId": "slide-3",
+                    "slideNumber": 3,
+                    "regionId": "right",
+                    "elementId": "right"
+                  },
+                  "SlideID": "slide-3",
+                  "RegionID": "right",
+                  "Field": "region-markdown",
+                  "OriginalSlice": "### +11.8% Planned Growth Without Dues Hike\n- **Zero Base Dues Increase** for Tier-1 Micro-Creameries (`< 15,000 kg/yr`) in FY2027\n- **Marketplace Take-Rate & Sponsorships** expand to `$1.04M` (`+79% YoY`)\n- **`ICF-STD-101 v2.0` Accreditation Fees** add `+$240K` high-margin recurring compliance revenue\n- **Target Operating Surplus:** `+$510K` (`6.7%` margin) after funding `$320K` Circular Grants",
+                  "OriginalText": "### +11.8% Planned Growth Without Dues Hike\n- **Zero Base Dues Increase** for Tier-1 Micro-Creameries (`< 15,000 kg/yr`) in FY2027\n- **Marketplace Take-Rate & Sponsorships** expand to `$1.04M` (`+79% YoY`)\n- **`ICF-STD-101 v2.0` Accreditation Fees** add `+$240K` high-margin recurring compliance revenue\n- **Target Operating Surplus:** `+$510K` (`6.7%` margin) after funding `$320K` Circular Grants",
+                  "ProposedReplacement": "### +11.8% Planned Growth Without Dues Hike\n- **Zero Base Dues Increase** for Tier-1 Micro-Creameries (`< 15,000 kg/yr`) in FY2027\n- **Marketplace Take-Rate & Sponsorships** expand to `$1.12M` (`+93% YoY`, incl. Platinum Pavilion)\n- **`ICF-STD-101 v2.0` Accreditation Fees** add `+$240K` high-margin recurring compliance revenue\n- **Target Operating Surplus:** `+$510K` (`6.7%` margin) after funding `$320K` Circular Grants",
+                  "SuggestedText": "### +11.8% Planned Growth Without Dues Hike\n- **Zero Base Dues Increase** for Tier-1 Micro-Creameries (`< 15,000 kg/yr`) in FY2027\n- **Marketplace Take-Rate & Sponsorships** expand to `$1.12M` (`+93% YoY`, incl. Platinum Pavilion)\n- **`ICF-STD-101 v2.0` Accreditation Fees** add `+$240K` high-margin recurring compliance revenue\n- **Target Operating Surplus:** `+$510K` (`6.7%` margin) after funding `$320K` Circular Grants",
+                  "Rationale": "Syncs Slide 3 callout with the proposed C6 upward revision ($1.04M → $1.12M) in the FY2026–2027 Consolidated Budget workbook after the closed Platinum Equipment Pavilion deal.",
+                  "AuthorName": "Marketing Agent",
+                  "AuthorID": "4A7B4F1D-C536-409F-9206-F36FDEE64EDF",
+                  "AuthorUserID": "4A7B4F1D-C536-409F-9206-F36FDEE64EDF",
+                  "IsAgent": true,
+                  "CreatedAt": "2026-11-19T14:05:00.000Z",
+                  "Status": "Pending"
+                }
+              ]
+            }
           },
           "primaryKey": {
             "ID": "C10F0002-1CF0-451D-B002-000000000002"

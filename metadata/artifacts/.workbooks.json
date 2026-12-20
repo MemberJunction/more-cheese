@@ -25,7 +25,36 @@
             "ContentSizeBytes": "142165",
             "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
             "ForceToolsOnly": false,
-            "SkipEmbeddings": true
+            "SkipEmbeddings": true,
+            "Configuration": {
+              "suggestions": [
+                {
+                  "SuggestionID": "A0728E9B-5443-40A2-A5A9-D555EDFA9F2C",
+                  "Domain": "spreadsheet",
+                  "ArtifactID": "C10F0003-1CF0-454E-A001-000000000001",
+                  "Anchor": {
+                    "domain": "spreadsheet",
+                    "sheet": "Executive Summary",
+                    "sheetId": "sheet-1",
+                    "range": "C6",
+                    "cellAddress": "C6"
+                  },
+                  "SheetID": "sheet-1",
+                  "Range": "C6",
+                  "OriginalSlice": "$1,040,000.00",
+                  "CurrentDisplayValue": "$1,040,000.00",
+                  "ProposedReplacement": "1120000",
+                  "ProposedValue": "1120000",
+                  "Rationale": "Reflects the closed $85K Platinum Equipment Pavilion sponsorship deal (ICF-SPN-2026-001) and updated FY2027 Marketplace onboarding pace (+$80K net upside vs. preliminary budget).",
+                  "AuthorName": "Sage",
+                  "AuthorID": "3AB78346-897F-4238-AA6A-F10A131CC691",
+                  "AuthorUserID": "3AB78346-897F-4238-AA6A-F10A131CC691",
+                  "IsAgent": true,
+                  "CreatedAt": "2026-11-19T13:45:00.000Z",
+                  "Status": "Pending"
+                }
+              ]
+            }
           },
           "primaryKey": {
             "ID": "C10F0003-1CF0-454E-B001-000000000001"

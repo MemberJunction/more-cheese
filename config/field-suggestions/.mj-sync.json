@@ -1,0 +1,10 @@
+{
+  "entity": "MJ: Field Suggestions",
+  "filePattern": "**/.*.json",
+  "relatedEntities": {
+    "MJ: Conversation Details": {
+      "entity": "MJ: Conversation Details",
+      "foreignKey": "ConversationID"
+    }
+  }
+}

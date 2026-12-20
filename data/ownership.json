@@ -939,6 +939,16 @@
       "tier": "config",
       "classification": "config",
       "reason": "Second pass binding OwnerEntityID and OwnerRecordID on ICF Split Tests to their target MJ: Pages records"
+    },
+    "comments": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Real-world anchored MJ: Comments threads (with @User/@Agent mentions and replies) across flagship More Cheese Organizations, People, Committees, Deals, Elections, Products, and Orders"
+    },
+    "field-suggestions": {
+      "tier": "config",
+      "classification": "config",
+      "reason": "Pending MJ: Field Suggestions rows (with verifiable evidence pointers) targeting flagship More Cheese records"
     }
   }
 }

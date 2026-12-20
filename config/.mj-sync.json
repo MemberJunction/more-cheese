@@ -8,8 +8,14 @@
     "outputDirectory": "../migrations/codegen/config",
     "formatAsMigration": true,
     "schemaPlaceholders": [
-      { "schema": "__mj", "placeholder": "${mjSchema}" },
-      { "schema": "morecheese_members", "placeholder": "${flyway:defaultSchema}" }
+      {
+        "schema": "__mj",
+        "placeholder": "${mjSchema}"
+      },
+      {
+        "schema": "morecheese_members",
+        "placeholder": "${flyway:defaultSchema}"
+      }
     ]
   },
   "directoryOrder": [
@@ -73,6 +79,8 @@
     "page-versions",
     "pages-publish",
     "page-domains-default",
-    "split-tests-owner"
+    "split-tests-owner",
+    "comments",
+    "field-suggestions"
   ]
 }

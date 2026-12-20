@@ -1,0 +1,564 @@
+[
+  {
+    "primaryKey": {
+      "ID": "2C4981BB-4985-4D7C-8C0F-42A46024C94B"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Name": "Sub-$200K micro-creamery margin relief",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0001-1CF0-4D0C-A002-000000000002",
+      "AnchorType": "DocBlock",
+      "AnchorKey": "blk-economy-takeaway-1",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Four Structural Takeaways",
+        "sectionDisplayName": "Four Structural Takeaways",
+        "blockId": "blk-economy-takeaway-1",
+        "quotedText": "Conversely, sub-`$200K` micro-creameries operating single-channel wholesale models face acute working-capital strain from 22% cumulative farm-gate milk and packaging inflation since 2021."
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "4AD297B8-0AA0-4B67-BCC6-4092E38D019C"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"AEC60CE2-171F-56A4-85B4-D85E88724414\",\"name\":\"Desmond Oyelaran\"} @{\"type\":\"user\",\"id\":\"4DD2FE1E-65D9-52F5-9623-A4592C8BF9EC\",\"name\":\"Wei-Lin Tsai\"} — before we finalize the Board deck, can we segment our active member roster to see how many sub-$200K farmstead members are currently relying on single-channel wholesale? @{\"type\":\"agent\",\"id\":\"746CD1E8-CB8D-49A4-BE69-D0F208A0B462\",\"name\":\"Database Research Agent\"} please cross-check dues renewal rates for that tier.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "325BA0CA-50FD-4729-9E7B-2F28D32BDE43"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+            "Message": "Agreed, @{\"type\":\"user\",\"id\":\"C5045DB1-5FA7-5B3F-820E-2F9A9355643B\",\"name\":\"Marguerite Ashdown\"}. We should pair the FY2027 zero-dues-hike commitment with targeted onboarding to the ICF Global Marketplace so micro-creameries can capture DTC margins faster.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "B3E67902-DED6-449B-AFB7-0BD6E9E41963"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Database Research Agent",
+            "Message": "I reviewed the member cohort structure across chapters: smaller farmstead members show higher churn sensitivity during inflationary quarters than >$500K diversified peers. Recommending a targeted renewal outreach list prioritizing single-channel wholesale accounts with open FY2027 invoices.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "86F7FC92-AD9A-4F04-8449-7E7ABE5E8968"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "Name": "Whey valorization credit benchmark",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0001-1CF0-4D0C-A002-000000000002",
+      "AnchorType": "DocBlock",
+      "AnchorKey": "blk-economy-cost-insight",
+      "AnchorMetadata": {
+        "anchorDisplayName": "3. Creamery Cost Structure & Unit-Economics Evolution",
+        "sectionDisplayName": "3. Creamery Cost Structure & Unit-Economics Evolution",
+        "blockId": "blk-economy-cost-insight",
+        "quotedText": "The `$3.45/kg` net cost gap between median and top-quartile creameries explains nearly the entire dispersion in creamery survival rates since 2022."
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "C15C03D0-E953-48D9-A385-40B1D52F0931"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"B2D5059B-AB6B-5143-A170-5A935CAA648F\",\"name\":\"Noor Rahimi\"} @{\"type\":\"agent\",\"id\":\"E614D2BF-7C52-4A71-B90A-8C8DBB55BCFB\",\"name\":\"Research Agent\"} — readers always ask whether the -$1.10/kg whey valorization credit assumes capital grants or unsubsidized payback. Should we cite the companion 24-farmstead engineering audit (`ICF-RES-2026-04`) directly in this callout?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "64D0CC44-0BD7-4D61-8FE7-3A9A45921E17"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Research Agent",
+            "Message": "Yes — adding an inline citation to ICF-RES-2026-04 clarifies that ricotta/whey-butter recovery and chiller desuperheaters achieve positive unsubsidized IRR, while biogas CHP projects generally rely on regional energy rebates. That preempts Board scrutiny on the $3.45/kg gap.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "BADB76FE-061D-45F6-B39A-4182D34A9C09"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=i.halloway@morecheese.example",
+      "Name": "Succession fund messaging alignment",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0001-1CF0-4D0C-A002-000000000002",
+      "AnchorType": "DocBlock",
+      "AnchorKey": "blk-economy-pillar-4",
+      "AnchorMetadata": {
+        "anchorDisplayName": "5. Five-Year Outlook (2027–2031) & Strategic Imperatives for ICF",
+        "sectionDisplayName": "5. Five-Year Outlook (2027–2031) & Strategic Imperatives for ICF",
+        "blockId": "blk-economy-pillar-4",
+        "quotedText": "Double annual apprentice stipends and launch a `$4.5M` revolving cooperative buyout guarantee facility to prevent generational loss of heritage creameries."
+      },
+      "IsResolved": true,
+      "ResolvedByUserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "ResolvedAt": "2026-11-18T16:40:00.000Z"
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "A9AF696F-0AD4-4117-B68B-A3520BBA4B10"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=i.halloway@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"C5045DB1-5FA7-5B3F-820E-2F9A9355643B\",\"name\":\"Marguerite Ashdown\"} @{\"type\":\"agent\",\"id\":\"4A7B4F1D-C536-409F-9206-F36FDEE64EDF\",\"name\":\"Marketing Agent\"} — can we confirm the $4.5M revolving guarantee figure matches the Q4 Executive Board slides before we quote it in the Madison keynote press release?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "288776BD-2DE6-427E-828C-044BD058CEA5"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Marketing Agent",
+            "Message": "Confirmed aligned with the FY2027 Strategic Plan messaging. Highlighting the revolving (non-grant) structure in the press release will resonate strongly with endowment stewards and cooperative lenders.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "97D6F99C-0CEA-41A0-AF1B-D0F6959D5751"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "Message": "Verified against the Q4 Endowment & Reserve workbook — we're cleared to quote $4.5M as the revolving cooperative buyout guarantee. Resolving this thread.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "0ADDD832-BC16-485D-BC56-F523B13533EE"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Name": "25% retaliatory tariff elasticity check",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0001-1CF0-4D0C-A003-000000000003",
+      "AnchorType": "DocBlock",
+      "AnchorKey": "blk-tariff-finding-1",
+      "AnchorMetadata": {
+        "anchorDisplayName": "Key Quantitative Findings",
+        "sectionDisplayName": "Key Quantitative Findings",
+        "blockId": "blk-tariff-finding-1",
+        "quotedText": "Under a **25% retaliatory ad valorem tariff scenario**, landed wholesale costs for aged Comté AOP, Parmigiano Reggiano DOP, and Roquefort AOP jump by **+$4.60 to +$6.85/kg**, pushing retail counters above the psychological `$52–$60/kg` cliff where unit velocity drops **-19.4% to -26.8%**."
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "4C5B65EB-3B7F-467F-B428-1D87E8791E61"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"E2DD1B07-031D-5CE3-932D-52A81912D3C1\",\"name\":\"Ruben Castellanos\"} — European importers are asking how much of the 2026 World Cheese Congress trade forum should focus on the $52–$60/kg elasticity cliff. @{\"type\":\"agent\",\"id\":\"E614D2BF-7C52-4A71-B90A-8C8DBB55BCFB\",\"name\":\"Research Agent\"} can you compare Table 2's Roquefort vs. Comté volume drops for our keynote talking points?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "6D3672C2-831B-4E7A-9B5B-8FCCB153FFC1"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Research Agent",
+            "Message": "In Table 2, Comté AOP moves from $46.90 to $54.20/kg (+$7.30, -21.5% volume), while Roquefort AOP moves from $51.80 to $57.50/kg (+$5.70, -23.4% volume). Roquefort already sits above $50/kg at baseline, so every incremental dollar carries steeper elasticity — a strong argument for the small-creamery TRQ carve-out.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "1601494F-5911-4E45-9EB5-89C8402F9D78"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+      "Name": "Le Havre → Newark summer customs dwell",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0001-1CF0-4D0C-A003-000000000003",
+      "AnchorType": "DocBlock",
+      "AnchorKey": "blk-tariff-port-audit",
+      "AnchorMetadata": {
+        "anchorDisplayName": "1.1 Port-by-Port Transit Reliability & Thermal Excursion Audit",
+        "sectionDisplayName": "1.1 Port-by-Port Transit Reliability & Thermal Excursion Audit",
+        "blockId": "blk-tariff-port-audit",
+        "quotedText": "| **Le Havre → Newark (Sea Reefer)** | 340 | 16.4 days | $0.76 | 16.8% | 5.9% | Newark Customs Exam Yard (Summer) |"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "E3D5B1F8-542E-453D-A71A-C66681CF4C5E"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"B2D5059B-AB6B-5143-A170-5A935CAA648F\",\"name\":\"Noor Rahimi\"} @{\"type\":\"agent\",\"id\":\"3AB78346-897F-4238-AA6A-F10A131CC691\",\"name\":\"Sage\"} — 16.8% thermal excursions on Le Havre → Newark is nearly double Rotterdam → Montreal (9.4%). Should we route summer 2027 World Cheese Congress competition wheels through Montreal instead of Newark?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "D0513361-7606-425E-99F8-D2A5AC14B147"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Sage",
+            "Message": "Strong operational idea. Routing high-value competition entries via Rotterdam → Montreal (9.4% excursion rate, 3.4% mean shrink vs. 5.9% at Newark) combined with pre-filed digital ICF-STD-101 dossiers (-62% secondary exam holds) meaningfully reduces rind-damage risk for July–August arrivals.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "FF241786-158F-443D-9FD2-486D4E8E6CEF"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+      "Name": "Q1 2027 Shared Reefer Pool launch readiness",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0001-1CF0-4D0C-A003-000000000003",
+      "AnchorType": "DocBlock",
+      "AnchorKey": "blk-tariff-rec-2",
+      "AnchorMetadata": {
+        "anchorDisplayName": "4. Policy & Commercial Recommendations",
+        "sectionDisplayName": "4. Policy & Commercial Recommendations",
+        "blockId": "blk-tariff-rec-2",
+        "quotedText": "**Launch the ICF Transatlantic Shared Reefer Pool (Q1 2027):** Aggregate weekly LCL bookings from Alpine, French, Italian, and Benelux member creameries into scheduled Le Havre → Montreal/Newark FCL sailings with shared cellular thermal telemetry and automated excursion insurance."
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "9D361AAF-89A3-4814-B757-7A409A48A7AF"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"C5045DB1-5FA7-5B3F-820E-2F9A9355643B\",\"name\":\"Marguerite Ashdown\"} @{\"type\":\"user\",\"id\":\"D4FB2DCA-6394-5205-A44F-D3C8C2D68C45\",\"name\":\"Ingrid Halloway\"} — if we open pilot signups for the Q1 2027 Shared Reefer Pool to member creameries under 250 metric tons/year, we could lock in the $0.74/kg FCL rate before peak spring shipping.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "9A94517E-1D41-47CA-8200-873A8E54A42B"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=i.halloway@morecheese.example",
+            "Message": "Love it. Once Legal signs off on the excursion-insurance SLA (<= 6.0 °C continuous), @{\"type\":\"user\",\"id\":\"B2D5059B-AB6B-5143-A170-5A935CAA648F\",\"name\":\"Noor Rahimi\"} and I can draft the Alpine & Benelux chapter launch email series.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "E0CE3209-1E9D-4270-AA2A-EB3C8CF9B722"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=n.rahimi@morecheese.example",
+      "Name": "Cold-Dormancy Paradox comms framing",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0001-1CF0-4D0C-A001-000000000001",
+      "AnchorType": "DocBlock",
+      "AnchorKey": "blk-rawmilk-cold-dormancy",
+      "AnchorMetadata": {
+        "anchorDisplayName": "3.2 Critical Inflection Dynamics: Why Day 14–30 Determines Safety",
+        "sectionDisplayName": "3.2 Critical Inflection Dynamics: Why Day 14–30 Determines Safety",
+        "blockId": "blk-rawmilk-cold-dormancy",
+        "quotedText": "Cellars operated below `6.0 °C` (frequently used by cautious North American creameries to suppress molds) **slowed** *L. monocytogenes* die-off by **34%** compared to traditional `11.0–12.5 °C` ripening caves!"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "572DEFF3-6D15-4AD8-AEDA-BD1FF3A8DBCC"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=n.rahimi@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"D4FB2DCA-6394-5205-A44F-D3C8C2D68C45\",\"name\":\"Ingrid Halloway\"} @{\"type\":\"agent\",\"id\":\"E614D2BF-7C52-4A71-B90A-8C8DBB55BCFB\",\"name\":\"Research Agent\"} — this finding is going to surprise North American cheesemakers! How should we frame it so it doesn't get misread as \"turn off your refrigeration\"?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "ADBBD829-6F6C-4C2A-977B-ACAFA097979A"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Research Agent",
+            "Message": "Always pair the 34% die-off figure with its two boundary conditions from Section 3.2: (1) core pH <= 5.25 within 14 hours, and (2) core Aw <= 0.940 with S/M >= 4.0%. Without those hurdles, warming a cave increases risk — especially in high-moisture soft-ripened styles.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "BEBD0D42-3368-4EAF-8E52-9B992015DD52"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=i.halloway@morecheese.example",
+            "Message": "Spot on — let's include a bold \"Conditions Required\" sidebar box when we adapt this for the Food Safety Committee quarterly webinar deck.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "56431E69-C66E-425C-828A-9CD2D9030027"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Name": "ICF-STD-101 v2.0 Q4 member ballot readiness",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0001-1CF0-4D0C-A001-000000000001",
+      "AnchorType": "DocBlock",
+      "AnchorKey": "blk-rawmilk-rec-1",
+      "AnchorMetadata": {
+        "anchorDisplayName": "5. Strategic Recommendations & Governance Roadmap",
+        "sectionDisplayName": "5. Strategic Recommendations & Governance Roadmap",
+        "blockId": "blk-rawmilk-rec-1",
+        "quotedText": "**Ratify `ICF-STD-101 v2.0` by Member Ballot (Q4 2026):** Submit the formal three-pathway equivalence standard to the ICF Standards Committee and member voting roll for ratification ahead of the 2027 World Cheese Congress."
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "CA14C865-340A-43EB-A86B-7061820BDA21"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "Message": "@{\"type\":\"user\",\"id\":\"AEC60CE2-171F-56A4-85B4-D85E88724414\",\"name\":\"Desmond Oyelaran\"} @{\"type\":\"agent\",\"id\":\"3AB78346-897F-4238-AA6A-F10A131CC691\",\"name\":\"Sage\"} — let's verify all prerequisite review items for the Q4 2026 ratification ballot. Are the micro-creamery telemetry kit cost estimates ($1,840 upfront) signed off by the Standards Committee?",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "90E19940-5D9B-4F71-824B-956C7EBAFC33"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "AI",
+            "AgentID": "@lookup:MJ: AI Agents.Name=Sage",
+            "Message": "The 38-creamery cohort covers 114 lots with 93.0% passing without intervention, and all 8 variance lots are fully documented with remediation protocols in Section 3.3. Only two sign-offs remain before opening the ballot: (1) Standards Committee approval of the $1,840 kit calibration schedule, and (2) Food Safety Committee mission-statement update aligning stewardship language.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  }
+]
