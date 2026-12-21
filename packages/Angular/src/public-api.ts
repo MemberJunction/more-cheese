@@ -24,6 +24,9 @@ export { PersonMembershipComponent } from './lib/custom/form-panels/person-membe
 // Staff section contributor (Common's Organization form): importing fires @RegisterClass.
 import './lib/custom/form-panels/organization-staff-membership.contributor';
 export { MoreCheeseStaffContributor } from './lib/custom/form-panels/organization-staff-membership.contributor';
+// Sonar scores on People and Organizations (Sonar itself stays entity-agnostic): importing fires @RegisterClassEx.
+import './lib/custom/form-panels/sonar-scores.panel';
+export { PersonSonarScoresPanel, OrganizationSonarScoresPanel } from './lib/custom/form-panels/sonar-scores.panel';
 
 // Re-export for consumers + the host class-registration manifest
 export { GeneratedFormsModule } from './lib/generated/generated-forms.module';
