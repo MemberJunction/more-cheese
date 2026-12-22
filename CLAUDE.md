@@ -57,6 +57,9 @@ The edits in the **MJ repo** — root `package.json`, `mj.config.cjs`,
 MJAPI/MJExplorer `package.json`, the bootstrap import, the lockfile — are local
 to your machine. **Never commit them to MJ.**
 
+### 6. L0→L4 & Desktop/Electron compatibility
+Declare `"mjUILayer"` (`runtime` on `Entities`, `surface` on `Angular`). Never import `@angular/router`, `window.location`, or `localStorage`; use `NavigationService`/`FormNavigationEvent` + `ProviderToUse`. See [`angular.md`](.claude/rules/angular.md).
+
 ---
 
 ## Repository structure
