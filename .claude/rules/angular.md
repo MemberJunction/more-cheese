@@ -18,7 +18,7 @@ More Cheese must stay compatible with both **MJ Explorer (web)** and **MJ Deskto
 
 | Layer | `"mjUILayer"` | Package / Scope | Rules |
 |---|---|---|---|
-| **L0** | `"runtime"` | `packages/Entities` (`@mj-biz-apps/more-cheese-entities`) | Pure TypeScript only — zero `@angular/*`, zero DOM, importable from Explorer, Electron, Node, and tests. |
+| **L0** | `"runtime"` | `packages/Entities`, `packages/Server` (`more-cheese-entities`, `more-cheese-server`) | Pure TypeScript only — zero `@angular/*`, zero DOM, importable from Explorer, Electron, Node, and tests. |
 | **L1** | `"widgets"` | Presentational Angular widgets (if split out) | Props in (`@Input()`), events out (`@Output()`), zero data access, zero navigation. |
 | **L2** | `"widgets"` | Composite Angular widgets (if split out) | May read data via `ProviderToUse` only; emit intent events; zero `@angular/router` or `@memberjunction/ng-shared`. |
 | **L3** | `"surface"` | `packages/Angular` (`@mj-biz-apps/more-cheese-ng`) | Explorer forms, form panels, and resources. Keep thin; navigate via `NavigationService` or `FormNavigationEvent` only. |
@@ -28,7 +28,7 @@ Desktop / Electron invariants for all client code here:
 - **Never import or declare `@angular/router`** (`Router`, `ActivatedRoute`, `RouterModule`) — host shells own navigation; forms and panels emit `FormNavigationEvent` or call `NavigationService`.
 - **Never mutate browser URLs or storage** (`window.location`, `history.pushState`, `localStorage`, `sessionStorage`) — persist user preferences via `UserInfoEngine`.
 - **Always thread `ProviderToUse`** (`RunView.FromMetadataProvider(provider)`, `new RunQuery(provider)`) rather than assuming a single global provider.
-- **Keep `"mjUILayer"` accurate** in every package's `package.json` (`"runtime"` for `Entities`, `"surface"` for `Angular`).
+- **Keep `"mjUILayer"` accurate** in every package's `package.json` (`"runtime"` for `Entities`/`Server`, `"surface"` for `Angular`).
 
 ## Standalone vs NgModule
 

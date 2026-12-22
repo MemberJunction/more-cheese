@@ -58,7 +58,7 @@ MJAPI/MJExplorer `package.json`, the bootstrap import, the lockfile — are loca
 to your machine. **Never commit them to MJ.**
 
 ### 6. L0→L4 & Desktop/Electron compatibility
-Declare `"mjUILayer"` (`runtime` on `Entities`, `surface` on `Angular`). Never import `@angular/router`, `window.location`, or `localStorage`; use `NavigationService`/`FormNavigationEvent` + `ProviderToUse`. See [`angular.md`](.claude/rules/angular.md).
+Declare `"mjUILayer"` (`runtime`: `Entities`/`Server`, `surface`: `Angular`). Never import `@angular/router`, `window.location`, or `localStorage`; use `NavigationService`/`FormNavigationEvent` + `ProviderToUse`. See [`angular.md`](.claude/rules/angular.md).
 
 ---
 

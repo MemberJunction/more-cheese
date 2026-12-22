@@ -14,7 +14,7 @@
 3. **Single-copy invariant.** `@memberjunction/*` and sibling `@mj-biz-apps/*` packages are `peerDependencies` (caret or bounded ranges), never hard `dependencies`. Never run `npm install` inside a subfolder of a linked MJ workspace.
 4. **Linked MJ wiring stays local-only.** Never commit local wiring edits to the parent MJ repo.
 5. **L0→L4 UI Layering & Desktop/Electron Compatibility.** Keep More Cheese permanently compatible with both MJ Explorer (web) and **MJ Desktop (Electron)**:
-   - **L0 (`"mjUILayer": "runtime"`)** — `packages/Entities` (`@mj-biz-apps/more-cheese-entities`): pure TypeScript, zero `@angular/*`, zero DOM.
+   - **L0 (`"mjUILayer": "runtime"`)** — `packages/Entities` (`@mj-biz-apps/more-cheese-entities`) & `packages/Server` (`@mj-biz-apps/more-cheese-server`): pure TypeScript, zero `@angular/*`, zero DOM.
    - **L1 / L2 (`"mjUILayer": "widgets"`)** — reusable presentational & composite Angular widgets: `@Input()`/`@Output()` contracts, data access strictly via `ProviderToUse`, zero `@angular/router` or `@memberjunction/ng-shared`.
    - **L3 (`"mjUILayer": "surface"`)** — `packages/Angular` (`@mj-biz-apps/more-cheese-ng`): entity forms, form panels, and resources; zero `@angular/router`; navigate via `NavigationService` or `FormNavigationEvent`.
    - **L4 (`"mjUILayer": "shell"`)** — host shells (MJ Explorer web, MJ Desktop / Electron, standalone apps) own routing, windowing, auth, and providers.
