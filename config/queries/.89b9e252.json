@@ -14,7 +14,28 @@
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": false,
     "IsMaterialized": false,
-    "SkipEmbeddings": false
+    "SkipEmbeddings": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+          "config": {
+            "chartType": "combo",
+            "categoryField": "CohortYear",
+            "valueField": "TotalRevenue",
+            "op": "sum",
+            "secondaryValueField": "MemberCount",
+            "secondaryOp": "sum",
+            "secondaryLabel": "Members",
+            "sortBy": "category",
+            "showDataLabels": false,
+            "legendPosition": "bottom",
+            "valueFormat": "currency"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "89B9E252-9F66-473F-898B-02FB91C96F10"

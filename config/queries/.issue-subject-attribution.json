@@ -14,7 +14,27 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": true,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Kanban",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Kanban",
+          "config": {
+            "groupByField": "IssueStatus",
+            "swimlaneField": "Priority",
+            "titleField": "Title",
+            "subtitleField": "IssueNumber",
+            "badgeField": "Severity",
+            "dueDateField": "LatestStatusTimestamp",
+            "priorityField": "Priority",
+            "includeUnassignedColumn": false,
+            "allowCardDrag": false,
+            "enableQuickAdd": false
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "48A59AD5-A247-4238-BD58-E42B32963251"

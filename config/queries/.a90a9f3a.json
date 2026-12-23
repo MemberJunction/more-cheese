@@ -12,7 +12,25 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": false,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Map",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Map",
+          "config": {
+            "renderMode": "cluster",
+            "colorByField": "MemberSegment",
+            "labelField": "MemberName",
+            "latitudeField": "Latitude",
+            "longitudeField": "Longitude",
+            "regionField": "Country",
+            "clusterEnabled": true,
+            "showUnmappedIndicator": true
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "A90A9F3A-BD11-4574-BD1F-701E2F6E0E51"
