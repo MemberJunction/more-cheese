@@ -1,0 +1,17 @@
+{
+  "entity": "MJ: ML Evaluation Protocols",
+  "filePattern": "**/.*.json",
+  "pull": {
+    "createNewFileIfNotFound": true,
+    "newFileName": ".ps-model-rebuild.json",
+    "appendRecordsToExistingFile": false,
+    "updateExistingRecords": true,
+    "excludeFields": [
+      "__mj_CreatedAt",
+      "__mj_UpdatedAt",
+      "__mj_DeletedAt"
+    ],
+    "ignoreNullFields": true,
+    "ignoreVirtualFields": true
+  }
+}
