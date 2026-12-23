@@ -337,7 +337,7 @@
       "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
       "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Competition Entries",
       "Name": "MoreCheese — Competition Medals by Style & Outcome (Pivot Data Bars)",
-      "Description": "World Cheese Cup 2022+ cross-tab of Cheese Style Category against Medal Result featuring inline proportional Data Bars, % of Row distribution, and cell drill-down.",
+      "Description": "World Cheese Cup 2022+ cross-tab of Cheese Style Category against Medal Result featuring inline proportional Data Bars, distinct per-column color scale, medal icons, % of Row distribution, and cell drill-down.",
       "CategoryID": null,
       "IsShared": true,
       "IsDefault": false,
@@ -376,7 +376,10 @@
               ],
               "showGrandTotals": true,
               "showSubtotals": false,
-              "cellVisualization": "databars"
+              "cellVisualization": "databars",
+              "colorScale": "distinct-columns",
+              "colorByColumn": true,
+              "iconSet": "medals"
             }
           }
         ]
