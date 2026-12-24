@@ -31,6 +31,20 @@
               "allowMultipleExpanded": true,
               "panels": [
                 {
+                  "id": "cmd-member-360-dashboard",
+                  "type": "dashboard",
+                  "title": "Member 360 Insights",
+                  "icon": "fa-solid fa-gauge-high",
+                  "dashboardId": "5AB067B6-FF8E-4ECB-A542-7AD9294EB04F",
+                  "dashboardName": "MoreCheese — Member 360 Insights (Record Dashboard)",
+                  "boundEntityName": "MJ_BizApps_Common: People",
+                  "entityAnchor": {
+                    "entityName": "MJ_BizApps_Common: People",
+                    "keyField": "PersonID"
+                  },
+                  "showOpenFullButton": true
+                },
+                {
                   "id": "cmd-mc-membership",
                   "type": "form-contribution",
                   "title": "MoreCheese Membership",

@@ -31,6 +31,17 @@
                 "allowMultipleExpanded": true,
                 "panels": [
                   {
+                    "id": "mp-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Member 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "5AB067B6-FF8E-4ECB-A542-7AD9294EB04F",
+                    "dashboardName": "MoreCheese — Member 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: People",
+                    "sourceForeignKeyField": "PersonID",
+                    "showOpenFullButton": true
+                  },
+                  {
                     "id": "mp-overview",
                     "type": "record-overview",
                     "title": "Member Profile",
@@ -284,7 +295,50 @@
       "CustomWhereClause": false,
       "SortState": "[{\"field\": \"LifecycleEventYear\", \"dir\": \"desc\"}]",
       "ViewTypeID": "@lookup:MJ: View Types.Name=Map",
-      "DisplayState": "{\"defaultMode\": \"map\", \"viewTypeConfigs\": [{\"viewTypeId\": \"ecc439a3-2042-4b01-80b0-c64d267684ba\", \"config\": {\"renderMode\": \"point\"}}]}"
+      "DisplayState": {
+        "defaultMode": "map",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Map",
+            "config": {
+              "renderMode": "point"
+            }
+          },
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 2,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "org-dissolved-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Organization 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "2A5B02CC-8016-4D84-A961-8C7E7EDD13AF",
+                    "dashboardName": "MoreCheese — Organization 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: Organizations",
+                    "sourceForeignKeyField": "OrganizationID",
+                    "showOpenFullButton": true
+                  },
+                  {
+                    "id": "org-dissolved-overview",
+                    "type": "record-overview",
+                    "title": "Organization Profile",
+                    "columns": 2,
+                    "maxFields": 10
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
     },
     "primaryKey": {
       "ID": "5CB88F7E-1368-5963-8973-4FC0E9D5A504"
@@ -317,7 +371,7 @@
               "showColumnFilters": false,
               "masterDetail": {
                 "enabled": true,
-                "layout": "stacked",
+                "layout": "tabbed",
                 "maxDepth": 2,
                 "allowMultipleExpanded": true,
                 "panels": [
@@ -347,6 +401,17 @@
                     "parentKeyField": "ID",
                     "viewType": "Grid",
                     "maxRows": 50
+                  },
+                  {
+                    "id": "order-customer-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Customer 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "5AB067B6-FF8E-4ECB-A542-7AD9294EB04F",
+                    "dashboardName": "MoreCheese — Member 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: People",
+                    "sourceForeignKeyField": "BillToPersonID",
+                    "showOpenFullButton": true
                   }
                 ]
               }
@@ -413,6 +478,16 @@
                 "maxDepth": 3,
                 "allowMultipleExpanded": true,
                 "panels": [
+                  {
+                    "id": "person-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Member 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "5AB067B6-FF8E-4ECB-A542-7AD9294EB04F",
+                    "dashboardName": "MoreCheese — Member 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: People",
+                    "showOpenFullButton": true
+                  },
                   {
                     "id": "person-overview",
                     "type": "record-overview",
