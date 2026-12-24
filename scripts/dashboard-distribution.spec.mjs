@@ -9,6 +9,7 @@ const read = url => readFileSync(url, 'utf8');
 const json = path => JSON.parse(read(new URL(path, root)));
 const key = (namespace, name, version) => namespace + '/' + name + '@' + version;
 const ROLE_DASHBOARDS = [1, 2, 3, 4, 5, 6].map(n => '75850004-0001-4000-8000-00000000000' + n);
+const isRecordDashboard = row => Boolean(row.fields?.UIConfigDetails?.BoundEntityName);
 const RETIRED_CLASSIC = ['5A7C9E21-4D6B-4F83-B2E7-9C1D3F5A7B60', '9F177261-C909-52F2-8ACF-475613ABFB49',
     '82858464-5FFD-5DF7-A79E-E6DADD0652CA', '74420F91-79C0-59FF-8E4B-C4A4AFDC4C83'];
 
@@ -31,7 +32,8 @@ function checkLocal(spec, url, components) {
 test('the six role dashboards resolve components, views and queries in the release seed', () => {
     const order = json('.mj-sync.json').directoryOrder;
     const dashboards = records('dashboards');
-    assert.deepEqual(dashboards.map(row => row.primaryKey.ID.toUpperCase()).sort(), ROLE_DASHBOARDS,
+    const roleDashboards = dashboards.filter(row => !isRecordDashboard(row));
+    assert.deepEqual(roleDashboards.map(row => row.primaryKey.ID.toUpperCase()).sort(), ROLE_DASHBOARDS,
         'Expected exactly the six role dashboards');
     const components = new Map(records('components').map(({ fields: f }) =>
         [key(f.Namespace, f.Name, f.Version), f]));
@@ -272,7 +274,7 @@ test('the template owns every pinned dashboard, its category and its library lin
     for (const pin of pins) {
         assert.equal(pin.Configuration.recordId.toUpperCase(), pin.Configuration.dashboardId.toUpperCase(), pin.DisplayName);
     }
-    const dashboards = records('dashboards');
+    const dashboards = records('dashboards').filter(row => !isRecordDashboard(row));
     const categories = new Set(records('dashboard-categories').filter(row => row.fields.UserID === owner)
         .map(row => row.primaryKey.ID.toUpperCase()));
     const links = records('dashboard-category-links').filter(row => row.fields.UserID === owner);
