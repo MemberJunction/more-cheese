@@ -15,9 +15,112 @@
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": true,
     "IsMaterialized": false,
-    "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
     "DisplayState": {
+      "defaultMode": "grid",
       "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+          "config": {
+            "density": "comfortable",
+            "showColumnFilters": false,
+            "masterDetail": {
+              "enabled": true,
+              "layout": "tabbed",
+              "maxDepth": 3,
+              "allowMultipleExpanded": true,
+              "panels": [
+                {
+                  "id": "cmd-mc-membership",
+                  "type": "form-contribution",
+                  "title": "MoreCheese Membership",
+                  "contributionKey": "moreCheeseMembership",
+                  "source": "class",
+                  "showChrome": false,
+                  "entityAnchor": {
+                    "entityName": "MJ_BizApps_Common: People",
+                    "keyField": "PersonID"
+                  }
+                },
+                {
+                  "id": "cmd-order-history",
+                  "type": "related-view",
+                  "title": "Order History",
+                  "relatedEntityName": "MJ_BizApps_Orders: Order Headers",
+                  "foreignKeyField": "BillToPersonID",
+                  "parentKeyField": "PersonID",
+                  "filterBindings": [
+                    {
+                      "targetField": "BillToPersonID",
+                      "op": "eq",
+                      "source": "row-field",
+                      "parentField": "PersonID",
+                      "provenance": "exact-key"
+                    }
+                  ],
+                  "viewType": "Grid",
+                  "maxRows": 25,
+                  "showOpenFullButton": true,
+                  "masterDetail": {
+                    "enabled": true,
+                    "layout": "stacked",
+                    "maxDepth": 2,
+                    "panels": [
+                      {
+                        "id": "cmd-nested-order-lines",
+                        "type": "related-view",
+                        "title": "Order Line Items",
+                        "relatedEntityName": "MJ_BizApps_Orders: Order Lines",
+                        "foreignKeyField": "OrderHeaderID",
+                        "parentKeyField": "ID",
+                        "viewType": "Grid",
+                        "maxRows": 25
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "cmd-order-chart",
+                  "type": "related-view",
+                  "title": "Order Revenue (Saved Chart)",
+                  "relatedEntityName": "MJ_BizApps_Orders: Order Headers",
+                  "foreignKeyField": "BillToPersonID",
+                  "parentKeyField": "PersonID",
+                  "savedViewId": "E0C1E3C7-F988-4C60-9FD2-2D43FE12502D",
+                  "filterBindings": [
+                    {
+                      "targetField": "BillToPersonID",
+                      "op": "eq",
+                      "source": "row-field",
+                      "parentField": "PersonID",
+                      "provenance": "exact-key"
+                    }
+                  ],
+                  "viewType": "Chart",
+                  "maxRows": 100,
+                  "showOpenFullButton": true
+                },
+                {
+                  "id": "cmd-membership-status",
+                  "type": "related-query",
+                  "title": "Membership Status (Query)",
+                  "queryId": "4D8B9190-6DAC-4E1F-BECD-CCE0272BCFE5",
+                  "queryName": "Membership Status",
+                  "parameterBindings": [
+                    {
+                      "parameterName": "PersonID",
+                      "source": "row-field",
+                      "parentField": "PersonID"
+                    }
+                  ],
+                  "viewType": "Grid",
+                  "maxRows": 25,
+                  "showOpenFullButton": true
+                }
+              ]
+            }
+          }
+        },
         {
           "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
           "config": {

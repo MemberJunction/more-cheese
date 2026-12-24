@@ -72,7 +72,7 @@
       "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
       "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Common: People",
       "Name": "MoreCheese — People 360 (Expandable Master-Detail)",
-      "Description": "Active MoreCheese members with expandable Member Profile, MoreCheese Membership form contribution, Order Revenue saved combo chart, nested Order History -> Line Items, Course Enrollments, and Member Certifications panels.",
+      "Description": "Active MoreCheese members with 7 expandable Master-Detail panels: Member Profile, MoreCheese Membership form contribution, Membership Status (Query), Order Revenue saved combo chart, nested Order History -> Line Items, Course Enrollments, and Member Certifications.",
       "CategoryID": null,
       "IsShared": true,
       "IsDefault": false,
@@ -122,6 +122,23 @@
                     "contributionKey": "moreCheeseMembership",
                     "source": "class",
                     "showChrome": false
+                  },
+                  {
+                    "id": "person-membership-status-query",
+                    "type": "related-query",
+                    "title": "Membership Status (Query)",
+                    "queryId": "4D8B9190-6DAC-4E1F-BECD-CCE0272BCFE5",
+                    "queryName": "Membership Status",
+                    "parameterBindings": [
+                      {
+                        "parameterName": "PersonID",
+                        "source": "row-field",
+                        "parentField": "ID"
+                      }
+                    ],
+                    "viewType": "Grid",
+                    "maxRows": 25,
+                    "showOpenFullButton": true
                   },
                   {
                     "id": "person-orders-chart",
