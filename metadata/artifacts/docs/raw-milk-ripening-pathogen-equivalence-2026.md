@@ -1,3 +1,31 @@
+<!-- icf-masthead:start -->
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 108" width="100%" role="img" aria-label="International Cheese Federation — ICF-RES-2026-01">
+  <defs>
+    <linearGradient id="icfBannerBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#17304A"/>
+      <stop offset="100%" stop-color="#0E1A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="108" rx="12" fill="url(#icfBannerBg)"/>
+  <rect x="0" y="102" width="880" height="6" rx="3" fill="#C27D1A"/>
+  <g transform="translate(22 20)">
+    <circle cx="34" cy="34" r="30" fill="#0E1A2B" stroke="#FAF6EE" stroke-width="2"/>
+    <circle cx="34" cy="34" r="24" fill="none" stroke="#E09A2E" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+    <path d="M34 34 L54 24 A22 22 0 1 0 52 46 Z" fill="#FAF6EE"/>
+    <path d="M37 34 L57 24 A22 22 0 0 1 55 45 Z" fill="#E09A2E"/>
+    <circle cx="27" cy="25" r="2.4" fill="#17304A" opacity="0.25"/>
+    <circle cx="22" cy="37" r="3.1" fill="#17304A" opacity="0.25"/>
+    <circle cx="33" cy="44" r="2.0" fill="#17304A" opacity="0.25"/>
+  </g>
+  <text x="106" y="42" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#F5C05A">INTERNATIONAL CHEESE FEDERATION · FOOD SAFETY & ICF-STD-101 v2.0</text>
+  <text x="106" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#FFFFFF">Global Raw-Milk Ripening & Pathogen Equivalence Study</text>
+  <rect x="724" y="34" width="134" height="32" rx="16" fill="#C27D1A" fill-opacity="0.22" stroke="#F5C05A" stroke-width="1.2"/>
+  <text x="791" y="54" font-family="'Avenir Next', sans-serif" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle">ICF-RES-2026-01</text>
+</svg>
+```
+<!-- icf-masthead:end -->
+
 # 2026 Global Raw-Milk Ripening & Pathogen Equivalence Study (38-Creamery Cohort, Aw/pH Kinetics)
 
 **Document ID:** `ICF-RES-2026-01`  
@@ -114,6 +142,27 @@ Across the 114 commercial lots, **106 lots (93.0%)** met every `ICF-STD-101 v2.0
 
 ---
 
+### Live Regulatory Engagement — ICF Advocacy & Policy Docket
+
+Monitor active regulatory consultations, FDA/EFSA filings, and policy actions supporting `ICF-STD-101 v2.0` (`MoreCheese: Advocacy Actions`):
+
+:::mj-block
+{
+  "BlockID": "blk-doc-std101-advocacy",
+  "Kind": "EntityView",
+  "Title": "ICF Advocacy & Policy Activity Feed (Live Timeline)",
+  "Mode": "Live",
+  "EntityName": "MoreCheese: Advocacy Actions",
+  "ViewID": "737C7A1F-27C3-46C6-9564-9FEA3DC02FE3",
+  "ViewName": "MoreCheese — ICF Advocacy & Policy Activity Feed (Timeline)",
+  "ViewTypeID": "BCD1C1B8-158A-45A4-9525-D4A2BC096AAF",
+  "ViewTypeName": "Timeline",
+  "ViewTypeOverride": null,
+  "EmbedDisplayMode": "live",
+  "HeightPx": 430
+}
+:::
+
 ## 4. Proposed `ICF-STD-101 v2.0` Decision Architecture
 
 Based on the 38-creamery empirical model, the ICF Standards Committee recommends replacing the monolithic 60-day calendar rule with a **three-tier Risk-Stratified Equivalence Architecture**:
@@ -132,6 +181,23 @@ flowchart TD
 A central mandate of the Task Force was ensuring compliance does not price out micro-scale farmstead producers (`< 15,000 kg/yr`). Field trials across six micro-creameries demonstrated that a complete `ICF-STD-101 v2.0` telemetry kit—comprising one calibrated Bluetooth spear pH meter, one shared chapter dew-point $a_w$ analyzer, and two cellular cave temp/RH loggers—costs **$1,840 upfront** (`$420/year` calibration), recouped in under **4.5 months** via reduced cave inventory holding costs and lower scrap rates.
 
 ---
+
+### Live Standards Governance — Committee Term Roster
+
+Review the active Standards Committee and Task Force governance terms overseeing ratification (`Committee Term Roster` Saved Query):
+
+:::mj-block
+{
+  "BlockID": "blk-doc-std101-committees",
+  "Kind": "SavedQuery",
+  "Title": "Committee Term Roster (Live Query)",
+  "Mode": "Live",
+  "QueryID": "06C9A561-7800-4F88-A87A-078A54AE28D8",
+  "QueryName": "Committee Term Roster",
+  "EmbedDisplayMode": "live",
+  "HeightPx": 420
+}
+:::
 
 ## 5. Strategic Recommendations & Governance Roadmap
 

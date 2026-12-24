@@ -1,3 +1,31 @@
+<!-- icf-masthead:start -->
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 108" width="100%" role="img" aria-label="International Cheese Federation — ICF-RES-2026-06">
+  <defs>
+    <linearGradient id="icfBannerBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#17304A"/>
+      <stop offset="100%" stop-color="#0E1A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="108" rx="12" fill="url(#icfBannerBg)"/>
+  <rect x="0" y="102" width="880" height="6" rx="3" fill="#C27D1A"/>
+  <g transform="translate(22 20)">
+    <circle cx="34" cy="34" r="30" fill="#0E1A2B" stroke="#FAF6EE" stroke-width="2"/>
+    <circle cx="34" cy="34" r="24" fill="none" stroke="#E09A2E" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+    <path d="M34 34 L54 24 A22 22 0 1 0 52 46 Z" fill="#FAF6EE"/>
+    <path d="M37 34 L57 24 A22 22 0 0 1 55 45 Z" fill="#E09A2E"/>
+    <circle cx="27" cy="25" r="2.4" fill="#17304A" opacity="0.25"/>
+    <circle cx="22" cy="37" r="3.1" fill="#17304A" opacity="0.25"/>
+    <circle cx="33" cy="44" r="2.0" fill="#17304A" opacity="0.25"/>
+  </g>
+  <text x="106" y="42" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#F5C05A">INTERNATIONAL CHEESE FEDERATION · WORKFORCE, EDUCATION & SUCCESSION</text>
+  <text x="106" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#FFFFFF">Creamery Succession, Co-op Buyouts & Apprentice Retention</text>
+  <rect x="724" y="34" width="134" height="32" rx="16" fill="#C27D1A" fill-opacity="0.22" stroke="#F5C05A" stroke-width="1.2"/>
+  <text x="791" y="54" font-family="'Avenir Next', sans-serif" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle">ICF-RES-2026-06</text>
+</svg>
+```
+<!-- icf-masthead:end -->
+
 # Next-Generation Creamery Succession, Cooperative Buyouts & Apprentice Retention Study
 
 **Document ID:** `ICF-RES-2026-06`  
@@ -44,6 +72,27 @@ Table 1 summarizes founder age cohorts and succession readiness across the 412 a
 - **British Isles & Oceania:** High farmland real-estate appreciation (`+62%` since 2016) has widened the land-vs-cash-flow gap, making land decoupling essential for next-generation tenant makers.
 
 ---
+
+### Live Membership Demographics — Active ICF Members by Segment
+
+Click any segment slice below to inspect the underlying member roster directly inside this report (`MoreCheese: Member Profiles`):
+
+:::mj-block
+{
+  "BlockID": "blk-doc-succ-member-seg",
+  "Kind": "EntityView",
+  "Title": "Members by Segment (Live Pie Chart)",
+  "Mode": "Live",
+  "EntityName": "MoreCheese: Member Profiles",
+  "ViewID": "75850001-0001-4000-8000-000000000001",
+  "ViewName": "MoreCheese — Members by Segment (Pie Chart)",
+  "ViewTypeID": "01F114F2-FABF-4873-B278-93CD1C6C45FB",
+  "ViewTypeName": "Chart",
+  "ViewTypeOverride": null,
+  "EmbedDisplayMode": "live",
+  "HeightPx": 430
+}
+:::
 
 ## 2. Comparative Performance of Creamery Transition Models
 
@@ -96,6 +145,23 @@ Launched in Q1 2025 with 44 fellows across Wisconsin, Vermont, California, Franc
 - **Host Creamery Productivity:** Participating host creameries reported a **+13% reduction in cave shrink** and **-34% reduction in staff overtime** within 12 months.
 
 ---
+
+### Live Academy Pipeline — Course Enrollment Summary
+
+Track live apprenticeship and Master Affineur course enrollment across ICF Academy (`Course Enrollment Summary` Saved Query):
+
+:::mj-block
+{
+  "BlockID": "blk-doc-succ-courses",
+  "Kind": "SavedQuery",
+  "Title": "Course Enrollment Summary (Live Query)",
+  "Mode": "Live",
+  "QueryID": "3C5CC70D-BB24-4324-A5A3-67F213129CB8",
+  "QueryName": "Course Enrollment Summary",
+  "EmbedDisplayMode": "live",
+  "HeightPx": 420
+}
+:::
 
 ## 4. Strategic Recommendations & 2027–2029 Action Plan
 
