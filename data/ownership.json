@@ -948,7 +948,8 @@
     "field-suggestions": {
       "tier": "config",
       "classification": "config",
-      "reason": "Pending MJ: Field Suggestions rows (with verifiable evidence pointers) targeting flagship More Cheese records"
+      "reason": "Pending MJ: Field Suggestions rows (with verifiable evidence pointers) targeting flagship More Cheese records",
+      "seedDeferred": "v7.1.x ships without these: MJ allows a field suggestion only on an entity whose Configuration.Comments.AllowedCommentTypes lists FIELD_SUGGESTION, and none of the targets (Common Organizations and People, Committees, Orders Products, Sales Deals) do. The apps that own those entities have to allow it first. Remove once they do and a seed carries them."
     }
   }
 }

@@ -65,7 +65,7 @@
 -- used database (not a pristine canary — that is the blind spot caliber's rewrite exists to remove)
 -- before the release.
 --
--- Seed provenance (3820 distinct records deleted; 3862 declared across
+-- Seed provenance (3822 distinct records deleted; 3864 declared across
 -- 63 directories, 41 of them declared in two directories and inserted once,
 -- 1 MJ core row deactivated in place rather than deleted):
 --   1425 from config/content-item-tags
@@ -87,9 +87,9 @@
 --     23 from config/conversation-detail-artifacts
 --     22 from config/components
 --     21 from config/resource-permissions
+--     21 from config/user-applications
 --     21 from config/user-views
 --     20 from config/sonar-score-bands
---     19 from config/user-applications
 --     16 from config/field-suggestions
 --     10 from config/split-test-variants
 --      9 from config/page-versions
@@ -2772,9 +2772,11 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: User Applications', '3385D969-9511-4517-9F5D-0F7FDD9BF8C5'),
     ('MJ: User Applications', '38FCF30B-F7A8-49E5-A606-69869E960048'),
     ('MJ: User Applications', '46C26329-6033-4B48-AC2E-2703093EAC43'),
+    ('MJ: User Applications', '559D9C22-6F0C-4E7E-84A5-BF1644E21E96'),
     ('MJ: User Applications', '5A29431D-B198-4CB5-9346-77A051FE6CE6'),
     ('MJ: User Applications', '5C2971D3-B51E-4BF3-8E31-5E3EFDFE674B'),
     ('MJ: User Applications', '5D1134B3-EDE3-4334-BB42-435E04E0504E'),
+    ('MJ: User Applications', '698E6CD0-C4A9-4FC6-9925-F8E5DF5A0A89'),
     ('MJ: User Applications', '852BC3D7-CE37-4CFA-B59F-BB5F4390E1AA'),
     ('MJ: User Applications', '9EE2E41E-AA73-4AB8-B85E-B7139185116D'),
     ('MJ: User Applications', 'A7688DD0-BD3F-4F69-9970-CA70E6674307'),
@@ -3156,11 +3158,11 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: User Roles', 'F5B289BF-3F7F-5A20-A1E3-D8356FE2ED9B'),
     ('MJ: User Roles', '174A3617-CB10-51E9-9AB3-FFA366201835'),
     ('MJ: User Roles', 'DD9C91B3-A98B-5BA8-986C-48B5958FFAD3'),
-    ('MJ: User Roles', '8EE2D4C4-973C-5A44-AA17-698A9C205D81'),
-    ('MJ: User Roles', '7EE5CEB4-84D7-5846-B4BB-498096E4FD4D'),
-    ('MJ: User Roles', '85824B01-F3C8-55B2-983B-01DE38F03766');
+    ('MJ: User Roles', '8EE2D4C4-973C-5A44-AA17-698A9C205D81');
 
 INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: User Roles', '7EE5CEB4-84D7-5846-B4BB-498096E4FD4D'),
+    ('MJ: User Roles', '85824B01-F3C8-55B2-983B-01DE38F03766'),
     ('MJ: User Roles', 'ECE71276-DA39-5A5E-A04A-A87746503E91'),
     ('MJ: User Roles', '57F599AD-B3CB-5BD7-8E15-C30ED61C36F2'),
     ('MJ: User Roles', 'F0E683BC-7286-544F-B5A6-524193ECF54D'),
@@ -3658,11 +3660,11 @@ INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
     ('MJ: Users', '8C4B9AF8-22DA-5326-810E-729A8F7B518A'),
     ('MJ: Users', '1A166178-7103-5825-BD0E-C0A37161D58A'),
     ('MJ: Users', '1179A881-E04A-5F6C-B3F3-D1012F1251BF'),
-    ('MJ: Users', 'D8358483-F1DC-575F-899D-2D1BD7C36BFC'),
-    ('MJ: Users', 'E169C7DE-625F-5408-A682-AD1007D4A939'),
-    ('MJ: Users', 'A32B93AA-945D-53A9-9155-A278176DF084');
+    ('MJ: Users', 'D8358483-F1DC-575F-899D-2D1BD7C36BFC');
 
 INSERT INTO #MoreCheeseSeed (EntityName, RowID) VALUES
+    ('MJ: Users', 'E169C7DE-625F-5408-A682-AD1007D4A939'),
+    ('MJ: Users', 'A32B93AA-945D-53A9-9155-A278176DF084'),
     ('MJ: Users', '371E91ED-5136-56A6-855A-363FA75E9185'),
     ('MJ: Users', '8F742F19-3394-5FA5-9D6F-18EAB7DC1CD2'),
     ('MJ: Users', '6A47C6ED-601F-5907-9E69-AA7FBB5573D4'),
