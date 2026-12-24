@@ -1,3 +1,31 @@
+<!-- icf-masthead:start -->
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 108" width="100%" role="img" aria-label="International Cheese Federation — ICF-RES-2026-05">
+  <defs>
+    <linearGradient id="icfBannerBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#17304A"/>
+      <stop offset="100%" stop-color="#0E1A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="108" rx="12" fill="url(#icfBannerBg)"/>
+  <rect x="0" y="102" width="880" height="6" rx="3" fill="#C27D1A"/>
+  <g transform="translate(22 20)">
+    <circle cx="34" cy="34" r="30" fill="#0E1A2B" stroke="#FAF6EE" stroke-width="2"/>
+    <circle cx="34" cy="34" r="24" fill="none" stroke="#E09A2E" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+    <path d="M34 34 L54 24 A22 22 0 1 0 52 46 Z" fill="#FAF6EE"/>
+    <path d="M37 34 L57 24 A22 22 0 0 1 55 45 Z" fill="#E09A2E"/>
+    <circle cx="27" cy="25" r="2.4" fill="#17304A" opacity="0.25"/>
+    <circle cx="22" cy="37" r="3.1" fill="#17304A" opacity="0.25"/>
+    <circle cx="33" cy="44" r="2.0" fill="#17304A" opacity="0.25"/>
+  </g>
+  <text x="106" y="42" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#F5C05A">INTERNATIONAL CHEESE FEDERATION · SENSORY SCIENCE & WORLD CHEESE CUP</text>
+  <text x="106" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#FFFFFF">Sensory Defect Lexicon & GC-MS Proteolysis Benchmark</text>
+  <rect x="724" y="34" width="134" height="32" rx="16" fill="#C27D1A" fill-opacity="0.22" stroke="#F5C05A" stroke-width="1.2"/>
+  <text x="791" y="54" font-family="'Avenir Next', sans-serif" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle">ICF-RES-2026-05</text>
+</svg>
+```
+<!-- icf-masthead:end -->
+
 # ICF Sensory Defect Lexicon & Gas-Chromatography Proteolysis Benchmark (World Cheese Cup Reference)
 
 **Document ID:** `ICF-RES-2026-05`  
@@ -49,6 +77,27 @@ flowchart LR
 
 ---
 
+### Live Championship Benchmark — Medals by Style & Outcome
+
+Inspect live World Cheese Cup medal outcomes with per-column data bars and medal tier indicators (`MoreCheese: Competition Entries`):
+
+:::mj-block
+{
+  "BlockID": "blk-doc-sensory-medals-pivot",
+  "Kind": "EntityView",
+  "Title": "Competition Medals by Style & Outcome (Live Pivot)",
+  "Mode": "Live",
+  "EntityName": "MoreCheese: Competition Entries",
+  "ViewID": "3B32517C-E293-4609-99BF-BAB782D9A516",
+  "ViewName": "MoreCheese — Competition Medals by Style & Outcome (Pivot Data Bars)",
+  "ViewTypeID": "0AA349EF-CFA3-4525-AB22-65C99DB3D674",
+  "ViewTypeName": "Pivot",
+  "ViewTypeOverride": null,
+  "EmbedDisplayMode": "live",
+  "HeightPx": 440
+}
+:::
+
 ## 2. Diagnostic Sensory Defect Lexicon & GC-MS Chemical Thresholds
 
 Table 2 defines the **10 canonical technical defects** audited during World Cheese Cup judge calibration, mapping each sensory descriptor to its exact volatile or biochemical marker, microbial/process root cause, and standardized point deduction range.
@@ -90,6 +139,25 @@ Gas-chromatography and Kjeldahl nitrogen fractionation across the 240 reference 
 | **Internal Blue-Veined (90–150d)** | 26.0% – 35.0% | 510 – 790 | `2-Heptanone`, `2-nonanone`, `2-heptanol`, sweet cream | Days 95 – 140 |
 
 ---
+
+### Live Entry Distribution — Audited Competition Flights by Style
+
+:::mj-block
+{
+  "BlockID": "blk-doc-sensory-entries-bar",
+  "Kind": "EntityView",
+  "Title": "Competition Entries by Style (Live Bar Chart)",
+  "Mode": "Live",
+  "EntityName": "MoreCheese: Competition Entries",
+  "ViewID": "75850001-0001-4000-8000-000000000004",
+  "ViewName": "MoreCheese — Competition Entries by Style (Bar Chart)",
+  "ViewTypeID": "01F114F2-FABF-4873-B278-93CD1C6C45FB",
+  "ViewTypeName": "Chart",
+  "ViewTypeOverride": null,
+  "EmbedDisplayMode": "live",
+  "HeightPx": 420
+}
+:::
 
 ## 4. Judge Calibration Protocol & Statistical Quality Control
 

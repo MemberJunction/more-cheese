@@ -221,7 +221,8 @@
           }
         ]
       },
-      "ApprovalStatus": "Approved"
+      "ApprovalStatus": "Approved",
+      "GridState": "{\"columnSettings\":[{\"ID\":\"cdf8f3e5-f527-44b0-be23-10b8431c3a19\",\"Name\":\"MemberNumber\",\"DisplayName\":\"Member #\",\"hidden\":false,\"width\":120,\"orderIndex\":0},{\"ID\":\"a85246a1-1461-4a08-8210-97d3357e04bd\",\"Name\":\"Person\",\"DisplayName\":\"Member\",\"hidden\":false,\"width\":200,\"orderIndex\":1},{\"ID\":\"c201aecb-bcdc-4fb0-9a8e-0c2bd206aed1\",\"Name\":\"Organization\",\"DisplayName\":\"Organization\",\"hidden\":false,\"width\":220,\"orderIndex\":2},{\"ID\":\"e0442068-ae13-4cc6-a5aa-6e2ebe16ef0f\",\"Name\":\"Segment\",\"DisplayName\":\"Segment\",\"hidden\":false,\"width\":120,\"orderIndex\":3},{\"ID\":\"8fa7894d-19e6-4662-82d9-c923a8a8ca57\",\"Name\":\"Region\",\"DisplayName\":\"Region\",\"hidden\":false,\"width\":90,\"orderIndex\":4},{\"ID\":\"7cfdb7cd-97c9-491e-b94d-62c5776f40a9\",\"Name\":\"City\",\"DisplayName\":\"City\",\"hidden\":false,\"width\":140,\"orderIndex\":5},{\"ID\":\"111789ca-b374-4baf-8eae-8f19487156ac\",\"Name\":\"State\",\"DisplayName\":\"State\",\"hidden\":false,\"width\":100,\"orderIndex\":6},{\"ID\":\"8a705b0f-1d40-40d1-9877-9b3662c70c40\",\"Name\":\"JoinDate\",\"DisplayName\":\"Join Date\",\"hidden\":false,\"width\":120,\"orderIndex\":7},{\"ID\":\"3589d64a-4a4a-4798-8c66-35619f664530\",\"Name\":\"RenewalStatus\",\"DisplayName\":\"Renewal Status\",\"hidden\":false,\"width\":140,\"orderIndex\":8}]}"
     },
     "primaryKey": {
       "ID": "0791E449-ABD6-46B2-8F5F-C3CF8970EA04"
@@ -337,7 +338,7 @@
       "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
       "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Competition Entries",
       "Name": "MoreCheese — Competition Medals by Style & Outcome (Pivot Data Bars)",
-      "Description": "World Cheese Cup 2022+ cross-tab of Cheese Style Category against Medal Result featuring inline proportional Data Bars, % of Row distribution, and cell drill-down.",
+      "Description": "World Cheese Cup 2022+ cross-tab of Cheese Style Category against Medal Result featuring inline proportional Data Bars, distinct per-column color scale, medal icons, % of Row distribution, and cell drill-down.",
       "CategoryID": null,
       "IsShared": true,
       "IsDefault": false,
@@ -376,7 +377,10 @@
               ],
               "showGrandTotals": true,
               "showSubtotals": false,
-              "cellVisualization": "databars"
+              "cellVisualization": "databars",
+              "colorScale": "distinct-columns",
+              "colorByColumn": true,
+              "iconSet": "medals"
             }
           }
         ]

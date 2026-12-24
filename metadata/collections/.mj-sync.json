@@ -1,0 +1,37 @@
+{
+  "entity": "MJ: Collections",
+  "filePattern": "**/.*.json",
+  "pull": {
+    "filePattern": ".*.json",
+    "createNewFileIfNotFound": true,
+    "newFileName": ".icf-library-collections.json",
+    "updateExistingRecords": true,
+    "mergeStrategy": "merge",
+    "excludeFields": [
+      "__mj_CreatedAt",
+      "__mj_UpdatedAt"
+    ],
+    "ignoreVirtualFields": true,
+    "lookupFields": {
+      "EnvironmentID": {
+        "entity": "MJ: Environments",
+        "field": "Name"
+      },
+      "OwnerID": {
+        "entity": "MJ: Users",
+        "field": "Email"
+      }
+    },
+    "relatedEntities": {
+      "MJ: Collection Artifacts": {
+        "entity": "MJ: Collection Artifacts",
+        "foreignKey": "CollectionID",
+        "excludeFields": [
+          "__mj_CreatedAt",
+          "__mj_UpdatedAt"
+        ],
+        "ignoreVirtualFields": true
+      }
+    }
+  }
+}

@@ -1,3 +1,31 @@
+<!-- icf-masthead:start -->
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 108" width="100%" role="img" aria-label="International Cheese Federation — ICF-RES-2026-04">
+  <defs>
+    <linearGradient id="icfBannerBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#17304A"/>
+      <stop offset="100%" stop-color="#0E1A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="108" rx="12" fill="url(#icfBannerBg)"/>
+  <rect x="0" y="102" width="880" height="6" rx="3" fill="#C27D1A"/>
+  <g transform="translate(22 20)">
+    <circle cx="34" cy="34" r="30" fill="#0E1A2B" stroke="#FAF6EE" stroke-width="2"/>
+    <circle cx="34" cy="34" r="24" fill="none" stroke="#E09A2E" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+    <path d="M34 34 L54 24 A22 22 0 1 0 52 46 Z" fill="#FAF6EE"/>
+    <path d="M37 34 L57 24 A22 22 0 0 1 55 45 Z" fill="#E09A2E"/>
+    <circle cx="27" cy="25" r="2.4" fill="#17304A" opacity="0.25"/>
+    <circle cx="22" cy="37" r="3.1" fill="#17304A" opacity="0.25"/>
+    <circle cx="33" cy="44" r="2.0" fill="#17304A" opacity="0.25"/>
+  </g>
+  <text x="106" y="42" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#F5C05A">INTERNATIONAL CHEESE FEDERATION · CIRCULAR CREAMERY ENGINEERING</text>
+  <text x="106" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#FFFFFF">Whey Valorization, Biogas & Chiller Heat-Recovery Economics</text>
+  <rect x="724" y="34" width="134" height="32" rx="16" fill="#C27D1A" fill-opacity="0.22" stroke="#F5C05A" stroke-width="1.2"/>
+  <text x="791" y="54" font-family="'Avenir Next', sans-serif" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle">ICF-RES-2026-04</text>
+</svg>
+```
+<!-- icf-masthead:end -->
+
 # Whey Valorization, Biogas & Chiller Heat-Recovery Economics for Mid-Scale Farmstead Creameries
 
 **Document ID:** `ICF-RES-2026-04`  
@@ -62,6 +90,27 @@ Installing a **double-wall sanitary desuperheater heat exchanger** on the discha
 
 ---
 
+### Live Cohort Growth — Member Join Trend Across ICF Chapters
+
+Track growth in accredited farmstead creameries eligible for the FY2027 Circular Grants Pool (`MoreCheese: Member Profiles`):
+
+:::mj-block
+{
+  "BlockID": "blk-doc-whey-join-trend",
+  "Kind": "EntityView",
+  "Title": "Member Join Growth Trend (Live Area Chart)",
+  "Mode": "Live",
+  "EntityName": "MoreCheese: Member Profiles",
+  "ViewID": "0791E449-ABD6-46B2-8F5F-C3CF8970EA04",
+  "ViewName": "MoreCheese — Member Join Growth Trend (Area Chart)",
+  "ViewTypeID": "01F114F2-FABF-4873-B278-93CD1C6C45FB",
+  "ViewTypeName": "Chart",
+  "ViewTypeOverride": null,
+  "EmbedDisplayMode": "live",
+  "HeightPx": 430
+}
+:::
+
 ## 2. Pathway-by-Pathway Economic Deep Dive
 
 ### 2.1 Cultured Whey Butter & Artisanal Ricotta (Fastest Margin Lift)
@@ -111,6 +160,21 @@ flowchart TD
 3. **Avoid Solo Biogas Below 120 Milking Cows:** Below 120 cows (`~1.0M L/yr` milk), capital and maintenance overhead favor **chapter cooperative RO skids** or **neighboring cluster digesters** over solo on-farm CHP plants.
 
 ---
+
+### Live Economic Cohort Value — Member Lifetime Value by Cohort Year
+
+:::mj-block
+{
+  "BlockID": "blk-doc-whey-ltv",
+  "Kind": "SavedQuery",
+  "Title": "Member Lifetime Value by Cohort Year (Live Query)",
+  "Mode": "Live",
+  "QueryID": "89B9E252-9F66-473F-898B-02FB91C96F10",
+  "QueryName": "Member Lifetime Value by Cohort Year",
+  "EmbedDisplayMode": "live",
+  "HeightPx": 420
+}
+:::
 
 ## 4. Strategic Recommendations for ICF Chapters
 

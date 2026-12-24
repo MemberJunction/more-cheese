@@ -1,0 +1,443 @@
+[
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Order Headers",
+      "Name": "Member 360 — Order Revenue & Avg Ticket (Combo Chart)",
+      "Description": "Parameterized Combo Chart of monthly order revenue and average order value filtered to a bound Person.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "CustomWhereClause": false,
+      "WhereClause": "",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+      "DisplayState": {
+        "enabledViewTypeIds": [
+          "@lookup:MJ: View Types.Name=Chart",
+          "@lookup:MJ: View Types.Name=Grid"
+        ],
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+            "config": {
+              "chartType": "combo",
+              "categoryField": "OrderDate",
+              "dateBucket": "month",
+              "valueField": "TotalGross",
+              "op": "sum",
+              "secondaryValueField": "TotalGross",
+              "secondaryOp": "avg",
+              "secondaryLabel": "Avg Order Value",
+              "sortBy": "category",
+              "valueFormat": "currency",
+              "legendPosition": "bottom",
+              "showDataLabels": false
+            }
+          }
+        ]
+      },
+      "SortState": null,
+      "Properties": [
+        {
+          "Name": "BillToPersonID",
+          "Type": "uuid",
+          "Description": "Primary key of the bound MJ_BizApps_Common: People record.",
+          "IsRequired": false,
+          "Target": {
+            "Field": "BillToPersonID",
+            "Operator": "="
+          }
+        }
+      ],
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "22ED28F0-137D-4BA4-AB54-A3C9591645AE"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Competition Entries",
+      "Name": "Member 360 — Competition Medals by Style (Pivot Data Bars)",
+      "Description": "Parameterized Pivot table with medal icons and per-column data bars summarizing World Cheese Cup outcomes for a bound Person.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "CustomWhereClause": false,
+      "WhereClause": "",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Pivot",
+      "DisplayState": {
+        "enabledViewTypeIds": [
+          "@lookup:MJ: View Types.Name=Pivot",
+          "@lookup:MJ: View Types.Name=Grid"
+        ],
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Pivot",
+            "config": {
+              "rowFields": [
+                "Category"
+              ],
+              "columnFields": [
+                "Result"
+              ],
+              "values": [
+                {
+                  "field": "ID",
+                  "op": "count",
+                  "label": "Entries",
+                  "format": "integer"
+                },
+                {
+                  "field": "ID",
+                  "op": "count",
+                  "label": "Share",
+                  "showAs": "percent_of_row",
+                  "format": "percent",
+                  "decimals": 1
+                }
+              ],
+              "showGrandTotals": true,
+              "showSubtotals": false,
+              "cellVisualization": "databars",
+              "colorScale": "distinct-columns",
+              "colorByColumn": true,
+              "iconSet": "medals"
+            }
+          }
+        ]
+      },
+      "SortState": null,
+      "Properties": [
+        {
+          "Name": "PersonID",
+          "Type": "uuid",
+          "Description": "Primary key of the bound MJ_BizApps_Common: People record.",
+          "IsRequired": false,
+          "Target": {
+            "Field": "PersonID",
+            "Operator": "="
+          }
+        }
+      ],
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "C0F9E7C2-479C-44E2-8A1F-C6EDEA0D678D"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Course Enrollments",
+      "Name": "Member 360 — Academy Course Enrollments",
+      "Description": "Parameterized grid of ICF Academy course enrollments and completion milestones for a bound Person.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "CustomWhereClause": false,
+      "WhereClause": "",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
+      "GridState": {
+        "columnSettings": [
+          {
+            "Name": "Course",
+            "DisplayName": "Course",
+            "hidden": false,
+            "width": 280,
+            "orderIndex": 0
+          },
+          {
+            "Name": "Status",
+            "DisplayName": "Status",
+            "hidden": false,
+            "width": 130,
+            "orderIndex": 1
+          },
+          {
+            "Name": "EnrolledOn",
+            "DisplayName": "Enrolled On",
+            "hidden": false,
+            "width": 130,
+            "orderIndex": 2
+          },
+          {
+            "Name": "CompletedOn",
+            "DisplayName": "Completed On",
+            "hidden": false,
+            "width": 130,
+            "orderIndex": 3
+          }
+        ]
+      },
+      "DisplayState": {
+        "enabledViewTypeIds": [
+          "@lookup:MJ: View Types.Name=Grid",
+          "@lookup:MJ: View Types.Name=Cards"
+        ],
+        "viewTypeConfigs": []
+      },
+      "SortState": [
+        {
+          "field": "EnrolledOn",
+          "dir": "desc"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "PersonID",
+          "Type": "uuid",
+          "Description": "Primary key of the bound MJ_BizApps_Common: People record.",
+          "IsRequired": false,
+          "Target": {
+            "Field": "PersonID",
+            "Operator": "="
+          }
+        }
+      ],
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "483E6689-0E1A-4284-9531-EEACBE1B8BD5"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Competition Entries",
+      "Name": "Org 360 — Competition Entries by Style (Bar Chart)",
+      "Description": "Parameterized horizontal bar chart of World Cheese Cup entries by cheese style for a bound Organization.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "CustomWhereClause": false,
+      "WhereClause": "",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+      "DisplayState": {
+        "enabledViewTypeIds": [
+          "@lookup:MJ: View Types.Name=Chart",
+          "@lookup:MJ: View Types.Name=Grid"
+        ],
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+            "config": {
+              "chartType": "bar",
+              "categoryField": "Category",
+              "valueField": "ID",
+              "op": "count",
+              "sortBy": "value_desc",
+              "showDataLabels": true,
+              "legendPosition": "none"
+            }
+          }
+        ]
+      },
+      "SortState": null,
+      "Properties": [
+        {
+          "Name": "OrganizationID",
+          "Type": "uuid",
+          "Description": "Primary key of the bound MJ_BizApps_Common: Organizations record.",
+          "IsRequired": false,
+          "Target": {
+            "Field": "OrganizationID",
+            "Operator": "="
+          }
+        }
+      ],
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "B129E695-CEE8-446A-988F-791685563956"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Competition Entries",
+      "Name": "Org 360 — Competition Medals by Style & Outcome (Pivot Data Bars)",
+      "Description": "Parameterized Pivot with medal icons and per-column data bars summarizing World Cheese Cup medals for a bound Organization.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "CustomWhereClause": false,
+      "WhereClause": "",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Pivot",
+      "DisplayState": {
+        "enabledViewTypeIds": [
+          "@lookup:MJ: View Types.Name=Pivot",
+          "@lookup:MJ: View Types.Name=Grid"
+        ],
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Pivot",
+            "config": {
+              "rowFields": [
+                "Category"
+              ],
+              "columnFields": [
+                "Result"
+              ],
+              "values": [
+                {
+                  "field": "ID",
+                  "op": "count",
+                  "label": "Entries",
+                  "format": "integer"
+                },
+                {
+                  "field": "ID",
+                  "op": "count",
+                  "label": "Share",
+                  "showAs": "percent_of_row",
+                  "format": "percent",
+                  "decimals": 1
+                }
+              ],
+              "showGrandTotals": true,
+              "showSubtotals": false,
+              "cellVisualization": "databars",
+              "colorScale": "distinct-columns",
+              "colorByColumn": true,
+              "iconSet": "medals"
+            }
+          }
+        ]
+      },
+      "SortState": null,
+      "Properties": [
+        {
+          "Name": "OrganizationID",
+          "Type": "uuid",
+          "Description": "Primary key of the bound MJ_BizApps_Common: Organizations record.",
+          "IsRequired": false,
+          "Target": {
+            "Field": "OrganizationID",
+            "Operator": "="
+          }
+        }
+      ],
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "632D1CCA-7185-4A35-ADF9-7FC3960E353F"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Member Profiles",
+      "Name": "Org 360 — Affiliated ICF Members",
+      "Description": "Parameterized 9-column roster of ICF Member Profiles affiliated with a bound Organization.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "CustomWhereClause": false,
+      "WhereClause": "",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
+      "GridState": {
+        "columnSettings": [
+          {
+            "Name": "MemberNumber",
+            "DisplayName": "Member #",
+            "hidden": false,
+            "width": 120,
+            "orderIndex": 0
+          },
+          {
+            "Name": "Person",
+            "DisplayName": "Person",
+            "hidden": false,
+            "width": 190,
+            "orderIndex": 1
+          },
+          {
+            "Name": "Segment",
+            "DisplayName": "Segment",
+            "hidden": false,
+            "width": 130,
+            "orderIndex": 2
+          },
+          {
+            "Name": "Region",
+            "DisplayName": "Region",
+            "hidden": false,
+            "width": 90,
+            "orderIndex": 3
+          },
+          {
+            "Name": "City",
+            "DisplayName": "City",
+            "hidden": false,
+            "width": 130,
+            "orderIndex": 4
+          },
+          {
+            "Name": "State",
+            "DisplayName": "State",
+            "hidden": false,
+            "width": 100,
+            "orderIndex": 5
+          },
+          {
+            "Name": "JoinDate",
+            "DisplayName": "Join Date",
+            "hidden": false,
+            "width": 120,
+            "orderIndex": 6
+          },
+          {
+            "Name": "RenewalStatus",
+            "DisplayName": "Renewal Status",
+            "hidden": false,
+            "width": 140,
+            "orderIndex": 7
+          }
+        ]
+      },
+      "DisplayState": {
+        "enabledViewTypeIds": [
+          "@lookup:MJ: View Types.Name=Grid",
+          "@lookup:MJ: View Types.Name=Cards"
+        ],
+        "viewTypeConfigs": []
+      },
+      "SortState": [
+        {
+          "field": "JoinDate",
+          "dir": "desc"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "OrganizationID",
+          "Type": "uuid",
+          "Description": "Primary key of the bound MJ_BizApps_Common: Organizations record.",
+          "IsRequired": false,
+          "Target": {
+            "Field": "OrganizationID",
+            "Operator": "="
+          }
+        }
+      ],
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "BA0CD975-BC7E-413C-A374-A683D7904556"
+    }
+  }
+]

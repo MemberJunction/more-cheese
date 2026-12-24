@@ -321,10 +321,64 @@ async function main() {
       }
     }
 
+    // Also grant CollectionPermission on the 3 curated ICF Library Collections (from metadata/collections/)
+    const SHOWCASE_COLLECTION_IDS = [
+      'A2B58807-EE2B-4768-BEA9-2416F518753F', // ICF Research Reports
+      '62A7D5F8-DA8F-46A9-875B-BF35752F965F', // ICF Executive Presentations
+      '87462198-AA9F-41B2-857F-7636576533C8', // ICF Analytics & Data Models
+    ];
+    let collectionPermsCreated = 0;
+    const existingColIds = new Set(
+      (
+        await pool.request().query(`
+          SELECT ID FROM __mj.Collection
+          WHERE ID IN (${SHOWCASE_COLLECTION_IDS.map((id) => `'${id}'`).join(', ')})
+        `)
+      ).recordset.map((r) => String(r.ID).toUpperCase()),
+    );
+    const systemUserId =
+      (
+        await pool.request().query(`SELECT TOP 1 ID FROM __mj.[User] WHERE LOWER(Email) = 'not.set@nowhere.com'`)
+      ).recordset[0]?.ID ?? null;
+
+    for (const colId of SHOWCASE_COLLECTION_IDS) {
+      if (!existingColIds.has(colId)) continue;
+      for (const u of matchedUsers) {
+        const hasColPerm = (
+          await pool
+            .request()
+            .input('colId', mssql.UniqueIdentifier, colId)
+            .input('userId', mssql.UniqueIdentifier, u.ID)
+            .query(`
+              SELECT ID FROM __mj.CollectionPermission
+              WHERE CollectionID = @colId AND UserID = @userId
+            `)
+        ).recordset;
+        if (hasColPerm.length > 0) continue;
+
+        const colPermId = deterministicUuid(`mc-showcase-colperm:${colId}:${String(u.ID).toUpperCase()}`);
+        if (!opts.dryRun) {
+          await pool
+            .request()
+            .input('id', mssql.UniqueIdentifier, colPermId)
+            .input('colId', mssql.UniqueIdentifier, colId)
+            .input('userId', mssql.UniqueIdentifier, u.ID)
+            .input('sharedBy', mssql.UniqueIdentifier, systemUserId)
+            .query(`
+              INSERT INTO __mj.CollectionPermission
+                (ID, CollectionID, UserID, CanRead, CanEdit, CanDelete, CanShare, SharedByUserID)
+              VALUES
+                (@id, @colId, @userId, 1, 1, 0, 1, @sharedBy)
+            `);
+        }
+        collectionPermsCreated++;
+      }
+    }
+
     console.log(
       `✓ link-showcase-artifacts${opts.dryRun ? ' (dry-run)' : ''}: ` +
         `${spaceItemsCreated} SpaceItems created, ${delegatesUpdated} artifact delegates wired, ` +
-        `${permissionsCreated} ArtifactPermissions granted across ${matchedUsers.length} users.`,
+        `${permissionsCreated} ArtifactPermissions and ${collectionPermsCreated} CollectionPermissions granted across ${matchedUsers.length} users.`,
     );
   } finally {
     await pool.close();

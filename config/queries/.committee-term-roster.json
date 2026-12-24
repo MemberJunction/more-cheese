@@ -14,7 +14,26 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": true,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Timeline",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Timeline",
+          "config": {
+            "layoutMode": "gantt",
+            "dateFieldName": "AssignmentStartDate",
+            "endDateFieldName": "AssignmentEndDate",
+            "swimlaneField": "CommitteeName",
+            "colorByField": "RoleName",
+            "zoomLevel": "year",
+            "sortOrder": "desc",
+            "showTodayMarker": true,
+            "allowDragReschedule": false
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "06C9A561-7800-4F88-A87A-078A54AE28D8"

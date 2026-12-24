@@ -14,7 +14,25 @@
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": false,
     "IsMaterialized": false,
-    "SkipEmbeddings": false
+    "SkipEmbeddings": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+          "config": {
+            "chartType": "donut",
+            "categoryField": "CategoryName",
+            "valueField": "TotalNetRevenue",
+            "op": "sum",
+            "sortBy": "value_desc",
+            "showDataLabels": true,
+            "legendPosition": "right",
+            "valueFormat": "currency"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "4833639C-B08E-4DE8-8D40-736537600210"

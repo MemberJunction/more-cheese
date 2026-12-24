@@ -1,0 +1,251 @@
+[
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ParentID": null,
+      "Name": "ICF Research Reports",
+      "Description": "Flagship International Cheese Federation scientific studies, economic reports, trade analyses, and succession research (MJ Docs).",
+      "Icon": "fa-solid fa-file-lines",
+      "Color": "#2563EB",
+      "Sequence": 1,
+      "OwnerID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "relatedEntities": {
+      "MJ: Collection Artifacts": [
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0001-1CF0-4D0C-A001-000000000001",
+            "ArtifactVersionID": "C10F0001-1CF0-4D0C-B001-000000000001",
+            "Sequence": 1,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "116AFE14-D9B9-4F0D-8660-7BE04D227292"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0001-1CF0-4D0C-A002-000000000002",
+            "ArtifactVersionID": "C10F0001-1CF0-4D0C-B002-000000000002",
+            "Sequence": 2,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "DC15047D-F42C-432A-ACEB-B6B842E32FC6"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0001-1CF0-4D0C-A003-000000000003",
+            "ArtifactVersionID": "C10F0001-1CF0-4D0C-B003-000000000003",
+            "Sequence": 3,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "818D95E5-9F9C-4196-BC9F-6B9C36AE3F89"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0001-1CF0-4D0C-A004-000000000004",
+            "ArtifactVersionID": "C10F0001-1CF0-4D0C-B004-000000000004",
+            "Sequence": 4,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "A356013F-0C20-4409-80C1-781BB72EF38A"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0001-1CF0-4D0C-A005-000000000005",
+            "ArtifactVersionID": "C10F0001-1CF0-4D0C-B005-000000000005",
+            "Sequence": 5,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "147FED77-5DCB-462F-88EC-5DE8011BF24C"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0001-1CF0-4D0C-A006-000000000006",
+            "ArtifactVersionID": "C10F0001-1CF0-4D0C-B006-000000000006",
+            "Sequence": 6,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "AB05B917-160F-4F11-8595-B7DFE56D65DA"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "A2B58807-EE2B-4768-BEA9-2416F518753F"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ParentID": null,
+      "Name": "ICF Executive Presentations",
+      "Description": "Board briefings, annual conference keynotes, World Cheese Cup judge calibration decks, and commercial growth strategy presentations (MJ Slides).",
+      "Icon": "fa-solid fa-display",
+      "Color": "#7C3AED",
+      "Sequence": 2,
+      "OwnerID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "relatedEntities": {
+      "MJ: Collection Artifacts": [
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0002-1CF0-451D-A001-000000000001",
+            "ArtifactVersionID": "C10F0002-1CF0-451D-B001-000000000001",
+            "Sequence": 1,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "1FE46233-BE3E-4BDF-8934-5DFCF002FE8E"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0002-1CF0-451D-A002-000000000002",
+            "ArtifactVersionID": "C10F0002-1CF0-451D-B002-000000000002",
+            "Sequence": 2,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "A6AEAE6C-B80F-483D-A35F-9F06CA448BBE"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0002-1CF0-451D-A003-000000000003",
+            "ArtifactVersionID": "C10F0002-1CF0-451D-B003-000000000003",
+            "Sequence": 3,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "D4BAC2C4-28BF-4887-ACC8-338721EA35BC"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0002-1CF0-451D-A004-000000000004",
+            "ArtifactVersionID": "C10F0002-1CF0-451D-B004-000000000004",
+            "Sequence": 4,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "26E2A9F2-E716-4ED4-8584-23DF9E373215"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0002-1CF0-451D-A005-000000000005",
+            "ArtifactVersionID": "C10F0002-1CF0-451D-B005-000000000005",
+            "Sequence": 5,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "54B9EB5C-A36B-4BA4-B2A6-9B43D78D77A3"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "62A7D5F8-DA8F-46A9-875B-BF35752F965F"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ParentID": null,
+      "Name": "ICF Analytics & Data Models",
+      "Description": "Multi-tab operating budgets, farmstead creamery unit economics, World Cheese Cup flight scoring, raw-milk aging datasets, and membership retention trackers (MJ Sheets).",
+      "Icon": "fa-solid fa-table",
+      "Color": "#059669",
+      "Sequence": 3,
+      "OwnerID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "relatedEntities": {
+      "MJ: Collection Artifacts": [
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0003-1CF0-454E-A001-000000000001",
+            "ArtifactVersionID": "C10F0003-1CF0-454E-B001-000000000001",
+            "Sequence": 1,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "94723D2D-E552-44F4-8645-0E2D3C9D60EE"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0003-1CF0-454E-A002-000000000002",
+            "ArtifactVersionID": "C10F0003-1CF0-454E-B002-000000000002",
+            "Sequence": 2,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "7134D10D-698D-4E67-9275-950B1471A452"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0003-1CF0-454E-A003-000000000003",
+            "ArtifactVersionID": "C10F0003-1CF0-454E-B003-000000000003",
+            "Sequence": 3,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "D76E44EC-C574-469B-9F9D-E421924938ED"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0003-1CF0-454E-A004-000000000004",
+            "ArtifactVersionID": "C10F0003-1CF0-454E-B004-000000000004",
+            "Sequence": 4,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "FB9D40EE-B39A-4CD1-9325-639B470BF582"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0003-1CF0-454E-A005-000000000005",
+            "ArtifactVersionID": "C10F0003-1CF0-454E-B005-000000000005",
+            "Sequence": 5,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "DCBEAC3F-F41A-4F3F-9427-1040F3626BBD"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "87462198-AA9F-41B2-857F-7636576533C8"
+    }
+  }
+]

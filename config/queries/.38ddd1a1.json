@@ -12,7 +12,29 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": false,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Cards",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Cards",
+          "config": {
+            "layout": "magazine",
+            "titleField": "MemberName",
+            "subtitleField": "Email",
+            "metricField": "TotalCertificationsEarned",
+            "metricFormat": "integer",
+            "badgeField": "MostRecentCertificationName",
+            "footerFields": [
+              "Region",
+              "MostRecentCertificationDate"
+            ],
+            "groupByField": "Region",
+            "showQuickActions": false
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "38DDD1A1-BF46-4502-ADDB-40333FFFFAC8"
