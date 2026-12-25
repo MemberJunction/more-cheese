@@ -4,6 +4,8 @@
   "channelDriverClass": "MJCollaboration",
   "cachePolicy": "NoCache",
   "bodyDuplication": false,
+  "scopeMechanism": "ConversationOwnershipAndResourcePermissions",
+  "conversationsResourceTypeId": "81D4BC3D-9FEB-EF11-B01A-286B35C04427",
   "presenter": {
     "email": "demo.user@morecheese.org",
     "userId": "7FE3B684-1136-4881-983E-F87D22E9A0EC",
@@ -19,7 +21,7 @@
       "ownerEmail": "bianca.fonseca.100019@verhoevendaughtersfine.example",
       "committeeRecordId": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
       "chatFixturePath": "data/spaces/chats/committee-awards-and-competition.json",
-      "inboxCategory": "Committees & Governance",
+      "inboxCategory": "Events & Competition",
       "collapseBusyStream": false
     },
     {
@@ -31,7 +33,7 @@
       "ownerEmail": "gwen.whitfield.000108@quillpost.example",
       "committeeRecordId": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
       "chatFixturePath": "data/spaces/chats/committee-food-safety.json",
-      "inboxCategory": "Committees & Governance",
+      "inboxCategory": "Member Services",
       "collapseBusyStream": false
     },
     {
@@ -43,7 +45,7 @@
       "ownerEmail": "ashley.ackerley.100143@quillpost.example",
       "committeeRecordId": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
       "chatFixturePath": "data/spaces/chats/committee-education.json",
-      "inboxCategory": "Academy & Education",
+      "inboxCategory": "Member Services",
       "collapseBusyStream": false
     },
     {
@@ -55,7 +57,7 @@
       "ownerEmail": "henri.dubois.000107@lakemail.example",
       "committeeRecordId": null,
       "chatFixturePath": "data/spaces/chats/chapter-france.json",
-      "inboxCategory": "Regional Chapters",
+      "inboxCategory": "Key Sponsors",
       "collapseBusyStream": false
     },
     {
@@ -67,7 +69,7 @@
       "ownerEmail": "emily.colton.100558@fernholtdairy.example",
       "committeeRecordId": null,
       "chatFixturePath": "data/spaces/chats/chapter-new-england.json",
-      "inboxCategory": "Regional Chapters",
+      "inboxCategory": "Member Services",
       "collapseBusyStream": false
     }
   ]

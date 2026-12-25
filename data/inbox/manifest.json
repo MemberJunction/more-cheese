@@ -70,23 +70,55 @@
       "addressOrHandle": "demo.user@morecheese.org",
       "fixtureFile": null,
       "syncPolicy": {
-        "CachePolicy": "NoCache",
-        "SpaceIDs": [
-          "2AB41022-8DBD-58FA-9809-BC68941CE332",
-          "4566B81F-E175-5AB7-91C9-7C43DDE63EA5",
-          "4E7E58FA-9271-52E6-B29D-A1A5CF0B6E7C",
-          "2CF53B30-5EEB-5D3B-BC67-F2166B7FFD96",
-          "E3F349BD-BE99-50CC-8A24-C7B1980E95A1"
-        ]
+        "CachePolicy": "NoCache"
       }
     }
   ],
   "collaborationWiringFile": "collaboration-wiring.json",
+  "inboxCategories": [
+    {
+      "id": "C3D80510-7C1A-4D3F-9E22-000000000001",
+      "name": "Key Sponsors",
+      "description": "Platinum and corporate sponsorship negotiations, pavilion amendments, and sponsor billing.",
+      "icon": "fa-solid fa-award",
+      "colorToken": "--mj-status-warning",
+      "sortOrder": 100,
+      "ownerUserId": null
+    },
+    {
+      "id": "C3D80510-7C1A-4D3F-9E22-000000000002",
+      "name": "Member Services",
+      "description": "Member renewals, CEU credit transfers, portal deduplication, and Academy scholarship requests.",
+      "icon": "fa-solid fa-id-badge",
+      "colorToken": "--mj-brand-primary",
+      "sortOrder": 110,
+      "ownerUserId": null
+    },
+    {
+      "id": "C3D80510-7C1A-4D3F-9E22-000000000003",
+      "name": "Events & Competition",
+      "description": "World Cheese Cup 2026 operations, judging rubrics, Madison venue logistics, and busy event channels.",
+      "icon": "fa-solid fa-trophy",
+      "colorToken": "--mj-status-info",
+      "sortOrder": 120,
+      "ownerUserId": null
+    },
+    {
+      "id": "C3D80510-7C1A-4D3F-9E22-000000000004",
+      "name": "Newsletters",
+      "description": "Recurring trade newsletters, market digests, and automated bulk announcements.",
+      "icon": "fa-solid fa-newspaper",
+      "colorToken": "--mj-text-muted",
+      "sortOrder": 130,
+      "ownerUserId": null
+    }
+  ],
   "inboxRules": [
     {
       "id": "B2E90510-7C1A-4D3F-9E22-000000000001",
       "name": "Fromagerie Saint-Clair Platinum Sponsor Priority",
       "scope": "Org Default",
+      "ownerUserId": null,
       "priority": 10,
       "isActive": true,
       "conditions": {
@@ -107,6 +139,7 @@
       "id": "B2E90510-7C1A-4D3F-9E22-000000000002",
       "name": "Member Inbox CEU & Renewal Escalation",
       "scope": "Org Default",
+      "ownerUserId": null,
       "priority": 20,
       "isActive": true,
       "conditions": {
@@ -127,6 +160,7 @@
       "id": "B2E90510-7C1A-4D3F-9E22-000000000003",
       "name": "Busy Space Collapse — World Cheese Cup 2026",
       "scope": "User",
+      "ownerUserId": "7FE3B684-1136-4881-983E-F87D22E9A0EC",
       "priority": 30,
       "isActive": true,
       "conditions": {
@@ -147,6 +181,7 @@
       "id": "B2E90510-7C1A-4D3F-9E22-000000000004",
       "name": "Bulk Newsletter Auto-Archive",
       "scope": "Org Default",
+      "ownerUserId": null,
       "priority": 40,
       "isActive": true,
       "conditions": {
@@ -166,8 +201,13 @@
   ],
   "entityResolverTargets": [
     {
+      "EntityName": "MJ: Users",
+      "DisplayField": "Name",
+      "CodeField": "Email"
+    },
+    {
       "EntityName": "MJ_BizApps_Common: People",
-      "DisplayField": "FullName",
+      "DisplayField": "DisplayName",
       "CodeField": "Email"
     },
     {
@@ -175,7 +215,11 @@
       "DisplayField": "Name"
     },
     {
-      "EntityName": "MJ_BizApps_Orders: Orders",
+      "EntityName": "MJ_BizApps_Sales: Sales Accounts",
+      "DisplayField": "Name"
+    },
+    {
+      "EntityName": "MJ_BizApps_Orders: Order Headers",
       "DisplayField": "OrderNumber",
       "CodeField": "OrderNumber"
     },
@@ -194,8 +238,18 @@
       "DisplayField": "Name"
     },
     {
-      "EntityName": "MJ_BizApps_Common: Courses",
+      "EntityName": "Committees: Committees",
       "DisplayField": "Name"
+    },
+    {
+      "EntityName": "MoreCheese: Courses",
+      "DisplayField": "Name",
+      "CodeField": "CourseKey"
+    },
+    {
+      "EntityName": "MoreCheese: Member Profiles",
+      "DisplayField": "MemberNumber",
+      "CodeField": "MemberNumber"
     }
   ],
   "loomAppender": {

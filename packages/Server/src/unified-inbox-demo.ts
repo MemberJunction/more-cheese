@@ -7,6 +7,9 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url));
 /** Environment variable allowing runtime override of the More Cheese inbox fixture directory. */
 export const MORE_CHEESE_INBOX_FIXTURE_DIR_ENV = 'MORE_CHEESE_INBOX_FIXTURE_DIR';
 
+/** MemberJunction environment variable read by `LocalJsonMultiSourceInboxProvider`. */
+export const MJ_MOCK_COMM_DIR_ENV = 'MJ_MOCK_COMM_DIR';
+
 /** Canonical presenter account email for the More Cheese (ICF) demo environment. */
 export const MORE_CHEESE_PRESENTER_EMAIL = 'demo.user@morecheese.org';
 
@@ -22,6 +25,23 @@ export const LOCAL_JSON_MULTI_SOURCE_CHANNEL_TYPE_ID = '875090E4-1967-4288-8771-
 /** Canonical MJ Channel Type ID for native `MJCollaboration`. */
 export const MJ_COLLABORATION_CHANNEL_TYPE_ID = '93979ACB-FC63-4752-B0D1-AD6F7D168D34';
 
+/** Canonical MJ `DeterministicT0` entity resolver row ID. */
+export const DETERMINISTIC_T0_RESOLVER_ID = 'CDAC2EB0-2902-42BA-9E94-3D1D16977232';
+
+/** Canonical MJ `Organization Default Policy` governance row ID. */
+export const ORG_DEFAULT_GOVERNANCE_POLICY_ID = 'F869AF02-5AFB-4DA7-8BB2-CFBF878C6A58';
+
+/** Canonical `MJ: Resource Types.ID` for `MJ: Conversations` (used by `MJCollaborationInboxProvider`). */
+export const CONVERSATIONS_RESOURCE_TYPE_ID = '81D4BC3D-9FEB-EF11-B01A-286B35C04427';
+
+/** Static baseline fixture filenames packaged with `@mj-biz-apps/more-cheese-server`. */
+export const MORE_CHEESE_INBOX_FIXTURE_FILES: ReadonlyArray<string> = Object.freeze([
+    'manifest.json',
+    'collaboration-wiring.json',
+    'demo.user@morecheese.org.json',
+    'members@morecheese.org.json',
+]);
+
 /** Virtual source kinds supported by MJ's `LocalJsonMultiSource` inbox provider. */
 export type MoreCheeseInboxVirtualSource = 'Email' | 'Calendar' | 'Slack' | 'Teams';
 
@@ -36,6 +56,17 @@ export interface MoreCheeseCollaborationSpaceRef {
     readonly CommitteeRecordID: string | null;
     readonly ChatFixturePath: string;
     readonly InboxCategory: string;
+}
+
+/** Declarative `MJ: Inbox Categories` seed record (org-level, `OwnerUserID: null`). */
+export interface MoreCheeseInboxCategorySeed {
+    readonly ID: string;
+    readonly Name: string;
+    readonly Description: string;
+    readonly Icon: string;
+    readonly ColorToken: string;
+    readonly SortOrder: number;
+    readonly OwnerUserID: null;
 }
 
 /** Declarative `MJ: Inbox Accounts` seed record for the More Cheese Unified Inbox demo. */
@@ -80,6 +111,7 @@ export interface MoreCheeseInboxRuleSeed {
     readonly ID: string;
     readonly Name: string;
     readonly Scope: 'User' | 'Org Default' | 'Org Lock';
+    readonly OwnerUserID: string | null;
     readonly Priority: number;
     readonly Conditions: MoreCheeseInboxRuleConditions;
     readonly Actions: MoreCheeseInboxRuleActions;
@@ -115,6 +147,7 @@ export interface MoreCheeseDemoInboxSeedConfig {
     readonly ConnectedAccounts: ReadonlyArray<MoreCheeseInboxAccountSeed>;
     readonly CollaborationSpaces: ReadonlyArray<MoreCheeseCollaborationSpaceRef>;
     readonly CollaborationSpaceGrants: ReadonlyArray<MoreCheeseCollaborationSpaceGrantSeed>;
+    readonly InboxCategories: ReadonlyArray<MoreCheeseInboxCategorySeed>;
     readonly InboxRules: ReadonlyArray<MoreCheeseInboxRuleSeed>;
     readonly EntityResolverTargets: ReadonlyArray<MoreCheeseEntityResolverTarget>;
 }
@@ -130,6 +163,9 @@ export interface MoreCheeseDemoInboxSeedOptions {
 /**
  * Canonical `bizapps-collaboration` Spaces from `data/spaces/spaces.plan.json` wired
  * natively into Unified Inbox via `MJCollaboration` (`CachePolicy: 'NoCache'`, zero body duplication).
+ *
+ * Visibility is governed strictly by conversation ownership and approved `MJ: Resource Permissions`
+ * rows created by `scripts/load-inbox.mjs` for each Space's conversations (not `SyncPolicyJSON.SpaceIDs`).
  */
 export const MORE_CHEESE_COLLABORATION_SPACES: ReadonlyArray<MoreCheeseCollaborationSpaceRef> = Object.freeze([
     Object.freeze({
@@ -141,7 +177,7 @@ export const MORE_CHEESE_COLLABORATION_SPACES: ReadonlyArray<MoreCheeseCollabora
         OwnerEmail: 'bianca.fonseca.100019@verhoevendaughtersfine.example',
         CommitteeRecordID: 'C5D0AC4D-19AF-56E6-9C8B-283A40EC238E',
         ChatFixturePath: 'data/spaces/chats/committee-awards-and-competition.json',
-        InboxCategory: 'Committees & Governance',
+        InboxCategory: 'Events & Competition',
     }),
     Object.freeze({
         Key: 'committee-food-safety',
@@ -152,7 +188,7 @@ export const MORE_CHEESE_COLLABORATION_SPACES: ReadonlyArray<MoreCheeseCollabora
         OwnerEmail: 'gwen.whitfield.000108@quillpost.example',
         CommitteeRecordID: '5F2F642E-9FC8-5AA7-9A44-D755498BCD39',
         ChatFixturePath: 'data/spaces/chats/committee-food-safety.json',
-        InboxCategory: 'Committees & Governance',
+        InboxCategory: 'Member Services',
     }),
     Object.freeze({
         Key: 'committee-education',
@@ -163,7 +199,7 @@ export const MORE_CHEESE_COLLABORATION_SPACES: ReadonlyArray<MoreCheeseCollabora
         OwnerEmail: 'ashley.ackerley.100143@quillpost.example',
         CommitteeRecordID: '9C14CE8E-C575-5AD2-B63D-8E21D37C87B7',
         ChatFixturePath: 'data/spaces/chats/committee-education.json',
-        InboxCategory: 'Academy & Education',
+        InboxCategory: 'Member Services',
     }),
     Object.freeze({
         Key: 'chapter-france',
@@ -174,7 +210,7 @@ export const MORE_CHEESE_COLLABORATION_SPACES: ReadonlyArray<MoreCheeseCollabora
         OwnerEmail: 'henri.dubois.000107@lakemail.example',
         CommitteeRecordID: null,
         ChatFixturePath: 'data/spaces/chats/chapter-france.json',
-        InboxCategory: 'Regional Chapters',
+        InboxCategory: 'Key Sponsors',
     }),
     Object.freeze({
         Key: 'chapter-new-england',
@@ -185,7 +221,51 @@ export const MORE_CHEESE_COLLABORATION_SPACES: ReadonlyArray<MoreCheeseCollabora
         OwnerEmail: 'emily.colton.100558@fernholtdairy.example',
         CommitteeRecordID: null,
         ChatFixturePath: 'data/spaces/chats/chapter-new-england.json',
-        InboxCategory: 'Regional Chapters',
+        InboxCategory: 'Member Services',
+    }),
+]);
+
+/**
+ * Org-level `MJ: Inbox Categories` seeded by `scripts/load-inbox.mjs` so
+ * `InboxService.FindCategoryByName()` resolves every category referenced by
+ * {@link MORE_CHEESE_DEFAULT_INBOX_RULES}.
+ */
+export const MORE_CHEESE_DEFAULT_INBOX_CATEGORIES: ReadonlyArray<MoreCheeseInboxCategorySeed> = Object.freeze([
+    Object.freeze({
+        ID: 'C3D80510-7C1A-4D3F-9E22-000000000001',
+        Name: 'Key Sponsors',
+        Description: 'Platinum and corporate sponsorship negotiations, pavilion amendments, and sponsor billing.',
+        Icon: 'fa-solid fa-award',
+        ColorToken: '--mj-status-warning',
+        SortOrder: 100,
+        OwnerUserID: null,
+    }),
+    Object.freeze({
+        ID: 'C3D80510-7C1A-4D3F-9E22-000000000002',
+        Name: 'Member Services',
+        Description: 'Member renewals, CEU credit transfers, portal deduplication, and Academy scholarship requests.',
+        Icon: 'fa-solid fa-id-badge',
+        ColorToken: '--mj-brand-primary',
+        SortOrder: 110,
+        OwnerUserID: null,
+    }),
+    Object.freeze({
+        ID: 'C3D80510-7C1A-4D3F-9E22-000000000003',
+        Name: 'Events & Competition',
+        Description: 'World Cheese Cup 2026 operations, judging rubrics, Madison venue logistics, and busy event channels.',
+        Icon: 'fa-solid fa-trophy',
+        ColorToken: '--mj-status-info',
+        SortOrder: 120,
+        OwnerUserID: null,
+    }),
+    Object.freeze({
+        ID: 'C3D80510-7C1A-4D3F-9E22-000000000004',
+        Name: 'Newsletters',
+        Description: 'Recurring trade newsletters, market digests, and automated bulk announcements.',
+        Icon: 'fa-solid fa-newspaper',
+        ColorToken: '--mj-text-muted',
+        SortOrder: 130,
+        OwnerUserID: null,
     }),
 ]);
 
@@ -197,6 +277,7 @@ export const MORE_CHEESE_DEFAULT_INBOX_RULES: ReadonlyArray<MoreCheeseInboxRuleS
         ID: 'B2E90510-7C1A-4D3F-9E22-000000000001',
         Name: 'Fromagerie Saint-Clair Platinum Sponsor Priority',
         Scope: 'Org Default',
+        OwnerUserID: null,
         Priority: 10,
         Conditions: {
             SubjectContains: 'Saint-Clair',
@@ -213,6 +294,7 @@ export const MORE_CHEESE_DEFAULT_INBOX_RULES: ReadonlyArray<MoreCheeseInboxRuleS
         ID: 'B2E90510-7C1A-4D3F-9E22-000000000002',
         Name: 'Member Inbox CEU & Renewal Escalation',
         Scope: 'Org Default',
+        OwnerUserID: null,
         Priority: 20,
         Conditions: {
             SubjectContains: 'CEU',
@@ -229,6 +311,7 @@ export const MORE_CHEESE_DEFAULT_INBOX_RULES: ReadonlyArray<MoreCheeseInboxRuleS
         ID: 'B2E90510-7C1A-4D3F-9E22-000000000003',
         Name: 'Busy Space Collapse — World Cheese Cup 2026',
         Scope: 'User',
+        OwnerUserID: MORE_CHEESE_PRESENTER_USER_ID,
         Priority: 30,
         Conditions: {
             ChannelKind: 'Slack',
@@ -245,6 +328,7 @@ export const MORE_CHEESE_DEFAULT_INBOX_RULES: ReadonlyArray<MoreCheeseInboxRuleS
         ID: 'B2E90510-7C1A-4D3F-9E22-000000000004',
         Name: 'Bulk Newsletter Auto-Archive',
         Scope: 'Org Default',
+        OwnerUserID: null,
         Priority: 40,
         Conditions: {
             SubjectContains: 'Newsletter',
@@ -262,25 +346,41 @@ export const MORE_CHEESE_DEFAULT_INBOX_RULES: ReadonlyArray<MoreCheeseInboxRuleS
 
 /**
  * Canonical T0 deterministic entity resolver targets for ICF auto-linking and hovercards.
+ * Every EntityName, DisplayField, and CodeField matches the exact generated MJ / BizApps /
+ * MoreCheese entity metadata.
+ *
+ * - `MJ_BizApps_Orders: Order Headers` resolves `ORDER-44821`, `R-904` (Renewal `#R-904`),
+ *   `ORD-R-ICF-000102`, `ORD-D-ICF-000107-P8`, and all conference/certification orders.
+ * - `MoreCheese: Member Profiles` resolves member codes (`ICF-000101` .. `ICF-000108`).
+ * - `MJ_BizApps_Common: People` uses `DisplayName` (the real view column on `vwPeople`) + `Email`.
  */
 export const MORE_CHEESE_ENTITY_RESOLVER_TARGETS: ReadonlyArray<MoreCheeseEntityResolverTarget> = Object.freeze([
-    Object.freeze({ EntityName: 'MJ_BizApps_Common: People', DisplayField: 'FullName', CodeField: 'Email' }),
+    Object.freeze({ EntityName: 'MJ: Users', DisplayField: 'Name', CodeField: 'Email' }),
+    Object.freeze({ EntityName: 'MJ_BizApps_Common: People', DisplayField: 'DisplayName', CodeField: 'Email' }),
     Object.freeze({ EntityName: 'MJ_BizApps_Common: Organizations', DisplayField: 'Name' }),
-    Object.freeze({ EntityName: 'MJ_BizApps_Orders: Orders', DisplayField: 'OrderNumber', CodeField: 'OrderNumber' }),
+    Object.freeze({ EntityName: 'MJ_BizApps_Sales: Sales Accounts', DisplayField: 'Name' }),
+    Object.freeze({ EntityName: 'MJ_BizApps_Orders: Order Headers', DisplayField: 'OrderNumber', CodeField: 'OrderNumber' }),
     Object.freeze({ EntityName: 'MJ_BizApps_Sales: Deals', DisplayField: 'Name', CodeField: 'DealNumber' }),
     Object.freeze({ EntityName: 'MJ_BizApps_Contracts: Contracts', DisplayField: 'ContractNumber', CodeField: 'ContractNumber' }),
     Object.freeze({ EntityName: 'MJ_BizApps_Collaboration: Spaces', DisplayField: 'Name' }),
-    Object.freeze({ EntityName: 'MJ_BizApps_Common: Courses', DisplayField: 'Name' }),
+    Object.freeze({ EntityName: 'Committees: Committees', DisplayField: 'Name' }),
+    Object.freeze({ EntityName: 'MoreCheese: Courses', DisplayField: 'Name', CodeField: 'CourseKey' }),
+    Object.freeze({ EntityName: 'MoreCheese: Member Profiles', DisplayField: 'MemberNumber', CodeField: 'MemberNumber' }),
 ]);
 
 /**
  * Resolve the absolute filesystem directory containing More Cheese's multi-source JSON
- * Unified Inbox fixtures (`data/inbox`).
+ * Unified Inbox fixtures (`manifest.json`, `demo.user@morecheese.org.json`,
+ * `members@morecheese.org.json`, `collaboration-wiring.json`).
  *
  * Resolution order:
  * 1. Explicit `overrideDir` argument when provided.
  * 2. `MORE_CHEESE_INBOX_FIXTURE_DIR` environment variable when set.
- * 3. Repository-relative `data/inbox` walking upward from this module's location.
+ * 3. Packaged copy shipped inside `@mj-biz-apps/more-cheese-server/inbox-fixtures/`
+ *    (so npm-installed Open Apps work without a git checkout).
+ * 4. Repository checkout `data/inbox/` walking upward from this module's location.
+ *
+ * Throws an actionable Error if no valid fixture directory exists.
  */
 export function GetMoreCheeseInboxFixtureDir(overrideDir?: string): string {
     if (overrideDir != null && overrideDir.trim().length > 0) {
@@ -291,13 +391,47 @@ export function GetMoreCheeseInboxFixtureDir(overrideDir?: string): string {
         return path.resolve(envDir);
     }
 
-    const repoRoot = resolveMoreCheeseRepoRoot(currentDir);
-    return path.join(repoRoot, 'data', 'inbox');
+    const packagedDir = path.resolve(currentDir, '..', 'inbox-fixtures');
+    if (hasValidInboxManifest(packagedDir)) {
+        return packagedDir;
+    }
+
+    const repoInboxDir = findRepoInboxDir(currentDir);
+    if (repoInboxDir != null) {
+        return repoInboxDir;
+    }
+
+    throw new Error(
+        'More Cheese Unified Inbox fixture directory not found. Checked packaged ' +
+        `'${packagedDir}' and ancestor 'data/inbox/' directories. ` +
+        `Rebuild @mj-biz-apps/more-cheese-server or set ${MORE_CHEESE_INBOX_FIXTURE_DIR_ENV}.`,
+    );
+}
+
+/**
+ * Stage a writable directory populated with More Cheese's baseline inbox fixtures
+ * without overwriting any existing mailbox files or appended `.chunks/` state.
+ * Ideal for npm-installed hosts where `node_modules/@mj-biz-apps/more-cheese-server/inbox-fixtures`
+ * is read-only and Loom ticks need a writable location for chunk appends.
+ */
+export function PrepareWritableMoreCheeseInboxDir(targetDir: string, sourceDir?: string): string {
+    const src = GetMoreCheeseInboxFixtureDir(sourceDir);
+    const dst = path.resolve(targetDir);
+    fs.mkdirSync(dst, { recursive: true });
+    for (const fileName of MORE_CHEESE_INBOX_FIXTURE_FILES) {
+        const srcPath = path.join(src, fileName);
+        const dstPath = path.join(dst, fileName);
+        if (fs.existsSync(srcPath) && !fs.existsSync(dstPath)) {
+            fs.copyFileSync(srcPath, dstPath);
+        }
+    }
+    return dst;
 }
 
 /**
  * Build the declarative Connected Account, native `MJCollaboration` Space grant,
- * deterministic Inbox Rule, and T0 Entity Resolver configuration for a More Cheese demo presenter.
+ * org Inbox Categories, deterministic Inbox Rules, and T0 Entity Resolver configuration
+ * for a More Cheese demo presenter.
  */
 export function GetMoreCheeseDemoInboxSeedConfig(
     options?: MoreCheeseDemoInboxSeedOptions,
@@ -353,9 +487,10 @@ export function GetMoreCheeseDemoInboxSeedConfig(
             DisplayLabel: 'ICF Collaboration Spaces',
             AddressOrHandle: presenterEmail,
             FixtureFile: null,
+            // MJCollaborationInboxProvider selects conversations strictly via ownership and
+            // approved MJ: Resource Permissions (never SyncPolicyJSON.SpaceIDs).
             SyncPolicyJSON: JSON.stringify({
                 CachePolicy: 'NoCache',
-                SpaceIDs: MORE_CHEESE_COLLABORATION_SPACES.map((space) => space.SpaceID),
             }),
             IsActive: true,
         },
@@ -373,6 +508,12 @@ export function GetMoreCheeseDemoInboxSeedConfig(
         }),
     );
 
+    const inboxRules: MoreCheeseInboxRuleSeed[] = MORE_CHEESE_DEFAULT_INBOX_RULES.map((rule) =>
+        rule.Scope === 'User'
+            ? Object.freeze({ ...rule, OwnerUserID: presenterUserId })
+            : rule,
+    );
+
     return {
         FixtureDir: fixtureDir,
         PresenterEmail: presenterEmail,
@@ -381,7 +522,8 @@ export function GetMoreCheeseDemoInboxSeedConfig(
         ConnectedAccounts: connectedAccounts,
         CollaborationSpaces: MORE_CHEESE_COLLABORATION_SPACES,
         CollaborationSpaceGrants: collaborationSpaceGrants,
-        InboxRules: MORE_CHEESE_DEFAULT_INBOX_RULES,
+        InboxCategories: MORE_CHEESE_DEFAULT_INBOX_CATEGORIES,
+        InboxRules: inboxRules,
         EntityResolverTargets: MORE_CHEESE_ENTITY_RESOLVER_TARGETS,
     };
 }
@@ -390,6 +532,7 @@ function buildInboxRuleSeed(params: {
     ID: string;
     Name: string;
     Scope: 'User' | 'Org Default' | 'Org Lock';
+    OwnerUserID: string | null;
     Priority: number;
     Conditions: MoreCheeseInboxRuleConditions;
     Actions: MoreCheeseInboxRuleActions;
@@ -398,6 +541,7 @@ function buildInboxRuleSeed(params: {
         ID: params.ID,
         Name: params.Name,
         Scope: params.Scope,
+        OwnerUserID: params.OwnerUserID,
         Priority: params.Priority,
         Conditions: Object.freeze(params.Conditions),
         Actions: Object.freeze(params.Actions),
@@ -407,14 +551,16 @@ function buildInboxRuleSeed(params: {
     });
 }
 
-function resolveMoreCheeseRepoRoot(startDir: string): string {
+function hasValidInboxManifest(dirPath: string): boolean {
+    return fs.existsSync(path.join(dirPath, 'manifest.json'));
+}
+
+function findRepoInboxDir(startDir: string): string | null {
     let cursor = path.resolve(startDir);
     for (let depth = 0; depth < 6; depth++) {
-        if (fs.existsSync(path.join(cursor, 'data', 'inbox', 'manifest.json'))) {
-            return cursor;
-        }
-        if (fs.existsSync(path.join(cursor, 'mj-app.json'))) {
-            return cursor;
+        const candidate = path.join(cursor, 'data', 'inbox');
+        if (hasValidInboxManifest(candidate)) {
+            return candidate;
         }
         const parent = path.dirname(cursor);
         if (parent === cursor) {
@@ -422,5 +568,5 @@ function resolveMoreCheeseRepoRoot(startDir: string): string {
         }
         cursor = parent;
     }
-    return path.resolve(startDir, '..', '..', '..');
+    return null;
 }

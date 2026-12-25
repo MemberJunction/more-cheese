@@ -1,7 +1,8 @@
 /**
  * End-to-end validation & verification suite for the More Cheese Multi-Source Unified Inbox
  * Demo Dataset, native bizapps-collaboration Spaces wiring, deterministic Inbox Rules,
- * @mj-biz-apps/more-cheese-server helpers, and the Loom Inbox JSON Appender.
+ * @mj-biz-apps/more-cheese-server packaging & helpers, idempotent DB seeder (`load-inbox.mjs`),
+ * 5-source presenter visibility, and the unified Loom Inbox JSON Appender.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,15 +10,33 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validateInboxDemoDataset } from '../scripts/validate-inbox-demo.mjs';
-import { runLoomInboxTicks } from '../scripts/loom-append-inbox.mjs';
+import { generateInboxTickBundle, runLoomInboxTicks } from '../scripts/loom-append-inbox.mjs';
+import {
+    CONVERSATIONS_RESOURCE_TYPE_ID,
+    DETERMINISTIC_T0_RESOLVER_ID,
+    ENTITY,
+    ORG_DEFAULT_GOVERNANCE_POLICY_ID,
+    loadInboxSeedPlan,
+    seedInboxWithProvider,
+} from '../scripts/load-inbox.mjs';
 
 const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(TEST_DIR, '..');
 const INBOX_DIR = path.join(REPO_ROOT, 'data', 'inbox');
 
-test('1. Full multi-source JSON schema, temporal coverage (>=4 months), and referential consistency', () => {
+function loadAllGeneratedRows(subdir) {
+    const dir = path.join(REPO_ROOT, 'generated', subdir);
+    const rows = [];
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json') && x !== '.mj-sync.json').sort()) {
+        const parsed = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+        if (Array.isArray(parsed)) rows.push(...parsed);
+    }
+    return rows;
+}
+
+test('1. Full multi-source JSON schema, temporal coverage (>=4 months), and canonical referential consistency', () => {
     const result = validateInboxDemoDataset(REPO_ROOT);
     assert.equal(result.ok, true, `Validation errors:\n${result.errors.join('\n')}`);
     assert.ok(result.summary.spanDays >= 120, `Expected >=120 days coverage, got ${result.summary.spanDays}`);
@@ -26,13 +45,15 @@ test('1. Full multi-source JSON schema, temporal coverage (>=4 months), and refe
     assert.ok(result.summary.demoCounts.SlackMessages >= 25);
     assert.ok(result.summary.demoCounts.TeamsMessages >= 8);
     assert.equal(result.summary.collaborationSpaces, 5);
+    assert.equal(result.summary.inboxCategories, 4);
     assert.equal(result.summary.inboxRules, 4);
+    assert.equal(result.summary.resolverTargets, 11);
 });
 
 test('2. Executive demo storylines: external audience, PDF attachment, click-to-redact, busy-chat collapse, calendar conflict', () => {
     const demo = JSON.parse(fs.readFileSync(path.join(INBOX_DIR, 'demo.user@morecheese.org.json'), 'utf8'));
 
-    // Henri Dubois & Fromagerie Saint-Clair thread with quoted history + valid AV-clean PDF attachment
+    // Henri Dubois & Fromagerie Saint-Clair / Saint-Rémille thread with quoted history + valid AV-clean PDF attachment
     const henriThread = demo.Messages.filter((m) => m.ThreadID === 'thread-saint-clair-pavilion');
     assert.ok(henriThread.length >= 3, 'Henri Dubois sponsorship thread should have multi-message history');
     const latestHenri = henriThread[henriThread.length - 1];
@@ -40,6 +61,7 @@ test('2. Executive demo storylines: external audience, PDF attachment, click-to-
     assert.match(latestHenri.Body, /ORDER-44821/);
     assert.match(latestHenri.Body, /Renewal #R-904/);
     assert.match(latestHenri.Body, /Fromagerie Saint-Clair/);
+    assert.match(latestHenri.Body, /Fromagerie Saint-Rémille/);
     assert.match(latestHenri.Body, /BNP Paribas/i);
     assert.match(latestHenri.Body, /^> On /m, 'Expected quoted thread history');
     assert.equal(latestHenri.Attachments?.length, 1);
@@ -77,46 +99,132 @@ test('2. Executive demo storylines: external audience, PDF attachment, click-to-
     assert.deepEqual(saintClairEvt.ConflictsWithEventIDs, ['evt-board-finance-conflict']);
     assert.deepEqual(boardFinanceEvt.ConflictsWithEventIDs, ['evt-saint-clair-review']);
     assert.equal(saintClairEvt.StartTime, boardFinanceEvt.StartTime);
+
+    // Canonical sponsor contacts replace invented addresses
+    const senderEmails = new Set(demo.Messages.map((m) => m.From.toLowerCase()));
+    assert.ok(senderEmails.has('l.brenner@alpinevat.example'));
+    assert.ok(senderEmails.has('c.delacroix@normandieculture.example'));
+    assert.ok(senderEmails.has('m.vandenberg@glacierchain.example'));
 });
 
-test('3. Native bizapps-collaboration Spaces wiring matches data/spaces/spaces.plan.json with zero body duplication', () => {
-    const wiring = JSON.parse(fs.readFileSync(path.join(INBOX_DIR, 'collaboration-wiring.json'), 'utf8'));
-    const spacesPlan = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data', 'spaces', 'spaces.plan.json'), 'utf8'));
-    const planById = new Map(spacesPlan.spaces.map((s) => [s.id.toUpperCase(), s]));
-
-    assert.equal(wiring.channelDriverClass, 'MJCollaboration');
-    assert.equal(wiring.cachePolicy, 'NoCache');
-    assert.equal(wiring.bodyDuplication, false);
-    assert.equal(wiring.spaces.length, 5);
-
-    for (const wired of wiring.spaces) {
-        const realSpace = planById.get(wired.spaceId.toUpperCase());
-        assert.ok(realSpace, `Space ${wired.spaceId} missing from spaces.plan.json`);
-        assert.equal(wired.name, realSpace.name);
-        assert.equal(wired.key, realSpace.key);
-        assert.ok(fs.existsSync(path.join(REPO_ROOT, wired.chatFixturePath)), `Missing chat fixture ${wired.chatFixturePath}`);
-    }
-});
-
-test('4. Compiled @mj-biz-apps/more-cheese-server exports & Loom Inbox Appender multi-tick verification', async () => {
+test('3. Every T0 EntityResolverTarget matches real generated entity metadata (EntityName, DisplayField, CodeField)', async () => {
     const serverDistPath = path.join(REPO_ROOT, 'packages', 'Server', 'dist', 'unified-inbox-demo.js');
-    const appenderDistPath = path.join(REPO_ROOT, 'packages', 'Server', 'dist', 'loom-inbox-appender.js');
     assert.ok(fs.existsSync(serverDistPath), 'Run npm run build:packages before running this test');
+    const inboxDemoMod = await import(pathToFileURL(serverDistPath).href);
+    const manifest = JSON.parse(fs.readFileSync(path.join(INBOX_DIR, 'manifest.json'), 'utf8'));
 
-    const inboxDemoMod = await import(serverDistPath);
-    const appenderMod = await import(appenderDistPath);
+    // TS constant and manifest.json must stay strictly in lockstep
+    assert.deepEqual(inboxDemoMod.MORE_CHEESE_ENTITY_RESOLVER_TARGETS, manifest.entityResolverTargets);
 
-    const fixtureDir = inboxDemoMod.GetMoreCheeseInboxFixtureDir();
-    assert.equal(path.resolve(fixtureDir), path.resolve(INBOX_DIR));
+    // Build authoritative EntityName -> Set<field> map from generated/*/.mj-sync.json + MoreCheese generated TS + BizApps Common d.ts
+    const entityFields = new Map([
+        ['MJ: Users', new Set(['ID', 'Name', 'FirstName', 'LastName', 'Email'])],
+        ['MJ_BizApps_Collaboration: Spaces', new Set(['ID', 'Name', 'Description'])],
+    ]);
 
-    const seedCfg = inboxDemoMod.GetMoreCheeseDemoInboxSeedConfig();
-    assert.equal(seedCfg.PresenterEmail, 'demo.user@morecheese.org');
-    assert.equal(seedCfg.ConnectedAccounts.length, 3);
-    assert.equal(seedCfg.CollaborationSpaces.length, 5);
-    assert.equal(seedCfg.CollaborationSpaceGrants.length, 5);
-    assert.equal(seedCfg.InboxRules.length, 4);
+    for (const dir of fs.readdirSync(path.join(REPO_ROOT, 'generated'), { withFileTypes: true })) {
+        if (!dir.isDirectory()) continue;
+        const fullDir = path.join(REPO_ROOT, 'generated', dir.name);
+        const syncPath = path.join(fullDir, '.mj-sync.json');
+        if (!fs.existsSync(syncPath)) continue;
+        const entityName = JSON.parse(fs.readFileSync(syncPath, 'utf8')).entity;
+        if (!entityName) continue;
+        const fields = entityFields.get(entityName) ?? new Set(['ID']);
+        const jsonFiles = fs.readdirSync(fullDir).filter((f) => f.endsWith('.json') && f !== '.mj-sync.json').sort();
+        if (jsonFiles.length > 0) {
+            const sample = JSON.parse(fs.readFileSync(path.join(fullDir, jsonFiles[0]), 'utf8'));
+            for (const row of sample.slice(0, 10)) {
+                for (const k of Object.keys(row.fields ?? {})) fields.add(k);
+            }
+        }
+        entityFields.set(entityName, fields);
+    }
 
-    // Run 3 simulated Loom ticks in an isolated temp copy via both TS helper and CLI script
+    // Confirm People.DisplayName directly in @mj-biz-apps/common-entities generated declarations when installed
+    const commonDtsPath = path.join(
+        REPO_ROOT,
+        'node_modules',
+        '@mj-biz-apps',
+        'common-entities',
+        'dist',
+        'generated',
+        'entities',
+        '__mj_BizAppsCommon.d.ts',
+    );
+    if (fs.existsSync(commonDtsPath)) {
+        const dts = fs.readFileSync(commonDtsPath, 'utf8');
+        assert.match(dts, /get DisplayName\(\): string \| null;/, 'People entity must expose DisplayName');
+        assert.doesNotMatch(dts, /get FullName\(\):/, 'People entity does not have FullName');
+    }
+    entityFields.get('MJ_BizApps_Common: People')?.add('DisplayName');
+
+    // Confirm MoreCheese generated entity classes match Courses & Member Profiles
+    const learningTs = fs.readFileSync(
+        path.join(REPO_ROOT, 'packages', 'Entities', 'src', 'generated', 'entities', 'morecheese_learning.ts'),
+        'utf8',
+    );
+    assert.match(learningTs, /@RegisterClass\(BaseEntity,\s*'MoreCheese: Courses'\)/);
+    assert.match(learningTs, /get CourseKey\(\)/);
+    assert.match(learningTs, /get Name\(\)/);
+
+    const membersTs = fs.readFileSync(
+        path.join(REPO_ROOT, 'packages', 'Entities', 'src', 'generated', 'entities', 'morecheese_members.ts'),
+        'utf8',
+    );
+    assert.match(membersTs, /@RegisterClass\(BaseEntity,\s*'MoreCheese: Member Profiles'\)/);
+    assert.match(membersTs, /get MemberNumber\(\)/);
+
+    for (const target of inboxDemoMod.MORE_CHEESE_ENTITY_RESOLVER_TARGETS) {
+        const fields = entityFields.get(target.EntityName);
+        assert.ok(fields, `Unknown entity in MORE_CHEESE_ENTITY_RESOLVER_TARGETS: '${target.EntityName}'`);
+        assert.ok(
+            fields.has(target.DisplayField),
+            `Entity '${target.EntityName}' does not have DisplayField '${target.DisplayField}'`,
+        );
+        if (target.CodeField) {
+            assert.ok(
+                fields.has(target.CodeField),
+                `Entity '${target.EntityName}' does not have CodeField '${target.CodeField}'`,
+            );
+        }
+    }
+
+    // Verify canonical headline order & renewal codes exist in generated/orders and match Order Headers target
+    const orderNumbers = new Set(loadAllGeneratedRows('orders').map((r) => r.fields?.OrderNumber));
+    assert.ok(orderNumbers.has('ORDER-44821'), 'generated/orders must contain ORDER-44821');
+    assert.ok(orderNumbers.has('R-904'), 'generated/orders must contain R-904');
+});
+
+test('4. Unified Appender Parity: CLI and compiled TS Server helper produce deep-equal bundles & obey canonical relationships', async () => {
+    const appenderDistPath = path.join(REPO_ROOT, 'packages', 'Server', 'dist', 'loom-inbox-appender.js');
+    assert.ok(fs.existsSync(appenderDistPath), 'Run npm run build:packages before running this test');
+    const appenderMod = await import(pathToFileURL(appenderDistPath).href);
+
+    // Assert deep equality between CLI (`scripts/loom-append-inbox.mjs`) and TS helper across ticks 1..6 for both mailboxes
+    for (const mailbox of ['demo.user@morecheese.org', 'members@morecheese.org']) {
+        for (let tick = 1; tick <= 6; tick++) {
+            const cliBundle = generateInboxTickBundle({ mailbox, tickNumber: tick });
+            const tsBundle = appenderMod.GenerateMoreCheeseLoomInboxTickBundle({
+                Mailbox: mailbox,
+                TickNumber: tick,
+                RepoRoot: REPO_ROOT,
+            });
+            assert.deepEqual(tsBundle, cliBundle, `Divergence between CLI and TS helper on ${mailbox} tick ${tick}`);
+
+            // Also verify standalone fallback (no RepoRoot / generated/) produces deep-equal bundle!
+            const standaloneBundle = appenderMod.GenerateMoreCheeseLoomInboxTickBundle({
+                Mailbox: mailbox,
+                TickNumber: tick,
+            });
+            assert.deepEqual(
+                standaloneBundle,
+                cliBundle,
+                `Standalone fallback diverged from canonical repo catalog on ${mailbox} tick ${tick}`,
+            );
+        }
+    }
+
+    // Multi-tick chunk append & merge test
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'more-cheese-loom-verify-'));
     try {
         fs.cpSync(INBOX_DIR, tmpDir, { recursive: true });
@@ -124,17 +232,15 @@ test('4. Compiled @mj-biz-apps/more-cheese-server exports & Loom Inbox Appender 
         const baseBefore = fs.readFileSync(demoBasePath, 'utf8');
         const baseState = JSON.parse(baseBefore);
 
-        // Mark a message read/snoozed in base state to prove Loom ticks never clobber user state
+        // Consecutive default calls without TickNumber must auto-advance (tick 1 -> tick 2)
         const tick1 = appenderMod.AppendMoreCheeseLoomInboxTick({
             FixtureDir: tmpDir,
             Mailbox: 'demo.user@morecheese.org',
-            TickNumber: 1,
             Format: 'chunk',
         });
         const tick2 = appenderMod.AppendMoreCheeseLoomInboxTick({
             FixtureDir: tmpDir,
             Mailbox: 'demo.user@morecheese.org',
-            TickNumber: 2,
             Format: 'chunk',
         });
         const tick2Repeat = appenderMod.AppendMoreCheeseLoomInboxTick({
@@ -144,24 +250,28 @@ test('4. Compiled @mj-biz-apps/more-cheese-server exports & Loom Inbox Appender 
             Format: 'chunk',
         });
 
+        assert.equal(tick1.TickNumber, 1);
         assert.equal(tick1.Written, true);
+        assert.equal(tick2.TickNumber, 2);
         assert.equal(tick2.Written, true);
         assert.equal(tick2Repeat.Written, false);
         assert.equal(tick2Repeat.SkippedDuplicate, true);
         assert.equal(fs.readFileSync(demoBasePath, 'utf8'), baseBefore, 'Base fixture must remain untouched');
 
-        // Also run tick 3 via CLI script + ndjson on members@morecheese.org
+        // Tick 3 via CLI auto-advance (no startTick) picks tick 3
         const cliResults = runLoomInboxTicks({
             fixtureDir: tmpDir,
             mailboxes: ['demo.user@morecheese.org'],
-            startTick: 3,
             ticks: 1,
             format: 'chunk',
             repoRoot: REPO_ROOT,
         });
+        assert.equal(cliResults[0].tickNumber, 3);
         assert.equal(cliResults[0].written, true);
+        assert.equal(cliResults[0].bundle.Messages[0].From, 'marcus.chen.000102@quillpost.example');
+        assert.equal(cliResults[0].bundle.Messages[0].Body.includes('R-904'), false, 'Marcus Chen must not cite Saint-Clair R-904');
 
-        // Merge base + all 3 chunks mimicking Slice I2 MergeExternalAppendFilesIntoState and assert zero ID collisions
+        // Verify merged chunk IDs have zero collisions with base fixture
         const chunksDir = path.join(tmpDir, 'demo.user@morecheese.org.chunks');
         const chunkFiles = fs.readdirSync(chunksDir).filter((f) => f.endsWith('.json')).sort();
         assert.equal(chunkFiles.length, 3);
@@ -176,7 +286,6 @@ test('4. Compiled @mj-biz-apps/more-cheese-server exports & Loom Inbox Appender 
             for (const m of chunk.Messages) {
                 assert.equal(allMsgIds.has(m.ID), false, `Duplicate email ID ${m.ID}`);
                 allMsgIds.add(m.ID);
-                assert.match(m.Body, /World Cheese Cup 2026/);
             }
             for (const e of chunk.Events) {
                 assert.equal(allEvtIds.has(e.ID), false, `Duplicate event ID ${e.ID}`);
@@ -201,10 +310,310 @@ test('4. Compiled @mj-biz-apps/more-cheese-server exports & Loom Inbox Appender 
     }
 });
 
-test('5. Zero edits to historical SQL migrations in git working tree', () => {
-    const diffOut = execFileSync('git', ['diff', '--name-only', 'origin/next', '--', 'migrations/'], {
-        cwd: REPO_ROOT,
-        encoding: 'utf8',
-    }).trim();
-    assert.equal(diffOut, '', `Historical migrations must not be modified; found: ${diffOut}`);
+test('5. Packaged npm tarball ships inbox-fixtures/, resolves outside repo, stages writable dir, and refuses node_modules writes', async () => {
+    const serverPkgDir = path.join(REPO_ROOT, 'packages', 'Server');
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'more-cheese-server-tarball-'));
+    const prevEnvDir = process.env.MORE_CHEESE_INBOX_FIXTURE_DIR;
+    const prevMockDir = process.env.MJ_MOCK_COMM_DIR;
+
+    try {
+        delete process.env.MORE_CHEESE_INBOX_FIXTURE_DIR;
+        delete process.env.MJ_MOCK_COMM_DIR;
+
+        const packStdout = execFileSync('npm', ['pack', '--pack-destination', tmpRoot], {
+            cwd: serverPkgDir,
+            encoding: 'utf8',
+        }).trim();
+        const tgzName = packStdout.split('\n').pop().trim();
+        const tgzPath = path.join(tmpRoot, tgzName);
+        assert.ok(fs.existsSync(tgzPath), `Expected packed tarball at ${tgzPath}`);
+
+        // Extract outside repo into a simulated node_modules/@mj-biz-apps/more-cheese-server path
+        const installedPkgDir = path.join(tmpRoot, 'host-app', 'node_modules', '@mj-biz-apps', 'more-cheese-server');
+        fs.mkdirSync(installedPkgDir, { recursive: true });
+        execFileSync('tar', ['-xzf', tgzPath, '--strip-components=1', '-C', installedPkgDir]);
+
+        // Verify all required fixtures + shared core module are packed in the tarball
+        for (const rel of [
+            'inbox-fixtures/manifest.json',
+            'inbox-fixtures/collaboration-wiring.json',
+            'inbox-fixtures/demo.user@morecheese.org.json',
+            'inbox-fixtures/members@morecheese.org.json',
+            'dist/loom-inbox-core.mjs',
+            'dist/unified-inbox-demo.js',
+            'dist/loom-inbox-appender.js',
+        ]) {
+            assert.ok(fs.existsSync(path.join(installedPkgDir, rel)), `Tarball missing required packaged file '${rel}'`);
+        }
+
+        // Import directly from extracted node_modules copy (zero dependency on git checkout!)
+        const pkgDemoMod = await import(pathToFileURL(path.join(installedPkgDir, 'dist', 'unified-inbox-demo.js')).href);
+        const pkgAppenderMod = await import(
+            pathToFileURL(path.join(installedPkgDir, 'dist', 'loom-inbox-appender.js')).href
+        );
+
+        const resolvedFixtures = pkgDemoMod.GetMoreCheeseInboxFixtureDir();
+        assert.equal(
+            fs.realpathSync(resolvedFixtures),
+            fs.realpathSync(path.join(installedPkgDir, 'inbox-fixtures')),
+            'Published package must resolve its own packaged inbox-fixtures/',
+        );
+
+        // Appending directly into read-only node_modules must fail loudly
+        assert.throws(
+            () => pkgAppenderMod.AppendMoreCheeseLoomInboxTick({ Mailbox: 'demo.user@morecheese.org', TickNumber: 1 }),
+            /Refusing to append Loom inbox chunks inside node_modules/,
+        );
+
+        // Stage a writable directory and append cleanly without touching packaged fixtures
+        const writableDir = path.join(tmpRoot, 'writable-inbox');
+        pkgDemoMod.PrepareWritableMoreCheeseInboxDir(writableDir);
+        assert.ok(fs.existsSync(path.join(writableDir, 'demo.user@morecheese.org.json')));
+
+        const appendRes = pkgAppenderMod.AppendMoreCheeseLoomInboxTick({
+            OutputDir: writableDir,
+            Mailbox: 'demo.user@morecheese.org',
+            Format: 'chunk',
+        });
+        assert.equal(appendRes.Written, true);
+        assert.equal(appendRes.TickNumber, 1);
+        assert.equal(
+            fs.existsSync(path.join(installedPkgDir, 'inbox-fixtures', 'demo.user@morecheese.org.chunks')),
+            false,
+            'Packaged inbox-fixtures inside node_modules must stay untouched',
+        );
+
+        // Deleting packaged inbox-fixtures outside any repo must throw cleanly (never return a dead path!)
+        fs.rmSync(path.join(installedPkgDir, 'inbox-fixtures'), { recursive: true, force: true });
+        assert.throws(() => pkgDemoMod.GetMoreCheeseInboxFixtureDir(), /More Cheese Unified Inbox fixture directory not found/);
+    } finally {
+        if (prevEnvDir !== undefined) process.env.MORE_CHEESE_INBOX_FIXTURE_DIR = prevEnvDir;
+        else delete process.env.MORE_CHEESE_INBOX_FIXTURE_DIR;
+        if (prevMockDir !== undefined) process.env.MJ_MOCK_COMM_DIR = prevMockDir;
+        else delete process.env.MJ_MOCK_COMM_DIR;
+        fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+});
+
+test('6. End-to-end 5-source integration check: seeded presenter sees Email, Calendar, Slack, Teams, and Collaboration Spaces', async () => {
+    const plan = loadInboxSeedPlan(INBOX_DIR);
+    const presenterEmail = 'demo.user@morecheese.org';
+    const presenterId = '7FE3B684-1136-4881-983E-F87D22E9A0EC';
+    const systemUser = { ID: 'ECAFCCEC-6A37-EF11-86D4-000D3A4E707E', Email: 'system@morecheese.org' };
+
+    const usersByEmail = new Map([
+        [presenterEmail, { ID: presenterId, Email: presenterEmail }],
+        ['bianca.fonseca.100019@verhoevendaughtersfine.example', { ID: '11111111-1111-5111-8111-000000000001', Email: 'bianca.fonseca.100019@verhoevendaughtersfine.example' }],
+        ['gwen.whitfield.000108@quillpost.example', { ID: '11111111-1111-5111-8111-000000000002', Email: 'gwen.whitfield.000108@quillpost.example' }],
+        ['ashley.ackerley.100143@quillpost.example', { ID: '11111111-1111-5111-8111-000000000003', Email: 'ashley.ackerley.100143@quillpost.example' }],
+        ['henri.dubois.000107@lakemail.example', { ID: '11111111-1111-5111-8111-000000000004', Email: 'henri.dubois.000107@lakemail.example' }],
+        ['emily.colton.100558@fernholtdairy.example', { ID: '11111111-1111-5111-8111-000000000005', Email: 'emily.colton.100558@fernholtdairy.example' }],
+    ]);
+
+    // Build realistic Space Conversations directly from data/spaces/chats/*.json
+    const conversations = [];
+    const spaceChats = [];
+    for (const sp of plan.wiring.spaces) {
+        const chatFixture = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, sp.chatFixturePath), 'utf8'));
+        const owner = usersByEmail.get(sp.ownerEmail.toLowerCase());
+        const convId = `CONV-${sp.spaceId}`;
+        conversations.push({
+            ID: convId,
+            Name: `${sp.name} — ${chatFixture.chatTitle ?? 'Space Chat'}`,
+            UserID: owner.ID,
+            SpaceID: sp.spaceId,
+            MessageCount: Array.isArray(chatFixture.messages) ? chatFixture.messages.length : 1,
+        });
+        spaceChats.push({
+            ID: `SC-${sp.spaceId}`,
+            SpaceID: sp.spaceId,
+            ConversationID: convId,
+        });
+    }
+
+    // In-memory store replicating a freshly provisioned MJ + BizApps demo database BEFORE load-inbox runs
+    const tables = new Map([
+        [ENTITY.channelTypes, [
+            { ID: '875090E4-1967-4288-8771-2B341C1E7A20', DriverClass: 'LocalJsonMultiSource', IsActive: false },
+            { ID: '93979ACB-FC63-4752-B0D1-AD6F7D168D34', DriverClass: 'MJCollaboration', IsActive: true },
+        ]],
+        [ENTITY.governancePolicies, [
+            { ID: ORG_DEFAULT_GOVERNANCE_POLICY_ID, ScopeLevel: 'Organization', IsActive: true, ConfigJSON: JSON.stringify({ InternalDomains: [] }) },
+        ]],
+        [ENTITY.categories, []],
+        [ENTITY.resolvers, [
+            { ID: DETERMINISTIC_T0_RESOLVER_ID, DriverClass: 'DeterministicT0', IsEnabled: true, ConfigurationJSON: JSON.stringify({ RequireLiveReadAccess: true, DefaultConfidence: 0.9, Targets: [{ EntityName: 'MJ: Users', DisplayField: 'Name', CodeField: 'Email' }] }) },
+        ]],
+        [ENTITY.accounts, []],
+        [ENTITY.rules, []],
+        [ENTITY.spaces, plan.wiring.spaces.map((s) => ({ ID: s.spaceId, Name: s.name }))],
+        [ENTITY.spaceRoleTypes, [{ ID: 'ROLE-ADMIN', Code: 'admin' }, { ID: 'ROLE-MEMBER', Code: 'member' }]],
+        [ENTITY.spaceMembers, []],
+        [ENTITY.spaceChats, spaceChats],
+        [ENTITY.resourcePermissions, []],
+        [ENTITY.orderHeaders, []],
+        [ENTITY.orderLines, []],
+    ]);
+
+    const wrapEntity = (entityName, row) => ({
+        ...row,
+        NewRecord() {},
+        async Save() {
+            const list = tables.get(entityName);
+            const idx = this.ID ? list.findIndex((r) => r.ID === this.ID) : -1;
+            const plain = Object.fromEntries(Object.entries(this).filter(([, v]) => typeof v !== 'function'));
+            if (!plain.ID) plain.ID = `GEN-${entityName}-${list.length + 1}`;
+            if (idx >= 0) list[idx] = plain;
+            else list.push(plain);
+            return true;
+        },
+    });
+
+    const provider = {
+        EntityByName: (name) => (tables.has(name) ? { Name: name } : undefined),
+        async GetEntityObject(name) {
+            return wrapEntity(name, {});
+        },
+    };
+    const runViewFactory = () => ({
+        async RunView({ EntityName, ResultType }) {
+            const rows = tables.get(EntityName) ?? [];
+            return {
+                Success: true,
+                Results: ResultType === 'entity_object' ? rows.map((r) => wrapEntity(EntityName, r)) : rows.map((r) => ({ ...r })),
+            };
+        },
+    });
+
+    const prevMockDir = process.env.MJ_MOCK_COMM_DIR;
+    try {
+        // First run seeds everything
+        const first = await seedInboxWithProvider({
+            provider,
+            runViewFactory,
+            systemUser,
+            usersByEmail,
+            plan,
+            presenters: [presenterEmail],
+        });
+        assert.equal(first.counts.channelTypesActivated, 1);
+        assert.equal(first.counts.governancePoliciesUpdated, 1);
+        assert.equal(first.counts.categoriesCreated, 4);
+        assert.equal(first.counts.resolversUpdated, 1);
+        assert.equal(first.counts.accountsCreated, 3);
+        assert.equal(first.counts.rulesCreated, 4);
+        assert.equal(first.counts.spaceSeatsCreated, 5);
+        assert.equal(first.counts.conversationPermissionsCreated, 5);
+        assert.equal(first.counts.headlineOrdersEnsured, 2);
+
+        // Second run is strictly idempotent (zero duplicate writes)
+        const second = await seedInboxWithProvider({
+            provider,
+            runViewFactory,
+            systemUser,
+            usersByEmail,
+            plan,
+            presenters: [presenterEmail],
+        });
+        assert.equal(Object.values(second.counts).reduce((a, b) => a + b, 0), 0);
+
+        // Verify active channel types & MJ_MOCK_COMM_DIR
+        assert.equal(process.env.MJ_MOCK_COMM_DIR, path.resolve(INBOX_DIR));
+        const activeDrivers = new Set(tables.get(ENTITY.channelTypes).filter((c) => c.IsActive).map((c) => c.DriverClass));
+        assert.ok(activeDrivers.has('LocalJsonMultiSource'));
+        assert.ok(activeDrivers.has('MJCollaboration'));
+
+        // Simulate presenter's 5-source discovery across seeded accounts
+        const visibleSources = new Set();
+        const seededAccounts = tables.get(ENTITY.accounts);
+        const visibleAccounts = seededAccounts.filter(
+            (a) => a.IsActive && (a.AccountScope === 'Org Shared' || a.OwnerUserID === presenterId),
+        );
+        assert.equal(visibleAccounts.length, 3);
+
+        const loadedEmails = [];
+        for (const acc of visibleAccounts) {
+            const policy = JSON.parse(acc.SyncPolicyJSON);
+            if (acc.ChannelTypeID === '875090E4-1967-4288-8771-2B341C1E7A20') {
+                const filePath = path.join(process.env.MJ_MOCK_COMM_DIR, policy.FixtureFile);
+                const state = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+                if (state.Messages.length > 0) visibleSources.add('Email');
+                if (state.Events.length > 0) visibleSources.add('Calendar');
+                if (state.SlackMessages.length > 0) visibleSources.add('Slack');
+                if (state.TeamsMessages.length > 0) visibleSources.add('Teams');
+                loadedEmails.push(...state.Messages);
+            } else if (acc.ChannelTypeID === '93979ACB-FC63-4752-B0D1-AD6F7D168D34') {
+                assert.equal('SpaceIDs' in policy, false, 'MJCollaboration SyncPolicyJSON must not carry dead SpaceIDs');
+                // Exact MJCollaborationInboxProvider visibility query: owned OR Approved MJ: Resource Permissions
+                const perms = tables.get(ENTITY.resourcePermissions);
+                const visibleConvs = conversations.filter(
+                    (c) =>
+                        c.UserID === presenterId ||
+                        perms.some(
+                            (p) =>
+                                p.ResourceTypeID === CONVERSATIONS_RESOURCE_TYPE_ID &&
+                                p.ResourceRecordID === c.ID &&
+                                p.UserID === presenterId &&
+                                p.Status === 'Approved',
+                        ),
+                );
+                assert.equal(visibleConvs.length, 5, 'Seeded presenter must see all 5 canonical Collaboration Spaces');
+                visibleSources.add('Collaboration');
+            }
+        }
+
+        assert.deepEqual(
+            [...visibleSources].sort(),
+            ['Calendar', 'Collaboration', 'Email', 'Slack', 'Teams'],
+            'Seeded presenter must see all 5 Unified Inbox sources',
+        );
+
+        // Verify every seeded rule's CategoryName resolves in seeded MJ: Inbox Categories
+        const seededCats = new Map(tables.get(ENTITY.categories).map((c) => [c.Name.toLowerCase(), c]));
+        for (const rule of tables.get(ENTITY.rules)) {
+            const actions = JSON.parse(rule.ActionsJSON);
+            if (actions.CategoryName) {
+                assert.ok(
+                    seededCats.has(actions.CategoryName.toLowerCase()),
+                    `Rule '${rule.Name}' CategoryName '${actions.CategoryName}' missing from seeded MJ: Inbox Categories`,
+                );
+            }
+        }
+
+        // Verify seeded DeterministicT0 resolver ConfigurationJSON targets resolve headline records (including ORDER-44821 & R-904!)
+        const t0Cfg = JSON.parse(tables.get(ENTITY.resolvers)[0].ConfigurationJSON);
+        const orderTarget = t0Cfg.Targets.find((t) => t.EntityName === 'MJ_BizApps_Orders: Order Headers');
+        assert.ok(orderTarget && orderTarget.CodeField === 'OrderNumber');
+        const seededOrderNums = new Set(tables.get(ENTITY.orderHeaders).map((o) => o[orderTarget.CodeField]));
+        assert.ok(seededOrderNums.has('ORDER-44821'));
+        assert.ok(seededOrderNums.has('R-904'));
+        assert.ok(loadedEmails.some((m) => m.Body.includes('ORDER-44821') && m.Body.includes('R-904')));
+    } finally {
+        if (prevMockDir !== undefined) process.env.MJ_MOCK_COMM_DIR = prevMockDir;
+        else delete process.env.MJ_MOCK_COMM_DIR;
+    }
+});
+
+test('7. Zero edits to historical SQL migrations in git working tree', () => {
+    let hasOriginNext = false;
+    try {
+        execFileSync('git', ['rev-parse', '--verify', 'origin/next'], { cwd: REPO_ROOT, stdio: 'ignore' });
+        hasOriginNext = true;
+    } catch {
+        hasOriginNext = false;
+    }
+
+    if (hasOriginNext) {
+        const diffOut = execFileSync('git', ['diff', '--name-only', 'origin/next', '--', 'migrations/'], {
+            cwd: REPO_ROOT,
+            encoding: 'utf8',
+        }).trim();
+        assert.equal(diffOut, '', `Historical migrations must not be modified; found: ${diffOut}`);
+    } else {
+        const statusOut = execFileSync('git', ['status', '--porcelain', '--', 'migrations/'], {
+            cwd: REPO_ROOT,
+            encoding: 'utf8',
+        }).trim();
+        assert.equal(statusOut, '', `Historical migrations must not be modified; found: ${statusOut}`);
+    }
 });

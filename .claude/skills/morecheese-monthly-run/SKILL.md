@@ -105,6 +105,14 @@ When `status` lists a community cycle due: `npm run community:plan`. It extends
 `node scripts/build-community-plan.mjs --check` (also one of the gate specs) must then pass. If it refuses
 or fails, report it like a failed gate.
 
+## 4d. The unified inbox ticks
+
+When `status` lists an inbox cycle due (or after §4 finishes a cycle, which already invokes the appender):
+`npm run inbox:append -- --cycle <YYYY-MM>` (or `npm run inbox:append` to advance by one monotonic tick).
+It appends deterministic multi-source chunk files under `data/inbox/<mailbox>.chunks/` without mutating
+base fixtures or user read/triage/snooze state, and replaying an explicit `--cycle` or `--start-tick` is
+strictly idempotent. Verify with `npm run inbox:validate`.
+
 ## 5. Internal — each due week, one at a time
 
 Ask `status` again (planning moved the data end), then for each internal week, oldest first:
@@ -127,6 +135,7 @@ node scripts/build-elections-plan.mjs --check
 node scripts/check-metadata-closure.mjs
 npm run validate:loom
 npm run test:loom-mutations
+npm run inbox:validate
 npm run check:ownership
 npm run check:claude-md
 git add generated/ data/plans/ && npm run generate && git diff --exit-code generated/
@@ -140,7 +149,7 @@ change nothing. Also run `node scripts/validate-content.mjs --week <Monday>` for
 ## 7. Commit and open the pull request
 
 1. Stage only what the run wrote: `content/blog/`, `vault/internal/`, `generated/`, `data/plans/`,
-   `data/elections/`, `data/community/`, `data/spaces/spaces.plan.json`, `config/users/.space-users.json` and
+   `data/elections/`, `data/community/`, `data/inbox/`, `data/spaces/spaces.plan.json`, `config/users/.space-users.json` and
    `config/user-roles/.space-user-roles.json`. Check `git status --short` shows nothing else changed; if
    something did, leave it unstaged and say so.
 2. Commit: `content+data: monthly run <date> (<cycles>)`, with a body listing the blog weeks, cycles and
@@ -157,7 +166,7 @@ skipped and why. End it with what to do after merging, since the demo database i
 here: "Load the demo database from the merged plans: `node scripts/load-spaces.mjs --mj <MJ dir>`, then
 `node scripts/load-elections.mjs --mj <MJ dir> --presenter <your email>` (a vote loaded open, closed or
 counted last month is replaced in full), then `node scripts/load-community.mjs --mj <MJ dir> --presenter
-<your email>`, then restart MJAPI."
+<your email>`, then `node scripts/load-inbox.mjs --mj <MJ dir> --presenter <your email>`, then restart MJAPI."
 
 ## 8. Final message
 

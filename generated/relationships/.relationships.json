@@ -51338,5 +51338,39 @@
       "Status": "Active",
       "Notes": null
     }
+  },
+  {
+    "primaryKey": {
+      "ID": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B003"
+    },
+    "fields": {
+      "RelationshipTypeID": "27CFD031-5663-4000-A7AB-8AC87DB88C1D",
+      "FromPersonID": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "FromOrganizationID": null,
+      "ToPersonID": null,
+      "ToOrganizationID": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B001",
+      "Title": "Affineur & Managing Partner",
+      "StartDate": "2024-03-01",
+      "EndDate": null,
+      "Status": "Active",
+      "Notes": "Commercial export and sponsorship house co-founded alongside Fromagerie Saint-Rémille (Poligny / Lyon)"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B004"
+    },
+    "fields": {
+      "RelationshipTypeID": "CF8F060A-470D-5FA7-971D-08C640800BC8",
+      "FromPersonID": null,
+      "FromOrganizationID": "6870ED95-5624-55C7-BBFC-63D09084B3FE",
+      "ToPersonID": null,
+      "ToOrganizationID": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B001",
+      "Title": null,
+      "StartDate": "2024-03-01",
+      "EndDate": null,
+      "Status": "Active",
+      "Notes": "Poligny cellar affiliate supplying aged Jura Comté wheels to Fromagerie Saint-Clair in Lyon"
+    }
   }
 ]

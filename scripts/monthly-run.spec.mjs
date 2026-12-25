@@ -9,12 +9,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { mondayOf, monthEnd, due, status, lastBlogMonday, lastInternalMonday, dataEnds, nextCycle, communityAsOf, loomRef } from './monthly-run.mjs';
+import { mondayOf, monthEnd, due, status, lastBlogMonday, lastInternalMonday, dataEnds, nextCycle, communityAsOf, inboxAsOf, loomRef } from './monthly-run.mjs';
 
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'monthly-run.mjs');
 const LOOM = '54df8fdc09cfd82ed706d8f1ec46576928ad77da';
 
-function repo({ blog = [], internal = [], orders = [], asOf = '2026-10-31', community = null, hasCommunityRules = false } = {}) {
+function repo({ blog = [], internal = [], orders = [], asOf = '2026-10-31', community = null, hasCommunityRules = false, inboxManifest = null, inboxChunks = [] } = {}) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-run-'));
     const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), body); };
     for (const d of blog) put(`content/blog/${d.slice(0, 4)}/${d}-a-post.md`, '---\ntitle: x\n---\n');
@@ -23,6 +23,8 @@ function repo({ blog = [], internal = [], orders = [], asOf = '2026-10-31', comm
     put('generated/checkpoint.json', JSON.stringify({ continuity: { asOfDate: asOf } }));
     if (community !== null) put('data/community/community.plan.json', JSON.stringify(community));
     if (hasCommunityRules) put('data/ruleset/community-rules.json', JSON.stringify({ version: 1 }));
+    if (inboxManifest !== null) put('data/inbox/manifest.json', JSON.stringify(inboxManifest));
+    for (const [rel, body] of inboxChunks) put(`data/inbox/${rel}`, JSON.stringify(body));
     put('.github/workflows/changes.yml', `      - uses: actions/checkout@v4\n        with:\n          repository: MemberJunction/loom\n          ref: ${LOOM}\n          path: loom\n`);
     return root;
 }
@@ -113,4 +115,26 @@ test('communityAsOf and community extension status track data/community/communit
     assert.equal(dec1.community.next, '2026-11');
     assert.equal(dec1.community.needsExtend, true);
     assert.deepEqual(dec1.community.cycles, ['2026-11']);
+});
+
+test('inboxAsOf and inbox status track data/inbox/manifest.json and appended chunks', () => {
+    const empty = repo();
+    assert.equal(inboxAsOf(empty), null);
+    assert.equal(status(empty, '2027-01-02').inbox.needsAppend, false);
+
+    const root = repo({
+        inboxManifest: { asOfDate: '2026-12-25' },
+    });
+    assert.equal(inboxAsOf(root), '2026-12-25');
+    assert.equal(status(root, '2026-12-31').inbox.needsAppend, false);
+    const jan1 = status(root, '2027-01-01');
+    assert.equal(jan1.inbox.needsAppend, true);
+    assert.deepEqual(jan1.inbox.cycles, ['2026-12']);
+
+    const withChunk = repo({
+        inboxManifest: { asOfDate: '2026-12-25' },
+        inboxChunks: [['demo.user@morecheese.org.chunks/loom-tick-0001.json', { TickNumber: 1, GeneratedAt: '2026-12-31T09:00:00.000Z' }]],
+    });
+    assert.equal(inboxAsOf(withChunk), '2026-12-31');
+    assert.equal(status(withChunk, '2027-01-01').inbox.needsAppend, false);
 });

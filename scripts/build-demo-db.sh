@@ -17,7 +17,7 @@
 # --presenter makes your own user as a copy of the template user (mj user clone), seats it where the template sits,
 # puts it on the open elections' rolls and gives it voting's Election Inspector role (so standards comments show
 # their writers). Sign in with that email afterwards. --from resumes at a step after a failure: create, mj, apps,
-# more-cheese, codegen, data, presenter, spaces, elections. The create step DROPS the database if it exists.
+# more-cheese, codegen, data, presenter, spaces, inbox, elections. The create step DROPS the database if it exists.
 # Restart MJAPI when it finishes: it caches what it read before the loaders' backdating.
 #
 # Run from the repo root.
@@ -49,7 +49,7 @@ APPS=(common:__mj_BizAppsCommon tasks:__mj_BizAppsTasks accounting:__mj_BizAppsA
 # alphabetically and saves the scoring binding before the ML model it names (an FK failure that rolls back the whole
 # push). The demo doesn't use Issues' predictive scoring, so those folders stay out until Issues orders them.
 typeset -A SKIP=(issues ml-model-scoring-bindings,ml-models,ml-training-pipelines,record-processes)
-STEPS=(create mj apps more-cheese codegen data presenter spaces elections)
+STEPS=(create mj apps more-cheese codegen data presenter spaces inbox elections)
 
 step() { echo; echo "===== $(date +%T) $1 ====="; }
 ok() { [[ $1 == 0 ]] || { echo "===== STOP: $2 failed (exit $1); log in $LOGS. Resume with --from $3 ====="; exit 1; }; }
@@ -165,9 +165,14 @@ if due spaces; then
   step "link flagship showcase artifacts (MJ Docs, MJ Slides, MJ Sheets) into Spaces & Permissions"
   node scripts/link-showcase-artifacts.mjs --mj $WS/MJ $P > "$LOGS/link-showcase-artifacts.log" 2>&1; s=$?; tail -12 "$LOGS/link-showcase-artifacts.log"; ok $s "link-showcase-artifacts" spaces
 fi
+if due inbox; then
+  step "unified inbox (load-inbox.mjs)"
+  export MJ_MOCK_COMM_DIR="$REPO/data/inbox"
+  node scripts/load-inbox.mjs --mj $WS/MJ --fixture-dir "$MJ_MOCK_COMM_DIR" $P > "$LOGS/load-inbox.log" 2>&1; s=$?; tail -12 "$LOGS/load-inbox.log"; ok $s "load-inbox" inbox
+fi
 if due elections; then
   step "elections (load-elections.mjs)"
   node scripts/load-elections.mjs --mj $WS/MJ $P > "$LOGS/load-elections.log" 2>&1; s=$?; tail -12 "$LOGS/load-elections.log"; ok $s "load-elections" elections
 fi
 
-step "done: $DB is built. Restart MJAPI against it (DB_DATABASE=$DB) before signing in."
+step "done: $DB is built. Restart MJAPI against it (DB_DATABASE=$DB MJ_MOCK_COMM_DIR=$REPO/data/inbox) before signing in."
