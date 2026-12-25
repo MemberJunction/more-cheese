@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "name": "more-cheese-unified-inbox-demo",
+  "description": "International Cheese Federation (ICF) multi-month, multi-source Unified Inbox demo dataset wired for LocalJsonMultiSource (Email, Calendar, Slack, Teams) and native MJCollaboration (bizapps-collaboration Spaces).",
+  "providerDriver": "LocalJsonMultiSource",
+  "collaborationDriver": "MJCollaboration",
+  "asOfDate": "2026-12-25",
+  "coverageStart": "2026-07-08",
+  "coverageEnd": "2026-12-25",
+  "presenter": {
+    "email": "demo.user@morecheese.org",
+    "userId": "7FE3B684-1136-4881-983E-F87D22E9A0EC",
+    "displayName": "Demo User"
+  },
+  "internalDomains": [
+    "morecheese.org",
+    "morecheese.example"
+  ],
+  "accounts": [
+    {
+      "id": "A1F80410-9B2D-4C6E-8F11-000000000001",
+      "channelTypeId": "875090E4-1967-4288-8771-2B341C1E7A20",
+      "channelTypeName": "LocalJsonMultiSource",
+      "driverClass": "LocalJsonMultiSource",
+      "accountScope": "Personal",
+      "ownerUserId": "7FE3B684-1136-4881-983E-F87D22E9A0EC",
+      "displayLabel": "ICF Executive Inbox (Email, Calendar, Slack, Teams)",
+      "addressOrHandle": "demo.user@morecheese.org",
+      "fixtureFile": "demo.user@morecheese.org.json",
+      "syncPolicy": {
+        "PersistWrites": true,
+        "FixtureFile": "demo.user@morecheese.org.json",
+        "Sources": [
+          "Email",
+          "Calendar",
+          "Slack",
+          "Teams"
+        ]
+      }
+    },
+    {
+      "id": "A1F80410-9B2D-4C6E-8F11-000000000002",
+      "channelTypeId": "875090E4-1967-4288-8771-2B341C1E7A20",
+      "channelTypeName": "LocalJsonMultiSource",
+      "driverClass": "LocalJsonMultiSource",
+      "accountScope": "Org Shared",
+      "ownerUserId": null,
+      "displayLabel": "ICF Member Services Shared Inbox (members@morecheese.org)",
+      "addressOrHandle": "members@morecheese.org",
+      "fixtureFile": "members@morecheese.org.json",
+      "syncPolicy": {
+        "PersistWrites": true,
+        "FixtureFile": "members@morecheese.org.json",
+        "Sources": [
+          "Email",
+          "Calendar",
+          "Slack",
+          "Teams"
+        ]
+      }
+    },
+    {
+      "id": "A1F80410-9B2D-4C6E-8F11-000000000003",
+      "channelTypeId": "93979ACB-FC63-4752-B0D1-AD6F7D168D34",
+      "channelTypeName": "MJCollaboration",
+      "driverClass": "MJCollaboration",
+      "accountScope": "Native Virtual",
+      "ownerUserId": "7FE3B684-1136-4881-983E-F87D22E9A0EC",
+      "displayLabel": "ICF Collaboration Spaces",
+      "addressOrHandle": "demo.user@morecheese.org",
+      "fixtureFile": null,
+      "syncPolicy": {
+        "CachePolicy": "NoCache",
+        "SpaceIDs": [
+          "2AB41022-8DBD-58FA-9809-BC68941CE332",
+          "4566B81F-E175-5AB7-91C9-7C43DDE63EA5",
+          "4E7E58FA-9271-52E6-B29D-A1A5CF0B6E7C",
+          "2CF53B30-5EEB-5D3B-BC67-F2166B7FFD96",
+          "E3F349BD-BE99-50CC-8A24-C7B1980E95A1"
+        ]
+      }
+    }
+  ],
+  "collaborationWiringFile": "collaboration-wiring.json",
+  "inboxRules": [
+    {
+      "id": "B2E90510-7C1A-4D3F-9E22-000000000001",
+      "name": "Fromagerie Saint-Clair Platinum Sponsor Priority",
+      "scope": "Org Default",
+      "priority": 10,
+      "isActive": true,
+      "conditions": {
+        "SubjectContains": "Saint-Clair",
+        "IsExternalAudience": true
+      },
+      "actions": {
+        "CategoryName": "Key Sponsors",
+        "Priority": "Urgent",
+        "AddTags": [
+          "platinum-sponsor",
+          "wcc-2026"
+        ],
+        "MarkNeedsReply": true
+      }
+    },
+    {
+      "id": "B2E90510-7C1A-4D3F-9E22-000000000002",
+      "name": "Member Inbox CEU & Renewal Escalation",
+      "scope": "Org Default",
+      "priority": 20,
+      "isActive": true,
+      "conditions": {
+        "SubjectContains": "CEU",
+        "Direction": "Inbound"
+      },
+      "actions": {
+        "CategoryName": "Member Services",
+        "Priority": "High",
+        "AddTags": [
+          "member-inbox",
+          "ceu-credits"
+        ],
+        "MarkNeedsReply": true
+      }
+    },
+    {
+      "id": "B2E90510-7C1A-4D3F-9E22-000000000003",
+      "name": "Busy Space Collapse — World Cheese Cup 2026",
+      "scope": "User",
+      "priority": 30,
+      "isActive": true,
+      "conditions": {
+        "ChannelKind": "Slack",
+        "SubjectContains": "world-cheese-cup-2026"
+      },
+      "actions": {
+        "CategoryName": "Events & Competition",
+        "Priority": "Normal",
+        "AddTags": [
+          "busy-channel",
+          "wcc-2026"
+        ],
+        "Collapse": true
+      }
+    },
+    {
+      "id": "B2E90510-7C1A-4D3F-9E22-000000000004",
+      "name": "Bulk Newsletter Auto-Archive",
+      "scope": "Org Default",
+      "priority": 40,
+      "isActive": true,
+      "conditions": {
+        "SubjectContains": "Newsletter",
+        "Direction": "Inbound"
+      },
+      "actions": {
+        "CategoryName": "Newsletters",
+        "Priority": "Low",
+        "AddTags": [
+          "bulk-newsletter"
+        ],
+        "Archive": true,
+        "MarkRead": true
+      }
+    }
+  ],
+  "entityResolverTargets": [
+    {
+      "EntityName": "MJ_BizApps_Common: People",
+      "DisplayField": "FullName",
+      "CodeField": "Email"
+    },
+    {
+      "EntityName": "MJ_BizApps_Common: Organizations",
+      "DisplayField": "Name"
+    },
+    {
+      "EntityName": "MJ_BizApps_Orders: Orders",
+      "DisplayField": "OrderNumber",
+      "CodeField": "OrderNumber"
+    },
+    {
+      "EntityName": "MJ_BizApps_Sales: Deals",
+      "DisplayField": "Name",
+      "CodeField": "DealNumber"
+    },
+    {
+      "EntityName": "MJ_BizApps_Contracts: Contracts",
+      "DisplayField": "ContractNumber",
+      "CodeField": "ContractNumber"
+    },
+    {
+      "EntityName": "MJ_BizApps_Collaboration: Spaces",
+      "DisplayField": "Name"
+    },
+    {
+      "EntityName": "MJ_BizApps_Common: Courses",
+      "DisplayField": "Name"
+    }
+  ],
+  "loomAppender": {
+    "defaultFormat": "chunk",
+    "defaultMailboxes": [
+      "demo.user@morecheese.org",
+      "members@morecheese.org"
+    ],
+    "seed": 42,
+    "chunkDirectorySuffix": ".chunks",
+    "ndjsonFileSuffix": ".append.ndjson"
+  }
+}

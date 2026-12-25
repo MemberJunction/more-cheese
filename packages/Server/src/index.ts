@@ -46,3 +46,6 @@ export function LoadMoreCheeseDemoServer(): void {
     // Static imports above ensure all classes are registered.
     // This function exists as the startupExport entry point for DynamicPackageLoader.
 }
+
+export * from './unified-inbox-demo.js';
+export * from './loom-inbox-appender.js';

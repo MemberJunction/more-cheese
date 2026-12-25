@@ -1,0 +1,472 @@
+{
+  "Mailbox": "members@morecheese.org",
+  "SeededAt": "2026-12-25T15:00:00.000Z",
+  "Folders": [
+    "Inbox",
+    "Sent",
+    "Archive",
+    "Triage"
+  ],
+  "Messages": [
+    {
+      "ID": "mbr-msg-2026-07-001",
+      "ThreadID": "mbr-thread-bob-kowalski-winback",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "bob.kowalski.000105@bluebarn.example",
+      "FromName": "Bob Kowalski",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [
+        "d.oyelaran@morecheese.example"
+      ],
+      "BCCRecipients": [],
+      "Subject": "13-Year Member Renewal & Regional Sales Directory Listing — Bob Kowalski",
+      "Body": "Hi Member Services,\n\nI have been an ICF member since 2013 and noticed my regional distributor profile dropped off the summer buyer directory after our billing card expired. Could you send a reinstatement link so I can keep my veteran member continuity intact?\n\nBest,\nBob Kowalski\nRegional Sales Director",
+      "HTMLBody": "<p>Hi Member Services,</p><p>I have been an ICF member since 2013 and noticed my regional distributor profile dropped off the summer buyer directory after our billing card expired. Could you send a reinstatement link so I can keep my veteran member continuity intact?</p><p>Best,<br/>Bob Kowalski</p>",
+      "IsRead": true,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-07-001@bluebarn.example>",
+      "CreatedAt": "2026-07-10T15:30:00.000Z",
+      "ReceivedAt": "2026-07-10T15:30:00.000Z"
+    },
+    {
+      "ID": "mbr-msg-2026-08-001",
+      "ThreadID": "mbr-thread-kate-oleary-dedup",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "kate.oleary.000111@orchardmerecheese.example",
+      "FromName": "Kate O'Leary",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [
+        "w.tsai@morecheese.example"
+      ],
+      "BCCRecipients": [],
+      "Subject": "Orchardmere Cheese & Provisions — Duplicate Member Portal Account Merge Request",
+      "Body": "Hello Member Inbox team,\n\nWhen I registered for a workshop in 2023 I accidentally created a second portal login under kathy.oleary.000287@orchardmerecheese.example. Now my CEU history at Orchardmere Cheese & Provisions is split across two profiles. Could you merge both under kate.oleary.000111@orchardmerecheese.example?\n\nThanks,\nKate O'Leary\nCheese Program Director, Orchardmere Cheese & Provisions",
+      "HTMLBody": "<p>Hello Member Inbox team,</p><p>When I registered for a workshop in 2023 I accidentally created a second portal login under <code>kathy.oleary.000287@orchardmerecheese.example</code>. Now my CEU history at <strong>Orchardmere Cheese &amp; Provisions</strong> is split across two profiles. Could you merge both under <code>kate.oleary.000111@orchardmerecheese.example</code>?</p><p>Thanks,<br/>Kate O'Leary</p>",
+      "IsRead": true,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-08-001@orchardmerecheese.example>",
+      "CreatedAt": "2026-08-19T14:20:00.000Z",
+      "ReceivedAt": "2026-08-19T14:20:00.000Z"
+    },
+    {
+      "ID": "mbr-msg-2026-09-001",
+      "ThreadID": "mbr-thread-sofia-ccp-ceu",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "sofia.marchetti.000106@homestead.example",
+      "FromName": "Sofia Marchetti",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [],
+      "BCCRecipients": [],
+      "Subject": "Certified Cheese Professional (CCP) CEU Transcript — Sofia Marchetti",
+      "Body": "Hi Member Services,\n\nI just completed my second Education Committee course for Marchetti's Salumeria & Formaggio and want to confirm my CEU credit balance before registering for the winter CCP exam cohort.\n\nGrazie,\nSofia Marchetti\nCheesemonger, Marchetti's Salumeria & Formaggio",
+      "HTMLBody": "<p>Hi Member Services,</p><p>I just completed my second <strong>Education Committee</strong> course for <strong>Marchetti's Salumeria &amp; Formaggio</strong> and want to confirm my CEU credit balance before registering for the winter CCP exam cohort.</p><p>Grazie,<br/>Sofia Marchetti</p>",
+      "IsRead": true,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-09-001@homestead.example>",
+      "CreatedAt": "2026-09-28T16:45:00.000Z",
+      "ReceivedAt": "2026-09-28T16:45:00.000Z"
+    },
+    {
+      "ID": "mbr-msg-2026-10-001",
+      "ThreadID": "mbr-thread-danielle-workshop",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "danielle.okafor.000103@mailhaven.example",
+      "FromName": "Danielle Okafor",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [
+        "demo.user@morecheese.org"
+      ],
+      "BCCRecipients": [],
+      "Subject": "Academy Certification & New England Chapter Workshop Fee Waiver — Danielle Okafor",
+      "Body": "Hello Member Services,\n\nI am registering for the New England Chapter winter workshop and completing Cave Management (Curd cohort) with the Education Committee. Could you attach my 2025 hardship dues scholarship code to my registration order?\n\nThank you,\nDanielle Okafor\nAssistant Cheesemaker",
+      "HTMLBody": "<p>Hello Member Services,</p><p>I am registering for the <strong>New England Chapter</strong> winter workshop and completing <strong>Cave Management (Curd cohort)</strong> with the <strong>Education Committee</strong>. Could you attach my 2025 hardship dues scholarship code to my registration order?</p><p>Thank you,<br/>Danielle Okafor</p>",
+      "IsRead": true,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-10-001@mailhaven.example>",
+      "CreatedAt": "2026-10-21T15:05:00.000Z",
+      "ReceivedAt": "2026-10-21T15:05:00.000Z"
+    },
+    {
+      "ID": "mbr-msg-2026-11-001",
+      "ThreadID": "mbr-thread-priya-ceu-badge",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "priya.natarajan.000104@postfield.example",
+      "FromName": "Priya Natarajan",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [],
+      "BCCRecipients": [],
+      "Subject": "Affinage Apprentice CEU Badge & Course Completion Certificate — Priya Natarajan",
+      "Body": "Hi ICF Member Desk,\n\nI finished Building a Tasting Vocabulary (Brook cohort) and Listeria Control in Small Creameries (Summit cohort). Could you unlock my digital Affinage Apprentice CEU badge on my member profile?\n\nBest,\nPriya Natarajan\nAffinage Apprentice",
+      "HTMLBody": "<p>Hi ICF Member Desk,</p><p>I finished <strong>Building a Tasting Vocabulary (Brook cohort)</strong> and <strong>Listeria Control in Small Creameries (Summit cohort)</strong>. Could you unlock my digital Affinage Apprentice CEU badge on my member profile?</p><p>Best,<br/>Priya Natarajan</p>",
+      "IsRead": true,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-11-001@postfield.example>",
+      "CreatedAt": "2026-11-11T18:10:00.000Z",
+      "ReceivedAt": "2026-11-11T18:10:00.000Z"
+    },
+    {
+      "ID": "mbr-msg-2026-12-001",
+      "ThreadID": "mbr-thread-charlie-oceania-shipping",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "charlie.mason.000116@winterfendairy.example",
+      "FromName": "Charlie Mason",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [
+        "r.castellanos@morecheese.example"
+      ],
+      "BCCRecipients": [],
+      "Subject": "Winterfen Dairy — World Cheese Cup 2026 Southern Hemisphere Cold-Freight Customs Docs",
+      "Body": "G'day Member Desk,\n\nWinterfen Dairy is air-freighting four sheep-milk wheels from Tasmania for World Cheese Cup 2026. Could you email the USDA customs broker letter for GlacierChain Cold-Freight Logistics so our crate clears Madison intake without delay?\n\nCheers,\nCharlie Mason\nCheesemaker & Co-owner, Winterfen Dairy",
+      "HTMLBody": "<p>G'day Member Desk,</p><p><strong>Winterfen Dairy</strong> is air-freighting four sheep-milk wheels from Tasmania for <strong>World Cheese Cup 2026</strong>. Could you email the USDA customs broker letter for <strong>GlacierChain Cold-Freight Logistics</strong> so our crate clears Madison intake without delay?</p><p>Cheers,<br/>Charlie Mason</p>",
+      "IsRead": false,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-12-001@winterfendairy.example>",
+      "CreatedAt": "2026-12-19T06:30:00.000Z",
+      "ReceivedAt": "2026-12-19T06:30:00.000Z"
+    },
+    {
+      "ID": "mbr-msg-2026-12-002",
+      "ThreadID": "mbr-thread-marcus-ceu-renewal",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "marcus.chen.000102@quillpost.example",
+      "FromName": "Marcus Chen",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [
+        "d.oyelaran@morecheese.example",
+        "demo.user@morecheese.org"
+      ],
+      "BCCRecipients": [],
+      "Subject": "URGENT: Pending Renewal Grace Window & CEU Credit Transfer — Marcus Chen",
+      "Body": "Hi Member Inbox Team,\n\nMy membership is in the grace window (AutoRenew=false) and expires December 31. I need confirmation that my 6 CEU credits from Pricing & Margin for Specialty Cheese (Clover cohort) are applied before I submit my renewal payment. Please send the updated renewal invoice link today.\n\nBest,\nMarcus Chen\nSpecialty Cheese Buyer",
+      "HTMLBody": "<p>Hi Member Inbox Team,</p><p>My membership is in the grace window (<code>AutoRenew=false</code>) and expires December 31. I need confirmation that my 6 CEU credits from <strong>Pricing &amp; Margin for Specialty Cheese (Clover cohort)</strong> are applied before I submit my renewal payment. Please send the updated renewal invoice link today.</p><p>Best,<br/>Marcus Chen</p>",
+      "IsRead": false,
+      "IsArchived": false,
+      "IsStarred": true,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-12-002@quillpost.example>",
+      "CreatedAt": "2026-12-23T14:08:00.000Z",
+      "ReceivedAt": "2026-12-23T14:08:00.000Z"
+    },
+    {
+      "ID": "mbr-msg-2026-12-003",
+      "ThreadID": "mbr-thread-elena-stewards",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "elena.rodriguez.000101@lakemail.example",
+      "FromName": "Elena Rodriguez",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [
+        "demo.user@morecheese.org"
+      ],
+      "BCCRecipients": [],
+      "Subject": "Standards Committee & World Cheese Cup 2026 Steward Roster Verification",
+      "Body": "Hi Member Desk,\n\nCould Wei-Lin Tsai verify active member standing for our 22 Awards & Competition Committee judging stewards ahead of World Cheese Cup 2026? We need clean roster credentials before Tuesday's Standards Committee Calibration.\n\nThanks,\nElena Rodriguez\nHead Cheesemaker · Chair, Standards Committee",
+      "HTMLBody": "<p>Hi Member Desk,</p><p>Could Wei-Lin Tsai verify active member standing for our 22 <strong>Awards &amp; Competition Committee</strong> judging stewards ahead of <strong>World Cheese Cup 2026</strong>? We need clean roster credentials before Tuesday's Standards Committee Calibration.</p><p>Thanks,<br/>Elena Rodriguez</p>",
+      "IsRead": false,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-12-003@lakemail.example>",
+      "CreatedAt": "2026-12-24T17:05:00.000Z",
+      "ReceivedAt": "2026-12-24T17:05:00.000Z"
+    },
+    {
+      "ID": "mbr-msg-2026-12-004",
+      "ThreadID": "mbr-thread-saint-clair-seats",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "henri.dubois.000107@lakemail.example",
+      "FromName": "Henri Dubois",
+      "To": "members@morecheese.org",
+      "ToRecipients": [
+        "members@morecheese.org"
+      ],
+      "CCRecipients": [
+        "demo.user@morecheese.org",
+        "d.oyelaran@morecheese.example"
+      ],
+      "BCCRecipients": [],
+      "Subject": "Fromagerie Saint-Clair — Renewal #R-904 Corporate Member Seats & ORDER-44821 Receipt Copy",
+      "Body": "Bonjour Member Services,\n\nOnce Renewal #R-904 is bundled with ORDER-44821 for Fromagerie Saint-Clair's World Cheese Cup 2026 Keynote Pavilion, please activate our 6 France Chapter staff seats on the ICF Member Portal and email our Lyon accounting office a consolidated PDF receipt.\n\nMerci,\nHenri Dubois\nFromagerie Saint-Clair",
+      "HTMLBody": "<p>Bonjour Member Services,</p><p>Once <strong>Renewal #R-904</strong> is bundled with <strong>ORDER-44821</strong> for <strong>Fromagerie Saint-Clair</strong>'s <strong>World Cheese Cup 2026</strong> Keynote Pavilion, please activate our 6 <strong>France Chapter</strong> staff seats on the ICF Member Portal and email our Lyon accounting office a consolidated PDF receipt.</p><p>Merci,<br/>Henri Dubois</p>",
+      "IsRead": false,
+      "IsArchived": false,
+      "IsStarred": true,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mbr-2026-12-004@lakemail.example>",
+      "CreatedAt": "2026-12-25T14:48:00.000Z",
+      "ReceivedAt": "2026-12-25T14:48:00.000Z"
+    }
+  ],
+  "Events": [
+    {
+      "ID": "mbr-evt-2026-07-office-hours",
+      "SeriesID": "series-member-office-hours",
+      "ICalUID": "ical-mbr-evt-2026-07-office-hours@morecheese.org",
+      "Subject": "ICF Member Services Monthly Office Hours — July",
+      "Body": "Open member Q&A covering directory hygiene, renewal billing, and CEU transcript questions.",
+      "StartTime": "2026-07-22T17:00:00.000Z",
+      "EndTime": "2026-07-22T18:00:00.000Z",
+      "TimeZone": "UTC",
+      "IsAllDay": false,
+      "Location": "Zoom / Member Help Desk",
+      "Organizer": "members@morecheese.org",
+      "Attendees": [
+        {
+          "Email": "d.oyelaran@morecheese.example",
+          "Name": "Desmond Oyelaran",
+          "Required": true,
+          "Response": "Accepted"
+        },
+        {
+          "Email": "w.tsai@morecheese.example",
+          "Name": "Wei-Lin Tsai",
+          "Required": true,
+          "Response": "Accepted"
+        }
+      ],
+      "IsCancelled": false,
+      "OnlineMeetingUrl": "https://meet.morecheese.example/member-office-hours-jul",
+      "ShowAs": "Busy",
+      "LastModified": "2026-07-20T12:00:00.000Z",
+      "IsRead": true
+    },
+    {
+      "ID": "mbr-evt-2026-12-grace-clinic",
+      "SeriesID": "series-member-office-hours",
+      "ICalUID": "ical-mbr-evt-2026-12-grace-clinic@morecheese.org",
+      "Subject": "Q4 Renewal Grace-Window & CEU Transfer Clinic",
+      "Body": "Live support desk for grace-window members (including Marcus Chen) and Academy scholarship recipients (Danielle Okafor).",
+      "StartTime": "2026-12-29T17:00:00.000Z",
+      "EndTime": "2026-12-29T18:00:00.000Z",
+      "TimeZone": "UTC",
+      "IsAllDay": false,
+      "Location": "Zoom / Member Help Desk",
+      "Organizer": "members@morecheese.org",
+      "Attendees": [
+        {
+          "Email": "d.oyelaran@morecheese.example",
+          "Name": "Desmond Oyelaran",
+          "Required": true,
+          "Response": "Accepted"
+        },
+        {
+          "Email": "w.tsai@morecheese.example",
+          "Name": "Wei-Lin Tsai",
+          "Required": true,
+          "Response": "Accepted"
+        },
+        {
+          "Email": "marcus.chen.000102@quillpost.example",
+          "Name": "Marcus Chen",
+          "Required": false,
+          "Response": "Accepted"
+        }
+      ],
+      "IsCancelled": false,
+      "OnlineMeetingUrl": "https://meet.morecheese.example/grace-clinic-dec29",
+      "ShowAs": "Busy",
+      "LastModified": "2026-12-24T12:00:00.000Z",
+      "IsRead": false
+    },
+    {
+      "ID": "mbr-evt-2027-01-wcc-intake",
+      "SeriesID": null,
+      "ICalUID": "ical-mbr-evt-2027-01-wcc-intake@morecheese.org",
+      "Subject": "World Cheese Cup 2026 International Entry Intake Briefing",
+      "Body": "Customs and cold-chain intake desk checklist for France Chapter and Oceania Chapter (Winterfen Dairy) entries.",
+      "StartTime": "2027-01-06T16:00:00.000Z",
+      "EndTime": "2027-01-06T17:00:00.000Z",
+      "TimeZone": "UTC",
+      "IsAllDay": false,
+      "Location": "Teams Meeting",
+      "Organizer": "members@morecheese.org",
+      "Attendees": [
+        {
+          "Email": "r.castellanos@morecheese.example",
+          "Name": "Ruben Castellanos",
+          "Required": true,
+          "Response": "Accepted"
+        },
+        {
+          "Email": "charlie.mason.000116@winterfendairy.example",
+          "Name": "Charlie Mason",
+          "Required": false,
+          "Response": "Accepted"
+        }
+      ],
+      "IsCancelled": false,
+      "OnlineMeetingUrl": "https://meet.morecheese.example/wcc-intake-briefing",
+      "ShowAs": "Busy",
+      "LastModified": "2026-12-25T11:00:00.000Z",
+      "IsRead": false
+    }
+  ],
+  "SlackChannels": [
+    {
+      "ID": "ch-member-inbox-triage",
+      "Name": "member-inbox-triage",
+      "Kind": "Channel",
+      "IsPrivate": false,
+      "IsBusy": false,
+      "Participants": [
+        {
+          "Email": "members@morecheese.org",
+          "Name": "ICF Member Inbox",
+          "Handle": "members"
+        },
+        {
+          "Email": "d.oyelaran@morecheese.example",
+          "Name": "Desmond Oyelaran",
+          "Handle": "d.oyelaran"
+        },
+        {
+          "Email": "w.tsai@morecheese.example",
+          "Name": "Wei-Lin Tsai",
+          "Handle": "w.tsai"
+        },
+        {
+          "Email": "demo.user@morecheese.org",
+          "Name": "Demo User",
+          "Handle": "demo.user"
+        }
+      ],
+      "LastReadTs": "1795000000.000100",
+      "IsArchived": false,
+      "SnoozedUntil": null
+    }
+  ],
+  "SlackMessages": [
+    {
+      "ID": "mbr-slk-001",
+      "ChannelID": "ch-member-inbox-triage",
+      "ThreadTs": null,
+      "Ts": "1787234400.000100",
+      "SenderEmail": "w.tsai@morecheese.example",
+      "SenderName": "Wei-Lin Tsai",
+      "SenderHandle": "w.tsai",
+      "Body": "Logged duplicate portal ticket for Kate O'Leary / Kathy OLeary (Orchardmere Cheese & Provisions). Holding merge until CEU records reconcile.",
+      "CreatedAt": "2026-08-20T14:00:00.000Z",
+      "IsRead": true
+    },
+    {
+      "ID": "mbr-slk-002",
+      "ChannelID": "ch-member-inbox-triage",
+      "ThreadTs": null,
+      "Ts": "1798043400.000100",
+      "SenderEmail": "d.oyelaran@morecheese.example",
+      "SenderName": "Desmond Oyelaran",
+      "SenderHandle": "d.oyelaran",
+      "Body": "Assigned Marcus Chen's CEU + grace-window renewal ticket to Wei-Lin Tsai. Target response time < 2 hours.",
+      "CreatedAt": "2026-12-23T16:30:00.000Z",
+      "IsRead": false
+    },
+    {
+      "ID": "mbr-slk-003",
+      "ChannelID": "ch-member-inbox-triage",
+      "ThreadTs": null,
+      "Ts": "1798210800.000100",
+      "SenderEmail": "w.tsai@morecheese.example",
+      "SenderName": "Wei-Lin Tsai",
+      "SenderHandle": "w.tsai",
+      "Body": "Henri Dubois emailed members@ about activating 6 France Chapter seats under Renewal #R-904 once ORDER-44821 settles.",
+      "CreatedAt": "2026-12-25T15:00:00.000Z",
+      "IsRead": false
+    }
+  ],
+  "TeamsChats": [
+    {
+      "ID": "teams-group-member-desk",
+      "Topic": "ICF Member Services Triage Desk",
+      "ChatType": "Group",
+      "Participants": [
+        {
+          "Email": "members@morecheese.org",
+          "Name": "ICF Member Inbox"
+        },
+        {
+          "Email": "d.oyelaran@morecheese.example",
+          "Name": "Desmond Oyelaran"
+        },
+        {
+          "Email": "w.tsai@morecheese.example",
+          "Name": "Wei-Lin Tsai"
+        },
+        {
+          "Email": "n.rahimi@morecheese.example",
+          "Name": "Noor Rahimi"
+        }
+      ],
+      "LastReadAt": "2026-12-20T12:00:00.000Z",
+      "IsArchived": false,
+      "SnoozedUntil": null
+    }
+  ],
+  "TeamsMessages": [
+    {
+      "ID": "mbr-tms-001",
+      "ChatID": "teams-group-member-desk",
+      "ReplyToMessageID": null,
+      "SenderEmail": "d.oyelaran@morecheese.example",
+      "SenderName": "Desmond Oyelaran",
+      "Body": "Q4 SLA check: average Member Inbox response time is 3.1 hours across renewals and Academy certification inquiries.",
+      "BodyHTML": "<p>Q4 SLA check: average Member Inbox response time is <strong>3.1 hours</strong> across renewals and Academy certification inquiries.</p>",
+      "CreatedAt": "2026-10-12T15:00:00.000Z",
+      "IsRead": true
+    },
+    {
+      "ID": "mbr-tms-002",
+      "ChatID": "teams-group-member-desk",
+      "ReplyToMessageID": null,
+      "SenderEmail": "w.tsai@morecheese.example",
+      "SenderName": "Wei-Lin Tsai",
+      "Body": "Top 3 open tickets in members@morecheese.org: (1) Marcus Chen CEU transfer & grace-window renewal, (2) Charlie Mason / Winterfen Dairy customs letter, (3) Henri Dubois Renewal #R-904 portal seats.",
+      "BodyHTML": "<p>Top 3 open tickets in <code>members@morecheese.org</code>: (1) <strong>Marcus Chen</strong> CEU transfer &amp; grace-window renewal, (2) <strong>Charlie Mason</strong> / <strong>Winterfen Dairy</strong> customs letter, (3) <strong>Henri Dubois</strong> <strong>Renewal #R-904</strong> portal seats.</p>",
+      "CreatedAt": "2026-12-25T14:52:00.000Z",
+      "IsRead": false
+    }
+  ]
+}
