@@ -667,7 +667,32 @@ test('6. End-to-end 5-source integration check: MJ access rules, Org Shared gran
         assert.equal(updatedAccounts.filter((a) => canUserAccessInboxAccount(secondUser, a)).length, 3);
         assert.equal(updatedAccounts.filter((a) => canUserAccessInboxAccount(ungrantedUser, a)).length, 0);
 
-        // Exercise --sync path: SyncAccount is called as each presenter for every account they can access
+        // Exercise --sync path: SyncAccount stub independently mirrors MJ InboxService.loadAccount
+        // (owner-only RLS first, then System fallback strictly for AccountScope === 'Org Shared').
+        const simulateMjLoadAccount = (user, account) => {
+            if (!user || !account) return null;
+            const norm = (val) => String(val ?? '').trim().toUpperCase();
+            if (account.OwnerUserID && norm(account.OwnerUserID) === norm(user.ID)) {
+                return account;
+            }
+            if (account.AccountScope !== 'Org Shared') {
+                return null;
+            }
+            if (user.IsOwner === true) {
+                return account;
+            }
+            const policy = account.SyncPolicyJSON ? JSON.parse(account.SyncPolicyJSON) : {};
+            const allowedUsers = Array.isArray(policy.AuthorizedUserIDs) ? policy.AuthorizedUserIDs : [];
+            if (allowedUsers.some((id) => norm(id) === norm(user.ID))) {
+                return account;
+            }
+            const allowedRoles = Array.isArray(policy.AuthorizedRoleIDs) ? policy.AuthorizedRoleIDs : [];
+            const userRoles = Array.isArray(user.UserRoles) ? user.UserRoles.map((r) => r.RoleID) : [];
+            return userRoles.some((rid) => allowedRoles.some((allowed) => norm(rid) === norm(allowed)))
+                ? account
+                : null;
+        };
+
         const syncCalls = [];
         const synced = await seedInboxWithProvider({
             provider,
@@ -679,9 +704,12 @@ test('6. End-to-end 5-source integration check: MJ access rules, Org Shared gran
             sync: true,
             inboxServiceFactory: () => ({
                 async SyncAccount(_prov, user, accountId) {
-                    const acc = updatedAccounts.find((a) => a.ID === accountId);
-                    assert.equal(canUserAccessInboxAccount(user, acc), true, 'SyncAccount must only be called for accessible accounts');
-                    syncCalls.push({ userEmail: user.Email, accountId, scope: acc.AccountScope });
+                    const candidate = updatedAccounts.find((a) => a.ID === accountId);
+                    const acc = simulateMjLoadAccount(user, candidate);
+                    if (!acc) {
+                        return { Success: false, SyncedThreads: 0, SyncedMessages: 0, ErrorMessage: 'Inbox account not found.' };
+                    }
+                    syncCalls.push({ userEmail: user.Email, accountId: acc.ID, scope: acc.AccountScope });
                     return { Success: true, SyncedThreads: 4, SyncedMessages: 9 };
                 },
             }),
@@ -691,6 +719,100 @@ test('6. End-to-end 5-source integration check: MJ access rules, Org Shared gran
         assert.equal(synced.counts.syncedMessages, 54);
         assert.equal(syncCalls.filter((c) => c.userEmail === presenterEmail).length, 3);
         assert.equal(syncCalls.filter((c) => c.userEmail === secondPresenterEmail).length, 3);
+
+        // Verify Owner second presenter (e.g. m.ashdown@morecheese.example with Type='Owner') also syncs cleanly
+        // without selecting demo.user's Personal or Native Virtual accounts under MJ loadAccount's rule
+        const ownerPresenterEmail = 'm.ashdown@morecheese.example';
+        const ownerPresenter = {
+            ID: '77777777-4444-5444-8444-000000000004',
+            Email: ownerPresenterEmail,
+            IsOwner: true,
+            UserRoles: [],
+        };
+        const ownerUsersByEmail = new Map([...usersByEmail, [ownerPresenterEmail, ownerPresenter]]);
+        const ownerTables = new Map([
+            [ENTITY.channelTypes, [
+                { ID: '875090E4-1967-4288-8771-2B341C1E7A20', DriverClass: 'LocalJsonMultiSource', IsActive: false },
+                { ID: '93979ACB-FC63-4752-B0D1-AD6F7D168D34', DriverClass: 'MJCollaboration', IsActive: true },
+            ]],
+            [ENTITY.governancePolicies, [
+                { ID: ORG_DEFAULT_GOVERNANCE_POLICY_ID, ScopeLevel: 'Organization', IsActive: true, ConfigJSON: JSON.stringify({ InternalDomains: [] }) },
+            ]],
+            [ENTITY.categories, []],
+            [ENTITY.resolvers, [
+                { ID: DETERMINISTIC_T0_RESOLVER_ID, DriverClass: 'DeterministicT0', IsEnabled: true, ConfigurationJSON: JSON.stringify({ RequireLiveReadAccess: true, DefaultConfidence: 0.9, Targets: [{ EntityName: 'MJ: Users', DisplayField: 'Name', CodeField: 'Email' }] }) },
+            ]],
+            [ENTITY.accounts, []],
+            [ENTITY.rules, []],
+            [ENTITY.spaces, plan.wiring.spaces.map((s) => ({ ID: s.spaceId, Name: s.name }))],
+            [ENTITY.spaceRoleTypes, [{ ID: 'ROLE-ADMIN', Code: 'admin' }, { ID: 'ROLE-MEMBER', Code: 'member' }]],
+            [ENTITY.spaceMembers, []],
+            [ENTITY.spaceChats, spaceChats],
+            [ENTITY.resourcePermissions, []],
+            [ENTITY.orderHeaders, []],
+            [ENTITY.orderLines, []],
+            [ENTITY.meetings, []],
+        ]);
+        const wrapOwnerEntity = (entityName, row) => ({
+            ...row,
+            NewRecord() {},
+            async Save() {
+                const list = ownerTables.get(entityName);
+                const idx = this.ID ? list.findIndex((r) => r.ID === this.ID) : -1;
+                const plain = Object.fromEntries(Object.entries(this).filter(([, v]) => typeof v !== 'function'));
+                if (!plain.ID) plain.ID = `GEN-${entityName}-${list.length + 1}`;
+                if (idx >= 0) list[idx] = plain;
+                else list.push(plain);
+                return true;
+            },
+        });
+        const ownerProvider = {
+            EntityByName: (name) => (ownerTables.has(name) ? { Name: name } : undefined),
+            async GetEntityObject(name) {
+                return wrapOwnerEntity(name, {});
+            },
+        };
+        const ownerRunViewFactory = () => ({
+            async RunView({ EntityName, ResultType }) {
+                const rows = ownerTables.get(EntityName) ?? [];
+                return {
+                    Success: true,
+                    Results: ResultType === 'entity_object' ? rows.map((r) => wrapOwnerEntity(EntityName, r)) : rows.map((r) => ({ ...r })),
+                };
+            },
+        });
+        const ownerSyncCalls = [];
+        const ownerSynced = await seedInboxWithProvider({
+            provider: ownerProvider,
+            runViewFactory: ownerRunViewFactory,
+            systemUser,
+            usersByEmail: ownerUsersByEmail,
+            plan,
+            presenters: [presenterEmail, ownerPresenterEmail],
+            sync: true,
+            inboxServiceFactory: () => ({
+                async SyncAccount(_prov, user, accountId) {
+                    const candidate = ownerTables.get(ENTITY.accounts).find((a) => a.ID === accountId);
+                    const acc = simulateMjLoadAccount(user, candidate);
+                    if (!acc) {
+                        return { Success: false, SyncedThreads: 0, SyncedMessages: 0, ErrorMessage: 'Inbox account not found.' };
+                    }
+                    ownerSyncCalls.push({ userEmail: user.Email, accountId: acc.ID, scope: acc.AccountScope, ownerUserId: acc.OwnerUserID });
+                    return { Success: true, SyncedThreads: 4, SyncedMessages: 9 };
+                },
+            }),
+        });
+        assert.equal(ownerSynced.counts.accountsSynced, 6, 'demo.user + Owner presenter must complete 6 successful syncs');
+        assert.equal(ownerSyncCalls.filter((c) => c.userEmail === ownerPresenterEmail).length, 3);
+        const demoNativeVirtual = ownerTables
+            .get(ENTITY.accounts)
+            .find((a) => a.AccountScope === 'Native Virtual' && a.OwnerUserID === presenterId);
+        assert.ok(demoNativeVirtual);
+        assert.equal(
+            canUserAccessInboxAccount(ownerPresenter, demoNativeVirtual),
+            false,
+            'Owner presenter must not access demo.user Native Virtual account',
+        );
 
         // --sync must fail loudly on Success=false
         await assert.rejects(

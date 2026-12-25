@@ -170,7 +170,7 @@ skipped and why. End it with what to do after merging, since the demo database i
 here: "Load the demo database from the merged plans: `node scripts/load-spaces.mjs --mj <MJ dir>`, then
 `node scripts/load-elections.mjs --mj <MJ dir> --presenter <your email>` (a vote loaded open, closed or
 counted last month is replaced in full), then `node scripts/load-community.mjs --mj <MJ dir> --presenter
-<your email>`, then `node scripts/load-inbox.mjs --mj <MJ dir> --presenter <your email> --sync`, then restart MJAPI."
+<your email>`, then `INBOX_HMAC_SECRET=<secret> node scripts/load-inbox.mjs --mj <MJ dir> --presenter <your email> --sync`, then restart MJAPI with `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` and the same `INBOX_HMAC_SECRET`."
 
 ## 8. Final message
 

@@ -222,7 +222,7 @@ Place `MJ`, the 17 sibling `bizapps-*` repos, and `more-cheese` inside a single 
    ```json
    "exclude": ["@memberjunction/*", "@mj-biz-apps/*"]
    ```
-4. Configure `MJ/.env` and `MJ/packages/MJAPI/.env` with your SQL Server credentials, target `DB_DATABASE=MJ_MoreCheese_Demo`, `GRAPHQL_PORT=4138`, `MJ_DEV_AUTH_ENABLED=true`, `MJ_DEV_AUTH_DEFAULT_EMAIL=m.ashdown@morecheese.example`, and your AI vendor API keys (`OPENAI_API_KEY`, `AI_VENDOR_API_KEY__GeminiLLM`, etc.).
+4. Configure `MJ/.env` and `MJ/packages/MJAPI/.env` with your SQL Server credentials, target `DB_DATABASE=MJ_MoreCheese_Demo`, `GRAPHQL_PORT=4138`, `MJ_DEV_AUTH_ENABLED=true`, `MJ_DEV_AUTH_DEFAULT_EMAIL=m.ashdown@morecheese.example`, `INBOX_HMAC_SECRET=<64-hex-char-secret>` (generate once with `openssl rand -hex 32`; required by both `scripts/build-demo-db.sh`'s `inbox` stage and `MJAPI`), `MJ_MOCK_COMM_DIR=~/mj-morecheese-ws/more-cheese/data/inbox` (for MJAPI's multi-source Unified Inbox fixtures), and your AI vendor API keys (`OPENAI_API_KEY`, `AI_VENDOR_API_KEY__GeminiLLM`, etc.).
 5. Install and build all workspace packages:
    ```bash
    cd ~/mj-morecheese-ws
@@ -237,7 +237,8 @@ From the `more-cheese/` repository root, run the end-to-end builder (using an au
 ```bash
 cd ~/mj-morecheese-ws/more-cheese
 
-# Runs all 10 stages: create -> mj -> 17 apps -> more-cheese -> codegen -> data -> presenter -> spaces -> elections -> artifacts
+# Runs all 10 stages: create -> mj -> 17 apps -> more-cheese -> codegen -> data -> presenter -> spaces (+ artifacts) -> inbox -> elections
+# Preflights INBOX_HMAC_SECRET from env / MJ/packages/MJAPI/.env / MJ/.env before `create` drops the database.
 scripts/build-demo-db.sh \
   --ws ~/mj-morecheese-ws \
   --db MJ_MoreCheese_Demo \
@@ -252,23 +253,25 @@ node scripts/load-community.mjs \
 
 ##### Anatomy of `scripts/build-demo-db.sh` (Why Every Stage Matters)
 
-1. **`create`**: Drops and creates the target SQL Server database with `READ_COMMITTED_SNAPSHOT ON` and grants `db_owner` to `MJ_CodeGen`.
+1. **`create`**: Drops and creates the target SQL Server database with `READ_COMMITTED_SNAPSHOT ON` and grants `db_owner` to `MJ_CodeGen` (only after preflighting `INBOX_HMAC_SECRET` whenever `inbox` is due).
 2. **`mj`**: Applies `MJ` core migrations (`209+` scripts) and pushes `MJ/metadata/` with `MJ_DYNAMIC_PACKAGES=none`.
 3. **`apps`**: Iterates all **17 BizApps** in strict topological dependency order (`common` → `tasks` → `accounting` → `orders` → `collaboration` → `voting` → `committees` → `forms` → `community` → `issues` → `sonar` → `secure-messaging` → `contracts` → `planning` → `sales` → `marketplace` → `referrals`), creating each schema, migrating, and pushing each app's `metadata/`.
 4. **`more-cheese`**: Applies `morecheese_members` baseline and schema migrations.
 5. **`codegen`**: Runs `spDeleteUnneededEntityFields` + per-app `mj codegen --skipfiles` (using the workspace-compiled `MJ/packages/MJCLI/bin/run.js`, never a stale global `mj` binary!) and asserts zero view-vs-`EntityField` drift.
 6. **`data`**: Runs `mj sync push` from **`MJ/` cwd** with **`NODE_OPTIONS=--max-old-space-size=16384`** and **all app server packages loaded** (never `--no-app-packages`!) on temporary copies of `generated/` and `config/` (so sync stamps never dirty your git working tree), plus pushes `metadata/artifacts/` (`16` flagship Docs, Slides & Sheets).
 7. **`presenter`**: Ensures your sign-in user exists (cloning `demo.user@morecheese.org` if new) and grants `Election Inspector` and operational roles.
-8. **`spaces`**: Runs [`scripts/load-spaces.mjs`](../scripts/load-spaces.mjs) to replay `data/spaces/spaces.plan.json` through Collaboration's owner-authenticated entity rules (`87` Spaces, `830+` seats, `594` chats, `577` linked people & avatars, historically backdated).
-9. **`elections`**: Runs [`scripts/load-elections.mjs`](../scripts/load-elections.mjs) to execute **204 historical & open elections** (`5,373` encrypted ballots) through Voting's real `CastEngine`, `TallyEngine`, and `CertificationEngine`, preserving cryptographic roll/ballot hashes while backdating timestamps.
-10. **`artifacts`**: Runs [`scripts/link-showcase-artifacts.mjs`](../scripts/link-showcase-artifacts.mjs) to file all **16** Research Reports, Board Decks, and Workbooks into Collaboration Space Libraries and grant `MJ: Artifact Permissions`.
+8. **`spaces`**: Runs [`scripts/load-spaces.mjs`](../scripts/load-spaces.mjs) to replay `data/spaces/spaces.plan.json` through Collaboration's owner-authenticated entity rules (`87` Spaces, `830+` seats, `594` chats, `577` linked people & avatars, historically backdated), then runs [`scripts/link-showcase-artifacts.mjs`](../scripts/link-showcase-artifacts.mjs) to file all **16** Research Reports, Board Decks, and Workbooks into Collaboration Space Libraries and grant `MJ: Artifact Permissions`.
+9. **`inbox`**: Runs [`scripts/load-inbox.mjs`](../scripts/load-inbox.mjs) with `--sync` (exporting `MJ_MOCK_COMM_DIR=data/inbox` and using `INBOX_HMAC_SECRET` matching MJAPI) to activate `LocalJsonMultiSource` and `MJCollaboration`, configure `DeterministicT0` entity resolvers, seed ICF categories, rules, and connected accounts (`Personal`, `Org Shared` `members@morecheese.org` with presenter `AuthorizedUserIDs`, and `Native Virtual` Collaboration Spaces), grant conversation permissions on the 5 canonical Collaboration Spaces, ensure headline demo records (`ORDER-44821`, `R-904`, `World Cheese Cup 2026`), and perform the initial sync across all 5 sources.
+10. **`elections`**: Runs [`scripts/load-elections.mjs`](../scripts/load-elections.mjs) to execute **204 historical & open elections** (`5,373` encrypted ballots) through Voting's real `CastEngine`, `TallyEngine`, and `CertificationEngine`, preserving cryptographic roll/ballot hashes while backdating timestamps.
 
 #### Step 4 — Boot `MJAPI` and `MJExplorer`
 
 ```bash
 # Terminal 1 — MJAPI GraphQL Server (e.g. :4138)
+# Ensure packages/MJAPI/.env has the same INBOX_HMAC_SECRET used during build-demo-db.sh
+# and MJ_MOCK_COMM_DIR pointing to ~/mj-morecheese-ws/more-cheese/data/inbox
 cd ~/mj-morecheese-ws/MJ/packages/MJAPI
-NODE_OPTIONS=--max-old-space-size=16384 pnpm start
+MJ_MOCK_COMM_DIR=~/mj-morecheese-ws/more-cheese/data/inbox NODE_OPTIONS=--max-old-space-size=16384 pnpm start
 
 # Terminal 2 — MJExplorer Angular 21 App (e.g. :4208)
 # Use pnpm start (or run prestart first) so --open-app-client-bootstrap wires all 18 client packages!
@@ -654,12 +657,12 @@ More Cheese bundles curated analytical queries directly in `config/queries/` (wi
 |---|---|
 | `mj-app.json` | OpenApp manifest declaring schema (`morecheese_members`), all `17` upstream BizApps dependencies, startup hooks, and `generated/` metadata root. |
 | `data/domain.json`, `data/ruleset/`, `data/banks/`, `data/catalogs/` | Declarative Loom world definition: ICF chapters, creamery personas, product catalog, causal lifecycle curves, and gendered DiceBear ToonHead avatar palettes. |
-| `data/spaces/`, `data/elections/`, `data/community/`, `data/plans/` | Deterministic declarative plans compiled into collaboration Spaces, cryptographic Elections, Community Forums, and Strategic Plans. |
+| `data/spaces/`, `data/inbox/`, `data/elections/`, `data/community/`, `data/plans/` | Deterministic declarative plans and fixtures compiled into collaboration Spaces, multi-source Unified Inbox mailboxes, cryptographic Elections, Community Forums, and Strategic Plans. |
 | `generated/` + `generated/checkpoint.json` | Accumulative Loom output (`125` directories, `230,540` verified FKs) plus continuity checkpoint enabling `base ⊆ head` monthly runs. |
 | `config/` | Explorer-authored dashboards, curated SQL queries, Sonar scoring models, template user (`demo.user@morecheese.org`), and a sealed read-only Dropbox credential. |
 | `metadata/artifacts/` | Source markdown and structured JSON definitions for all `16` native `MJ Docs`, `MJ Slides`, and `MJ Sheets` artifacts. |
 | `content/blog/` & `vault/internal/` | `1,213` public federation articles (backing the Astro site under `site/`) and `2,272` internal ICF staff memos (backing Knowledge Hub / Dropbox ingestion). |
-| `scripts/` | `build-demo-db.sh`, `load-spaces.mjs`, `load-elections.mjs`, `load-community.mjs`, `link-showcase-artifacts.mjs`, `capture-readme-screenshots.mjs`, and all `21` CI verification gates. |
+| `scripts/` | `build-demo-db.sh`, `load-spaces.mjs`, `load-inbox.mjs`, `loom-append-inbox.mjs`, `load-elections.mjs`, `load-community.mjs`, `link-showcase-artifacts.mjs`, `capture-readme-screenshots.mjs`, and all `21` CI verification gates. |
 
 ---
 

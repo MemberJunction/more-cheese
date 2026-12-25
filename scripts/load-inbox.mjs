@@ -138,14 +138,18 @@ export function mergeAuthorizedUserIds(syncPolicyJson, requiredUserIds) {
 }
 
 /**
- * Exact mirror of MJ `@memberjunction/inbox-server`'s `InboxService.canSendFromAccount` /
- * `loadAuthorizedSharedAccounts` / `loadAccount` visibility rule:
+ * Mirrors MJ `@memberjunction/inbox-server`'s `InboxService.loadAccount` / `ListAccounts`
+ * visibility rule for `SyncAccount`:
  *   - Inactive accounts are never accessible.
- *   - Owners (`account.OwnerUserID === user.ID`) always have access.
- *   - Another user's `Personal` account is NEVER accessible, even for `user.IsOwner === true`.
- *   - Non-`Personal` (`Org Shared`, `Native Virtual`) accounts are accessible when
- *     `user.IsOwner === true`, OR `user.ID` is listed in `SyncPolicyJSON.AuthorizedUserIDs`,
- *     OR any of `user.UserRoles[].RoleID` is listed in `SyncPolicyJSON.AuthorizedRoleIDs`.
+ *   - Account owners (`account.OwnerUserID === user.ID`) always have access (matching
+ *     owner-only RLS on `MJ: Inbox Accounts` for `Personal`, `Native Virtual`, and owned
+ *     `Org Shared` accounts).
+ *   - Non-owners can ONLY access `AccountScope === 'Org Shared'` accounts — never another
+ *     user's `Personal` or `Native Virtual` account, even when `user.IsOwner === true`
+ *     (`InboxService.loadAccount`'s System fallback rejects every non-`'Org Shared'` scope).
+ *   - For `Org Shared` accounts, non-owners have access when `user.IsOwner === true`, OR
+ *     `user.ID` is listed in `SyncPolicyJSON.AuthorizedUserIDs`, OR any of
+ *     `user.UserRoles[].RoleID` is listed in `SyncPolicyJSON.AuthorizedRoleIDs`.
  */
 export function canUserAccessInboxAccount(user, account) {
     if (!user || !account || account.IsActive === false) {
@@ -154,7 +158,7 @@ export function canUserAccessInboxAccount(user, account) {
     if (account.OwnerUserID && uuidsEqual(account.OwnerUserID, user.ID)) {
         return true;
     }
-    if (account.AccountScope === 'Personal') {
+    if (account.AccountScope !== 'Org Shared') {
         return false;
     }
     if (user.IsOwner === true) {
@@ -876,7 +880,7 @@ async function bootstrapMjHost(mjDir, { loadInboxServer = false } = {}) {
     if (loadInboxServer && !process.env.INBOX_HMAC_SECRET?.trim()) {
         throw new Error(
             'load-inbox --sync requires INBOX_HMAC_SECRET to be set in the environment ' +
-            '(must match MJAPI\'s INBOX_HMAC_SECRET).',
+            '(must match MJAPI\'s INBOX_HMAC_SECRET in packages/MJAPI/.env; generate with `openssl rand -hex 32`).',
         );
     }
     const fromCli = importer(path.join(mjDir, 'packages', 'MJCLI'));
