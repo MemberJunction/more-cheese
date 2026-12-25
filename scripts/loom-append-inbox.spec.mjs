@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
     generateInboxTickBundle,
+    resolveCycleTickSpec,
     resolveNextInboxTick,
     runLoomInboxTicks,
 } from './loom-append-inbox.mjs';
@@ -80,32 +81,124 @@ test('consecutive default runs auto-advance ticks (1, 2, 3) while explicit repla
     }
 });
 
-test('cycle mode maps YYYY-MM to deterministic tick and replays idempotently', () => {
+test('cycle mode uses its own loom-cycle-YYYY-MM.json identity, does not collide with default ticks, and replays idempotently', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'loom-append-cycle-'));
     try {
-        const first = runLoomInboxTicks({
+        // First run two default auto-advance appends (writes loom-tick-0001.json and loom-tick-0002.json)
+        const def1 = runLoomInboxTicks({
             fixtureDir: tmp,
             mailboxes: ['demo.user@morecheese.org'],
-            cycle: '2027-01',
             ticks: 1,
             format: 'chunk',
-        });
-        assert.equal(first[0].tickNumber, 2);
-        assert.equal(first[0].written, true);
-        assert.match(first[0].bundle.GeneratedAt, /^2027-01-31T/);
+        })[0];
+        const def2 = runLoomInboxTicks({
+            fixtureDir: tmp,
+            mailboxes: ['demo.user@morecheese.org'],
+            ticks: 1,
+            format: 'chunk',
+        })[0];
+        assert.equal(def1.tickNumber, 1);
+        assert.equal(def1.written, true);
+        assert.equal(def2.tickNumber, 2);
+        assert.equal(def2.written, true);
 
-        const repeat = runLoomInboxTicks({
+        // Now run --cycle 2026-12 and --cycle 2027-01: MUST NOT be shadowed or skipped!
+        const dec = runLoomInboxTicks({
+            fixtureDir: tmp,
+            mailboxes: ['demo.user@morecheese.org'],
+            cycle: '2026-12',
+            ticks: 1,
+            format: 'chunk',
+        })[0];
+        assert.equal(dec.cycle, '2026-12');
+        assert.equal(dec.written, true);
+        assert.equal(dec.skippedDuplicate, false);
+        assert.match(dec.filePath, /loom-cycle-2026-12\.json$/);
+        assert.equal(dec.bundle.Cycle, '2026-12');
+        assert.match(dec.bundle.GeneratedAt, /^2026-12-31T/);
+        assert.equal(dec.bundle.Messages[0].ID, 'loom-exec-msg-cycle-2026-12');
+        assert.notEqual(dec.bundle.Messages[0].ID, def1.bundle.Messages[0].ID);
+
+        const jan = runLoomInboxTicks({
             fixtureDir: tmp,
             mailboxes: ['demo.user@morecheese.org'],
             cycle: '2027-01',
             ticks: 1,
             format: 'chunk',
-        });
-        assert.equal(repeat[0].written, false);
-        assert.equal(repeat[0].skippedDuplicate, true);
+        })[0];
+        assert.equal(jan.cycle, '2027-01');
+        assert.equal(jan.written, true);
+        assert.equal(jan.skippedDuplicate, false);
+        assert.match(jan.filePath, /loom-cycle-2027-01\.json$/);
+        assert.match(jan.bundle.GeneratedAt, /^2027-01-31T/);
+        assert.equal(jan.bundle.Messages[0].ID, 'loom-exec-msg-cycle-2027-01');
+
+        // Replaying --cycle 2026-12 and --cycle 2027-01 stays strictly idempotent
+        const decRepeat = runLoomInboxTicks({
+            fixtureDir: tmp,
+            mailboxes: ['demo.user@morecheese.org'],
+            cycle: '2026-12',
+            ticks: 1,
+            format: 'chunk',
+        })[0];
+        assert.equal(decRepeat.written, false);
+        assert.equal(decRepeat.skippedDuplicate, true);
+
+        // Next default auto-advance tick is still 3 (cycle chunks never steal ad-hoc tick numbers)
+        assert.equal(resolveNextInboxTick(tmp, 'demo.user@morecheese.org'), 3);
+        const def3 = runLoomInboxTicks({
+            fixtureDir: tmp,
+            mailboxes: ['demo.user@morecheese.org'],
+            ticks: 1,
+            format: 'chunk',
+        })[0];
+        assert.equal(def3.tickNumber, 3);
+        assert.equal(def3.written, true);
+
+        // Same non-collision guarantee in ndjson mode
+        const ndDef = runLoomInboxTicks({
+            fixtureDir: tmp,
+            mailboxes: ['members@morecheese.org'],
+            ticks: 1,
+            format: 'ndjson',
+        })[0];
+        const ndCycle = runLoomInboxTicks({
+            fixtureDir: tmp,
+            mailboxes: ['members@morecheese.org'],
+            cycle: '2026-12',
+            ticks: 1,
+            format: 'ndjson',
+        })[0];
+        const ndCycleRepeat = runLoomInboxTicks({
+            fixtureDir: tmp,
+            mailboxes: ['members@morecheese.org'],
+            cycle: '2026-12',
+            ticks: 1,
+            format: 'ndjson',
+        })[0];
+        assert.equal(ndDef.written, true);
+        assert.equal(ndCycle.written, true);
+        assert.equal(ndCycleRepeat.written, false);
+        assert.equal(ndCycleRepeat.skippedDuplicate, true);
     } finally {
         fs.rmSync(tmp, { recursive: true, force: true });
     }
+});
+
+test('cycles prior to baseline 2026-12 and ambiguous --cycle + --start-tick are rejected', () => {
+    assert.throws(() => resolveCycleTickSpec('2026-11'), /predates baseline cycle '2026-12'/);
+    assert.throws(() => resolveCycleTickSpec('2025-06'), /predates baseline cycle '2026-12'/);
+    assert.throws(
+        () =>
+            runLoomInboxTicks({
+                fixtureDir: os.tmpdir(),
+                mailboxes: ['demo.user@morecheese.org'],
+                cycle: '2026-12',
+                startTick: 1,
+                dryRun: true,
+            }),
+        /Cannot combine cycle/,
+    );
 });
 
 test('ndjson mode auto-advances across default runs and CLI handles --dry-run and invalid args', () => {

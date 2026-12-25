@@ -39,23 +39,23 @@ const REQUIRED_COLLAB_SPACES = [
     { id: 'E3F349BD-BE99-50CC-8A24-C7B1980E95A1', name: 'New England Chapter' },
 ];
 
-const REQUIRED_T0_ENTITIES = [
-    'Henri Dubois',
-    'henri.dubois.000107@lakemail.example',
-    'Elena Rodriguez',
-    'elena.rodriguez.000101@lakemail.example',
-    'Marcus Chen',
-    'marcus.chen.000102@quillpost.example',
-    'Danielle Okafor',
-    'danielle.okafor.000103@mailhaven.example',
-    'Fromagerie Saint-Clair',
-    'Fromagerie Saint-Rémille',
-    'Crowfeather Creamery',
-    "Mongers' Row",
-    'World Cheese Cup 2026',
-    'ORDER-44821',
-    'Renewal #R-904',
-];
+export const REQUIRED_T0_ENTITIES = Object.freeze([
+    Object.freeze({ text: 'Henri Dubois', canonicalMatch: 'Henri Dubois', requireUnique: false }),
+    Object.freeze({ text: 'henri.dubois.000107@lakemail.example', canonicalMatch: 'henri.dubois.000107@lakemail.example', requireUniquePerEntity: true }),
+    Object.freeze({ text: 'Elena Rodriguez', canonicalMatch: 'Elena Rodriguez', requireUnique: false }),
+    Object.freeze({ text: 'elena.rodriguez.000101@lakemail.example', canonicalMatch: 'elena.rodriguez.000101@lakemail.example', requireUniquePerEntity: true }),
+    Object.freeze({ text: 'Marcus Chen', canonicalMatch: 'Marcus Chen', requireUnique: false }),
+    Object.freeze({ text: 'marcus.chen.000102@quillpost.example', canonicalMatch: 'marcus.chen.000102@quillpost.example', requireUniquePerEntity: true }),
+    Object.freeze({ text: 'Danielle Okafor', canonicalMatch: 'Danielle Okafor', requireUnique: false }),
+    Object.freeze({ text: 'danielle.okafor.000103@mailhaven.example', canonicalMatch: 'danielle.okafor.000103@mailhaven.example', requireUniquePerEntity: true }),
+    Object.freeze({ text: 'Fromagerie Saint-Clair', canonicalMatch: 'Fromagerie Saint-Clair', requireUnique: true }),
+    Object.freeze({ text: 'Fromagerie Saint-Rémille', canonicalMatch: 'Fromagerie Saint-Rémille', requireUnique: true }),
+    Object.freeze({ text: 'Crowfeather Creamery', canonicalMatch: 'Crowfeather Creamery', requireUnique: true }),
+    Object.freeze({ text: "Mongers' Row", canonicalMatch: "Mongers' Row", requireUnique: true }),
+    Object.freeze({ text: 'World Cheese Cup 2026', canonicalMatch: 'World Cheese Cup 2026', requireUnique: true }),
+    Object.freeze({ text: 'ORDER-44821', canonicalMatch: 'ORDER-44821', requireUnique: true }),
+    Object.freeze({ text: 'Renewal #R-904', canonicalMatch: 'R-904', requireUnique: true }),
+]);
 
 const REQUIRED_HEADLINE_ORGS = [
     'Fromagerie Saint-Clair',
@@ -130,8 +130,8 @@ function loadGeneratedEntitySchemaMap(generatedRoot) {
     if (!fs.existsSync(generatedRoot)) return schemaMap;
 
     for (const entry of fs.readdirSync(generatedRoot, { withFileTypes: true })) {
-        if (!entry.isDirectory()) continue;
         const dirPath = path.join(generatedRoot, entry.name);
+        if (!entry.isDirectory() && !(entry.isSymbolicLink() && fs.statSync(dirPath).isDirectory())) continue;
         const syncPath = path.join(dirPath, '.mj-sync.json');
         if (!fs.existsSync(syncPath)) continue;
         try {
@@ -198,7 +198,189 @@ function findNonOverlappingOrgs(text, allOrgNamesSorted) {
     return matched;
 }
 
-function validateCanonicalCrossChecks(repoRoot, demoMailbox, membersMailbox, combinedText, manifest, errors) {
+/**
+ * Load canonical entity records keyed by MJ `EntityName` from `generated/`, `config/users/`,
+ * and `data/spaces/spaces.plan.json`, deduplicating multi-pass directories (e.g. `meetings-open`
+ * + `meetings`) by primary key so T0 entity resolution checks real committed records.
+ */
+export function loadCanonicalRecordsByEntity(repoRoot) {
+    const byEntity = new Map();
+    const seenByEntity = new Map();
+
+    const addRecord = (entityName, id, fields) => {
+        if (!entityName || !fields) return;
+        let list = byEntity.get(entityName);
+        let seen = seenByEntity.get(entityName);
+        if (!list) {
+            list = [];
+            seen = new Set();
+            byEntity.set(entityName, list);
+            seenByEntity.set(entityName, seen);
+        }
+        const key = id ? String(id).trim().toUpperCase() : null;
+        if (key && seen.has(key)) return;
+        if (key) seen.add(key);
+        list.push({ id: key ?? `anon-${list.length}`, fields });
+    };
+
+    const generatedRoot = path.join(repoRoot, 'generated');
+    if (fs.existsSync(generatedRoot)) {
+        const dirs = fs
+            .readdirSync(generatedRoot, { withFileTypes: true })
+            .filter((e) => e.isDirectory() || (e.isSymbolicLink() && fs.statSync(path.join(generatedRoot, e.name)).isDirectory()))
+            .map((e) => e.name)
+            .sort();
+        for (const dirName of dirs) {
+            const dirPath = path.join(generatedRoot, dirName);
+            const syncPath = path.join(dirPath, '.mj-sync.json');
+            if (!fs.existsSync(syncPath)) continue;
+            let entityName;
+            try {
+                entityName = JSON.parse(fs.readFileSync(syncPath, 'utf8'))?.entity;
+            } catch {
+                continue;
+            }
+            if (!entityName) continue;
+            const files = fs
+                .readdirSync(dirPath)
+                .filter((f) => f.endsWith('.json') && f !== '.mj-sync.json')
+                .sort();
+            for (const file of files) {
+                let parsed;
+                try {
+                    parsed = JSON.parse(fs.readFileSync(path.join(dirPath, file), 'utf8'));
+                } catch {
+                    continue;
+                }
+                const rows = Array.isArray(parsed) ? parsed : [parsed];
+                for (const row of rows) {
+                    if (!row || typeof row !== 'object' || !row.fields) continue;
+                    const fields = { ...row.fields };
+                    if (entityName === 'MJ_BizApps_Common: People' && !fields.DisplayName) {
+                        fields.DisplayName = `${fields.FirstName ?? ''} ${fields.LastName ?? ''}`.trim();
+                    }
+                    addRecord(entityName, row.primaryKey?.ID ?? fields.ID, fields);
+                }
+            }
+        }
+    }
+
+    const usersDir = path.join(repoRoot, 'config', 'users');
+    if (fs.existsSync(usersDir)) {
+        for (const file of fs.readdirSync(usersDir).filter((f) => f.endsWith('.json') && f !== '.mj-sync.json').sort()) {
+            try {
+                const parsed = JSON.parse(fs.readFileSync(path.join(usersDir, file), 'utf8'));
+                const rows = Array.isArray(parsed) ? parsed : [parsed];
+                for (const row of rows) {
+                    if (row?.fields) {
+                        addRecord('MJ: Users', row.primaryKey?.ID ?? row.fields.ID, row.fields);
+                    }
+                }
+            } catch {
+                // ignore
+            }
+        }
+    }
+
+    const spacesPlanPath = path.join(repoRoot, 'data', 'spaces', 'spaces.plan.json');
+    if (fs.existsSync(spacesPlanPath)) {
+        try {
+            const spacesPlan = JSON.parse(fs.readFileSync(spacesPlanPath, 'utf8'));
+            for (const sp of spacesPlan.spaces ?? []) {
+                addRecord('MJ_BizApps_Collaboration: Spaces', sp.id, {
+                    ID: sp.id,
+                    Name: sp.name,
+                    Description: sp.description ?? '',
+                });
+            }
+        } catch {
+            // ignore
+        }
+    }
+
+    return byEntity;
+}
+
+/**
+ * Resolve every required T0 entity entry strictly through `resolverTargets` against
+ * `canonicalRecordsByEntity`, mirroring `DeterministicT0Resolver`'s DisplayField / CodeField lookup.
+ * Returns `{ resolved, errors }`.
+ */
+export function resolveRequiredT0Entities(requiredEntries, resolverTargets, canonicalRecordsByEntity) {
+    const errors = [];
+    const resolved = [];
+
+    for (const rawEntry of requiredEntries) {
+        const entry =
+            typeof rawEntry === 'string'
+                ? { text: rawEntry, canonicalMatch: rawEntry, requireUnique: false }
+                : rawEntry;
+        const needle = String(entry.canonicalMatch ?? entry.text ?? '').trim().toLowerCase();
+        const matches = [];
+        const seenMatches = new Set();
+
+        for (const target of resolverTargets ?? []) {
+            const records = canonicalRecordsByEntity.get(target.EntityName) ?? [];
+            for (const rec of records) {
+                const displayVal = rec.fields?.[target.DisplayField];
+                const codeVal = target.CodeField ? rec.fields?.[target.CodeField] : undefined;
+                const displayMatched =
+                    typeof displayVal === 'string' && displayVal.trim().toLowerCase() === needle;
+                const codeMatched =
+                    typeof codeVal === 'string' && codeVal.trim().toLowerCase() === needle;
+                if (!displayMatched && !codeMatched) continue;
+                const dedupKey = `${target.EntityName}:${rec.id}`;
+                if (seenMatches.has(dedupKey)) continue;
+                seenMatches.add(dedupKey);
+                matches.push({
+                    entityName: target.EntityName,
+                    recordId: rec.id,
+                    matchedField: codeMatched ? target.CodeField : target.DisplayField,
+                    matchedValue: String(codeMatched ? codeVal : displayVal),
+                });
+            }
+        }
+
+        if (matches.length === 0) {
+            errors.push(
+                `T0 entity '${entry.text}' (canonical token '${entry.canonicalMatch}') cannot resolve through any configured entityResolverTarget in manifest.json`,
+            );
+        } else if (entry.requireUnique && matches.length > 1) {
+            const summary = matches.map((m) => `${m.entityName}[${m.recordId}]`).join(', ');
+            errors.push(
+                `T0 entity '${entry.text}' resolved ambiguously to ${matches.length} canonical records (${summary})`,
+            );
+        } else if (entry.requireUniquePerEntity) {
+            const countByEntity = new Map();
+            for (const m of matches) {
+                countByEntity.set(m.entityName, (countByEntity.get(m.entityName) ?? 0) + 1);
+            }
+            const dupEntities = [...countByEntity.entries()].filter(([, count]) => count > 1);
+            if (dupEntities.length > 0) {
+                const summary = dupEntities.map(([ent, c]) => `${ent}(${c})`).join(', ');
+                errors.push(
+                    `T0 entity '${entry.text}' matched multiple duplicate records within the same entity (${summary})`,
+                );
+            } else {
+                resolved.push({
+                    text: entry.text,
+                    canonicalMatch: entry.canonicalMatch,
+                    matches,
+                });
+            }
+        } else {
+            resolved.push({
+                text: entry.text,
+                canonicalMatch: entry.canonicalMatch,
+                matches,
+            });
+        }
+    }
+
+    return { resolved, errors };
+}
+
+function validateCanonicalCrossChecks(repoRoot, allMessages, combinedText, manifest, errors) {
     const generatedRoot = path.join(repoRoot, 'generated');
     if (!fs.existsSync(generatedRoot)) return;
 
@@ -325,10 +507,6 @@ function validateCanonicalCrossChecks(repoRoot, demoMailbox, membersMailbox, com
         );
 
         const allOrgNamesSorted = [...canonicalOrgs].sort((a, b) => b.length - a.length);
-        const allMessages = [
-            ...(demoMailbox.Messages ?? []).map((m) => ({ label: 'demo.user@morecheese.org.json', msg: m })),
-            ...(membersMailbox.Messages ?? []).map((m) => ({ label: 'members@morecheese.org.json', msg: m })),
-        ];
 
         const activePeopleInFixtures = new Map();
         for (const { label, msg } of allMessages) {
@@ -417,12 +595,169 @@ function validateCanonicalCrossChecks(repoRoot, demoMailbox, membersMailbox, com
             }
         }
     }
+
+    // ── RULE 10d — Resolve every REQUIRED_T0_ENTITIES token through configured entityResolverTargets ──
+    const canonicalRecordsByEntity = loadCanonicalRecordsByEntity(repoRoot);
+    if (canonicalRecordsByEntity.size > 0) {
+        const t0Resolution = resolveRequiredT0Entities(
+            REQUIRED_T0_ENTITIES,
+            manifest.entityResolverTargets ?? [],
+            canonicalRecordsByEntity,
+        );
+        errors.push(...t0Resolution.errors);
+    }
 }
 
-function validateMailboxSchema(state, label, errors) {
+function validateMessagesList(messages, label, seenMsgIds, timestamps, textChunks, allMessages, errors) {
+    for (const msg of messages) {
+        if (!msg || typeof msg !== 'object') {
+            errors.push(`${label}: Message entry must be an object`);
+            continue;
+        }
+        if (!msg.ID || seenMsgIds.has(msg.ID)) errors.push(`${label}: duplicate or missing Message.ID '${msg.ID}'`);
+        seenMsgIds.add(msg.ID);
+        if (!msg.ThreadID) errors.push(`${label}: Message '${msg.ID}' missing ThreadID`);
+        if (msg.Direction !== 'Inbound' && msg.Direction !== 'Outbound') {
+            errors.push(`${label}: Message '${msg.ID}' invalid Direction '${msg.Direction}'`);
+        }
+        if (!msg.From || !msg.To || !Array.isArray(msg.ToRecipients)) {
+            errors.push(`${label}: Message '${msg.ID}' missing From/To/ToRecipients`);
+        }
+        if (typeof msg.IsRead !== 'boolean') {
+            errors.push(`${label}: Message '${msg.ID}' IsRead must be boolean`);
+        }
+        const ms = Date.parse(msg.CreatedAt);
+        if (!Number.isFinite(ms)) errors.push(`${label}: Message '${msg.ID}' invalid CreatedAt`);
+        else timestamps.push(ms);
+        textChunks.push(msg.Subject ?? '', msg.Body ?? '', msg.From ?? '');
+        allMessages.push({ label, msg });
+    }
+}
+
+function validateEventsList(events, label, seenEvtIds, timestamps, textChunks, errors) {
+    for (const evt of events) {
+        if (!evt || typeof evt !== 'object') {
+            errors.push(`${label}: Event entry must be an object`);
+            continue;
+        }
+        if (!evt.ID || seenEvtIds.has(evt.ID)) errors.push(`${label}: duplicate or missing Event.ID '${evt.ID}'`);
+        seenEvtIds.add(evt.ID);
+        const startMs = Date.parse(evt.StartTime);
+        const endMs = Date.parse(evt.EndTime);
+        if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs) {
+            errors.push(`${label}: Event '${evt.ID}' invalid StartTime/EndTime`);
+        } else {
+            timestamps.push(startMs);
+        }
+        if (!evt.Organizer || !Array.isArray(evt.Attendees)) {
+            errors.push(`${label}: Event '${evt.ID}' missing Organizer/Attendees`);
+        }
+        textChunks.push(evt.Subject ?? '', evt.Body ?? '', evt.Organizer ?? '');
+    }
+}
+
+function validateSlackChannelsList(channels, label, seenSlackChIds, errors) {
+    for (const ch of channels) {
+        if (!ch || typeof ch !== 'object') {
+            errors.push(`${label}: SlackChannel entry must be an object`);
+            continue;
+        }
+        if (!ch.ID || seenSlackChIds.has(ch.ID)) errors.push(`${label}: duplicate or missing SlackChannel.ID '${ch.ID}'`);
+        seenSlackChIds.add(ch.ID);
+        if (ch.Kind !== 'Channel' && ch.Kind !== 'DM' && ch.Kind !== 'GroupDM') {
+            errors.push(`${label}: SlackChannel '${ch.ID}' invalid Kind '${ch.Kind}'`);
+        }
+        if (!Array.isArray(ch.Participants) || ch.Participants.length === 0) {
+            errors.push(`${label}: SlackChannel '${ch.ID}' must list Participants`);
+        }
+    }
+}
+
+function validateSlackMessagesList(messages, label, seenSlackChIds, seenSlackMsgIds, timestamps, textChunks, errors) {
+    for (const sm of messages) {
+        if (!sm || typeof sm !== 'object') {
+            errors.push(`${label}: SlackMessage entry must be an object`);
+            continue;
+        }
+        if (!sm.ID || seenSlackMsgIds.has(sm.ID)) errors.push(`${label}: duplicate or missing SlackMessage.ID '${sm.ID}'`);
+        seenSlackMsgIds.add(sm.ID);
+        if (!seenSlackChIds.has(sm.ChannelID)) errors.push(`${label}: SlackMessage '${sm.ID}' unknown ChannelID '${sm.ChannelID}'`);
+        if (!SLACK_TS_REGEX.test(String(sm.Ts ?? ''))) errors.push(`${label}: SlackMessage '${sm.ID}' invalid numeric Ts '${sm.Ts}'`);
+        const ms = Date.parse(sm.CreatedAt);
+        if (!Number.isFinite(ms)) errors.push(`${label}: SlackMessage '${sm.ID}' invalid CreatedAt`);
+        else timestamps.push(ms);
+        textChunks.push(sm.Body ?? '', sm.SenderEmail ?? '');
+    }
+}
+
+function validateTeamsChatsList(chats, label, seenTeamsChatIds, errors) {
+    for (const chat of chats) {
+        if (!chat || typeof chat !== 'object') {
+            errors.push(`${label}: TeamsChat entry must be an object`);
+            continue;
+        }
+        if (!chat.ID || seenTeamsChatIds.has(chat.ID)) errors.push(`${label}: duplicate or missing TeamsChat.ID '${chat.ID}'`);
+        seenTeamsChatIds.add(chat.ID);
+        if (chat.ChatType !== 'OneOnOne' && chat.ChatType !== 'Group') {
+            errors.push(`${label}: TeamsChat '${chat.ID}' invalid ChatType '${chat.ChatType}'`);
+        }
+        if (!Array.isArray(chat.Participants) || chat.Participants.length === 0) {
+            errors.push(`${label}: TeamsChat '${chat.ID}' must list Participants`);
+        }
+    }
+}
+
+function validateTeamsMessagesList(messages, label, seenTeamsChatIds, seenTeamsMsgIds, timestamps, textChunks, errors) {
+    for (const tm of messages) {
+        if (!tm || typeof tm !== 'object') {
+            errors.push(`${label}: TeamsMessage entry must be an object`);
+            continue;
+        }
+        if (!tm.ID || seenTeamsMsgIds.has(tm.ID)) errors.push(`${label}: duplicate or missing TeamsMessage.ID '${tm.ID}'`);
+        seenTeamsMsgIds.add(tm.ID);
+        if (!seenTeamsChatIds.has(tm.ChatID)) errors.push(`${label}: TeamsMessage '${tm.ID}' unknown ChatID '${tm.ChatID}'`);
+        const ms = Date.parse(tm.CreatedAt);
+        if (!Number.isFinite(ms)) errors.push(`${label}: TeamsMessage '${tm.ID}' invalid CreatedAt`);
+        else timestamps.push(ms);
+        textChunks.push(tm.Body ?? '', tm.SenderEmail ?? '');
+    }
+}
+
+function validateAppendBundle(bundle, label, ctx, errors) {
+    if (!bundle || typeof bundle !== 'object' || Array.isArray(bundle)) {
+        errors.push(`${label}: append bundle must be a JSON object`);
+        return;
+    }
+    if (bundle.SlackChannels !== undefined) {
+        if (!Array.isArray(bundle.SlackChannels)) errors.push(`${label}: SlackChannels must be an array`);
+        else validateSlackChannelsList(bundle.SlackChannels, label, ctx.seenSlackChIds, errors);
+    }
+    if (bundle.TeamsChats !== undefined) {
+        if (!Array.isArray(bundle.TeamsChats)) errors.push(`${label}: TeamsChats must be an array`);
+        else validateTeamsChatsList(bundle.TeamsChats, label, ctx.seenTeamsChatIds, errors);
+    }
+    if (bundle.Messages !== undefined) {
+        if (!Array.isArray(bundle.Messages)) errors.push(`${label}: Messages must be an array`);
+        else validateMessagesList(bundle.Messages, label, ctx.seenMsgIds, ctx.timestamps, ctx.textChunks, ctx.allMessages, errors);
+    }
+    if (bundle.Events !== undefined) {
+        if (!Array.isArray(bundle.Events)) errors.push(`${label}: Events must be an array`);
+        else validateEventsList(bundle.Events, label, ctx.seenEvtIds, ctx.timestamps, ctx.textChunks, errors);
+    }
+    if (bundle.SlackMessages !== undefined) {
+        if (!Array.isArray(bundle.SlackMessages)) errors.push(`${label}: SlackMessages must be an array`);
+        else validateSlackMessagesList(bundle.SlackMessages, label, ctx.seenSlackChIds, ctx.seenSlackMsgIds, ctx.timestamps, ctx.textChunks, errors);
+    }
+    if (bundle.TeamsMessages !== undefined) {
+        if (!Array.isArray(bundle.TeamsMessages)) errors.push(`${label}: TeamsMessages must be an array`);
+        else validateTeamsMessagesList(bundle.TeamsMessages, label, ctx.seenTeamsChatIds, ctx.seenTeamsMsgIds, ctx.timestamps, ctx.textChunks, errors);
+    }
+}
+
+function validateMailboxSchema(state, label, inboxDir, errors) {
     if (!state || typeof state !== 'object') {
         errors.push(`${label}: root must be an object`);
-        return { timestamps: [], allText: '' };
+        return { timestamps: [], allText: '', allMessages: [], appendedBundleCount: 0, appendFiles: [] };
     }
     if (typeof state.Mailbox !== 'string' || !state.Mailbox.includes('@')) {
         errors.push(`${label}: missing valid Mailbox address`);
@@ -431,120 +766,107 @@ function validateMailboxSchema(state, label, errors) {
         errors.push(`${label}: invalid SeededAt timestamp`);
     }
 
-    const timestamps = [];
-    const textChunks = [];
-    const seenMsgIds = new Set();
-    const seenEvtIds = new Set();
-    const seenSlackChIds = new Set();
-    const seenSlackMsgIds = new Set();
-    const seenTeamsChatIds = new Set();
-    const seenTeamsMsgIds = new Set();
+    const ctx = {
+        timestamps: [],
+        textChunks: [],
+        allMessages: [],
+        seenMsgIds: new Set(),
+        seenEvtIds: new Set(),
+        seenSlackChIds: new Set(),
+        seenSlackMsgIds: new Set(),
+        seenTeamsChatIds: new Set(),
+        seenTeamsMsgIds: new Set(),
+    };
 
     // ── RULE 1 — Email messages ──
     if (!Array.isArray(state.Messages) || state.Messages.length === 0) {
         errors.push(`${label}: Messages must be a non-empty array`);
     } else {
-        for (const msg of state.Messages) {
-            if (!msg.ID || seenMsgIds.has(msg.ID)) errors.push(`${label}: duplicate or missing Message.ID '${msg.ID}'`);
-            seenMsgIds.add(msg.ID);
-            if (!msg.ThreadID) errors.push(`${label}: Message '${msg.ID}' missing ThreadID`);
-            if (msg.Direction !== 'Inbound' && msg.Direction !== 'Outbound') {
-                errors.push(`${label}: Message '${msg.ID}' invalid Direction '${msg.Direction}'`);
-            }
-            if (!msg.From || !msg.To || !Array.isArray(msg.ToRecipients)) {
-                errors.push(`${label}: Message '${msg.ID}' missing From/To/ToRecipients`);
-            }
-            if (typeof msg.IsRead !== 'boolean') {
-                errors.push(`${label}: Message '${msg.ID}' IsRead must be boolean`);
-            }
-            const ms = Date.parse(msg.CreatedAt);
-            if (!Number.isFinite(ms)) errors.push(`${label}: Message '${msg.ID}' invalid CreatedAt`);
-            else timestamps.push(ms);
-            textChunks.push(msg.Subject ?? '', msg.Body ?? '', msg.From ?? '');
-        }
+        validateMessagesList(state.Messages, label, ctx.seenMsgIds, ctx.timestamps, ctx.textChunks, ctx.allMessages, errors);
     }
 
     // ── RULE 2 — Calendar events ──
     if (!Array.isArray(state.Events) || state.Events.length === 0) {
         errors.push(`${label}: Events must be a non-empty array`);
     } else {
-        for (const evt of state.Events) {
-            if (!evt.ID || seenEvtIds.has(evt.ID)) errors.push(`${label}: duplicate or missing Event.ID '${evt.ID}'`);
-            seenEvtIds.add(evt.ID);
-            const startMs = Date.parse(evt.StartTime);
-            const endMs = Date.parse(evt.EndTime);
-            if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs) {
-                errors.push(`${label}: Event '${evt.ID}' invalid StartTime/EndTime`);
-            } else {
-                timestamps.push(startMs);
-            }
-            if (!evt.Organizer || !Array.isArray(evt.Attendees)) {
-                errors.push(`${label}: Event '${evt.ID}' missing Organizer/Attendees`);
-            }
-            textChunks.push(evt.Subject ?? '', evt.Body ?? '', evt.Organizer ?? '');
-        }
+        validateEventsList(state.Events, label, ctx.seenEvtIds, ctx.timestamps, ctx.textChunks, errors);
     }
 
     // ── RULE 3 — Slack channels & messages ──
     if (!Array.isArray(state.SlackChannels) || state.SlackChannels.length === 0) {
         errors.push(`${label}: SlackChannels must be a non-empty array`);
     } else {
-        for (const ch of state.SlackChannels) {
-            if (!ch.ID || seenSlackChIds.has(ch.ID)) errors.push(`${label}: duplicate or missing SlackChannel.ID '${ch.ID}'`);
-            seenSlackChIds.add(ch.ID);
-            if (ch.Kind !== 'Channel' && ch.Kind !== 'DM' && ch.Kind !== 'GroupDM') {
-                errors.push(`${label}: SlackChannel '${ch.ID}' invalid Kind '${ch.Kind}'`);
-            }
-            if (!Array.isArray(ch.Participants) || ch.Participants.length === 0) {
-                errors.push(`${label}: SlackChannel '${ch.ID}' must list Participants`);
-            }
-        }
+        validateSlackChannelsList(state.SlackChannels, label, ctx.seenSlackChIds, errors);
     }
     if (!Array.isArray(state.SlackMessages) || state.SlackMessages.length === 0) {
         errors.push(`${label}: SlackMessages must be a non-empty array`);
     } else {
-        for (const sm of state.SlackMessages) {
-            if (!sm.ID || seenSlackMsgIds.has(sm.ID)) errors.push(`${label}: duplicate or missing SlackMessage.ID '${sm.ID}'`);
-            seenSlackMsgIds.add(sm.ID);
-            if (!seenSlackChIds.has(sm.ChannelID)) errors.push(`${label}: SlackMessage '${sm.ID}' unknown ChannelID '${sm.ChannelID}'`);
-            if (!SLACK_TS_REGEX.test(String(sm.Ts ?? ''))) errors.push(`${label}: SlackMessage '${sm.ID}' invalid numeric Ts '${sm.Ts}'`);
-            const ms = Date.parse(sm.CreatedAt);
-            if (!Number.isFinite(ms)) errors.push(`${label}: SlackMessage '${sm.ID}' invalid CreatedAt`);
-            else timestamps.push(ms);
-            textChunks.push(sm.Body ?? '', sm.SenderEmail ?? '');
-        }
+        validateSlackMessagesList(state.SlackMessages, label, ctx.seenSlackChIds, ctx.seenSlackMsgIds, ctx.timestamps, ctx.textChunks, errors);
     }
 
     // ── RULE 4 — Teams chats & messages ──
     if (!Array.isArray(state.TeamsChats) || state.TeamsChats.length === 0) {
         errors.push(`${label}: TeamsChats must be a non-empty array`);
     } else {
-        for (const chat of state.TeamsChats) {
-            if (!chat.ID || seenTeamsChatIds.has(chat.ID)) errors.push(`${label}: duplicate or missing TeamsChat.ID '${chat.ID}'`);
-            seenTeamsChatIds.add(chat.ID);
-            if (chat.ChatType !== 'OneOnOne' && chat.ChatType !== 'Group') {
-                errors.push(`${label}: TeamsChat '${chat.ID}' invalid ChatType '${chat.ChatType}'`);
-            }
-            if (!Array.isArray(chat.Participants) || chat.Participants.length === 0) {
-                errors.push(`${label}: TeamsChat '${chat.ID}' must list Participants`);
-            }
-        }
+        validateTeamsChatsList(state.TeamsChats, label, ctx.seenTeamsChatIds, errors);
     }
     if (!Array.isArray(state.TeamsMessages) || state.TeamsMessages.length === 0) {
         errors.push(`${label}: TeamsMessages must be a non-empty array`);
     } else {
-        for (const tm of state.TeamsMessages) {
-            if (!tm.ID || seenTeamsMsgIds.has(tm.ID)) errors.push(`${label}: duplicate or missing TeamsMessage.ID '${tm.ID}'`);
-            seenTeamsMsgIds.add(tm.ID);
-            if (!seenTeamsChatIds.has(tm.ChatID)) errors.push(`${label}: TeamsMessage '${tm.ID}' unknown ChatID '${tm.ChatID}'`);
-            const ms = Date.parse(tm.CreatedAt);
-            if (!Number.isFinite(ms)) errors.push(`${label}: TeamsMessage '${tm.ID}' invalid CreatedAt`);
-            else timestamps.push(ms);
-            textChunks.push(tm.Body ?? '', tm.SenderEmail ?? '');
+        validateTeamsMessagesList(state.TeamsMessages, label, ctx.seenTeamsChatIds, ctx.seenTeamsMsgIds, ctx.timestamps, ctx.textChunks, errors);
+    }
+
+    // ── RULE 4b — Validate committed append-only `.chunks/*.json` and `.append.ndjson` against base ──
+    const baseName = label.toLowerCase().endsWith('.json') ? label.slice(0, -5) : label;
+    const chunksDir = path.join(inboxDir, `${baseName}.chunks`);
+    const ndjsonPath = path.join(inboxDir, `${baseName}.append.ndjson`);
+    const appendFiles = [];
+    let appendedBundleCount = 0;
+
+    if (fs.existsSync(chunksDir) && fs.statSync(chunksDir).isDirectory()) {
+        const chunkEntries = fs
+            .readdirSync(chunksDir)
+            .filter((f) => f.endsWith('.json') && !f.startsWith('.'))
+            .sort();
+        for (const chunkFile of chunkEntries) {
+            const fullPath = path.join(chunksDir, chunkFile);
+            const relLabel = `${baseName}.chunks/${chunkFile}`;
+            appendFiles.push({ relLabel, fullPath });
+            const parsed = readJson(fullPath, errors);
+            if (parsed != null) {
+                validateAppendBundle(parsed, relLabel, ctx, errors);
+                appendedBundleCount++;
+            }
         }
     }
 
-    return { timestamps, allText: textChunks.join('\n') };
+    if (fs.existsSync(ndjsonPath) && fs.statSync(ndjsonPath).isFile()) {
+        const relLabel = `${baseName}.append.ndjson`;
+        appendFiles.push({ relLabel, fullPath: ndjsonPath });
+        const rawLines = fs.readFileSync(ndjsonPath, 'utf8').split(/\r?\n/);
+        for (let i = 0; i < rawLines.length; i++) {
+            const line = rawLines[i].trim();
+            if (!line) continue;
+            const lineLabel = `${relLabel}:L${i + 1}`;
+            let parsed;
+            try {
+                parsed = JSON.parse(line);
+            } catch (err) {
+                errors.push(`Invalid JSON in ${lineLabel}: ${err instanceof Error ? err.message : String(err)}`);
+                continue;
+            }
+            validateAppendBundle(parsed, lineLabel, ctx, errors);
+            appendedBundleCount++;
+        }
+    }
+
+    return {
+        timestamps: ctx.timestamps,
+        allText: ctx.textChunks.join('\n'),
+        allMessages: ctx.allMessages,
+        appendedBundleCount,
+        appendFiles,
+    };
 }
 
 /**
@@ -568,9 +890,9 @@ export function validateInboxDemoDataset(repoRoot = DEFAULT_REPO_ROOT) {
         return { ok: false, errors, summary: null };
     }
 
-    // ── RULE 5 — Multi-source schema conformance ──
-    const demoScan = validateMailboxSchema(demoMailbox, 'demo.user@morecheese.org.json', errors);
-    const membersScan = validateMailboxSchema(membersMailbox, 'members@morecheese.org.json', errors);
+    // ── RULE 5 — Multi-source schema conformance (base + committed .chunks/*.json + .append.ndjson) ──
+    const demoScan = validateMailboxSchema(demoMailbox, 'demo.user@morecheese.org.json', inboxDir, errors);
+    const membersScan = validateMailboxSchema(membersMailbox, 'members@morecheese.org.json', inboxDir, errors);
 
     // ── RULE 6 — Temporal coverage >= 4 months ──
     const allTimestamps = [...demoScan.timestamps, ...membersScan.timestamps];
@@ -637,12 +959,21 @@ export function validateInboxDemoDataset(repoRoot = DEFAULT_REPO_ROOT) {
 
     // ── RULE 8 — T0 Entity Self-Linking alignment & canonical cross-checks ──
     const combinedText = `${demoScan.allText}\n${membersScan.allText}`;
-    for (const token of REQUIRED_T0_ENTITIES) {
-        if (!combinedText.includes(token)) {
-            errors.push(`Missing required T0 entity-linkable token in fixture bundle: '${token}'`);
+    for (const entry of REQUIRED_T0_ENTITIES) {
+        if (!combinedText.includes(entry.text)) {
+            errors.push(`Missing required T0 entity-linkable token in fixture bundle: '${entry.text}'`);
+        }
+        if (!entry.text.toLowerCase().includes(entry.canonicalMatch.toLowerCase())) {
+            errors.push(`T0 entity entry '${entry.text}' does not contain its canonicalMatch '${entry.canonicalMatch}'`);
         }
     }
-    validateCanonicalCrossChecks(repoRoot, demoMailbox, membersMailbox, combinedText, manifest, errors);
+    validateCanonicalCrossChecks(
+        repoRoot,
+        [...demoScan.allMessages, ...membersScan.allMessages],
+        combinedText,
+        manifest,
+        errors,
+    );
 
     // ── RULE 9 — Cross-check heroes.json, staff.json, and spaces.plan.json when present ──
     const heroesPath = path.join(repoRoot, 'data', 'ruleset', 'heroes.json');
@@ -707,6 +1038,27 @@ export function validateInboxDemoDataset(repoRoot = DEFAULT_REPO_ROOT) {
         errors.push('manifest.json: MJCollaboration syncPolicy must not declare unsupported SpaceIDs');
     }
 
+    const sharedAcc = accounts.find((a) => a.accountScope === 'Org Shared');
+    const presenterUserId = manifest.presenter?.userId;
+    if (!sharedAcc) {
+        errors.push('manifest.json: missing Org Shared Member Inbox account declaration');
+    } else if (presenterUserId) {
+        const authUsers = Array.isArray(sharedAcc.syncPolicy?.AuthorizedUserIDs)
+            ? sharedAcc.syncPolicy.AuthorizedUserIDs
+            : [];
+        const authRoles = Array.isArray(sharedAcc.syncPolicy?.AuthorizedRoleIDs)
+            ? sharedAcc.syncPolicy.AuthorizedRoleIDs
+            : [];
+        const presenterGranted = authUsers.some(
+            (id) => String(id).trim().toUpperCase() === String(presenterUserId).trim().toUpperCase(),
+        );
+        if (!presenterGranted && authRoles.length === 0) {
+            errors.push(
+                `manifest.json: Org Shared account '${sharedAcc.addressOrHandle}' must authorize presenter '${presenterUserId}' via syncPolicy.AuthorizedUserIDs or AuthorizedRoleIDs`,
+            );
+        }
+    }
+
     const categories = Array.isArray(manifest.inboxCategories) ? manifest.inboxCategories : [];
     const categoryNames = new Set(categories.map((c) => String(c.name ?? '').toLowerCase()).filter(Boolean));
     if (categories.length < 4) {
@@ -748,18 +1100,22 @@ export function validateInboxDemoDataset(repoRoot = DEFAULT_REPO_ROOT) {
         }
     }
 
-    // ── RULE 11 — Zero real secrets/tokens ──
-    const rawFiles = [
-        'manifest.json',
-        'collaboration-wiring.json',
-        'demo.user@morecheese.org.json',
-        'members@morecheese.org.json',
+    // ── RULE 11 — Zero real secrets/tokens (base fixtures + committed .chunks/.append.ndjson) ──
+    const filesToScan = [
+        ...[
+            'manifest.json',
+            'collaboration-wiring.json',
+            'demo.user@morecheese.org.json',
+            'members@morecheese.org.json',
+        ].map((fileName) => ({ relLabel: fileName, fullPath: path.join(inboxDir, fileName) })),
+        ...demoScan.appendFiles,
+        ...membersScan.appendFiles,
     ];
-    for (const fileName of rawFiles) {
-        const content = fs.readFileSync(path.join(inboxDir, fileName), 'utf8');
+    for (const { relLabel, fullPath } of filesToScan) {
+        const content = fs.readFileSync(fullPath, 'utf8');
         for (const pat of SECRET_PATTERNS) {
             if (pat.regex.test(content)) {
-                errors.push(`Potential real secret detected (${pat.name}) in data/inbox/${fileName}`);
+                errors.push(`Potential real secret detected (${pat.name}) in data/inbox/${relLabel}`);
             }
         }
     }
@@ -783,6 +1139,10 @@ export function validateInboxDemoDataset(repoRoot = DEFAULT_REPO_ROOT) {
                 SlackMessages: membersMailbox.SlackMessages.length,
                 TeamsChats: membersMailbox.TeamsChats.length,
                 TeamsMessages: membersMailbox.TeamsMessages.length,
+            },
+            appendedBundles: {
+                demo: demoScan.appendedBundleCount,
+                members: membersScan.appendedBundleCount,
             },
             collaborationSpaces: wiredSpaces.length,
             inboxCategories: categories.length,

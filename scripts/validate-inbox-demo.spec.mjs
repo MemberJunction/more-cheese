@@ -11,21 +11,40 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { validateInboxDemoDataset } from './validate-inbox-demo.mjs';
+import {
+    loadCanonicalRecordsByEntity,
+    resolveRequiredT0Entities,
+    validateInboxDemoDataset,
+} from './validate-inbox-demo.mjs';
+import { runLoomInboxTicks } from './loom-append-inbox.mjs';
 
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'validate-inbox-demo.mjs');
 const REPO_ROOT = path.resolve(path.dirname(SCRIPT), '..');
+const STATIC_INBOX_FILES = [
+    'manifest.json',
+    'collaboration-wiring.json',
+    'demo.user@morecheese.org.json',
+    'members@morecheese.org.json',
+];
 
 /**
- * Create a lightweight throwaway copy of `data/inbox/` with symlinked `generated/` and
- * `data/spaces/` / `data/ruleset/` so negative tests run full canonical cross-checks fast.
+ * Create a lightweight throwaway copy of `data/inbox/` static baseline files with symlinked
+ * `generated/`, `config/`, and `data/spaces/` / `data/ruleset/` so tests run full canonical
+ * cross-checks fast without depending on any committed `.chunks/` state.
  */
 function makeTempRepoCopy(opts = { includeCanonical: true }) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'validate-inbox-demo-'));
-    fs.cpSync(path.join(REPO_ROOT, 'data', 'inbox'), path.join(tmp, 'data', 'inbox'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'data', 'inbox'), { recursive: true });
+    for (const fileName of STATIC_INBOX_FILES) {
+        fs.copyFileSync(
+            path.join(REPO_ROOT, 'data', 'inbox', fileName),
+            path.join(tmp, 'data', 'inbox', fileName),
+        );
+    }
     if (opts.includeCanonical) {
         fs.symlinkSync(path.join(REPO_ROOT, 'data', 'spaces'), path.join(tmp, 'data', 'spaces'));
         fs.symlinkSync(path.join(REPO_ROOT, 'data', 'ruleset'), path.join(tmp, 'data', 'ruleset'));
+        fs.symlinkSync(path.join(REPO_ROOT, 'config'), path.join(tmp, 'config'));
         const genTmp = path.join(tmp, 'generated');
         fs.mkdirSync(genTmp, { recursive: true });
         for (const entry of fs.readdirSync(path.join(REPO_ROOT, 'generated'))) {
@@ -53,7 +72,7 @@ test('valid fixture bundle passes direct call and CLI exit code 0', () => {
     assert.equal(res.ok, true, res.errors.join('\n'));
     assert.ok(res.summary.spanDays >= 120);
     assert.equal(res.summary.inboxCategories, 4);
-    assert.equal(res.summary.resolverTargets, 11);
+    assert.equal(res.summary.resolverTargets, 12);
     const cli = spawnSync(process.execPath, [SCRIPT, REPO_ROOT], { encoding: 'utf8' });
     assert.equal(cli.status, 0, cli.stderr);
     assert.match(cli.stdout, /Unified Inbox demo dataset valid/);
@@ -154,7 +173,7 @@ test('violation: person-to-organization contradiction fails gate (wrong employer
     }
 });
 
-test('violation: broken entityResolverTargets, dead MJCollaboration SpaceIDs, and unseeded rule category fail gate', () => {
+test('violation: broken entityResolverTargets, dead MJCollaboration SpaceIDs, missing Org Shared grants, and unseeded rule category fail gate', () => {
     const tmp = makeTempRepoCopy();
     try {
         const manifestPath = path.join(tmp, 'data', 'inbox', 'manifest.json');
@@ -163,6 +182,7 @@ test('violation: broken entityResolverTargets, dead MJCollaboration SpaceIDs, an
         manifest.accounts.find((a) => a.driverClass === 'MJCollaboration').syncPolicy.SpaceIDs = [
             '2AB41022-8DBD-58FA-9809-BC68941CE332',
         ];
+        delete manifest.accounts.find((a) => a.accountScope === 'Org Shared').syncPolicy.AuthorizedUserIDs;
         manifest.inboxRules[0].actions.CategoryName = 'Unseeded Phantom Category';
         manifest.entityResolverTargets = [
             { EntityName: 'MJ_BizApps_Common: People', DisplayField: 'FullName', CodeField: 'Email' },
@@ -174,10 +194,122 @@ test('violation: broken entityResolverTargets, dead MJCollaboration SpaceIDs, an
         const res = validateInboxDemoDataset(tmp);
         assert.equal(res.ok, false);
         assert.ok(res.errors.some((e) => /unsupported SpaceIDs/.test(e)));
+        assert.ok(res.errors.some((e) => /AuthorizedUserIDs/.test(e)));
         assert.ok(res.errors.some((e) => /Unseeded Phantom Category/.test(e)));
         assert.ok(res.errors.some((e) => /MJ_BizApps_Orders: Orders/.test(e)));
         assert.ok(res.errors.some((e) => /MJ_BizApps_Common: Courses/.test(e)));
         assert.ok(res.errors.some((e) => /DisplayField='DisplayName'/.test(e)));
+    } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+    }
+});
+
+test('T0 entity resolution: removing World Cheese Cup 2026 target or canonical record fails gate, and unresolvable names are rejected', () => {
+    // Direct check on resolveRequiredT0Entities with an unresolvable name
+    const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data', 'inbox', 'manifest.json'), 'utf8'));
+    const canonical = loadCanonicalRecordsByEntity(REPO_ROOT);
+    const phantomRes = resolveRequiredT0Entities(
+        [{ text: 'Phantom Cheese Summit 2099', canonicalMatch: 'Phantom Cheese Summit 2099', requireUnique: true }],
+        manifest.entityResolverTargets,
+        canonical,
+    );
+    assert.equal(phantomRes.resolved.length, 0);
+    assert.equal(phantomRes.errors.length, 1);
+    assert.match(phantomRes.errors[0], /Phantom Cheese Summit 2099/);
+
+    // Removing MJ_BizApps_Tasks: Meetings from manifest entityResolverTargets makes World Cheese Cup 2026 unresolvable
+    const tmp = makeTempRepoCopy();
+    try {
+        const manifestPath = path.join(tmp, 'data', 'inbox', 'manifest.json');
+        const mf = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+        mf.entityResolverTargets = mf.entityResolverTargets.filter((t) => t.EntityName !== 'MJ_BizApps_Tasks: Meetings');
+        fs.writeFileSync(manifestPath, JSON.stringify(mf, null, 2), 'utf8');
+
+        const res = validateInboxDemoDataset(tmp);
+        assert.equal(res.ok, false);
+        assert.ok(
+            res.errors.some((e) => e.includes('World Cheese Cup 2026') && /cannot resolve/i.test(e)),
+            `Expected unresolvable World Cheese Cup 2026 error, got: ${res.errors.join('\n')}`,
+        );
+    } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+    }
+
+    // Keeping MJ_BizApps_Tasks: Meetings target but deleting the World Cheese Cup 2026 record also fails gate
+    const tmpNoRec = makeTempRepoCopy();
+    try {
+        for (const [dirName, fileName] of [
+            ['meetings', '.meetings.json'],
+            ['meetings-open', '.meetings-open.json'],
+        ]) {
+            const targetDir = path.join(tmpNoRec, 'generated', dirName);
+            fs.unlinkSync(targetDir);
+            fs.cpSync(path.join(REPO_ROOT, 'generated', dirName), targetDir, { recursive: true });
+            const filePath = path.join(targetDir, fileName);
+            const rows = JSON.parse(fs.readFileSync(filePath, 'utf8')).filter(
+                (r) => r.fields?.Name !== 'World Cheese Cup 2026',
+            );
+            fs.writeFileSync(filePath, JSON.stringify(rows, null, 2), 'utf8');
+        }
+        const res = validateInboxDemoDataset(tmpNoRec);
+        assert.equal(res.ok, false);
+        assert.ok(
+            res.errors.some((e) => e.includes('World Cheese Cup 2026') && /cannot resolve/i.test(e)),
+            `Expected missing canonical World Cheese Cup 2026 error, got: ${res.errors.join('\n')}`,
+        );
+    } finally {
+        fs.rmSync(tmpNoRec, { recursive: true, force: true });
+    }
+});
+
+test('committed .chunks/*.json and .append.ndjson are validated for schema, ID uniqueness, canonical refs, and secrets', () => {
+    const tmp = makeTempRepoCopy();
+    const inboxDir = path.join(tmp, 'data', 'inbox');
+    try {
+        // Valid cycle chunk + valid ad-hoc chunk + valid ndjson tick must ALL pass validation
+        const cycleRes = runLoomInboxTicks({
+            fixtureDir: inboxDir,
+            cycle: '2026-12',
+            ticks: 1,
+            format: 'chunk',
+            repoRoot: REPO_ROOT,
+        });
+        assert.equal(cycleRes.every((r) => r.written), true);
+
+        const ndRes = runLoomInboxTicks({
+            fixtureDir: inboxDir,
+            mailboxes: ['demo.user@morecheese.org'],
+            ticks: 1,
+            format: 'ndjson',
+            repoRoot: REPO_ROOT,
+        });
+        assert.equal(ndRes[0].written, true);
+
+        const clean = validateInboxDemoDataset(tmp);
+        assert.equal(clean.ok, true, `Expected valid chunks/ndjson to pass, got:\n${clean.errors.join('\n')}`);
+        assert.equal(clean.summary.appendedBundles.demo, 2);
+        assert.equal(clean.summary.appendedBundles.members, 1);
+
+        // Violation 1: chunk collides with base Message.ID, cites unknown ORDER-99999, invalid Slack ChannelID, and leaks secret
+        const badChunkPath = path.join(inboxDir, 'demo.user@morecheese.org.chunks', 'loom-cycle-2026-12.json');
+        const baseDemo = JSON.parse(fs.readFileSync(path.join(inboxDir, 'demo.user@morecheese.org.json'), 'utf8'));
+        const badChunk = JSON.parse(fs.readFileSync(badChunkPath, 'utf8'));
+        badChunk.Messages[0].ID = baseDemo.Messages[0].ID;
+        badChunk.Messages[0].Body += '\nUnknown ORDER-99999 leaked ghp_1234567890abcdefghij123456';
+        badChunk.SlackMessages[0].ChannelID = 'ch-nonexistent';
+        fs.writeFileSync(badChunkPath, JSON.stringify(badChunk, null, 2), 'utf8');
+
+        // Violation 2: corrupt JSON line in .append.ndjson
+        const ndPath = path.join(inboxDir, 'demo.user@morecheese.org.append.ndjson');
+        fs.appendFileSync(ndPath, '{not valid json\n', 'utf8');
+
+        const dirty = validateInboxDemoDataset(tmp);
+        assert.equal(dirty.ok, false);
+        assert.ok(dirty.errors.some((e) => e.includes('duplicate or missing Message.ID') && e.includes('loom-cycle-2026-12.json')));
+        assert.ok(dirty.errors.some((e) => e.includes('ORDER-99999')));
+        assert.ok(dirty.errors.some((e) => e.includes("unknown ChannelID 'ch-nonexistent'")));
+        assert.ok(dirty.errors.some((e) => /Potential real secret/.test(e) && e.includes('loom-cycle-2026-12.json')));
+        assert.ok(dirty.errors.some((e) => /Invalid JSON/.test(e) && e.includes('demo.user@morecheese.org.append.ndjson')));
     } finally {
         fs.rmSync(tmp, { recursive: true, force: true });
     }

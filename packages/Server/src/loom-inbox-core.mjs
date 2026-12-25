@@ -16,7 +16,9 @@ export const DEFAULT_PRESENTER_EMAIL = 'demo.user@morecheese.org';
 export const DEFAULT_SHARED_MEMBER_INBOX_EMAIL = 'members@morecheese.org';
 export const DEFAULT_BASE_TIMESTAMP_ISO = '2026-12-26T09:00:00.000Z';
 export const DEFAULT_LOOM_SEED = 42;
+export const BASELINE_INBOX_CYCLE = '2026-12';
 
+const BASELINE_CYCLE_MONTHS = 2026 * 12 + 12; // 2026-12 => cycleIndex 1
 const FOUR_HOURS_MS = 4 * 60 * 60 * 1000;
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -254,8 +256,12 @@ export function loadMoreCheeseCatalog(repoRoot) {
 }
 
 /**
- * Scan existing `.chunks/loom-tick-*.json` and `.append.ndjson` files for `mailbox` inside
- * `targetDir` and return the next monotonically increasing tick number (`maxTick + 1`, or `1`).
+ * Scan existing ad-hoc tick files (`.chunks/loom-tick-*.json` and non-cycle `.append.ndjson` lines)
+ * for `mailbox` inside `targetDir` and return the next monotonically increasing ad-hoc tick number
+ * (`maxTick + 1`, or `1`).
+ *
+ * Monthly cycle bundles (`loom-cycle-YYYY-MM.json` / bundles with `Cycle`) live in their own
+ * disjoint namespace and never consume or collide with ad-hoc tick numbers.
  */
 export function resolveNextInboxTick(targetDir, mailbox = DEFAULT_PRESENTER_EMAIL) {
     const resolvedDir = path.resolve(targetDir);
@@ -270,14 +276,16 @@ export function resolveNextInboxTick(targetDir, mailbox = DEFAULT_PRESENTER_EMAI
     const chunksDir = `${basePath}.chunks`;
     if (fs.existsSync(chunksDir)) {
         for (const entry of fs.readdirSync(chunksDir)) {
-            if (!entry.endsWith('.json') || entry.startsWith('.tmp-')) continue;
-            const nameMatch = /loom-tick-(\d+)\.json$/i.exec(entry);
+            if (!entry.endsWith('.json') || entry.startsWith('.')) continue;
+            if (/^loom-cycle-\d{4}-\d{2}\.json$/i.test(entry)) continue;
+            const nameMatch = /^loom-tick-(\d+)\.json$/i.exec(entry);
             if (nameMatch) {
                 const n = Number(nameMatch[1]);
                 if (Number.isInteger(n) && n > maxTick) maxTick = n;
             }
             try {
                 const parsed = JSON.parse(fs.readFileSync(path.join(chunksDir, entry), 'utf8'));
+                if (parsed?.Cycle) continue;
                 if (Number.isInteger(parsed?.TickNumber) && parsed.TickNumber > maxTick) {
                     maxTick = parsed.TickNumber;
                 }
@@ -293,6 +301,7 @@ export function resolveNextInboxTick(targetDir, mailbox = DEFAULT_PRESENTER_EMAI
         for (const line of lines) {
             try {
                 const parsed = JSON.parse(line);
+                if (parsed?.Cycle) continue;
                 if (Number.isInteger(parsed?.TickNumber) && parsed.TickNumber > maxTick) {
                     maxTick = parsed.TickNumber;
                 }
@@ -306,8 +315,11 @@ export function resolveNextInboxTick(targetDir, mailbox = DEFAULT_PRESENTER_EMAI
 }
 
 /**
- * Derive a deterministic tick number and anchor timestamp for a monthly Loom cycle (`YYYY-MM`).
- * Cycle `2026-12` maps to tick 1, `2027-01` to tick 2, etc. (clamped >= 1).
+ * Derive a deterministic cycle specification for a monthly Loom cycle (`YYYY-MM`).
+ * Cycles prior to the baseline (`2026-12`) are rejected rather than clamped.
+ *
+ * Cycle bundles use their own filename (`loom-cycle-YYYY-MM.json`) and cycle-scoped item IDs
+ * so they never collide with ad-hoc auto-advance ticks (`loom-tick-NNNN.json`).
  */
 export function resolveCycleTickSpec(cycleYm) {
     const match = /^(\d{4})-(\d{2})$/.exec(String(cycleYm ?? '').trim());
@@ -319,19 +331,33 @@ export function resolveCycleTickSpec(cycleYm) {
     if (month < 1 || month > 12) {
         throw new Error(`Invalid month in cycle '${cycleYm}'.`);
     }
-    const baselineMonths = 2026 * 12 + 12; // 2026-12 => tick 1
     const targetMonths = year * 12 + month;
-    const tickNumber = Math.max(1, targetMonths - baselineMonths + 1);
+    if (targetMonths < BASELINE_CYCLE_MONTHS) {
+        throw new Error(
+            `Cycle '${match[1]}-${match[2]}' predates baseline cycle '${BASELINE_INBOX_CYCLE}'; ` +
+            `cycles before ${BASELINE_INBOX_CYCLE} are not supported.`,
+        );
+    }
+    const cycleIndex = targetMonths - BASELINE_CYCLE_MONTHS + 1;
     const lastDay = new Date(Date.UTC(year, month, 0));
-    // Anchor at 09:00 UTC on the last day of the cycle month, shifted backwards by (tickNumber-1)*4h so
-    // tickMs = baseMs + (tickNumber - 1) * FOUR_HOURS_MS lands cleanly on the cycle's end date.
-    const cycleAnchorMs = Date.UTC(year, month - 1, lastDay.getUTCDate(), 9, 0, 0) - (tickNumber - 1) * FOUR_HOURS_MS;
+    const generatedAtIso = new Date(Date.UTC(year, month - 1, lastDay.getUTCDate(), 9, 0, 0)).toISOString();
     return {
         cycle: `${match[1]}-${match[2]}`,
-        tickNumber,
-        baseTimestampIso: new Date(cycleAnchorMs).toISOString(),
+        tickNumber: cycleIndex,
+        cycleIndex,
+        baseTimestampIso: generatedAtIso,
+        generatedAtIso,
         asOfDate: lastDay.toISOString().slice(0, 10),
     };
+}
+
+function addMonthsToCycle(cycleYm, offsetMonths) {
+    const spec = resolveCycleTickSpec(cycleYm);
+    const [y, m] = spec.cycle.split('-').map(Number);
+    const total = y * 12 + (m - 1) + offsetMonths;
+    const nextYear = Math.floor(total / 12);
+    const nextMonth = (total % 12) + 1;
+    return `${String(nextYear).padStart(4, '0')}-${String(nextMonth).padStart(2, '0')}`;
 }
 
 function formatHeroAffiliationPhrase(hero) {
@@ -371,39 +397,73 @@ function resolveTeamsChatForTick(isSharedMemberInbox, tickNumber) {
 }
 
 /**
- * Deterministically generate one multi-source Loom simulation tick bundle covering
- * Email, Calendar, Slack, and Teams with strict causal consistency against canonical
+ * Deterministically generate one multi-source Loom simulation tick or monthly cycle bundle
+ * covering Email, Calendar, Slack, and Teams with strict causal consistency against canonical
  * More Cheese people, relationships, organizations, orders, deals, and committees.
+ *
+ * When `cycle` (`YYYY-MM`) is specified, produces cycle-scoped IDs (`*-cycle-YYYY-MM`) and
+ * stamps `Cycle: 'YYYY-MM'` on the bundle so monthly cycle appends are completely disjoint
+ * from ad-hoc tick appends (`*-tick-NNNN`).
  */
 export function generateInboxTickBundle({
     mailbox = DEFAULT_PRESENTER_EMAIL,
     tickNumber,
+    cycle,
     baseTimestampIso = DEFAULT_BASE_TIMESTAMP_ISO,
     seed = DEFAULT_LOOM_SEED,
     repoRoot,
     catalog,
 }) {
-    if (!Number.isInteger(tickNumber) || tickNumber < 1) {
-        throw new Error(`TickNumber must be a positive integer >= 1, received ${tickNumber}.`);
+    if (cycle != null && tickNumber != null) {
+        throw new Error(`Cannot specify both cycle ('${cycle}') and tickNumber (${tickNumber}).`);
     }
-    const baseMs = Date.parse(baseTimestampIso);
-    if (!Number.isFinite(baseMs)) {
-        throw new Error(`Invalid BaseTimestampIso '${baseTimestampIso ?? ''}'.`);
+
+    let effectiveCycle = null;
+    let rotationIndex;
+    let tickMs;
+    let idSegment;
+    let displayTag;
+    let rngSalt;
+
+    if (cycle != null) {
+        const spec = resolveCycleTickSpec(cycle);
+        effectiveCycle = spec.cycle;
+        rotationIndex = spec.cycleIndex;
+        const explicitBase = baseTimestampIso !== DEFAULT_BASE_TIMESTAMP_ISO ? baseTimestampIso : spec.generatedAtIso;
+        tickMs = Date.parse(explicitBase);
+        if (!Number.isFinite(tickMs)) {
+            throw new Error(`Invalid BaseTimestampIso '${baseTimestampIso ?? ''}'.`);
+        }
+        idSegment = `cycle-${spec.cycle}`;
+        displayTag = `Cycle ${spec.cycle}`;
+        rngSalt = `cycle:${spec.cycle}`;
+    } else {
+        if (!Number.isInteger(tickNumber) || tickNumber < 1) {
+            throw new Error(`TickNumber must be a positive integer >= 1, received ${tickNumber}.`);
+        }
+        const baseMs = Date.parse(baseTimestampIso);
+        if (!Number.isFinite(baseMs)) {
+            throw new Error(`Invalid BaseTimestampIso '${baseTimestampIso ?? ''}'.`);
+        }
+        rotationIndex = tickNumber;
+        tickMs = baseMs + (tickNumber - 1) * FOUR_HOURS_MS;
+        const tickTag = String(tickNumber).padStart(4, '0');
+        idSegment = `tick-${tickTag}`;
+        displayTag = `Tick ${tickTag}`;
+        rngSalt = `tick:${tickTag}`;
     }
 
     const resolvedCatalog = catalog ?? loadMoreCheeseCatalog(repoRoot);
     const normalizedMailbox = String(mailbox).trim().toLowerCase();
     const isSharedMemberInbox = normalizedMailbox === DEFAULT_SHARED_MEMBER_INBOX_EMAIL;
-    const tickTag = String(tickNumber).padStart(4, '0');
-    const tickMs = baseMs + (tickNumber - 1) * FOUR_HOURS_MS;
     const tickIso = new Date(tickMs).toISOString();
-    const rng = createDeterministicRng(seed, `${normalizedMailbox}:tick:${tickTag}`);
+    const rng = createDeterministicRng(seed, `${normalizedMailbox}:${rngSalt}`);
 
-    const hero = resolvedCatalog.heroes[(tickNumber - 1) % resolvedCatalog.heroes.length];
+    const hero = resolvedCatalog.heroes[(rotationIndex - 1) % resolvedCatalog.heroes.length];
     const staff = resolvedCatalog.staff[Math.floor(rng() * resolvedCatalog.staff.length)];
     const prefix = isSharedMemberInbox ? 'loom-mbr' : 'loom-exec';
-    const slackChannelId = resolveSlackChannelForTick(isSharedMemberInbox, tickNumber);
-    const teamsChatId = resolveTeamsChatForTick(isSharedMemberInbox, tickNumber);
+    const slackChannelId = resolveSlackChannelForTick(isSharedMemberInbox, rotationIndex);
+    const teamsChatId = resolveTeamsChatForTick(isSharedMemberInbox, rotationIndex);
 
     const affiliation = formatHeroAffiliationPhrase(hero);
     const subjectParty = formatHeroSubjectTag(hero);
@@ -415,8 +475,8 @@ export function generateInboxTickBundle({
             : 'ICF Member';
 
     const emailMsg = {
-        ID: `${prefix}-msg-tick-${tickTag}`,
-        ThreadID: `${prefix}-thread-tick-${tickTag}`,
+        ID: `${prefix}-msg-${idSegment}`,
+        ThreadID: `${prefix}-thread-${idSegment}`,
         Folder: 'Inbox',
         Direction: 'Inbound',
         From: hero.email,
@@ -426,8 +486,8 @@ export function generateInboxTickBundle({
         CCRecipients: [staff.email],
         BCCRecipients: [],
         Subject: isSharedMemberInbox
-            ? `Member Inbox Update [Tick ${tickTag}]: ${subjectParty} — ${hero.topicLabel}`
-            : `${hero.eventOrProgram} Follow-Up [Tick ${tickTag}]: ${subjectParty} — ${hero.topicLabel}`,
+            ? `Member Inbox Update [${displayTag}]: ${subjectParty} — ${hero.topicLabel}`
+            : `${hero.eventOrProgram} Follow-Up [${displayTag}]: ${subjectParty} — ${hero.topicLabel}`,
         Body:
             `Hi ${isSharedMemberInbox ? 'Member Services' : 'Demo User'},\n\n` +
             `Follow-up from ${hero.name} (${affiliation}, member ${hero.memberNumber}) regarding ` +
@@ -445,19 +505,19 @@ export function generateInboxTickBundle({
         IsArchived: false,
         IsStarred: false,
         SnoozedUntil: null,
-        InternetMessageID: `<${prefix}-tick-${tickTag}@morecheese.example>`,
+        InternetMessageID: `<${prefix}-${idSegment}@morecheese.example>`,
         CreatedAt: tickIso,
         ReceivedAt: tickIso,
     };
 
     const evtStartMs = tickMs + 2 * ONE_DAY_MS;
     const evtEndMs = evtStartMs + 45 * 60 * 1000;
-    const evtId = `${prefix}-evt-tick-${tickTag}`;
+    const evtId = `${prefix}-evt-${idSegment}`;
     const calendarEvt = {
         ID: evtId,
         SeriesID: null,
         ICalUID: `ical-${evtId}@morecheese.org`,
-        Subject: `ICF Check-In [Tick ${tickTag}]: ${subjectParty} — ${hero.committeeOrChapter}`,
+        Subject: `ICF Check-In [${displayTag}]: ${subjectParty} — ${hero.committeeOrChapter}`,
         Body:
             `Loom-scheduled session with ${hero.name} (${affiliation}, ${hero.memberNumber}) and ${staff.name} ` +
             `covering ${hero.topicLabel} (${refsList}) for ${hero.eventOrProgram}.`,
@@ -480,32 +540,33 @@ export function generateInboxTickBundle({
     };
 
     const slackMsg = {
-        ID: `${prefix}-slk-tick-${tickTag}`,
+        ID: `${prefix}-slk-${idSegment}`,
         ChannelID: slackChannelId,
         ThreadTs: null,
-        Ts: `${Math.floor(tickMs / 1000)}.${String(tickNumber).padStart(6, '0')}`,
+        Ts: `${Math.floor(tickMs / 1000)}.${String(rotationIndex).padStart(6, '0')}`,
         SenderEmail: staff.email,
         SenderName: staff.name,
         SenderHandle: staff.handle,
-        Body: `[Tick ${tickTag}] Logged update with ${subjectParty} (${hero.memberNumber}) on ${hero.topicLabel} [${refsList}] for ${hero.eventOrProgram}.`,
+        Body: `[${displayTag}] Logged update with ${subjectParty} (${hero.memberNumber}) on ${hero.topicLabel} [${refsList}] for ${hero.eventOrProgram}.`,
         CreatedAt: tickIso,
         IsRead: false,
     };
 
     const teamsMsg = {
-        ID: `${prefix}-tms-tick-${tickTag}`,
+        ID: `${prefix}-tms-${idSegment}`,
         ChatID: teamsChatId,
         ReplyToMessageID: null,
         SenderEmail: staff.email,
         SenderName: staff.name,
-        Body: `[Tick ${tickTag}] Quick update: ${subjectParty} confirmed next steps on ${hero.topicLabel} (${refsList}) with ${hero.committeeOrChapter}.`,
-        BodyHTML: `<p>[Tick ${tickTag}] Quick update: <strong>${subjectParty}</strong> confirmed next steps on <strong>${hero.topicLabel}</strong> (<strong>${refsList}</strong>) with <strong>${hero.committeeOrChapter}</strong>.</p>`,
+        Body: `[${displayTag}] Quick update: ${subjectParty} confirmed next steps on ${hero.topicLabel} (${refsList}) with ${hero.committeeOrChapter}.`,
+        BodyHTML: `<p>[${displayTag}] Quick update: <strong>${subjectParty}</strong> confirmed next steps on <strong>${hero.topicLabel}</strong> (<strong>${refsList}</strong>) with <strong>${hero.committeeOrChapter}</strong>.</p>`,
         CreatedAt: tickIso,
         IsRead: false,
     };
 
-    return {
-        TickNumber: tickNumber,
+    const bundle = {
+        TickNumber: rotationIndex,
+        ...(effectiveCycle != null ? { Cycle: effectiveCycle } : {}),
         Mailbox: normalizedMailbox,
         GeneratedAt: tickIso,
         Messages: [emailMsg],
@@ -513,6 +574,7 @@ export function generateInboxTickBundle({
         SlackMessages: [slackMsg],
         TeamsMessages: [teamsMsg],
     };
+    return bundle;
 }
 
 function hasExistingNdjsonTick(ndjsonPath, firstMessageId) {
@@ -529,17 +591,22 @@ function writeJsonAtomically(filePath, payload) {
 }
 
 /**
- * Append a deterministic Loom simulation tick into `<base>.chunks/loom-tick-NNNN.json` (default)
- * or `<base>.append.ndjson` without touching the base fixture file or user triage state.
+ * Append a deterministic Loom simulation tick (`loom-tick-NNNN.json`) or monthly cycle
+ * (`loom-cycle-YYYY-MM.json`) into `<base>.chunks/` (default) or `<base>.append.ndjson`
+ * without touching the base fixture file or user triage state.
  *
- * When `tickNumber` is omitted, automatically advances to `resolveNextInboxTick(targetDir, mailbox)`.
- * Re-running an explicit `(mailbox, tickNumber)` is strictly idempotent.
+ * - Monthly cycles (`cycle: 'YYYY-MM'`) use their own disjoint filename and cycle-based item IDs
+ *   so prior ad-hoc default ticks never block or shadow a monthly cycle append.
+ * - When both `tickNumber` and `cycle` are omitted, automatically advances to
+ *   `resolveNextInboxTick(targetDir, mailbox)`.
+ * - Re-running an explicit `(mailbox, tickNumber)` or `(mailbox, cycle)` is strictly idempotent.
  */
 export function appendInboxTick({
     fixtureDir,
     outputDir,
     mailbox = DEFAULT_PRESENTER_EMAIL,
     tickNumber,
+    cycle,
     format = 'chunk',
     baseTimestampIso = DEFAULT_BASE_TIMESTAMP_ISO,
     seed = DEFAULT_LOOM_SEED,
@@ -550,13 +617,19 @@ export function appendInboxTick({
     if (format !== 'chunk' && format !== 'ndjson') {
         throw new Error(`Format must be 'chunk' or 'ndjson', received '${format}'.`);
     }
+    if (cycle != null && tickNumber != null) {
+        throw new Error(`Cannot combine cycle ('${cycle}') with explicit tickNumber (${tickNumber}).`);
+    }
     const targetDir = path.resolve(outputDir ?? fixtureDir);
     const normalizedMailbox = String(mailbox).trim().toLowerCase();
-    const resolvedTick = tickNumber ?? resolveNextInboxTick(targetDir, normalizedMailbox);
+
+    const isCycleMode = cycle != null;
+    const cycleSpec = isCycleMode ? resolveCycleTickSpec(cycle) : null;
+    const resolvedTick = isCycleMode ? cycleSpec.cycleIndex : (tickNumber ?? resolveNextInboxTick(targetDir, normalizedMailbox));
 
     const bundle = generateInboxTickBundle({
         mailbox: normalizedMailbox,
-        tickNumber: resolvedTick,
+        ...(isCycleMode ? { cycle: cycleSpec.cycle } : { tickNumber: resolvedTick }),
         baseTimestampIso,
         seed,
         repoRoot,
@@ -586,6 +659,7 @@ export function appendInboxTick({
         if (exists || dryRun) {
             return {
                 TickNumber: resolvedTick,
+                Cycle: cycleSpec ? cycleSpec.cycle : null,
                 Mailbox: normalizedMailbox,
                 Format: format,
                 FilePath: ndjsonPath,
@@ -599,6 +673,7 @@ export function appendInboxTick({
         fs.appendFileSync(ndjsonPath, `${JSON.stringify(bundle)}\n`, 'utf8');
         return {
             TickNumber: resolvedTick,
+            Cycle: cycleSpec ? cycleSpec.cycle : null,
             Mailbox: normalizedMailbox,
             Format: format,
             FilePath: ndjsonPath,
@@ -610,12 +685,15 @@ export function appendInboxTick({
     }
 
     const chunksDir = `${basePath}.chunks`;
-    const tickTag = String(resolvedTick).padStart(4, '0');
-    const chunkPath = path.join(chunksDir, `loom-tick-${tickTag}.json`);
+    const chunkFilename = isCycleMode
+        ? `loom-cycle-${cycleSpec.cycle}.json`
+        : `loom-tick-${String(resolvedTick).padStart(4, '0')}.json`;
+    const chunkPath = path.join(chunksDir, chunkFilename);
     const exists = fs.existsSync(chunkPath);
     if (exists || dryRun) {
         return {
             TickNumber: resolvedTick,
+            Cycle: cycleSpec ? cycleSpec.cycle : null,
             Mailbox: normalizedMailbox,
             Format: format,
             FilePath: chunkPath,
@@ -629,6 +707,7 @@ export function appendInboxTick({
     writeJsonAtomically(chunkPath, bundle);
     return {
         TickNumber: resolvedTick,
+        Cycle: cycleSpec ? cycleSpec.cycle : null,
         Mailbox: normalizedMailbox,
         Format: format,
         FilePath: chunkPath,
@@ -640,9 +719,12 @@ export function appendInboxTick({
 }
 
 /**
- * Run `ticks` sequential Loom ticks across one or more mailboxes.
- * When `startTick` is omitted, each mailbox starts at its own `resolveNextInboxTick()` value,
- * enabling continuous append across consecutive default invocations.
+ * Run `ticks` sequential Loom ticks (or consecutive monthly cycles when `cycle` is provided)
+ * across one or more mailboxes.
+ *
+ * When both `startTick` and `cycle` are omitted, each mailbox starts at its own
+ * `resolveNextInboxTick()` value, enabling continuous ad-hoc appends without colliding with
+ * monthly `--cycle` bundles.
  */
 export function runLoomInboxTicks({
     fixtureDir,
@@ -663,24 +745,47 @@ export function runLoomInboxTicks({
     if (format !== 'chunk' && format !== 'ndjson') {
         throw new Error(`format must be 'chunk' or 'ndjson', got ${format}`);
     }
-
-    let effectiveStartTick = startTick;
-    let effectiveBaseTs = baseTimestampIso;
-    if (cycle != null) {
-        const spec = resolveCycleTickSpec(cycle);
-        if (effectiveStartTick == null) effectiveStartTick = spec.tickNumber;
-        if (baseTimestampIso === DEFAULT_BASE_TIMESTAMP_ISO) effectiveBaseTs = spec.baseTimestampIso;
+    if (cycle != null && startTick != null) {
+        throw new Error(`Cannot combine cycle ('${cycle}') with startTick (${startTick}); pass only one.`);
     }
 
-    if (effectiveStartTick != null && (!Number.isInteger(effectiveStartTick) || effectiveStartTick < 1)) {
-        throw new Error(`startTick must be a positive integer >= 1, got ${effectiveStartTick}`);
+    if (cycle != null) {
+        // Validate baseline & format up front before writing anything
+        const startSpec = resolveCycleTickSpec(cycle);
+        const targetDir = path.resolve(outputDir ?? fixtureDir);
+        const catalog = loadMoreCheeseCatalog(repoRoot);
+        const results = [];
+        for (const mailbox of mailboxes) {
+            for (let offset = 0; offset < ticks; offset++) {
+                const targetCycle = offset === 0 ? startSpec.cycle : addMonthsToCycle(startSpec.cycle, offset);
+                results.push(
+                    appendInboxTick({
+                        fixtureDir,
+                        outputDir: targetDir,
+                        mailbox,
+                        cycle: targetCycle,
+                        format,
+                        baseTimestampIso,
+                        seed,
+                        dryRun,
+                        repoRoot,
+                        catalog,
+                    }),
+                );
+            }
+        }
+        return results;
+    }
+
+    if (startTick != null && (!Number.isInteger(startTick) || startTick < 1)) {
+        throw new Error(`startTick must be a positive integer >= 1, got ${startTick}`);
     }
 
     const targetDir = path.resolve(outputDir ?? fixtureDir);
     const catalog = loadMoreCheeseCatalog(repoRoot);
     const results = [];
     for (const mailbox of mailboxes) {
-        const baseTick = effectiveStartTick ?? resolveNextInboxTick(targetDir, mailbox);
+        const baseTick = startTick ?? resolveNextInboxTick(targetDir, mailbox);
         for (let offset = 0; offset < ticks; offset++) {
             const tickNumber = baseTick + offset;
             results.push(
@@ -690,7 +795,7 @@ export function runLoomInboxTicks({
                     mailbox,
                     tickNumber,
                     format,
-                    baseTimestampIso: effectiveBaseTs,
+                    baseTimestampIso,
                     seed,
                     dryRun,
                     repoRoot,

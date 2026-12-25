@@ -166,13 +166,24 @@ if due spaces; then
   node scripts/link-showcase-artifacts.mjs --mj $WS/MJ $P > "$LOGS/link-showcase-artifacts.log" 2>&1; s=$?; tail -12 "$LOGS/link-showcase-artifacts.log"; ok $s "link-showcase-artifacts" spaces
 fi
 if due inbox; then
-  step "unified inbox (load-inbox.mjs)"
+  step "unified inbox (load-inbox.mjs --sync)"
   export MJ_MOCK_COMM_DIR="$REPO/data/inbox"
-  node scripts/load-inbox.mjs --mj $WS/MJ --fixture-dir "$MJ_MOCK_COMM_DIR" $P > "$LOGS/load-inbox.log" 2>&1; s=$?; tail -12 "$LOGS/load-inbox.log"; ok $s "load-inbox" inbox
+  if [[ -z ${INBOX_HMAC_SECRET:-} ]]; then
+    for envfile in "$WS/MJ/packages/MJAPI/.env" "$WS/MJ/.env"; do
+      if [[ -f $envfile ]]; then
+        val=$(grep -E '^INBOX_HMAC_SECRET=' "$envfile" | tail -1 | cut -d= -f2- | tr -d '"' | tr -d "'")
+        if [[ -n $val ]]; then
+          export INBOX_HMAC_SECRET="$val"
+          break
+        fi
+      fi
+    done
+  fi
+  node scripts/load-inbox.mjs --mj $WS/MJ --fixture-dir "$MJ_MOCK_COMM_DIR" --sync $P > "$LOGS/load-inbox.log" 2>&1; s=$?; tail -12 "$LOGS/load-inbox.log"; ok $s "load-inbox" inbox
 fi
 if due elections; then
   step "elections (load-elections.mjs)"
   node scripts/load-elections.mjs --mj $WS/MJ $P > "$LOGS/load-elections.log" 2>&1; s=$?; tail -12 "$LOGS/load-elections.log"; ok $s "load-elections" elections
 fi
 
-step "done: $DB is built. Restart MJAPI against it (DB_DATABASE=$DB MJ_MOCK_COMM_DIR=$REPO/data/inbox) before signing in."
+step "done: $DB is built. Restart MJAPI against it (DB_DATABASE=$DB MJ_MOCK_COMM_DIR=$REPO/data/inbox with the same INBOX_HMAC_SECRET) before signing in."

@@ -107,10 +107,14 @@ or fails, report it like a failed gate.
 
 ## 4d. The unified inbox ticks
 
-When `status` lists an inbox cycle due (or after §4 finishes a cycle, which already invokes the appender):
-`npm run inbox:append -- --cycle <YYYY-MM>` (or `npm run inbox:append` to advance by one monotonic tick).
-It appends deterministic multi-source chunk files under `data/inbox/<mailbox>.chunks/` without mutating
-base fixtures or user read/triage/snooze state, and replaying an explicit `--cycle` or `--start-tick` is
+When `status` lists an inbox cycle due (if §4 did not already append it):
+
+```sh
+npm run inbox:append -- --cycle <YYYY-MM>
+```
+
+It appends a deterministic cycle chunk file (`data/inbox/<mailbox>.chunks/loom-cycle-<YYYY-MM>.json`)
+without mutating base fixtures or user read/triage/snooze state, and replaying the same `--cycle` is
 strictly idempotent. Verify with `npm run inbox:validate`.
 
 ## 5. Internal — each due week, one at a time
@@ -166,7 +170,7 @@ skipped and why. End it with what to do after merging, since the demo database i
 here: "Load the demo database from the merged plans: `node scripts/load-spaces.mjs --mj <MJ dir>`, then
 `node scripts/load-elections.mjs --mj <MJ dir> --presenter <your email>` (a vote loaded open, closed or
 counted last month is replaced in full), then `node scripts/load-community.mjs --mj <MJ dir> --presenter
-<your email>`, then `node scripts/load-inbox.mjs --mj <MJ dir> --presenter <your email>`, then restart MJAPI."
+<your email>`, then `node scripts/load-inbox.mjs --mj <MJ dir> --presenter <your email> --sync`, then restart MJAPI."
 
 ## 8. Final message
 

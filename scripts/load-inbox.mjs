@@ -19,18 +19,22 @@
  *      canonical ICF entity targets (`MJ_BizApps_Common: People` using `DisplayName`,
  *      `MJ_BizApps_Orders: Order Headers`, `MoreCheese: Courses`, `MoreCheese: Member Profiles`, etc.).
  *   5. Ensure canonical headline records (`Fromagerie Saint-Clair`, Henri Dubois relationship,
- *      `ORDER-44821`, and `R-904`) exist in the DB even when `build-demo-db.sh` excludes bulk orders.
- *   6. Create the 3 `MJ: Inbox Accounts` (Personal LocalJsonMultiSource, Org Shared `members@`,
- *      and Native Virtual `MJCollaboration` without dead `SpaceIDs`) and 4 `MJ: Inbox Rules`
- *      for `demo.user@morecheese.org` and any `--presenter` email.
+ *      `ORDER-44821`, `R-904`, and the `World Cheese Cup 2026` meeting) exist in the DB even when
+ *      `build-demo-db.sh` excludes bulk orders.
+ *   6. Create/update the 3 `MJ: Inbox Accounts` (Personal LocalJsonMultiSource, Org Shared
+ *      `members@morecheese.org` with `AuthorizedUserIDs` merged for every presenter, and Native
+ *      Virtual `MJCollaboration` without dead `SpaceIDs`) and 4 `MJ: Inbox Rules` for
+ *      `demo.user@morecheese.org` and any `--presenter` email.
  *   7. Confirm presenter membership on all 5 canonical `bizapps-collaboration` Spaces and ensure
  *      approved `MJ: Resource Permissions` on each Space's `MJ: Conversations` so
  *      `MJCollaborationInboxProvider` streams all 5 Spaces alongside Email, Calendar, Slack, Teams.
- *   8. Export `MJ_MOCK_COMM_DIR` to the resolved fixture directory (and optionally run initial sync).
+ *   8. Export `MJ_MOCK_COMM_DIR` to the resolved fixture directory and, when `--sync` is passed,
+ *      run `InboxService.SyncAccount` as each presenter for every account they can access (failing
+ *      loudly on `Success=false` so the inbox opens populated with threads, rules, and T0 links).
  *
  * Usage:
- *   node scripts/load-inbox.mjs --mj ../MJ
- *   node scripts/load-inbox.mjs --mj ../MJ --presenter you@morecheese.org
+ *   node scripts/load-inbox.mjs --mj ../MJ --sync
+ *   node scripts/load-inbox.mjs --mj ../MJ --presenter you@morecheese.org --sync
  *   node scripts/load-inbox.mjs --dry-run
  *
  * Plain Node, stdlib only at import time (no DB required for `--dry-run` or spec tests).
@@ -70,6 +74,7 @@ export const ENTITY = Object.freeze({
     relationships: 'MJ_BizApps_Common: Relationships',
     orderHeaders: 'MJ_BizApps_Orders: Order Headers',
     orderLines: 'MJ_BizApps_Orders: Order Lines',
+    meetings: 'MJ_BizApps_Tasks: Meetings',
 });
 
 export function escapeSqlLiteral(val) {
@@ -78,6 +83,95 @@ export function escapeSqlLiteral(val) {
 
 export function uuidsEqual(a, b) {
     return String(a ?? '').trim().toUpperCase() === String(b ?? '').trim().toUpperCase();
+}
+
+/**
+ * Parse a `SyncPolicyJSON` string or object safely into a plain record.
+ */
+export function parseSyncPolicy(raw) {
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        return { ...raw };
+    }
+    if (typeof raw !== 'string' || !raw.trim()) {
+        return {};
+    }
+    try {
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+        return {};
+    }
+}
+
+/**
+ * Merge `requiredUserIds` into `SyncPolicyJSON.AuthorizedUserIDs` (UUID case-insensitive dedup)
+ * without clobbering existing grants or other policy keys.
+ */
+export function mergeAuthorizedUserIds(syncPolicyJson, requiredUserIds) {
+    const policy = parseSyncPolicy(syncPolicyJson);
+    const existing = Array.isArray(policy.AuthorizedUserIDs)
+        ? policy.AuthorizedUserIDs.filter((id) => typeof id === 'string' && id.trim().length > 0)
+        : [];
+    const seen = new Set(existing.map((id) => id.trim().toUpperCase()));
+    const merged = [...existing];
+    let changed = false;
+
+    for (const rawId of requiredUserIds ?? []) {
+        const id = String(rawId ?? '').trim();
+        if (!id) continue;
+        const key = id.toUpperCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        merged.push(id);
+        changed = true;
+    }
+
+    const nextPolicy = {
+        ...policy,
+        AuthorizedUserIDs: merged,
+    };
+    return {
+        changed,
+        authorizedUserIds: merged,
+        syncPolicyJson: JSON.stringify(nextPolicy),
+    };
+}
+
+/**
+ * Exact mirror of MJ `@memberjunction/inbox-server`'s `InboxService.canSendFromAccount` /
+ * `loadAuthorizedSharedAccounts` / `loadAccount` visibility rule:
+ *   - Inactive accounts are never accessible.
+ *   - Owners (`account.OwnerUserID === user.ID`) always have access.
+ *   - Another user's `Personal` account is NEVER accessible, even for `user.IsOwner === true`.
+ *   - Non-`Personal` (`Org Shared`, `Native Virtual`) accounts are accessible when
+ *     `user.IsOwner === true`, OR `user.ID` is listed in `SyncPolicyJSON.AuthorizedUserIDs`,
+ *     OR any of `user.UserRoles[].RoleID` is listed in `SyncPolicyJSON.AuthorizedRoleIDs`.
+ */
+export function canUserAccessInboxAccount(user, account) {
+    if (!user || !account || account.IsActive === false) {
+        return false;
+    }
+    if (account.OwnerUserID && uuidsEqual(account.OwnerUserID, user.ID)) {
+        return true;
+    }
+    if (account.AccountScope === 'Personal') {
+        return false;
+    }
+    if (user.IsOwner === true) {
+        return true;
+    }
+    const policy = parseSyncPolicy(account.SyncPolicyJSON);
+    const allowedUsers = Array.isArray(policy.AuthorizedUserIDs)
+        ? policy.AuthorizedUserIDs.filter((id) => typeof id === 'string')
+        : [];
+    if (allowedUsers.some((id) => uuidsEqual(id, user.ID))) {
+        return true;
+    }
+    const allowedRoles = Array.isArray(policy.AuthorizedRoleIDs)
+        ? policy.AuthorizedRoleIDs.filter((id) => typeof id === 'string')
+        : [];
+    const userRoles = Array.isArray(user.UserRoles) ? user.UserRoles.map((r) => r.RoleID) : [];
+    return userRoles.some((rid) => allowedRoles.some((allowed) => uuidsEqual(rid, allowed)));
 }
 
 export function deterministicUuid(name) {
@@ -166,6 +260,23 @@ export function loadInboxSeedPlan(fixtureDir = DEFAULT_FIXTURE_DIR) {
         throw new Error('MJCollaboration account syncPolicy must not declare unsupported SpaceIDs');
     }
 
+    // Verify Org Shared account grants access to the canonical presenter via AuthorizedUserIDs or AuthorizedRoleIDs
+    const sharedAcc = manifest.accounts.find((a) => a.accountScope === 'Org Shared');
+    const presenterUserId = manifest.presenter?.userId;
+    if (sharedAcc && presenterUserId) {
+        const authUsers = Array.isArray(sharedAcc.syncPolicy?.AuthorizedUserIDs)
+            ? sharedAcc.syncPolicy.AuthorizedUserIDs
+            : [];
+        const authRoles = Array.isArray(sharedAcc.syncPolicy?.AuthorizedRoleIDs)
+            ? sharedAcc.syncPolicy.AuthorizedRoleIDs
+            : [];
+        if (!authUsers.some((id) => uuidsEqual(id, presenterUserId)) && authRoles.length === 0) {
+            throw new Error(
+                `Org Shared account '${sharedAcc.addressOrHandle}' must authorize presenter '${presenterUserId}' via syncPolicy.AuthorizedUserIDs or AuthorizedRoleIDs`,
+            );
+        }
+    }
+
     return {
         fixtureDir: resolvedDir,
         manifest,
@@ -190,6 +301,7 @@ export function buildSeedOperations(plan, presenters = [DEFAULT_PRESENTER]) {
                 driverClass: acc.driverClass,
                 accountScope: acc.accountScope,
                 presenterEmail: null,
+                authorizedPresenterEmails: [...normalizedPresenters],
                 displayLabel: acc.displayLabel,
                 addressOrHandle: acc.addressOrHandle,
                 syncPolicyJson: JSON.stringify(acc.syncPolicy ?? {}),
@@ -288,6 +400,8 @@ export async function seedInboxWithProvider({
     plan,
     presenters = [DEFAULT_PRESENTER],
     dryRun = false,
+    sync = false,
+    inboxServiceFactory = null,
     log = () => {},
 }) {
     const ops = buildSeedOperations(plan, presenters);
@@ -298,11 +412,17 @@ export async function seedInboxWithProvider({
         categoriesCreated: 0,
         resolversUpdated: 0,
         accountsCreated: 0,
+        accountsUpdated: 0,
         rulesCreated: 0,
         spaceSeatsCreated: 0,
         conversationPermissionsCreated: 0,
         headlineOrdersEnsured: 0,
+        headlineMeetingsEnsured: 0,
+        accountsSynced: 0,
+        syncedThreads: 0,
+        syncedMessages: 0,
     };
+    const syncResults = [];
 
     const querySimple = async (entityName, extraFilter, fields, user = systemUser) => {
         const res = await rv.RunView({ EntityName: entityName, ExtraFilter: extraFilter, Fields: fields, ResultType: 'simple' }, user);
@@ -403,15 +523,15 @@ export async function seedInboxWithProvider({
         }
     }
 
-    // 5. Upsert Connected Accounts (Personal, Org Shared, Native Virtual)
-    const existingAccounts = await querySimple(
-        ENTITY.accounts,
-        '',
-        ['ID', 'ChannelTypeID', 'OwnerUserID', 'AccountScope', 'AddressOrHandle'],
-    );
+    // 5. Upsert Connected Accounts (Personal, Org Shared with merged AuthorizedUserIDs, Native Virtual)
+    const existingAccounts = await queryEntities(ENTITY.accounts, '');
     for (const acc of ops.accounts) {
         const ownerUser = acc.presenterEmail ? usersByEmail.get(acc.presenterEmail) : null;
         const ownerId = ownerUser?.ID ?? null;
+        const requiredSharedUserIds =
+            acc.accountScope === 'Org Shared'
+                ? (acc.authorizedPresenterEmails ?? ops.presenters).map((e) => usersByEmail.get(e).ID)
+                : [];
         const already = existingAccounts.find(
             (e) =>
                 uuidsEqual(e.ID, acc.id) ||
@@ -420,7 +540,21 @@ export async function seedInboxWithProvider({
                     (ownerId ? uuidsEqual(e.OwnerUserID, ownerId) : !e.OwnerUserID) &&
                     String(e.AddressOrHandle ?? '').toLowerCase() === acc.addressOrHandle.toLowerCase()),
         );
-        if (already) continue;
+        if (already) {
+            if (acc.accountScope === 'Org Shared' && requiredSharedUserIds.length > 0) {
+                const merged = mergeAuthorizedUserIds(already.SyncPolicyJSON, requiredSharedUserIds);
+                if (merged.changed) {
+                    already.SyncPolicyJSON = merged.syncPolicyJson;
+                    await saveRec(already, `merge AuthorizedUserIDs on shared inbox account ${acc.displayLabel}`);
+                    counts.accountsUpdated++;
+                }
+            }
+            continue;
+        }
+        const initialSyncPolicyJson =
+            acc.accountScope === 'Org Shared' && requiredSharedUserIds.length > 0
+                ? mergeAuthorizedUserIds(acc.syncPolicyJson, requiredSharedUserIds).syncPolicyJson
+                : acc.syncPolicyJson;
         const rec = await provider.GetEntityObject(ENTITY.accounts, systemUser);
         rec.NewRecord();
         rec.ID = acc.id;
@@ -431,7 +565,7 @@ export async function seedInboxWithProvider({
         rec.AccountScope = acc.accountScope;
         rec.DisplayLabel = acc.displayLabel;
         rec.AddressOrHandle = acc.addressOrHandle;
-        rec.SyncPolicyJSON = acc.syncPolicyJson;
+        rec.SyncPolicyJSON = initialSyncPolicyJson;
         rec.HealthStatus = 'Healthy';
         rec.IsActive = true;
         await saveRec(rec, `create inbox account ${acc.displayLabel}`);
@@ -623,11 +757,92 @@ export async function seedInboxWithProvider({
         }
     }
 
+    // 8b. Ensure canonical headline Meeting ('World Cheese Cup 2026') exists so T0 self-linking resolves it
+    if (provider.EntityByName?.(ENTITY.meetings)) {
+        const headlineMeetingId = 'E4B7C2A1-9D38-5F4E-A107-5A19C7A1B020';
+        const existingMeetings = await querySimple(
+            ENTITY.meetings,
+            `ID = '${headlineMeetingId}' OR Name = 'World Cheese Cup 2026'`,
+            ['ID', 'Name'],
+        );
+        const hasHeadlineMeeting = existingMeetings.some(
+            (m) => uuidsEqual(m.ID, headlineMeetingId) || String(m.Name ?? '') === 'World Cheese Cup 2026',
+        );
+        if (!hasHeadlineMeeting) {
+            const meeting = await provider.GetEntityObject(ENTITY.meetings, systemUser);
+            meeting.NewRecord();
+            meeting.ID = headlineMeetingId;
+            meeting.Name = 'World Cheese Cup 2026';
+            meeting.Description =
+                'Flagship annual International Cheese Federation competition, blind-judging finals, and sponsor keynote pavilion in Madison, Wisconsin.';
+            meeting.Status = 'Scheduled';
+            meeting.StartsAt = new Date('2026-12-30T14:00:00Z');
+            meeting.EndsAt = new Date('2026-12-31T22:00:00Z');
+            meeting.TimeZone = 'UTC';
+            meeting.LocationType = 'InPerson';
+            meeting.Location = 'Madison, WI — Alliant Energy Center Pavilion';
+            meeting.OrganizerPersonID = 'CCFA1913-AF56-545A-B63A-3916FFA4318B';
+            meeting.Visibility = 'Standard';
+            meeting.ActualStartedAt = null;
+            meeting.ActualEndedAt = null;
+            meeting.CreatedByPersonID = 'CCFA1913-AF56-545A-B63A-3916FFA4318B';
+            await saveRec(meeting, 'create headline meeting World Cheese Cup 2026');
+            counts.headlineMeetingsEnsured++;
+        }
+    }
+
     // Export MJ_MOCK_COMM_DIR for this process (and callers that invoke InboxService.SyncAccount)
     process.env.MJ_MOCK_COMM_DIR = ops.fixtureDir;
 
+    // 9. Optional initial sync (--sync): invoke InboxService.SyncAccount as each presenter
+    //    for every active account they can access, failing loudly on Success=false.
+    if (sync && !dryRun) {
+        if (typeof inboxServiceFactory !== 'function') {
+            throw new Error('seedInboxWithProvider({ sync: true }) requires an inboxServiceFactory returning an InboxService instance.');
+        }
+        const inboxService = await inboxServiceFactory();
+        const activeAccounts = await querySimple(
+            ENTITY.accounts,
+            'IsActive = 1',
+            ['ID', 'ChannelTypeID', 'OwnerUserID', 'AccountScope', 'DisplayLabel', 'AddressOrHandle', 'SyncPolicyJSON', 'IsActive'],
+        );
+        for (const presenterEmail of ops.presenters) {
+            const presenterUser = usersByEmail.get(presenterEmail);
+            const accessible = activeAccounts.filter((acc) => canUserAccessInboxAccount(presenterUser, acc));
+            if (accessible.length === 0) {
+                throw new Error(`Initial inbox sync found zero accessible active accounts for presenter '${presenterEmail}'.`);
+            }
+            for (const acc of accessible) {
+                const res = await inboxService.SyncAccount(provider, presenterUser, acc.ID, false);
+                if (!res || res.Success !== true) {
+                    throw new Error(
+                        `Initial inbox sync failed for presenter '${presenterEmail}' on account ` +
+                        `'${acc.DisplayLabel}' (${acc.ID}): ${res?.ErrorMessage ?? 'unknown error'}`,
+                    );
+                }
+                const syncedThreads = Number(res.SyncedThreads ?? 0);
+                const syncedMessages = Number(res.SyncedMessages ?? 0);
+                counts.accountsSynced++;
+                counts.syncedThreads += syncedThreads;
+                counts.syncedMessages += syncedMessages;
+                syncResults.push({
+                    presenterEmail,
+                    accountId: acc.ID,
+                    accountScope: acc.AccountScope,
+                    displayLabel: acc.DisplayLabel,
+                    syncedThreads,
+                    syncedMessages,
+                });
+                log(
+                    `synced presenter=${presenterEmail} account='${acc.DisplayLabel}' (${acc.AccountScope}) ` +
+                    `threads=${syncedThreads} messages=${syncedMessages}`,
+                );
+            }
+        }
+    }
+
     log(`load-inbox complete (${dryRun ? 'dry-run' : 'live'}): ${JSON.stringify(counts)}`);
-    return { operations: ops, counts };
+    return { operations: ops, counts, syncResults };
 }
 
 function importer(fromDir) {
@@ -635,12 +850,43 @@ function importer(fromDir) {
     return (name) => import(pathToFileURL(req.resolve(name)).href);
 }
 
-async function bootstrapMjHost(mjDir) {
+async function importInboxServerModule(mjDir) {
+    const candidates = [
+        () => importer(path.join(mjDir, 'packages', 'MJServer'))('@memberjunction/inbox-server'),
+        () => importer(path.join(mjDir, 'packages', 'ServerBootstrap'))('@memberjunction/inbox-server'),
+        () => import(pathToFileURL(path.join(mjDir, 'packages', 'Communication', 'inbox-server', 'dist', 'index.js')).href),
+    ];
+    const errors = [];
+    for (const attempt of candidates) {
+        try {
+            return await attempt();
+        } catch (err) {
+            errors.push(err instanceof Error ? err.message : String(err));
+        }
+    }
+    throw new Error(
+        `Unable to load @memberjunction/inbox-server from '${mjDir}' for --sync. ` +
+        `Build @memberjunction/inbox-server in MJ first. Attempts: ${errors.join(' | ')}`,
+    );
+}
+
+async function bootstrapMjHost(mjDir, { loadInboxServer = false } = {}) {
     const configFile = path.join(mjDir, 'mj.config.cjs');
     if (!fs.existsSync(configFile)) throw new Error(`No mj.config.cjs found in ${mjDir}`);
+    if (loadInboxServer && !process.env.INBOX_HMAC_SECRET?.trim()) {
+        throw new Error(
+            'load-inbox --sync requires INBOX_HMAC_SECRET to be set in the environment ' +
+            '(must match MJAPI\'s INBOX_HMAC_SECRET).',
+        );
+    }
     const fromCli = importer(path.join(mjDir, 'packages', 'MJCLI'));
     const fromSync = importer(path.join(mjDir, 'packages', 'MetadataSync'));
     await fromCli('@memberjunction/server-bootstrap-lite/mj-class-registrations');
+    let inboxServer = null;
+    if (loadInboxServer) {
+        inboxServer = await importInboxServerModule(mjDir);
+        inboxServer.LoadInboxServer?.();
+    }
     const { LoadDynamicPackages, CliProcessId } = await fromCli('@memberjunction/dynamic-packages');
     const config = createRequire(configFile)(configFile);
     await LoadDynamicPackages({
@@ -669,16 +915,18 @@ async function bootstrapMjHost(mjDir) {
     const { SQLServerProviderConfigData, setupSQLServerClient } = await fromSync('@memberjunction/sqlserver-dataprovider');
     await setupSQLServerClient(new SQLServerProviderConfigData(pool, config.mjCoreSchema ?? '__mj'), { mode: 'task' });
     const { UserCache } = await fromSync('@memberjunction/generic-database-provider');
-    return { core, pool, UserCache };
+    return { core, pool, UserCache, inboxServer };
 }
 
 export async function load(opts) {
     const plan = loadInboxSeedPlan(opts.fixtureDir);
     if (opts.dryRun && !opts.mj) {
         const operations = buildSeedOperations(plan, opts.presenters);
-        return { dryRunOffline: true, operations };
+        return { dryRunOffline: true, sync: Boolean(opts.sync), operations };
     }
-    const { core, pool, UserCache } = await bootstrapMjHost(opts.mj);
+    const { core, pool, UserCache, inboxServer } = await bootstrapMjHost(opts.mj, {
+        loadInboxServer: Boolean(opts.sync && !opts.dryRun),
+    });
     try {
         const provider = core.Metadata.Provider;
         const systemUser = UserCache.Instance.GetSystemUser?.() ?? UserCache.Instance.UserByName('System', false);
@@ -694,6 +942,8 @@ export async function load(opts) {
             plan,
             presenters: opts.presenters,
             dryRun: opts.dryRun,
+            sync: Boolean(opts.sync),
+            inboxServiceFactory: inboxServer ? () => new inboxServer.InboxService() : null,
             log: (...a) => console.log(new Date().toISOString().slice(11, 19), ...a),
         });
     } finally {
@@ -712,7 +962,7 @@ function main(argv) {
                         `[DRY-RUN] load-inbox plan validated: presenters=${op.presenters.join(',')} ` +
                         `accounts=${op.accounts.length} categories=${op.categories.length} ` +
                         `rules=${op.rules.length} resolverTargets=${op.resolverTargets.length} ` +
-                        `spaceGrants=${op.spaceGrants.length} fixtureDir=${op.fixtureDir}`,
+                        `spaceGrants=${op.spaceGrants.length} sync=${res.sync} fixtureDir=${op.fixtureDir}`,
                     );
                 }
                 process.exitCode = 0;

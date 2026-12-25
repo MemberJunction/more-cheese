@@ -10,6 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { mondayOf, monthEnd, due, status, lastBlogMonday, lastInternalMonday, dataEnds, nextCycle, communityAsOf, inboxAsOf, loomRef } from './monthly-run.mjs';
+import { runLoomInboxTicks } from './loom-append-inbox.mjs';
 
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'monthly-run.mjs');
 const LOOM = '54df8fdc09cfd82ed706d8f1ec46576928ad77da';
@@ -133,8 +134,39 @@ test('inboxAsOf and inbox status track data/inbox/manifest.json and appended chu
 
     const withChunk = repo({
         inboxManifest: { asOfDate: '2026-12-25' },
-        inboxChunks: [['demo.user@morecheese.org.chunks/loom-tick-0001.json', { TickNumber: 1, GeneratedAt: '2026-12-31T09:00:00.000Z' }]],
+        inboxChunks: [['demo.user@morecheese.org.chunks/loom-cycle-2026-12.json', { TickNumber: 1, Cycle: '2026-12', GeneratedAt: '2026-12-31T09:00:00.000Z' }]],
     });
     assert.equal(inboxAsOf(withChunk), '2026-12-31');
     assert.equal(status(withChunk, '2027-01-01').inbox.needsAppend, false);
+});
+
+test('default inbox ticks do not block --cycle 2026-12 and running --cycle clears monthly-run status', () => {
+    const root = repo({
+        inboxManifest: { asOfDate: '2026-12-25' },
+    });
+    const inboxDir = path.join(root, 'data', 'inbox');
+    try {
+        // Two default ad-hoc appends advance inboxAsOf only to 2026-12-26 -> cycle 2026-12 is still due
+        const defRuns = runLoomInboxTicks({ fixtureDir: inboxDir, ticks: 2, format: 'chunk' });
+        assert.equal(defRuns.every((r) => r.written), true);
+        assert.equal(inboxAsOf(root), '2026-12-26');
+        const beforeCycle = status(root, '2027-01-01');
+        assert.equal(beforeCycle.inbox.needsAppend, true);
+        assert.deepEqual(beforeCycle.inbox.cycles, ['2026-12']);
+
+        // Running --cycle 2026-12 writes loom-cycle-2026-12.json (not skipped!) and clears status
+        const cycleRun = runLoomInboxTicks({ fixtureDir: inboxDir, cycle: '2026-12', ticks: 1, format: 'chunk' });
+        assert.equal(cycleRun.every((r) => r.written), true);
+        assert.equal(inboxAsOf(root), '2026-12-31');
+        const afterCycle = status(root, '2027-01-01');
+        assert.equal(afterCycle.inbox.needsAppend, false);
+        assert.deepEqual(afterCycle.inbox.cycles, []);
+        assert.equal(afterCycle.inbox.next, '2027-01');
+
+        // Replaying --cycle 2026-12 is idempotent
+        const cycleReplay = runLoomInboxTicks({ fixtureDir: inboxDir, cycle: '2026-12', ticks: 1, format: 'chunk' });
+        assert.equal(cycleReplay.every((r) => !r.written && r.skippedDuplicate), true);
+    } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+    }
 });

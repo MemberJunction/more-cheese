@@ -158,6 +158,10 @@ export interface MoreCheeseDemoInboxSeedOptions {
     readonly PresenterUserID?: string;
     readonly FixtureDir?: string;
     readonly PersistWrites?: boolean;
+    /** Additional MJ User IDs granted access to the `Org Shared` Member Inbox (`members@morecheese.org`). */
+    readonly AuthorizedSharedUserIDs?: ReadonlyArray<string>;
+    /** Optional MJ Role IDs granted access to the `Org Shared` Member Inbox (`members@morecheese.org`). */
+    readonly AuthorizedSharedRoleIDs?: ReadonlyArray<string>;
 }
 
 /**
@@ -364,6 +368,7 @@ export const MORE_CHEESE_ENTITY_RESOLVER_TARGETS: ReadonlyArray<MoreCheeseEntity
     Object.freeze({ EntityName: 'MJ_BizApps_Contracts: Contracts', DisplayField: 'ContractNumber', CodeField: 'ContractNumber' }),
     Object.freeze({ EntityName: 'MJ_BizApps_Collaboration: Spaces', DisplayField: 'Name' }),
     Object.freeze({ EntityName: 'Committees: Committees', DisplayField: 'Name' }),
+    Object.freeze({ EntityName: 'MJ_BizApps_Tasks: Meetings', DisplayField: 'Name' }),
     Object.freeze({ EntityName: 'MoreCheese: Courses', DisplayField: 'Name', CodeField: 'CourseKey' }),
     Object.freeze({ EntityName: 'MoreCheese: Member Profiles', DisplayField: 'MemberNumber', CodeField: 'MemberNumber' }),
 ]);
@@ -441,6 +446,27 @@ export function GetMoreCheeseDemoInboxSeedConfig(
     const fixtureDir = GetMoreCheeseInboxFixtureDir(options?.FixtureDir);
     const persistWrites = options?.PersistWrites !== false;
     const allSources: ReadonlyArray<MoreCheeseInboxVirtualSource> = ['Email', 'Calendar', 'Slack', 'Teams'];
+    const authorizedSharedUserIds = deduplicateUuids([
+        presenterUserId,
+        ...(options?.AuthorizedSharedUserIDs ?? []),
+    ]);
+    const authorizedSharedRoleIds = deduplicateUuids(options?.AuthorizedSharedRoleIDs ?? []);
+
+    const sharedSyncPolicy: {
+        PersistWrites: boolean;
+        FixtureFile: string;
+        Sources: ReadonlyArray<MoreCheeseInboxVirtualSource>;
+        AuthorizedUserIDs: ReadonlyArray<string>;
+        AuthorizedRoleIDs?: ReadonlyArray<string>;
+    } = {
+        PersistWrites: persistWrites,
+        FixtureFile: 'members@morecheese.org.json',
+        Sources: allSources,
+        AuthorizedUserIDs: authorizedSharedUserIds,
+    };
+    if (authorizedSharedRoleIds.length > 0) {
+        sharedSyncPolicy.AuthorizedRoleIDs = authorizedSharedRoleIds;
+    }
 
     const connectedAccounts: MoreCheeseInboxAccountSeed[] = [
         {
@@ -470,11 +496,7 @@ export function GetMoreCheeseDemoInboxSeedConfig(
             DisplayLabel: 'ICF Member Services Shared Inbox (members@morecheese.org)',
             AddressOrHandle: MORE_CHEESE_SHARED_MEMBER_INBOX_EMAIL,
             FixtureFile: 'members@morecheese.org.json',
-            SyncPolicyJSON: JSON.stringify({
-                PersistWrites: persistWrites,
-                FixtureFile: 'members@morecheese.org.json',
-                Sources: allSources,
-            }),
+            SyncPolicyJSON: JSON.stringify(sharedSyncPolicy),
             IsActive: true,
         },
         {
@@ -549,6 +571,20 @@ function buildInboxRuleSeed(params: {
         ActionsJSON: JSON.stringify(params.Actions),
         IsActive: true,
     });
+}
+
+function deduplicateUuids(ids: ReadonlyArray<string>): string[] {
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const raw of ids) {
+        const trimmed = raw.trim();
+        if (!trimmed) continue;
+        const key = trimmed.toUpperCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(trimmed);
+    }
+    return out;
 }
 
 function hasValidInboxManifest(dirPath: string): boolean {

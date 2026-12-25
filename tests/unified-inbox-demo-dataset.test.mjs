@@ -18,6 +18,7 @@ import {
     DETERMINISTIC_T0_RESOLVER_ID,
     ENTITY,
     ORG_DEFAULT_GOVERNANCE_POLICY_ID,
+    canUserAccessInboxAccount,
     loadInboxSeedPlan,
     seedInboxWithProvider,
 } from '../scripts/load-inbox.mjs';
@@ -47,7 +48,7 @@ test('1. Full multi-source JSON schema, temporal coverage (>=4 months), and cano
     assert.equal(result.summary.collaborationSpaces, 5);
     assert.equal(result.summary.inboxCategories, 4);
     assert.equal(result.summary.inboxRules, 4);
-    assert.equal(result.summary.resolverTargets, 11);
+    assert.equal(result.summary.resolverTargets, 12);
 });
 
 test('2. Executive demo storylines: external audience, PDF attachment, click-to-redact, busy-chat collapse, calendar conflict', () => {
@@ -189,18 +190,46 @@ test('3. Every T0 EntityResolverTarget matches real generated entity metadata (E
         }
     }
 
-    // Verify canonical headline order & renewal codes exist in generated/orders and match Order Headers target
+    // Verify canonical headline order, renewal, and event/meeting records resolve via configured T0 targets
     const orderNumbers = new Set(loadAllGeneratedRows('orders').map((r) => r.fields?.OrderNumber));
     assert.ok(orderNumbers.has('ORDER-44821'), 'generated/orders must contain ORDER-44821');
     assert.ok(orderNumbers.has('R-904'), 'generated/orders must contain R-904');
+
+    const wccMeetings = loadAllGeneratedRows('meetings').filter((r) => r.fields?.Name === 'World Cheese Cup 2026');
+    assert.equal(wccMeetings.length, 1, 'generated/meetings must contain exactly one canonical World Cheese Cup 2026 record');
+
+    // Verify GetMoreCheeseDemoInboxSeedConfig() grants Org Shared AuthorizedUserIDs to the presenter
+    const defaultSeedCfg = inboxDemoMod.GetMoreCheeseDemoInboxSeedConfig();
+    const sharedSeedAcc = defaultSeedCfg.ConnectedAccounts.find((a) => a.AccountScope === 'Org Shared');
+    assert.ok(sharedSeedAcc, 'Seed config must declare Org Shared account');
+    const sharedPolicy = JSON.parse(sharedSeedAcc.SyncPolicyJSON);
+    assert.ok(
+        Array.isArray(sharedPolicy.AuthorizedUserIDs) &&
+            sharedPolicy.AuthorizedUserIDs.includes(inboxDemoMod.MORE_CHEESE_PRESENTER_USER_ID),
+        'GetMoreCheeseDemoInboxSeedConfig() Org Shared SyncPolicyJSON must authorize presenter in AuthorizedUserIDs',
+    );
+    const customSeedCfg = inboxDemoMod.GetMoreCheeseDemoInboxSeedConfig({
+        PresenterEmail: 'exec@morecheese.org',
+        PresenterUserID: 'AAAAAAAA-BBBB-5CCC-8DDD-EEEEEEEEEEEE',
+        AuthorizedSharedUserIDs: [inboxDemoMod.MORE_CHEESE_PRESENTER_USER_ID],
+    });
+    const customSharedPolicy = JSON.parse(
+        customSeedCfg.ConnectedAccounts.find((a) => a.AccountScope === 'Org Shared').SyncPolicyJSON,
+    );
+    assert.deepEqual(customSharedPolicy.AuthorizedUserIDs, [
+        'AAAAAAAA-BBBB-5CCC-8DDD-EEEEEEEEEEEE',
+        inboxDemoMod.MORE_CHEESE_PRESENTER_USER_ID,
+    ]);
 });
 
-test('4. Unified Appender Parity: CLI and compiled TS Server helper produce deep-equal bundles & obey canonical relationships', async () => {
+test('4. Unified Appender Parity: CLI and compiled TS Server helper produce deep-equal bundles & survive committed chunks', async () => {
     const appenderDistPath = path.join(REPO_ROOT, 'packages', 'Server', 'dist', 'loom-inbox-appender.js');
+    const inboxDemoDistPath = path.join(REPO_ROOT, 'packages', 'Server', 'dist', 'unified-inbox-demo.js');
     assert.ok(fs.existsSync(appenderDistPath), 'Run npm run build:packages before running this test');
     const appenderMod = await import(pathToFileURL(appenderDistPath).href);
+    const inboxDemoMod = await import(pathToFileURL(inboxDemoDistPath).href);
 
-    // Assert deep equality between CLI (`scripts/loom-append-inbox.mjs`) and TS helper across ticks 1..6 for both mailboxes
+    // Assert deep equality between CLI (`scripts/loom-append-inbox.mjs`) and TS helper across ticks 1..6 AND cycles
     for (const mailbox of ['demo.user@morecheese.org', 'members@morecheese.org']) {
         for (let tick = 1; tick <= 6; tick++) {
             const cliBundle = generateInboxTickBundle({ mailbox, tickNumber: tick });
@@ -222,12 +251,26 @@ test('4. Unified Appender Parity: CLI and compiled TS Server helper produce deep
                 `Standalone fallback diverged from canonical repo catalog on ${mailbox} tick ${tick}`,
             );
         }
+
+        for (const cycle of ['2026-12', '2027-01']) {
+            const cliCycle = generateInboxTickBundle({ mailbox, cycle });
+            const tsCycle = appenderMod.GenerateMoreCheeseLoomInboxTickBundle({
+                Mailbox: mailbox,
+                Cycle: cycle,
+                RepoRoot: REPO_ROOT,
+            });
+            assert.deepEqual(tsCycle, cliCycle, `Cycle bundle divergence on ${mailbox} cycle ${cycle}`);
+            assert.equal(tsCycle.Cycle, cycle);
+        }
     }
 
-    // Multi-tick chunk append & merge test
+    // Multi-tick + cycle chunk append & merge test (copy ONLY the 4 static baseline files so
+    // committed monthly .chunks/ in data/inbox/ can never turn CI red!)
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'more-cheese-loom-verify-'));
     try {
-        fs.cpSync(INBOX_DIR, tmpDir, { recursive: true });
+        for (const fileName of inboxDemoMod.MORE_CHEESE_INBOX_FIXTURE_FILES) {
+            fs.copyFileSync(path.join(INBOX_DIR, fileName), path.join(tmpDir, fileName));
+        }
         const demoBasePath = path.join(tmpDir, 'demo.user@morecheese.org.json');
         const baseBefore = fs.readFileSync(demoBasePath, 'utf8');
         const baseState = JSON.parse(baseBefore);
@@ -258,7 +301,29 @@ test('4. Unified Appender Parity: CLI and compiled TS Server helper produce deep
         assert.equal(tick2Repeat.SkippedDuplicate, true);
         assert.equal(fs.readFileSync(demoBasePath, 'utf8'), baseBefore, 'Base fixture must remain untouched');
 
-        // Tick 3 via CLI auto-advance (no startTick) picks tick 3
+        // Monthly cycle append AFTER default ticks must NOT collide or be skipped
+        const cycleDec = appenderMod.AppendMoreCheeseLoomInboxTick({
+            FixtureDir: tmpDir,
+            Mailbox: 'demo.user@morecheese.org',
+            Cycle: '2026-12',
+            Format: 'chunk',
+        });
+        assert.equal(cycleDec.Written, true);
+        assert.equal(cycleDec.Cycle, '2026-12');
+        assert.match(cycleDec.FilePath, /loom-cycle-2026-12\.json$/);
+        assert.match(cycleDec.Bundle.GeneratedAt, /^2026-12-31T/);
+
+        // Replaying the same cycle is strictly idempotent
+        const cycleDecRepeat = appenderMod.AppendMoreCheeseLoomInboxTick({
+            FixtureDir: tmpDir,
+            Mailbox: 'demo.user@morecheese.org',
+            Cycle: '2026-12',
+            Format: 'chunk',
+        });
+        assert.equal(cycleDecRepeat.Written, false);
+        assert.equal(cycleDecRepeat.SkippedDuplicate, true);
+
+        // Tick 3 via CLI auto-advance (no startTick) picks tick 3 (unaffected by loom-cycle-2026-12.json)
         const cliResults = runLoomInboxTicks({
             fixtureDir: tmpDir,
             mailboxes: ['demo.user@morecheese.org'],
@@ -271,10 +336,10 @@ test('4. Unified Appender Parity: CLI and compiled TS Server helper produce deep
         assert.equal(cliResults[0].bundle.Messages[0].From, 'marcus.chen.000102@quillpost.example');
         assert.equal(cliResults[0].bundle.Messages[0].Body.includes('R-904'), false, 'Marcus Chen must not cite Saint-Clair R-904');
 
-        // Verify merged chunk IDs have zero collisions with base fixture
+        // Verify merged chunk IDs (3 ticks + 1 cycle = 4 chunk files) have zero collisions with base fixture
         const chunksDir = path.join(tmpDir, 'demo.user@morecheese.org.chunks');
         const chunkFiles = fs.readdirSync(chunksDir).filter((f) => f.endsWith('.json')).sort();
-        assert.equal(chunkFiles.length, 3);
+        assert.equal(chunkFiles.length, 4);
 
         const allMsgIds = new Set(baseState.Messages.map((m) => m.ID));
         const allEvtIds = new Set(baseState.Events.map((e) => e.ID));
@@ -301,12 +366,41 @@ test('4. Unified Appender Parity: CLI and compiled TS Server helper produce deep
             }
         }
 
-        assert.equal(allMsgIds.size, baseState.Messages.length + 3);
-        assert.equal(allEvtIds.size, baseState.Events.length + 3);
-        assert.equal(allSlackIds.size, baseState.SlackMessages.length + 3);
-        assert.equal(allTeamsIds.size, baseState.TeamsMessages.length + 3);
+        assert.equal(allMsgIds.size, baseState.Messages.length + 4);
+        assert.equal(allEvtIds.size, baseState.Events.length + 4);
+        assert.equal(allSlackIds.size, baseState.SlackMessages.length + 4);
+        assert.equal(allTeamsIds.size, baseState.TeamsMessages.length + 4);
     } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+
+    // Verify validator and auto-advance stay green when a monthly cycle chunk is ALREADY committed in data/inbox/
+    const tmpRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'more-cheese-committed-chunk-'));
+    try {
+        fs.mkdirSync(path.join(tmpRepo, 'data', 'inbox'), { recursive: true });
+        for (const fileName of inboxDemoMod.MORE_CHEESE_INBOX_FIXTURE_FILES) {
+            fs.copyFileSync(path.join(INBOX_DIR, fileName), path.join(tmpRepo, 'data', 'inbox', fileName));
+        }
+        fs.symlinkSync(path.join(REPO_ROOT, 'data', 'spaces'), path.join(tmpRepo, 'data', 'spaces'));
+        fs.symlinkSync(path.join(REPO_ROOT, 'data', 'ruleset'), path.join(tmpRepo, 'data', 'ruleset'));
+        fs.symlinkSync(path.join(REPO_ROOT, 'generated'), path.join(tmpRepo, 'generated'));
+        fs.symlinkSync(path.join(REPO_ROOT, 'config'), path.join(tmpRepo, 'config'));
+
+        const cycleOut = runLoomInboxTicks({
+            fixtureDir: path.join(tmpRepo, 'data', 'inbox'),
+            cycle: '2026-12',
+            ticks: 1,
+            format: 'chunk',
+            repoRoot: REPO_ROOT,
+        });
+        assert.equal(cycleOut.every((r) => r.written), true);
+
+        const validated = validateInboxDemoDataset(tmpRepo);
+        assert.equal(validated.ok, true, `Validation failed with committed cycle chunk:\n${validated.errors.join('\n')}`);
+        assert.equal(validated.summary.appendedBundles.demo, 1);
+        assert.equal(validated.summary.appendedBundles.members, 1);
+    } finally {
+        fs.rmSync(tmpRepo, { recursive: true, force: true });
     }
 });
 
@@ -395,19 +489,32 @@ test('5. Packaged npm tarball ships inbox-fixtures/, resolves outside repo, stag
     }
 });
 
-test('6. End-to-end 5-source integration check: seeded presenter sees Email, Calendar, Slack, Teams, and Collaboration Spaces', async () => {
+test('6. End-to-end 5-source integration check: MJ access rules, Org Shared grants, re-run merge, and --sync', async () => {
     const plan = loadInboxSeedPlan(INBOX_DIR);
     const presenterEmail = 'demo.user@morecheese.org';
     const presenterId = '7FE3B684-1136-4881-983E-F87D22E9A0EC';
-    const systemUser = { ID: 'ECAFCCEC-6A37-EF11-86D4-000D3A4E707E', Email: 'system@morecheese.org' };
+    const secondPresenterEmail = 'exec.presenter@morecheese.org';
+    const secondPresenterId = '99999999-2222-5222-8222-000000000002';
+    const ungrantedUser = {
+        ID: '88888888-3333-5333-8333-000000000003',
+        Email: 'ungranted@morecheese.org',
+        IsOwner: false,
+        UserRoles: [],
+    };
+    const systemUser = { ID: 'ECAFCCEC-6A37-EF11-86D4-000D3A4E707E', Email: 'system@morecheese.org', IsOwner: true, UserRoles: [] };
+
+    // demo.user has Type='User' in config/users/.7fe3b684.json -> IsOwner is false!
+    const demoUser = { ID: presenterId, Email: presenterEmail, IsOwner: false, UserRoles: [] };
+    const secondUser = { ID: secondPresenterId, Email: secondPresenterEmail, IsOwner: false, UserRoles: [] };
 
     const usersByEmail = new Map([
-        [presenterEmail, { ID: presenterId, Email: presenterEmail }],
-        ['bianca.fonseca.100019@verhoevendaughtersfine.example', { ID: '11111111-1111-5111-8111-000000000001', Email: 'bianca.fonseca.100019@verhoevendaughtersfine.example' }],
-        ['gwen.whitfield.000108@quillpost.example', { ID: '11111111-1111-5111-8111-000000000002', Email: 'gwen.whitfield.000108@quillpost.example' }],
-        ['ashley.ackerley.100143@quillpost.example', { ID: '11111111-1111-5111-8111-000000000003', Email: 'ashley.ackerley.100143@quillpost.example' }],
-        ['henri.dubois.000107@lakemail.example', { ID: '11111111-1111-5111-8111-000000000004', Email: 'henri.dubois.000107@lakemail.example' }],
-        ['emily.colton.100558@fernholtdairy.example', { ID: '11111111-1111-5111-8111-000000000005', Email: 'emily.colton.100558@fernholtdairy.example' }],
+        [presenterEmail, demoUser],
+        [secondPresenterEmail, secondUser],
+        ['bianca.fonseca.100019@verhoevendaughtersfine.example', { ID: '11111111-1111-5111-8111-000000000001', Email: 'bianca.fonseca.100019@verhoevendaughtersfine.example', IsOwner: false, UserRoles: [] }],
+        ['gwen.whitfield.000108@quillpost.example', { ID: '11111111-1111-5111-8111-000000000002', Email: 'gwen.whitfield.000108@quillpost.example', IsOwner: false, UserRoles: [] }],
+        ['ashley.ackerley.100143@quillpost.example', { ID: '11111111-1111-5111-8111-000000000003', Email: 'ashley.ackerley.100143@quillpost.example', IsOwner: false, UserRoles: [] }],
+        ['henri.dubois.000107@lakemail.example', { ID: '11111111-1111-5111-8111-000000000004', Email: 'henri.dubois.000107@lakemail.example', IsOwner: false, UserRoles: [] }],
+        ['emily.colton.100558@fernholtdairy.example', { ID: '11111111-1111-5111-8111-000000000005', Email: 'emily.colton.100558@fernholtdairy.example', IsOwner: false, UserRoles: [] }],
     ]);
 
     // Build realistic Space Conversations directly from data/spaces/chats/*.json
@@ -453,6 +560,7 @@ test('6. End-to-end 5-source integration check: seeded presenter sees Email, Cal
         [ENTITY.resourcePermissions, []],
         [ENTITY.orderHeaders, []],
         [ENTITY.orderLines, []],
+        [ENTITY.meetings, []],
     ]);
 
     const wrapEntity = (entityName, row) => ({
@@ -487,7 +595,7 @@ test('6. End-to-end 5-source integration check: seeded presenter sees Email, Cal
 
     const prevMockDir = process.env.MJ_MOCK_COMM_DIR;
     try {
-        // First run seeds everything
+        // First run seeds everything for demo.user@morecheese.org (non-owner)
         const first = await seedInboxWithProvider({
             provider,
             runViewFactory,
@@ -501,12 +609,14 @@ test('6. End-to-end 5-source integration check: seeded presenter sees Email, Cal
         assert.equal(first.counts.categoriesCreated, 4);
         assert.equal(first.counts.resolversUpdated, 1);
         assert.equal(first.counts.accountsCreated, 3);
+        assert.equal(first.counts.accountsUpdated, 0);
         assert.equal(first.counts.rulesCreated, 4);
         assert.equal(first.counts.spaceSeatsCreated, 5);
         assert.equal(first.counts.conversationPermissionsCreated, 5);
         assert.equal(first.counts.headlineOrdersEnsured, 2);
+        assert.equal(first.counts.headlineMeetingsEnsured, 1);
 
-        // Second run is strictly idempotent (zero duplicate writes)
+        // Second run with the same presenter is strictly idempotent (zero duplicate writes)
         const second = await seedInboxWithProvider({
             provider,
             runViewFactory,
@@ -523,16 +633,93 @@ test('6. End-to-end 5-source integration check: seeded presenter sees Email, Cal
         assert.ok(activeDrivers.has('LocalJsonMultiSource'));
         assert.ok(activeDrivers.has('MJCollaboration'));
 
-        // Simulate presenter's 5-source discovery across seeded accounts
-        const visibleSources = new Set();
+        // Apply MJ's REAL InboxService visibility rule (OwnerUserID, IsOwner, AuthorizedUserIDs, AuthorizedRoleIDs)
         const seededAccounts = tables.get(ENTITY.accounts);
-        const visibleAccounts = seededAccounts.filter(
-            (a) => a.IsActive && (a.AccountScope === 'Org Shared' || a.OwnerUserID === presenterId),
+        const visibleForDemo = seededAccounts.filter((a) => canUserAccessInboxAccount(demoUser, a));
+        assert.equal(visibleForDemo.length, 3, 'Non-owner demo.user must see Personal, Org Shared (via AuthorizedUserIDs), and Native Virtual');
+        assert.ok(
+            visibleForDemo.some((a) => a.AccountScope === 'Org Shared' && a.AddressOrHandle === 'members@morecheese.org'),
+            'Non-owner demo.user must have explicit AuthorizedUserIDs access to Org Shared members@morecheese.org',
         );
-        assert.equal(visibleAccounts.length, 3);
 
+        // Negative case: an ungranted non-owner user MUST NOT see Org Shared or demo.user accounts
+        const visibleForUngranted = seededAccounts.filter((a) => canUserAccessInboxAccount(ungrantedUser, a));
+        assert.equal(visibleForUngranted.length, 0, 'Ungranted non-owner user must not see any seeded accounts');
+
+        // Re-run with a second --presenter: must merge the new presenter ID into existing Org Shared AuthorizedUserIDs!
+        const withSecond = await seedInboxWithProvider({
+            provider,
+            runViewFactory,
+            systemUser,
+            usersByEmail,
+            plan,
+            presenters: [presenterEmail, secondPresenterEmail],
+        });
+        assert.equal(withSecond.counts.accountsUpdated, 1, 'Re-run with second presenter must update Org Shared SyncPolicyJSON');
+        assert.equal(withSecond.counts.accountsCreated, 2, 'Second presenter gets Personal + Native Virtual accounts');
+
+        const updatedAccounts = tables.get(ENTITY.accounts);
+        const sharedRow = updatedAccounts.find((a) => a.AccountScope === 'Org Shared');
+        const sharedAuthIds = JSON.parse(sharedRow.SyncPolicyJSON).AuthorizedUserIDs;
+        assert.ok(sharedAuthIds.includes(presenterId), 'demo.user grant must be preserved on re-run');
+        assert.ok(sharedAuthIds.includes(secondPresenterId), 'second presenter grant must be merged on re-run');
+        assert.equal(updatedAccounts.filter((a) => canUserAccessInboxAccount(demoUser, a)).length, 3);
+        assert.equal(updatedAccounts.filter((a) => canUserAccessInboxAccount(secondUser, a)).length, 3);
+        assert.equal(updatedAccounts.filter((a) => canUserAccessInboxAccount(ungrantedUser, a)).length, 0);
+
+        // Exercise --sync path: SyncAccount is called as each presenter for every account they can access
+        const syncCalls = [];
+        const synced = await seedInboxWithProvider({
+            provider,
+            runViewFactory,
+            systemUser,
+            usersByEmail,
+            plan,
+            presenters: [presenterEmail, secondPresenterEmail],
+            sync: true,
+            inboxServiceFactory: () => ({
+                async SyncAccount(_prov, user, accountId) {
+                    const acc = updatedAccounts.find((a) => a.ID === accountId);
+                    assert.equal(canUserAccessInboxAccount(user, acc), true, 'SyncAccount must only be called for accessible accounts');
+                    syncCalls.push({ userEmail: user.Email, accountId, scope: acc.AccountScope });
+                    return { Success: true, SyncedThreads: 4, SyncedMessages: 9 };
+                },
+            }),
+        });
+        assert.equal(synced.counts.accountsSynced, 6, '2 presenters x 3 accessible accounts = 6 SyncAccount calls');
+        assert.equal(synced.counts.syncedThreads, 24);
+        assert.equal(synced.counts.syncedMessages, 54);
+        assert.equal(syncCalls.filter((c) => c.userEmail === presenterEmail).length, 3);
+        assert.equal(syncCalls.filter((c) => c.userEmail === secondPresenterEmail).length, 3);
+
+        // --sync must fail loudly on Success=false
+        await assert.rejects(
+            () =>
+                seedInboxWithProvider({
+                    provider,
+                    runViewFactory,
+                    systemUser,
+                    usersByEmail,
+                    plan,
+                    presenters: [presenterEmail],
+                    sync: true,
+                    inboxServiceFactory: () => ({
+                        async SyncAccount() {
+                            return { Success: false, SyncedThreads: 0, SyncedMessages: 0, ErrorMessage: 'simulated sync boom' };
+                        },
+                    }),
+                }),
+            /simulated sync boom/,
+        );
+
+        // Verify scripts/build-demo-db.sh passes --sync to load-inbox.mjs
+        const buildScript = fs.readFileSync(path.join(REPO_ROOT, 'scripts', 'build-demo-db.sh'), 'utf8');
+        assert.match(buildScript, /load-inbox\.mjs[^\n]*--sync/);
+
+        // Simulate demo.user's 5-source discovery across accessible accounts
+        const visibleSources = new Set();
         const loadedEmails = [];
-        for (const acc of visibleAccounts) {
+        for (const acc of updatedAccounts.filter((a) => canUserAccessInboxAccount(demoUser, a))) {
             const policy = JSON.parse(acc.SyncPolicyJSON);
             if (acc.ChannelTypeID === '875090E4-1967-4288-8771-2B341C1E7A20') {
                 const filePath = path.join(process.env.MJ_MOCK_COMM_DIR, policy.FixtureFile);
@@ -580,7 +767,8 @@ test('6. End-to-end 5-source integration check: seeded presenter sees Email, Cal
             }
         }
 
-        // Verify seeded DeterministicT0 resolver ConfigurationJSON targets resolve headline records (including ORDER-44821 & R-904!)
+        // Verify seeded DeterministicT0 resolver ConfigurationJSON targets resolve headline records
+        // (ORDER-44821, R-904, AND World Cheese Cup 2026!)
         const t0Cfg = JSON.parse(tables.get(ENTITY.resolvers)[0].ConfigurationJSON);
         const orderTarget = t0Cfg.Targets.find((t) => t.EntityName === 'MJ_BizApps_Orders: Order Headers');
         assert.ok(orderTarget && orderTarget.CodeField === 'OrderNumber');
@@ -588,6 +776,12 @@ test('6. End-to-end 5-source integration check: seeded presenter sees Email, Cal
         assert.ok(seededOrderNums.has('ORDER-44821'));
         assert.ok(seededOrderNums.has('R-904'));
         assert.ok(loadedEmails.some((m) => m.Body.includes('ORDER-44821') && m.Body.includes('R-904')));
+
+        const meetingTarget = t0Cfg.Targets.find((t) => t.EntityName === 'MJ_BizApps_Tasks: Meetings');
+        assert.ok(meetingTarget && meetingTarget.DisplayField === 'Name');
+        const seededMeetingNames = new Set(tables.get(ENTITY.meetings).map((m) => m[meetingTarget.DisplayField]));
+        assert.ok(seededMeetingNames.has('World Cheese Cup 2026'));
+        assert.ok(loadedEmails.some((m) => m.Body.includes('World Cheese Cup 2026')));
     } finally {
         if (prevMockDir !== undefined) process.env.MJ_MOCK_COMM_DIR = prevMockDir;
         else delete process.env.MJ_MOCK_COMM_DIR;

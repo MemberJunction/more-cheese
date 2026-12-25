@@ -6,7 +6,6 @@ import {
 import {
     appendInboxTick,
     generateInboxTickBundle,
-    resolveCycleTickSpec,
     resolveNextInboxTick,
     sanitizeMailboxFilename,
     type CoreLocalJsonAttachment,
@@ -103,37 +102,37 @@ export function ResolveNextMoreCheeseLoomInboxTick(
 export function GenerateMoreCheeseLoomInboxTickBundle(
     options: MoreCheeseLoomInboxAppendOptions,
 ): MoreCheeseLoomInboxAppendBundle {
-    let tickNumber = options.TickNumber;
-    let baseTimestampIso = options.BaseTimestampIso;
-    if (options.Cycle != null) {
-        const spec = resolveCycleTickSpec(options.Cycle);
-        if (tickNumber == null) tickNumber = spec.tickNumber;
-        if (baseTimestampIso == null) baseTimestampIso = spec.baseTimestampIso;
+    if (options.Cycle != null && options.TickNumber != null) {
+        throw new Error(
+            `Cannot specify both Cycle ('${options.Cycle}') and TickNumber (${options.TickNumber}) when calling GenerateMoreCheeseLoomInboxTickBundle.`,
+        );
     }
-    if (tickNumber == null) {
+    if (options.Cycle == null && options.TickNumber == null) {
         throw new Error('TickNumber (or Cycle) is required when calling GenerateMoreCheeseLoomInboxTickBundle.');
     }
 
     return generateInboxTickBundle({
         mailbox: options.Mailbox ?? MORE_CHEESE_PRESENTER_EMAIL,
-        tickNumber,
-        baseTimestampIso,
+        tickNumber: options.TickNumber,
+        cycle: options.Cycle,
+        baseTimestampIso: options.BaseTimestampIso,
         seed: options.Seed,
         repoRoot: options.RepoRoot,
     });
 }
 
 /**
- * Append a deterministic Loom simulation tick into `<base>.chunks/loom-tick-NNNN.json` (default)
- * or `<base>.append.ndjson` without touching or clobbering the base fixture file or any
- * user read/triage/snooze state.
+ * Append a deterministic Loom simulation tick (`loom-tick-NNNN.json`) or monthly cycle
+ * (`loom-cycle-YYYY-MM.json`) into `<base>.chunks/` (default) or `<base>.append.ndjson`
+ * without touching or clobbering the base fixture file or any user read/triage/snooze state.
  *
- * When `TickNumber` and `Cycle` are omitted, automatically advances to the next tick number
- * (`ResolveNextMoreCheeseLoomInboxTick`). Re-running an explicit `(Mailbox, TickNumber)` is
- * strictly idempotent and never creates duplicate IDs or duplicate chunk files.
- *
- * When running from an npm-installed package inside `node_modules/`, callers must pass a
- * writable `OutputDir` (or stage one via `PrepareWritableMoreCheeseInboxDir`).
+ * - Monthly cycles (`Cycle: 'YYYY-MM'`) use their own disjoint filename and cycle-based IDs
+ *   so ad-hoc default ticks never block or shadow a cycle append.
+ * - When `TickNumber` and `Cycle` are omitted, automatically advances to the next ad-hoc tick
+ *   number (`ResolveNextMoreCheeseLoomInboxTick`).
+ * - Re-running an explicit `(Mailbox, TickNumber)` or `(Mailbox, Cycle)` is strictly idempotent.
+ * - When running from an npm-installed package inside `node_modules/`, callers must pass a
+ *   writable `OutputDir` (or stage one via `PrepareWritableMoreCheeseInboxDir`).
  */
 export function AppendMoreCheeseLoomInboxTick(
     options: MoreCheeseLoomInboxAppendOptions = {},
@@ -148,21 +147,20 @@ export function AppendMoreCheeseLoomInboxTick(
         );
     }
 
-    let tickNumber = options.TickNumber;
-    let baseTimestampIso = options.BaseTimestampIso;
-    if (options.Cycle != null) {
-        const spec = resolveCycleTickSpec(options.Cycle);
-        if (tickNumber == null) tickNumber = spec.tickNumber;
-        if (baseTimestampIso == null) baseTimestampIso = spec.baseTimestampIso;
+    if (options.Cycle != null && options.TickNumber != null) {
+        throw new Error(
+            `Cannot combine Cycle ('${options.Cycle}') with explicit TickNumber (${options.TickNumber}).`,
+        );
     }
 
     return appendInboxTick({
         fixtureDir,
         outputDir: targetDir,
         mailbox: options.Mailbox ?? MORE_CHEESE_PRESENTER_EMAIL,
-        tickNumber,
+        tickNumber: options.TickNumber,
+        cycle: options.Cycle,
         format: options.Format ?? 'chunk',
-        baseTimestampIso,
+        baseTimestampIso: options.BaseTimestampIso,
         seed: options.Seed,
         repoRoot: options.RepoRoot,
     });

@@ -56,6 +56,9 @@
           "Calendar",
           "Slack",
           "Teams"
+        ],
+        "AuthorizedUserIDs": [
+          "7FE3B684-1136-4881-983E-F87D22E9A0EC"
         ]
       }
     },
@@ -239,6 +242,10 @@
     },
     {
       "EntityName": "Committees: Committees",
+      "DisplayField": "Name"
+    },
+    {
+      "EntityName": "MJ_BizApps_Tasks: Meetings",
       "DisplayField": "Name"
     },
     {

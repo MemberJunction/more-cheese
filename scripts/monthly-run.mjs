@@ -92,7 +92,7 @@ export function communityAsOf(root) {
     return null;
 }
 
-/** The latest date covered by data/inbox/ (max of manifest.asOfDate and any appended chunk GeneratedAt), or null. */
+/** The latest date covered by data/inbox/ (max of manifest.asOfDate and any appended chunk/NDJSON Cycle or GeneratedAt), or null. */
 export function inboxAsOf(root) {
     const inboxDir = path.join(root, 'data', 'inbox');
     const manifestPath = path.join(inboxDir, 'manifest.json');
@@ -101,15 +101,33 @@ export function inboxAsOf(root) {
     let latest = typeof manifest.asOfDate === 'string' && ISO.test(manifest.asOfDate.slice(0, 10))
         ? manifest.asOfDate.slice(0, 10)
         : null;
+    const considerBundle = (bundle) => {
+        if (!bundle || typeof bundle !== 'object') return;
+        if (typeof bundle.Cycle === 'string' && /^\d{4}-\d{2}$/.test(bundle.Cycle)) {
+            const end = monthEnd(bundle.Cycle);
+            if (!latest || end > latest) latest = end;
+        }
+        const d = typeof bundle.GeneratedAt === 'string' ? bundle.GeneratedAt.slice(0, 10) : null;
+        if (d && ISO.test(d) && (!latest || d > latest)) latest = d;
+    };
     for (const file of walk(inboxDir)) {
-        if (!file.endsWith('.json') || path.basename(file) === 'manifest.json') continue;
-        if (!file.includes('.chunks')) continue;
-        try {
-            const chunk = JSON.parse(fs.readFileSync(file, 'utf8'));
-            const d = typeof chunk?.GeneratedAt === 'string' ? chunk.GeneratedAt.slice(0, 10) : null;
-            if (d && ISO.test(d) && (!latest || d > latest)) latest = d;
-        } catch {
-            // ignore non-chunk files
+        const base = path.basename(file);
+        if (base.startsWith('.') || base === 'manifest.json') continue;
+        if (file.endsWith('.json') && file.includes('.chunks')) {
+            try {
+                considerBundle(JSON.parse(fs.readFileSync(file, 'utf8')));
+            } catch {
+                // ignore non-chunk files
+            }
+        } else if (file.endsWith('.append.ndjson')) {
+            const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter((l) => l.trim().length > 0);
+            for (const line of lines) {
+                try {
+                    considerBundle(JSON.parse(line));
+                } catch {
+                    // ignore malformed trailing lines
+                }
+            }
         }
     }
     return latest;

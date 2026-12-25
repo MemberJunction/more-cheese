@@ -17,7 +17,9 @@ import {
     ENTITY,
     ORG_DEFAULT_GOVERNANCE_POLICY_ID,
     buildSeedOperations,
+    canUserAccessInboxAccount,
     loadInboxSeedPlan,
+    mergeAuthorizedUserIds,
     parseArgs,
     seedInboxWithProvider,
 } from './load-inbox.mjs';
@@ -26,9 +28,10 @@ const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'load-inb
 const REPO_ROOT = path.resolve(path.dirname(SCRIPT), '..');
 const FIXTURE_DIR = path.join(REPO_ROOT, 'data', 'inbox');
 
-test('parseArgs validates flags, supports offline --dry-run, and deduplicates presenters', () => {
-    const dry = parseArgs(['--dry-run', '--presenter', 'Alice@MoreCheese.org']);
+test('parseArgs validates flags, supports offline --dry-run and --sync, and deduplicates presenters', () => {
+    const dry = parseArgs(['--dry-run', '--sync', '--presenter', 'Alice@MoreCheese.org']);
     assert.equal(dry.dryRun, true);
+    assert.equal(dry.sync, true);
     assert.deepEqual(dry.presenters, ['demo.user@morecheese.org', 'alice@morecheese.org']);
 
     const saved = process.env.MJ_DIR;
@@ -41,12 +44,12 @@ test('parseArgs validates flags, supports offline --dry-run, and deduplicates pr
     assert.throws(() => parseArgs(['--dry-run', '--bogus']), /Unknown argument/);
 });
 
-test('loadInboxSeedPlan & buildSeedOperations validate committed fixtures and reject dead SpaceIDs', () => {
+test('loadInboxSeedPlan & buildSeedOperations validate committed fixtures and reject dead SpaceIDs or missing Org Shared grants', () => {
     const plan = loadInboxSeedPlan(FIXTURE_DIR);
     const ops = buildSeedOperations(plan, ['demo.user@morecheese.org', 'exec@morecheese.org']);
 
     assert.equal(ops.categories.length, 4);
-    assert.equal(ops.resolverTargets.length, 11);
+    assert.equal(ops.resolverTargets.length, 12);
     // 1 Org Shared + 2 presenters * (Personal + Native Virtual) = 5 accounts
     assert.equal(ops.accounts.length, 5);
     // 3 Org Default + 2 presenters * 1 User rule = 5 rules
@@ -56,14 +59,52 @@ test('loadInboxSeedPlan & buildSeedOperations validate committed fixtures and re
 
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'load-inbox-bad-'));
     try {
-        fs.cpSync(FIXTURE_DIR, tmp, { recursive: true });
+        for (const f of ['manifest.json', 'collaboration-wiring.json']) {
+            fs.copyFileSync(path.join(FIXTURE_DIR, f), path.join(tmp, f));
+        }
         const mf = JSON.parse(fs.readFileSync(path.join(tmp, 'manifest.json'), 'utf8'));
         mf.accounts.find((a) => a.driverClass === 'MJCollaboration').syncPolicy.SpaceIDs = ['x'];
         fs.writeFileSync(path.join(tmp, 'manifest.json'), JSON.stringify(mf), 'utf8');
         assert.throws(() => loadInboxSeedPlan(tmp), /SpaceIDs/);
+
+        delete mf.accounts.find((a) => a.driverClass === 'MJCollaboration').syncPolicy.SpaceIDs;
+        delete mf.accounts.find((a) => a.accountScope === 'Org Shared').syncPolicy.AuthorizedUserIDs;
+        fs.writeFileSync(path.join(tmp, 'manifest.json'), JSON.stringify(mf), 'utf8');
+        assert.throws(() => loadInboxSeedPlan(tmp), /AuthorizedUserIDs/);
     } finally {
         fs.rmSync(tmp, { recursive: true, force: true });
     }
+});
+
+test('canUserAccessInboxAccount enforces MJ InboxService rules (owner, IsOwner, AuthorizedUserIDs, AuthorizedRoleIDs)', () => {
+    const alice = { ID: 'U-ALICE', IsOwner: false, UserRoles: [{ RoleID: 'ROLE-STAFF' }] };
+    const bob = { ID: 'U-BOB', IsOwner: false, UserRoles: [] };
+    const ownerAdmin = { ID: 'U-OWNER', IsOwner: true, UserRoles: [] };
+
+    const alicePersonal = { AccountScope: 'Personal', OwnerUserID: 'U-ALICE', IsActive: true, SyncPolicyJSON: '{}' };
+    const sharedByUser = { AccountScope: 'Org Shared', OwnerUserID: null, IsActive: true, SyncPolicyJSON: JSON.stringify({ AuthorizedUserIDs: ['U-ALICE'] }) };
+    const sharedByRole = { AccountScope: 'Org Shared', OwnerUserID: null, IsActive: true, SyncPolicyJSON: JSON.stringify({ AuthorizedRoleIDs: ['ROLE-STAFF'] }) };
+    const sharedEmpty = { AccountScope: 'Org Shared', OwnerUserID: null, IsActive: true, SyncPolicyJSON: '{}' };
+
+    assert.equal(canUserAccessInboxAccount(alice, alicePersonal), true);
+    assert.equal(canUserAccessInboxAccount(bob, alicePersonal), false);
+    assert.equal(canUserAccessInboxAccount(ownerAdmin, alicePersonal), false, 'Admins may never access another user Personal mailbox');
+
+    assert.equal(canUserAccessInboxAccount(alice, sharedByUser), true);
+    assert.equal(canUserAccessInboxAccount(bob, sharedByUser), false);
+    assert.equal(canUserAccessInboxAccount(ownerAdmin, sharedByUser), true);
+
+    assert.equal(canUserAccessInboxAccount(alice, sharedByRole), true);
+    assert.equal(canUserAccessInboxAccount(bob, sharedByRole), false);
+    assert.equal(canUserAccessInboxAccount(alice, sharedEmpty), false);
+
+    // mergeAuthorizedUserIds deduplicates case-insensitively without overwriting existing keys
+    const m1 = mergeAuthorizedUserIds(JSON.stringify({ PersistWrites: true, AuthorizedUserIDs: ['u-alice'] }), ['U-ALICE', 'U-BOB']);
+    assert.equal(m1.changed, true);
+    assert.deepEqual(m1.authorizedUserIds, ['u-alice', 'U-BOB']);
+    assert.equal(JSON.parse(m1.syncPolicyJson).PersistWrites, true);
+    const m2 = mergeAuthorizedUserIds(m1.syncPolicyJson, ['U-ALICE', 'u-bob']);
+    assert.equal(m2.changed, false);
 });
 
 test('seedInboxWithProvider seeds all entities idempotently on an in-memory provider', async () => {
@@ -100,6 +141,7 @@ test('seedInboxWithProvider seeds all entities idempotently on an in-memory prov
         [ENTITY.resourcePermissions, []],
         [ENTITY.orderHeaders, []],
         [ENTITY.orderLines, []],
+        [ENTITY.meetings, []],
     ]);
 
     const wrapRow = (entityName, row, isNew) => {
@@ -139,9 +181,12 @@ test('seedInboxWithProvider seeds all entities idempotently on an in-memory prov
         },
     });
 
-    const systemUser = { ID: 'SYS-1', Email: 'system@morecheese.org' };
+    const systemUser = { ID: 'SYS-1', Email: 'system@morecheese.org', IsOwner: true, UserRoles: [] };
+    const demoUser = { ID: '7FE3B684-1136-4881-983E-F87D22E9A0EC', Email: 'demo.user@morecheese.org', IsOwner: false, UserRoles: [] };
+    const presenter2 = { ID: '22222222-3333-5444-8555-666666666666', Email: 'second@morecheese.org', IsOwner: false, UserRoles: [] };
     const usersByEmail = new Map([
-        ['demo.user@morecheese.org', { ID: '7FE3B684-1136-4881-983E-F87D22E9A0EC', Email: 'demo.user@morecheese.org' }],
+        ['demo.user@morecheese.org', demoUser],
+        ['second@morecheese.org', presenter2],
     ]);
 
     const plan = loadInboxSeedPlan(FIXTURE_DIR);
@@ -151,10 +196,13 @@ test('seedInboxWithProvider seeds all entities idempotently on an in-memory prov
     assert.equal(first.counts.categoriesCreated, 4);
     assert.equal(first.counts.resolversUpdated, 1);
     assert.equal(first.counts.accountsCreated, 3);
+    assert.equal(first.counts.accountsUpdated, 0);
     assert.equal(first.counts.rulesCreated, 4);
     assert.equal(first.counts.spaceSeatsCreated, 5);
     assert.equal(first.counts.conversationPermissionsCreated, 5);
     assert.equal(first.counts.headlineOrdersEnsured, 2);
+    assert.equal(first.counts.headlineMeetingsEnsured, 1);
+    assert.equal(first.counts.accountsSynced, 0);
 
     // Every conversation permission must reference CONVERSATIONS_RESOURCE_TYPE_ID and Status=Approved
     const perms = tables.get(ENTITY.resourcePermissions);
@@ -169,15 +217,68 @@ test('seedInboxWithProvider seeds all entities idempotently on an in-memory prov
         categoriesCreated: 0,
         resolversUpdated: 0,
         accountsCreated: 0,
+        accountsUpdated: 0,
         rulesCreated: 0,
         spaceSeatsCreated: 0,
         conversationPermissionsCreated: 0,
         headlineOrdersEnsured: 0,
+        headlineMeetingsEnsured: 0,
+        accountsSynced: 0,
+        syncedThreads: 0,
+        syncedMessages: 0,
     });
+
+    // Re-running with an additional --presenter merges missing AuthorizedUserIDs into Org Shared and syncs both presenters
+    const syncedPairs = [];
+    const withSecondAndSync = await seedInboxWithProvider({
+        provider,
+        runViewFactory,
+        systemUser,
+        usersByEmail,
+        plan,
+        presenters: ['demo.user@morecheese.org', 'second@morecheese.org'],
+        sync: true,
+        inboxServiceFactory: () => ({
+            async SyncAccount(_p, user, accountId) {
+                syncedPairs.push(`${user.Email}:${accountId}`);
+                return { Success: true, SyncedThreads: 2, SyncedMessages: 5 };
+            },
+        }),
+    });
+    assert.equal(withSecondAndSync.counts.accountsUpdated, 1);
+    assert.equal(withSecondAndSync.counts.accountsSynced, 6);
+    assert.equal(withSecondAndSync.counts.syncedThreads, 12);
+    assert.equal(withSecondAndSync.counts.syncedMessages, 30);
+    assert.equal(syncedPairs.length, 6);
+
+    // --sync without inboxServiceFactory fails loudly
+    await assert.rejects(
+        () => seedInboxWithProvider({ provider, runViewFactory, systemUser, usersByEmail, plan, sync: true }),
+        /inboxServiceFactory/,
+    );
+
+    // --sync fails loudly when SyncAccount returns Success=false
+    await assert.rejects(
+        () =>
+            seedInboxWithProvider({
+                provider,
+                runViewFactory,
+                systemUser,
+                usersByEmail,
+                plan,
+                sync: true,
+                inboxServiceFactory: () => ({
+                    async SyncAccount() {
+                        return { Success: false, SyncedThreads: 0, SyncedMessages: 0, ErrorMessage: 'Inbox account not found.' };
+                    },
+                }),
+            }),
+        /Inbox account not found/,
+    );
 });
 
-test('CLI offline --dry-run succeeds with exit code 0', () => {
-    const cli = spawnSync(process.execPath, [SCRIPT, '--dry-run'], { encoding: 'utf8' });
+test('CLI offline --dry-run (with and without --sync) succeeds with exit code 0', () => {
+    const cli = spawnSync(process.execPath, [SCRIPT, '--dry-run', '--sync'], { encoding: 'utf8' });
     assert.equal(cli.status, 0, cli.stderr);
-    assert.match(cli.stdout, /\[DRY-RUN\] load-inbox plan validated/);
+    assert.match(cli.stdout, /\[DRY-RUN\] load-inbox plan validated.*sync=true/);
 });

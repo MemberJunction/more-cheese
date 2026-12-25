@@ -79,6 +79,7 @@ export function generateInboxTickBundle(options) {
 function toCliShape(result) {
     return {
         tickNumber: result.TickNumber,
+        cycle: result.Cycle ?? null,
         mailbox: result.Mailbox,
         format: result.Format,
         filePath: result.FilePath,
@@ -179,8 +180,9 @@ function main(argv) {
         }
         for (const r of results) {
             const status = r.skippedDuplicate ? 'SKIPPED (idempotent duplicate)' : opts.dryRun ? 'DRY-RUN' : 'APPENDED';
+            const idPart = r.cycle ? `cycle=${r.cycle}` : `tick=${r.tickNumber}`;
             console.log(
-                `[${status}] mailbox=${r.mailbox} tick=${r.tickNumber} format=${r.format} items=${r.counts.Total} (Email:${r.counts.Email}, Cal:${r.counts.Calendar}, Slack:${r.counts.Slack}, Teams:${r.counts.Teams}) -> ${r.filePath}`,
+                `[${status}] mailbox=${r.mailbox} ${idPart} format=${r.format} items=${r.counts.Total} (Email:${r.counts.Email}, Cal:${r.counts.Calendar}, Slack:${r.counts.Slack}, Teams:${r.counts.Teams}) -> ${r.filePath}`,
             );
         }
         return 0;

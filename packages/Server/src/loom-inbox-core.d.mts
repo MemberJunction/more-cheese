@@ -2,6 +2,7 @@ export declare const DEFAULT_PRESENTER_EMAIL: string;
 export declare const DEFAULT_SHARED_MEMBER_INBOX_EMAIL: string;
 export declare const DEFAULT_BASE_TIMESTAMP_ISO: string;
 export declare const DEFAULT_LOOM_SEED: number;
+export declare const BASELINE_INBOX_CYCLE: string;
 
 export interface CoreLocalJsonAttachment {
     ID: string;
@@ -104,6 +105,7 @@ export interface CoreLocalJsonTeamsMessage {
 
 export interface CoreLoomInboxAppendBundle {
     TickNumber: number;
+    Cycle?: string;
     Mailbox: string;
     GeneratedAt: string;
     Messages: CoreLocalJsonMessage[];
@@ -141,6 +143,7 @@ export interface CoreMoreCheeseCatalog {
 
 export interface CoreLoomInboxAppendResult {
     TickNumber: number;
+    Cycle: string | null;
     Mailbox: string;
     Format: 'chunk' | 'ndjson';
     FilePath: string;
@@ -159,7 +162,9 @@ export interface CoreLoomInboxAppendResult {
 export interface CoreCycleTickSpec {
     cycle: string;
     tickNumber: number;
+    cycleIndex: number;
     baseTimestampIso: string;
+    generatedAtIso: string;
     asOfDate: string;
 }
 
@@ -171,7 +176,8 @@ export declare function resolveCycleTickSpec(cycleYm: string): CoreCycleTickSpec
 
 export declare function generateInboxTickBundle(params: {
     mailbox?: string;
-    tickNumber: number;
+    tickNumber?: number;
+    cycle?: string;
     baseTimestampIso?: string;
     seed?: number;
     repoRoot?: string;
@@ -183,6 +189,7 @@ export declare function appendInboxTick(params: {
     outputDir?: string;
     mailbox?: string;
     tickNumber?: number;
+    cycle?: string;
     format?: 'chunk' | 'ndjson';
     baseTimestampIso?: string;
     seed?: number;
