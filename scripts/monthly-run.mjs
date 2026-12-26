@@ -19,6 +19,8 @@
  *                  confirmed order (vault-facts dataEnds), so it runs after the plan.
  *   4. COMMUNITY — the BizApps Community plan (data/community/community.plan.json), extended append-only
  *                  for each due cycle once its month ends (npm run community:plan).
+ *   5. INBOX     — the Unified Inbox demo fixtures (data/inbox/), extended append-only via chunk ticks
+ *                  for each completed cycle (npm run inbox:append -- --cycle <YYYY-MM>).
  *
  * Getting a date wrong is silent: a blog week written before it ends invents its news, and a plan run early
  * puts orders in the future. These rules are small, but they are the routine's whole schedule, so they live
@@ -90,6 +92,47 @@ export function communityAsOf(root) {
     return null;
 }
 
+/** The latest date covered by data/inbox/ (max of manifest.asOfDate and any appended chunk/NDJSON Cycle or GeneratedAt), or null. */
+export function inboxAsOf(root) {
+    const inboxDir = path.join(root, 'data', 'inbox');
+    const manifestPath = path.join(inboxDir, 'manifest.json');
+    if (!fs.existsSync(manifestPath)) return null;
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    let latest = typeof manifest.asOfDate === 'string' && ISO.test(manifest.asOfDate.slice(0, 10))
+        ? manifest.asOfDate.slice(0, 10)
+        : null;
+    const considerBundle = (bundle) => {
+        if (!bundle || typeof bundle !== 'object') return;
+        if (typeof bundle.Cycle === 'string' && /^\d{4}-\d{2}$/.test(bundle.Cycle)) {
+            const end = monthEnd(bundle.Cycle);
+            if (!latest || end > latest) latest = end;
+        }
+        const d = typeof bundle.GeneratedAt === 'string' ? bundle.GeneratedAt.slice(0, 10) : null;
+        if (d && ISO.test(d) && (!latest || d > latest)) latest = d;
+    };
+    for (const file of walk(inboxDir)) {
+        const base = path.basename(file);
+        if (base.startsWith('.') || base === 'manifest.json') continue;
+        if (file.endsWith('.json') && file.includes('.chunks')) {
+            try {
+                considerBundle(JSON.parse(fs.readFileSync(file, 'utf8')));
+            } catch {
+                // ignore non-chunk files
+            }
+        } else if (file.endsWith('.append.ndjson')) {
+            const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter((l) => l.trim().length > 0);
+            for (const line of lines) {
+                try {
+                    considerBundle(JSON.parse(line));
+                } catch {
+                    // ignore malformed trailing lines
+                }
+            }
+        }
+    }
+    return latest;
+}
+
 /** The Loom commit changes.yml checks out, so the routine runs the planner on the Loom CI validates with. */
 export function loomRef(root) {
     const yml = fs.readFileSync(path.join(root, '.github', 'workflows', 'changes.yml'), 'utf8');
@@ -112,7 +155,7 @@ const mondaysAfter = (last, ok) => {
  * again after planning. Community cycles track data/community/community.plan.json independently so a plan
  * extension is flagged whenever a cycle month has ended past community.asOf.
  */
-export function due({ today, lastBlog, lastInternal, dataEnd, cycle, communityAsOf: commAsOf = null, hasCommunityRules = false }) {
+export function due({ today, lastBlog, lastInternal, dataEnd, cycle, communityAsOf: commAsOf = null, hasCommunityRules = false, inboxAsOf: inboxAsOfDate = null }) {
     if (!ISO.test(today)) throw new Error(`today must be YYYY-MM-DD, got ${today}`);
     const blogWeeks = lastBlog ? mondaysAfter(lastBlog, (m) => addDays(m, 6) < today) : [];
     const blogThrough = blogWeeks.length ? addDays(blogWeeks[blogWeeks.length - 1], 6) : lastBlog ? addDays(lastBlog, 6) : null;
@@ -144,12 +187,37 @@ export function due({ today, lastBlog, lastInternal, dataEnd, cycle, communityAs
         };
     }
 
+    let inbox;
+    if (inboxAsOfDate && ISO.test(inboxAsOfDate)) {
+        const inboxNext = inboxAsOfDate < monthEnd(inboxAsOfDate.slice(0, 7))
+            ? inboxAsOfDate.slice(0, 7)
+            : nextMonth(inboxAsOfDate.slice(0, 7));
+        const inboxCycles = [];
+        for (let c = inboxNext; monthEnd(c) < today; c = nextMonth(c)) inboxCycles.push(c);
+        inbox = {
+            asOf: inboxAsOfDate,
+            next: inboxNext,
+            cycles: inboxCycles,
+            needsAppend: inboxCycles.length > 0,
+            note: inboxCycles.length ? null : `${inboxNext} ends ${monthEnd(inboxNext)}; no inbox tick is due before ${addDays(monthEnd(inboxNext), 1)}`,
+        };
+    } else {
+        inbox = {
+            asOf: null,
+            next: null,
+            cycles: [],
+            needsAppend: false,
+            note: 'no data/inbox/manifest.json present',
+        };
+    }
+
     return {
         today,
         blog: { last: lastBlog, weeks: blogWeeks, through: blogThrough },
         plan: { next: cycle, cycles, note: cycles.length ? null : `${cycle} ends ${monthEnd(cycle)}; no cycle is due before ${addDays(monthEnd(cycle), 1)}` },
         internal: { last: lastInternal, dataEnds: dataEnd, weeks: internalWeeks },
         community,
+        inbox,
     };
 }
 
@@ -162,6 +230,7 @@ export function status(root, today) {
         cycle: nextCycle(root),
         communityAsOf: communityAsOf(root),
         hasCommunityRules: fs.existsSync(path.join(root, 'data', 'ruleset', 'community-rules.json')),
+        inboxAsOf: inboxAsOf(root),
     });
 }
 
@@ -181,6 +250,7 @@ function main(argv) {
     console.log(`2. plan      next cycle ${s.plan.next}; due: ${list(s.plan.cycles)}${s.plan.note ? ` (${s.plan.note})` : ''}`);
     console.log(`3. internal  last week ${s.internal.last}, data ends ${s.internal.dataEnds}; due now: ${list(s.internal.weeks)} (ask again after planning)`);
     console.log(`4. community as of ${s.community.asOf ?? 'none'}; next cycle ${s.community.next ?? 'none'}; due: ${list(s.community.cycles)}${s.community.note ? ` (${s.community.note})` : ''}`);
+    console.log(`5. inbox     as of ${s.inbox.asOf ?? 'none'}; next cycle ${s.inbox.next ?? 'none'}; due: ${list(s.inbox.cycles)}${s.inbox.note ? ` (${s.inbox.note})` : ''}`);
     return 0;
 }
 

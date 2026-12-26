@@ -117,6 +117,7 @@ function plannedFields(entity, businessKey) {
 }
 const plannedPeople = plannedFields('Person', 'Email');
 const plannedProfiles = plannedFields('MemberProfile', 'MemberNumber');
+const plannedOrganizations = plannedFields('Organization', 'Name');
 function keepPlanned(planned, key, fields, apply) {
   const keep = planned.get(String(key || '').toLowerCase());
   const before = keep ? Object.fromEntries([...keep].filter((f) => f in fields).map((f) => [f, fields[f]])) : {};
@@ -297,13 +298,15 @@ function applyOrganizationLogosPass() {
   for (const o of orgs) {
     const nameVal = o.fields?.Name || 'Organization';
     const seedVal = o.primaryKey?.ID || nameVal;
-    const uri = LogoGenerator.Generate({
-      name: String(nameVal),
-      seed: String(seedVal),
-      format: logoCfg.format,
-      shape: logoCfg.shape,
+    keepPlanned(plannedOrganizations, nameVal, o.fields, () => {
+      o.fields.LogoURL = LogoGenerator.Generate({
+        name: String(nameVal),
+        seed: String(seedVal),
+        format: logoCfg.format,
+        shape: logoCfg.shape,
+      });
     });
-    o.fields.LogoURL = uri;
+    const uri = o.fields.LogoURL || '';
     logoDistinct.add(uri);
     if (uri.length > logoMax) logoMax = uri.length;
   }

@@ -6118,5 +6118,25 @@
     "primaryKey": {
       "ID": "039D4DE8-FCE2-5FD5-866F-6C2A2AE42903"
     }
+  },
+  {
+    "fields": {
+      "Name": "World Cheese Cup 2026",
+      "Description": "Flagship annual International Cheese Federation competition, blind-judging finals, and sponsor keynote pavilion in Madison, Wisconsin.",
+      "Status": "Scheduled",
+      "StartsAt": "2026-12-30T14:00:00Z",
+      "EndsAt": "2026-12-31T22:00:00Z",
+      "TimeZone": "UTC",
+      "LocationType": "InPerson",
+      "Location": "Madison, WI — Alliant Energy Center Pavilion",
+      "OrganizerPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "Visibility": "Standard",
+      "ActualStartedAt": null,
+      "ActualEndedAt": null,
+      "CreatedByPersonID": "CCFA1913-AF56-545A-B63A-3916FFA4318B"
+    },
+    "primaryKey": {
+      "ID": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B020"
+    }
   }
 ]

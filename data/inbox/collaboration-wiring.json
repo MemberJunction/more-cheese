@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "channelTypeId": "93979ACB-FC63-4752-B0D1-AD6F7D168D34",
+  "channelDriverClass": "MJCollaboration",
+  "cachePolicy": "NoCache",
+  "bodyDuplication": false,
+  "scopeMechanism": "ConversationOwnershipAndResourcePermissions",
+  "conversationsResourceTypeId": "81D4BC3D-9FEB-EF11-B01A-286B35C04427",
+  "presenter": {
+    "email": "demo.user@morecheese.org",
+    "userId": "7FE3B684-1136-4881-983E-F87D22E9A0EC",
+    "defaultSpaceRole": "admin"
+  },
+  "spaces": [
+    {
+      "key": "committee-awards-and-competition",
+      "spaceId": "2AB41022-8DBD-58FA-9809-BC68941CE332",
+      "name": "Awards & Competition Committee",
+      "spaceType": "working-group",
+      "description": "Judging protocol, category definitions, and stewardship of the annual cheese competition.",
+      "ownerEmail": "bianca.fonseca.100019@verhoevendaughtersfine.example",
+      "committeeRecordId": "C5D0AC4D-19AF-56E6-9C8B-283A40EC238E",
+      "chatFixturePath": "data/spaces/chats/committee-awards-and-competition.json",
+      "inboxCategory": "Events & Competition",
+      "collapseBusyStream": false
+    },
+    {
+      "key": "committee-food-safety",
+      "spaceId": "4566B81F-E175-5AB7-91C9-7C43DDE63EA5",
+      "name": "Food Safety Committee",
+      "spaceType": "working-group",
+      "description": "FSMA compliance guidance, recall readiness, and the quarterly food-safety webinar series.",
+      "ownerEmail": "gwen.whitfield.000108@quillpost.example",
+      "committeeRecordId": "5F2F642E-9FC8-5AA7-9A44-D755498BCD39",
+      "chatFixturePath": "data/spaces/chats/committee-food-safety.json",
+      "inboxCategory": "Member Services",
+      "collapseBusyStream": false
+    },
+    {
+      "key": "committee-education",
+      "spaceId": "4E7E58FA-9271-52E6-B29D-A1A5CF0B6E7C",
+      "name": "Education Committee",
+      "spaceType": "working-group",
+      "description": "Course catalog, certification pathways, and the conference workshop program.",
+      "ownerEmail": "ashley.ackerley.100143@quillpost.example",
+      "committeeRecordId": "9C14CE8E-C575-5AD2-B63D-8E21D37C87B7",
+      "chatFixturePath": "data/spaces/chats/committee-education.json",
+      "inboxCategory": "Member Services",
+      "collapseBusyStream": false
+    },
+    {
+      "key": "chapter-france",
+      "spaceId": "2CF53B30-5EEB-5D3B-BC67-F2166B7FFD96",
+      "name": "France Chapter",
+      "spaceType": "community",
+      "description": "The ICF chapter for members in France: local meet-ups, tastings, chapter news and member chat.",
+      "ownerEmail": "henri.dubois.000107@lakemail.example",
+      "committeeRecordId": null,
+      "chatFixturePath": "data/spaces/chats/chapter-france.json",
+      "inboxCategory": "Key Sponsors",
+      "collapseBusyStream": false
+    },
+    {
+      "key": "chapter-new-england",
+      "spaceId": "E3F349BD-BE99-50CC-8A24-C7B1980E95A1",
+      "name": "New England Chapter",
+      "spaceType": "community",
+      "description": "The ICF chapter for members in New England: local meet-ups, tastings, chapter news and member chat.",
+      "ownerEmail": "emily.colton.100558@fernholtdairy.example",
+      "committeeRecordId": null,
+      "chatFixturePath": "data/spaces/chats/chapter-new-england.json",
+      "inboxCategory": "Member Services",
+      "collapseBusyStream": false
+    }
+  ]
+}

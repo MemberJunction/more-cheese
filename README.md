@@ -120,7 +120,7 @@ flowchart TD
 | Setup Path | Best For | Entry Command | Full Instructions |
 |---|---|---|---|
 | **Path A — OpenApp Install** | Adding More Cheese to an existing MJ host | `mj app install https://github.com/MemberJunction/more-cheese` | [SHOWCASE_GUIDE §3 Path A](docs/SHOWCASE_GUIDE.md#path-a--one-command-openapp-install-mj-app-install) |
-| **Path B — Full 17-App Dev Rig** | Running all 17 BizApps + Spaces + Elections + Community + Artifacts from `next` | `scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com` | [SHOWCASE_GUIDE §3 Path B](docs/SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--17-sibling-bizapps) |
+| **Path B — Full 17-App Dev Rig** | Running all 17 BizApps + Spaces + Unified Inbox + Elections + Community + Artifacts from `next` | `scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com` | [SHOWCASE_GUIDE §3 Path B](docs/SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--17-sibling-bizapps) |
 | **Path C — Loom World Simulation** | Extending causal rules, appending monthly cycles & running all 21 CI gates | `npm run validate:loom && npm run generate` | [SHOWCASE_GUIDE §3 Path C](docs/SHOWCASE_GUIDE.md#path-c--re-running--extending-the-loom-causal-simulation--21-validation-gates) |
 
 ---
@@ -360,18 +360,22 @@ More Cheese ships a complete **International Cheese Federation (`ICF`) Web Studi
 
   Restart MJAPI (or refresh `BrandKitEngine`) after seeding so `PagesEdgeRouter` serves `/pages/domain/icf.worldcheese-demo.example/congress-2027` with the pinned ICF Brand Kit tokens. Screenshots live under [`docs/assets/web-studio/`](docs/assets/web-studio/). The full walkthrough — paths A–F, the adaptive allocation, seeded per-arm results, and guardrails — is in [`docs/web-studio-icf-showcase.md`](docs/web-studio-icf-showcase.md).
 
-### Building the full demo database (Spaces, committees, voting, community & artifacts)
+### Building the full demo database (Spaces, committees, unified inbox, voting, community & artifacts)
 
-The full federation environment includes collaboration Spaces (chapters, committees, working groups and staff teams), `224` elections from `bizapps-voting`, `29` community forums, and `16` native Library artifacts filed into Space Libraries. Build the entire database end-to-end with:
+The full federation environment includes collaboration Spaces (chapters, committees, working groups and staff teams), the multi-source Unified Inbox demo (`data/inbox/` covering Email, Calendar, Slack, Teams, and 5 live Collaboration Spaces), `224` elections from `bizapps-voting`, `29` community forums, and `16` native Library artifacts filed into Space Libraries.
+
+Before running the build, set `INBOX_HMAC_SECRET` (generate once with `openssl rand -hex 32`) in your shell or in `<workspace>/MJ/packages/MJAPI/.env` — `build-demo-db.sh` resolves and verifies `INBOX_HMAC_SECRET` up front before the `create` step drops the database so `load-inbox.mjs --sync` and MJAPI share the exact same signing secret. Also configure `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` for MJAPI so `LocalJsonMultiSource` serves the disk-backed multi-source demo fixtures.
+
+Build the entire database end-to-end with:
 
 ```sh
 scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com
 ```
 
-`<workspace>` is an `mj dev workspace` containing MJ and the sibling BizApps repos, built, with upstream server packages wired in `dynamicPackages.server` of MJ's `mj.config.cjs`. The script creates the database, migrates MJ and every app, pushes their metadata, runs CodeGen, pushes `generated/`, `config/`, and `metadata/`, clones your user from `demo.user@morecheese.org`, and runs [`load-spaces.mjs`](scripts/load-spaces.mjs), [`load-elections.mjs`](scripts/load-elections.mjs), [`load-community.mjs`](scripts/load-community.mjs), and [`link-showcase-artifacts.mjs`](scripts/link-showcase-artifacts.mjs). `--from <step>` resumes after a failure. Restart MJAPI on the new database when it finishes.
+`<workspace>` is an `mj dev workspace` containing MJ and the sibling BizApps repos, built, with upstream server packages wired in `dynamicPackages.server` of MJ's `mj.config.cjs`. The script creates the database, migrates MJ and every app, pushes their metadata, runs CodeGen, pushes `generated/`, `config/`, and `metadata/`, clones your user from `demo.user@morecheese.org`, and runs [`load-spaces.mjs`](scripts/load-spaces.mjs), [`link-showcase-artifacts.mjs`](scripts/link-showcase-artifacts.mjs), [`load-inbox.mjs`](scripts/load-inbox.mjs) (`--sync`), and [`load-elections.mjs`](scripts/load-elections.mjs) (run [`load-community.mjs`](scripts/load-community.mjs) afterwards for Community Forums). `--from <step>` resumes after a failure (`create`, `mj`, `apps`, `more-cheese`, `codegen`, `data`, `presenter`, `spaces`, `inbox`, `elections`). Restart MJAPI on the new database with `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` and the same `INBOX_HMAC_SECRET` when it finishes.
 
-After a monthly run merges, an existing demo database needs only the loaders and an MJAPI restart:
-`node scripts/load-spaces.mjs --mj <MJ dir>`, `node scripts/load-elections.mjs --mj <MJ dir> --presenter you@example.com`, and `node scripts/load-community.mjs --mj <MJ dir>`.
+After a monthly run merges, an existing demo database needs only the loaders and an MJAPI restart (with `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` and the matching `INBOX_HMAC_SECRET` configured for MJAPI):
+`node scripts/load-spaces.mjs --mj <MJ dir>`, `node scripts/load-elections.mjs --mj <MJ dir> --presenter you@example.com`, `node scripts/load-community.mjs --mj <MJ dir>`, and `INBOX_HMAC_SECRET=<secret> node scripts/load-inbox.mjs --mj <MJ dir> --presenter you@example.com --sync`.
 
 > **Note on cadence**: `generated/` is refreshed by re-running Loom roughly monthly, and each run
 > **appends** the next month rather than replacing the corpus — see

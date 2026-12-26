@@ -16664,5 +16664,27 @@
       "lastModified": "2026-09-09T04:11:30.877Z",
       "checksum": "80aa0190e5eed3358b7a0e7cd2edf89b344a49a5c96e92c22ad68e453dfa916c"
     }
+  },
+  {
+    "fields": {
+      "OrganizationID": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B001",
+      "OrgKey": "ORG-SC904",
+      "Type": "Producer",
+      "Region": "EU",
+      "Country": "FR",
+      "CountryName": "France",
+      "City": "Lyon",
+      "State": "FR-69",
+      "AddressLine1": "14 Rue des Affineurs",
+      "PostalCode": "69002",
+      "Latitude": 45.764,
+      "Longitude": 4.8357,
+      "LifecycleEventKind": null,
+      "LifecycleEventYear": null,
+      "IsSharedDemo": true
+    },
+    "primaryKey": {
+      "ID": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B002"
+    }
   }
 ]
