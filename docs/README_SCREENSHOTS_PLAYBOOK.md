@@ -23,7 +23,7 @@ Every committed screenshot in `docs/images/guide/*.png` must satisfy all six cri
 
 Never run screenshot captures against a shared dev database or occupied ports. Stand up an isolated database and server pair:
 
-1. **Create a clean linked workspace** holding `MJ@next`, the 17 BizApps declared in `mj-app.json`, and `more-cheese` (see [`docs/SHOWCASE_GUIDE.md`](SHOWCASE_GUIDE.md) Path B).
+1. **Create a clean linked workspace** with `MJ@next`, the 18 BizApps in `mj-app.json` and `more-cheese`. Clone `bizapps-fpna` alongside `bizapps-sales` and register `@mj-biz-apps/fpna-server` in `dynamicPackages.server` as described in [Path B](SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--18-sibling-bizapps).
 2. **Build the full Loom + Spaces + Elections + Community database:**
 
    ```sh
@@ -40,6 +40,7 @@ Never run screenshot captures against a shared dev database or occupied ports. S
 3. **Grant the ICF executive persona full navigation permissions** (if not already granted) so every BizApps workspace renders complete data:
    - Ensure `m.ashdown@morecheese.example` has `Type = 'Owner'` and roles `Developer`, `UI`, `Finance`, `Election Inspector`, and `Marketplace Administrator`.
 4. **Boot `MJAPI` (`:4138`) and `MJExplorer` (`:4208`)** with `AUTH_TYPE: 'local'` and `MJ_DEV_AUTH_DEFAULT_EMAIL=m.ashdown@morecheese.example`.
+5. If the builder deferred FP&A, point MJAPI at the isolated database and follow the [FP&A setup guide](fpna-predictive-studio-showcase.md) to resume with `--from fpna`. Restart MJAPI before capture.
 
 ---
 
@@ -72,7 +73,7 @@ When capturing at `1440×900 @2x`, raw Chromium PNGs are often 600 KB–1.8 MB. 
 
 ## 4. Shot Catalog & Domain Coverage
 
-The full catalog spans **22+ screenshots** across all 17 composed BizApps plus `morecheese_members`, MJ Docs, Saved Queries, and AI Chief of Staff (`Sage`):
+The full catalog spans **22+ screenshots** covering the linked BizApps, `morecheese_members`, MJ Docs, Saved Queries, and AI Chief of Staff (`Sage`):
 
 | Pillar | Shots |
 |---|---|
