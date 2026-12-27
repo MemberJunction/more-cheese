@@ -31,6 +31,7 @@ import '@memberjunction/ai-betty-bot';
 
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { GetMoreCheeseInboxFixtureDir, MJ_MOCK_COMM_DIR_ENV } from './unified-inbox-demo.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
@@ -39,10 +40,18 @@ export const RESOLVER_PATHS = [resolve(__dirname, 'generated/generated.{js,ts}')
 
 /**
  * Bootstrap function called by DynamicPackageLoader during MJAPI startup.
- * The static imports above handle all registration; this function ensures
- * the module is fully evaluated.
+ * The static imports above handle all registration; this function also defaults
+ * `MJ_MOCK_COMM_DIR` to More Cheese's packaged Unified Inbox fixtures when unset.
  */
 export function LoadMoreCheeseDemoServer(): void {
-    // Static imports above ensure all classes are registered.
-    // This function exists as the startupExport entry point for DynamicPackageLoader.
+    if (!process.env[MJ_MOCK_COMM_DIR_ENV]?.trim()) {
+        try {
+            process.env[MJ_MOCK_COMM_DIR_ENV] = GetMoreCheeseInboxFixtureDir();
+        } catch {
+            // Host opted out of bundled fixtures or supplied an external channel only.
+        }
+    }
 }
+
+export * from './unified-inbox-demo.js';
+export * from './loom-inbox-appender.js';

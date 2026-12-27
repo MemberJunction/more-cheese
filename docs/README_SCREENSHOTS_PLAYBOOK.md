@@ -23,8 +23,8 @@ Every committed screenshot in `docs/images/guide/*.png` must satisfy all six cri
 
 Never run screenshot captures against a shared dev database or occupied ports. Stand up an isolated database and server pair:
 
-1. **Create a clean linked workspace** with `MJ@next`, the 18 BizApps in `mj-app.json` and `more-cheese`. Clone `bizapps-fpna` alongside `bizapps-sales` and register `@mj-biz-apps/fpna-server` in `dynamicPackages.server` as described in [Path B](SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--18-sibling-bizapps).
-2. **Build the full Loom + Spaces + Elections + Community database:**
+1. **Create a clean linked workspace** holding `MJ@next`, the 18 BizApps declared in `mj-app.json`, and `more-cheese`. Clone `bizapps-fpna` alongside `bizapps-sales`, register `@mj-biz-apps/fpna-server` in `dynamicPackages.server` as described in [Path B](SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--18-sibling-bizapps), and set `INBOX_HMAC_SECRET` (generated via `openssl rand -hex 32`) and `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` in `MJ/packages/MJAPI/.env`.
+2. **Build the full Loom + Spaces + Unified Inbox + Elections + Community + FP&A database:**
 
    ```sh
    scripts/build-demo-db.sh \

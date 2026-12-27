@@ -81,7 +81,7 @@ test('demo build installs FP&A after dependencies and resumes its logged loader 
   for (const dep of ['common', 'tasks', 'accounting', 'orders', 'contracts']) {
     assert.ok(apps.slice(0, i).some((app) => app.startsWith(dep + ':')), dep);
   }
-  assert.ok(script.includes('STEPS=(create mj apps more-cheese codegen data presenter spaces elections fpna)'));
+  assert.ok(script.includes('STEPS=(create mj apps more-cheese codegen data presenter spaces inbox elections fpna)'));
   const block = script.match(/^if due fpna; then([\s\S]*?)^fi/m)[1];
   assert.ok(block.includes('node scripts/load-fpna-showcase.mjs --mj "$WS/MJ" --fpna "$WS/bizapps-fpna"'));
   assert.match(block, /load-fpna-showcase\.log" 2>&1\s+s=\$\?.*ok \$s "load-fpna-showcase" fpna/);

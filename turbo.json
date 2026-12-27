@@ -2,7 +2,8 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "build": {
-      "outputs": ["build/**", "dist/**"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/data/inbox/*.json"],
+      "outputs": ["build/**", "dist/**", "inbox-fixtures/**"],
       "cache": true,
       "dependsOn": ["^build"],
       "persistent": false

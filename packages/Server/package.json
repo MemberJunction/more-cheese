@@ -7,7 +7,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc && tsc-alias -f",
+    "build": "tsc && tsc-alias -f && node scripts/copy-assets.mjs",
     "test": "echo \"No tests configured yet\""
   },
   "repository": {
@@ -30,7 +30,8 @@
     "typescript": "^5.9.3"
   },
   "files": [
-    "/dist"
+    "/dist",
+    "/inbox-fixtures"
   ],
   "publishConfig": {
     "access": "public"
