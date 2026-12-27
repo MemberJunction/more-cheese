@@ -11,8 +11,10 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  boardPackArtifacts, buildFpnaSeedPlan, ICF_FPNA_SHOWCASE_SPEC as spec,
-  parseCliArgs, resolveRepoPaths, validateShowcasePrerequisites,
+  boardPackArtifacts, buildFpnaSeedPlan, computeMonthlyReserveSweep,
+  ICF_FPNA_SHOWCASE_SPEC as spec,
+  parseCliArgs, resolveRepoPaths, validateReservesDistributionPolicy,
+  validateShowcasePrerequisites,
 } from './load-fpna-showcase.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -250,6 +252,10 @@ function workspace(t) {
     const fs = require('node:fs');
     module.exports = {
       NVarChar: () => 'nvarchar',
+      Decimal: () => 'decimal',
+      Int: 'int',
+      TinyInt: 'tinyint',
+      DateTimeOffset: 'datetimeoffset',
       ConnectionPool: class {
         connect() { if (process.env.FAIL === 'connect') throw new Error('SQL unavailable'); }
         request() { this.params = {}; return this; }
@@ -261,6 +267,11 @@ function workspace(t) {
           if (this.params.presenters) {
             fs.writeFileSync('presenters.json', JSON.stringify({ sql, ...this.params }));
             return { recordset: JSON.parse(this.params.presenters).filter(email => email === 'missing@example.org').map(Email => ({ Email })) };
+          }
+          if (this.params.reservesPolicies) {
+            fs.writeFileSync('reserves-policy.json', JSON.stringify({ sql, ...this.params }));
+            const rows = JSON.parse(this.params.reservesPolicies);
+            return { recordset: rows.map(r => ({ CompanyCode: r.code, MonthlyOpexBaseline: r.monthlyOpexBaseline, ReserveFloor: r.monthlyOpexBaseline * this.params.floorMonths })) };
           }
           if (this.params.spaces && !this.params.artifacts) {
             fs.writeFileSync('targets.json', JSON.stringify({ sql, ...this.params }));
@@ -299,8 +310,22 @@ test('plan is repeatable and preserves the exact order, arguments and grant targ
   const opts = parseCliArgs(args);
   const plan = buildFpnaSeedPlan(opts);
   const treasury = { id: 'treasury', script: '/ws/fpna/scripts/seed-more-cheese-fpna.mjs', args: [] };
+  const reservesPolicy = {
+    id: 'reserves-policy',
+    name: 'ICF Nonprofit 2× OpEx Monthly Reserves Policy',
+    cadence: 'monthly',
+    floorType: 'MonthsOfOpex',
+    floorMonths: 2,
+    lookaheadDays: 30,
+    companies: [
+      { code: 'ICF-HQ', currency: 'USD', monthlyOpexBaseline: 215000, highWaterMarkFloor: 430000 },
+      { code: 'ICF-EU', currency: 'EUR', monthlyOpexBaseline: 90000, highWaterMarkFloor: 180000 },
+      { code: 'ICF-LAB', currency: 'USD', monthlyOpexBaseline: 46500, highWaterMarkFloor: 93000 },
+    ],
+  };
   assert.deepEqual(plan, { dryRun: false, steps: [
     treasury,
+    reservesPolicy,
     { id: 'ml', script: '/ws/fpna/scripts/seed-more-cheese-fpna-ml.mjs',
       args: ['--brand-kit-id', brandKit, '--reuse-existing', '--sidecar-url', sidecar, '--json-out', '<temp>/board-pack.json'] },
     { id: 'link', spaces, folder: 'FP&A Board Packs', grantEmails: [...editors, 'you@example.org'],
@@ -308,8 +333,49 @@ test('plan is repeatable and preserves the exact order, arguments and grant targ
   ] });
   assert.deepEqual(buildFpnaSeedPlan(opts), plan);
   assert.deepEqual(buildFpnaSeedPlan({ ...opts, dryRun: true }), { ...plan, dryRun: true });
-  assert.deepEqual(buildFpnaSeedPlan({ ...opts, skipMl: true }), { dryRun: false, steps: [treasury] });
-  assert.ok(!buildFpnaSeedPlan(parseCliArgs([], {})).steps[1].args.includes('--sidecar-url'));
+  assert.deepEqual(buildFpnaSeedPlan({ ...opts, skipMl: true }), { dryRun: false, steps: [treasury, reservesPolicy] });
+  assert.ok(!buildFpnaSeedPlan(parseCliArgs([], {})).steps[2].args.includes('--sidecar-url'));
+});
+
+test('ICF nonprofit 2x OpEx monthly reserves distribution policy validates cleanly and computes monthly sweep above high-water mark', () => {
+  const policy = validateReservesDistributionPolicy(spec.reservesPolicy);
+  assert.equal(policy.cadence, 'monthly');
+  assert.equal(policy.floorType, 'MonthsOfOpex');
+  assert.equal(policy.floorMonths, 2);
+  assert.equal(policy.lookaheadDays, 30);
+
+  // Surplus cash above the forecasted 2× monthly OpEx high-water mark sweeps into reserves.
+  assert.deepEqual(computeMonthlyReserveSweep(policy, 'ICF-HQ', 685000), {
+    companyCode: 'ICF-HQ', currency: 'USD', monthlyOpexBaseline: 215000,
+    floorMonths: 2, highWaterMarkFloor: 430000, forecastedMinCash: 685000, sweepAmount: 255000,
+  });
+  assert.deepEqual(computeMonthlyReserveSweep(policy, 'ICF-EU', 340000), {
+    companyCode: 'ICF-EU', currency: 'EUR', monthlyOpexBaseline: 90000,
+    floorMonths: 2, highWaterMarkFloor: 180000, forecastedMinCash: 340000, sweepAmount: 160000,
+  });
+  assert.deepEqual(computeMonthlyReserveSweep(policy, 'ICF-LAB', 192500), {
+    companyCode: 'ICF-LAB', currency: 'USD', monthlyOpexBaseline: 46500,
+    floorMonths: 2, highWaterMarkFloor: 93000, forecastedMinCash: 192500, sweepAmount: 99500,
+  });
+
+  // Cash at or below the 2× OpEx high-water floor sweeps 0 (never dips into operating cushion).
+  assert.equal(computeMonthlyReserveSweep(policy, 'ICF-HQ', 430000).sweepAmount, 0);
+  assert.equal(computeMonthlyReserveSweep(policy, 'ICF-HQ', 310000).sweepAmount, 0);
+
+  // Reject malformed policies deterministically.
+  assert.throws(() => validateReservesDistributionPolicy({ ...policy, cadence: 'quarterly' }), /monthly/);
+  assert.throws(() => validateReservesDistributionPolicy({ ...policy, floorType: 'FixedAmount' }), /MonthsOfOpex/);
+  assert.throws(() => validateReservesDistributionPolicy({ ...policy, floorMonths: 0 }), /floorMonths/);
+  assert.throws(() => validateReservesDistributionPolicy({ ...policy, lookaheadDays: 0 }), /lookaheadDays/);
+  assert.throws(() => validateReservesDistributionPolicy({ ...policy, companies: policy.companies.slice(0, 2) }), /missing ICF entity ICF-LAB/);
+  assert.throws(() => validateReservesDistributionPolicy({
+    ...policy,
+    companies: policy.companies.map((c) => (c.code === 'ICF-EU' ? { ...c, currency: 'USD' } : c)),
+  }), /currency mismatch/);
+  assert.throws(() => validateReservesDistributionPolicy({
+    ...policy,
+    companies: policy.companies.map((c) => (c.code === 'ICF-HQ' ? { ...c, monthlyOpexBaseline: -10 } : c)),
+  }), /monthlyOpexBaseline/);
 });
 
 test('preflight reports missing MJ and seed files, and checks both seeds before writing anything', (t) => {
@@ -330,13 +396,23 @@ test('dry run needs no external services or ML script and --skip-ml runs only th
   env.FAIL = 'offline';
   const preview = run('--dry-run');
   assert.equal(preview.status, 0, preview.stderr);
-  assert.deepEqual(JSON.parse(preview.stdout).steps.map((s) => s.id), ['treasury', 'ml', 'link']);
+  assert.deepEqual(JSON.parse(preview.stdout).steps.map((s) => s.id), ['treasury', 'reserves-policy', 'ml', 'link']);
   assert.ok(!existsSync(join(paths.fpna, 'treasury.json')));
   delete env.FAIL;
   const result = run('--skip-ml');
   assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Applied ICF Nonprofit 2× OpEx Monthly Reserves Policy/);
   assert.match(result.stdout, /Treasury only/);
   assert.deepEqual(output('treasury.json'), { package: paths.mjApiPackage, user: editors[0], api: 'http://localhost:4000' });
+  const reservesSql = JSON.parse(readFileSync(join(dir, 'reserves-policy.json'), 'utf8'));
+  assert.equal(reservesSql.floorType, 'MonthsOfOpex');
+  assert.equal(reservesSql.floorMonths, 2);
+  assert.equal(reservesSql.lookaheadDays, 30);
+  assert.equal(reservesSql.scopeType, 'Company');
+  assert.deepEqual(JSON.parse(reservesSql.reservesPolicies), spec.reservesPolicy.companies);
+  assert.match(reservesSql.sql, /UPDATE dp SET[\s\S]+FloorType = @floorType[\s\S]+FloorAmount = NULL[\s\S]+FloorMonths = @floorMonths/);
+  assert.match(reservesSql.sql, /__mj_BizAppsFPNA\.DistributionPolicy/);
+  assert.match(reservesSql.sql, /__mj_BizAppsAccounting\.CompanyProfile/);
   assert.ok(!existsSync(join(dir, 'targets.json')));
   assert.ok(existsSync(join(dir, 'closed')));
   assert.equal(run('--unknown').status, 1);
