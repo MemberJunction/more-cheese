@@ -1,7 +1,7 @@
 # 🧀 More Cheese — The International Cheese Federation (ICF)
 
 [![MemberJunction OpenApp](https://img.shields.io/badge/MemberJunction-OpenApp_6.3-2563eb.svg)](https://github.com/MemberJunction/MJ)
-[![Composed BizApps](https://img.shields.io/badge/Composed_BizApps-17_Apps-0f766e.svg)](docs/SHOWCASE_GUIDE.md#2-17-app-composed-architecture--data-flow-map)
+[![Composed BizApps](https://img.shields.io/badge/Composed_BizApps-18_Apps-0f766e.svg)](docs/SHOWCASE_GUIDE.md#2-18-app-composed-architecture--data-flow-map)
 [![Loom Corpus](https://img.shields.io/badge/Verified_FKs-230%2C540-d97706.svg)](docs/SHOWCASE_GUIDE.md#1-what-more-cheese-is--why-it-exists)
 [![Angular](https://img.shields.io/badge/Angular-21-dd0031.svg)](https://angular.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)](https://www.typescriptlang.org/)
@@ -9,17 +9,17 @@
 
 > **The Flagship Reference Implementation for Composable, AI-Native MemberJunction OpenApps**
 >
-> **More Cheese** models the fictional **International Cheese Federation (ICF)** — a global trade and professional association of artisan cheesemakers, creameries, affineurs, and industry partners headquartered in Madison, Wisconsin with chapters across North America and Europe. It demonstrates how **17 independent `@mj-biz-apps/*` OpenApps** compose with a thin, additive domain schema (`morecheese_members`), a multi-year causally simulated **[Loom](https://github.com/MemberJunction/loom)** universe, **16 native `MJ Docs` / `MJ Slides` / `MJ Sheets` artifacts**, and live **`Sage` AI Chief of Staff** orchestration.
+> **More Cheese** models the fictional **International Cheese Federation (ICF)** — a global trade and professional association of artisan cheesemakers, creameries, affineurs, and industry partners headquartered in Madison, Wisconsin with chapters across North America and Europe. It demonstrates how **18 independent `@mj-biz-apps/*` OpenApps** compose with a thin, additive domain schema (`morecheese_members`), a multi-year causally simulated **[Loom](https://github.com/MemberJunction/loom)** universe, **16 native `MJ Docs` / `MJ Slides` / `MJ Sheets` artifacts**, and live **`Sage` AI Chief of Staff** orchestration.
 
 > [!TIP]
 > ### 📖 Looking for the Full Walkthrough, Setup Recipes & All 29 Screenshots?
-> **Read the [Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** — featuring **29 HiDPI screenshots** across every app, **3 step-by-step installation paths** (OpenApp install, 17-app linked dev rig, and Loom simulation), **12 ready-to-run `Sage` AI prompts**, complete schema & artifact inventories, and troubleshooting.
+> **Read the [Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** — featuring **29 HiDPI screenshots** from the demo, **3 step-by-step installation paths** (OpenApp install, 18-app linked dev rig, and Loom simulation), **12 ready-to-run `Sage` AI prompts**, complete schema & artifact inventories, and troubleshooting.
 
 ![International Cheese Federation Home & Composed App Switcher](docs/images/guide/01-federation-home-app-switcher.png)
 
 ### Live Federation Scale at a Glance
 
-| `17` Composed BizApps | `230,540` Verified FKs | `125` Loom Directories | `224` Cryptographic Elections | `16` Native Docs / Slides / Sheets | `127` Curated SQL Queries |
+| `18` Composed BizApps | `230,540` Verified FKs | `125` Loom Directories | `224` Cryptographic Elections | `16` Native Docs / Slides / Sheets | `127` Curated SQL Queries |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | Unified MemberJunction 6.3 platform | `0` orphans across 4 FK tiers | `3,279` People · `641` Orgs · `$3.19M+` Orders | `5,373` ballots with SHA-256 rolls | `10,763` doc words · `390` live sheet formulas | Live `Data Explorer` + `Sage` AI tools |
 
@@ -27,7 +27,7 @@
 
 ## 🖼️ Visual Tour of the International Cheese Federation
 
-Below are **12 curated highlights** captured directly from a live 17-app More Cheese instance (`1440×900 @2x` HiDPI, signed in as ICF CEO *Marguerite Ashdown*). See **[all 29 screenshots and full chapter narratives in `docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md#4-deep-visual-walkthrough-of-every-functional-area-29-hidpi-screenshots)**.
+Below are **12 curated highlights** captured from a live More Cheese instance (`1440×900 @2x` HiDPI, signed in as ICF CEO *Marguerite Ashdown*). See **[all 29 screenshots and full chapter narratives in `docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md#4-deep-visual-walkthrough-of-every-functional-area-29-hidpi-screenshots)**.
 
 ### 1. Core CRM, Member Profiles & Revenue (`Common`, `MoreCheese`, `Orders`, `Accounting`, `Sonar`)
 
@@ -79,15 +79,15 @@ Below are **12 curated highlights** captured directly from a live 17-app More Ch
 
 ## 🏛️ Architectural Overview
 
-More Cheese demonstrates the **MemberJunction OpenApp Composable Architecture**: rather than building monolithic applications or hardcoding forks of core schemas, More Cheese sits as a thin, additive downstream extension (`morecheese_members`) on top of MemberJunction Core and **17 upstream BizApps foundations**.
+More Cheese demonstrates the **MemberJunction OpenApp Composable Architecture**: rather than building monolithic applications or hardcoding forks of core schemas, More Cheese sits as a thin, additive downstream extension (`morecheese_members`) on top of MemberJunction Core and **18 upstream BizApps foundations**.
 
 ```mermaid
 flowchart TD
     Core["MemberJunction 6.3 Core Platform<br/>Metadata · Security · GraphQL · MJ AI (Sage) · Library (Docs/Slides/Sheets)"]
 
-    subgraph BizApps["17 Composed Upstream @mj-biz-apps/* OpenApps"]
+    subgraph BizApps["18 Composed Upstream @mj-biz-apps/* OpenApps"]
         direction LR
-        CRM["Core & Finance<br/>Common · Orders<br/>Accounting · Sonar"]
+        CRM["Core & Finance<br/>Common · Orders<br/>Accounting · FP&A · Sonar"]
         Gov["Governance & Work<br/>Collaboration · Committees C4<br/>Voting · Tasks · Planning"]
         Rev["Commercial Ecosystem<br/>Sales · Contracts<br/>Marketplace · Referrals"]
         Eng["Member Experience<br/>Community · Forms<br/>Issues · Secure Messaging"]
@@ -120,7 +120,7 @@ flowchart TD
 | Setup Path | Best For | Entry Command | Full Instructions |
 |---|---|---|---|
 | **Path A — OpenApp Install** | Adding More Cheese to an existing MJ host | `mj app install https://github.com/MemberJunction/more-cheese` | [SHOWCASE_GUIDE §3 Path A](docs/SHOWCASE_GUIDE.md#path-a--one-command-openapp-install-mj-app-install) |
-| **Path B — Full 17-App Dev Rig** | Running all 17 BizApps + Spaces + Unified Inbox + Elections + Community + Artifacts from `next` | `scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com` | [SHOWCASE_GUIDE §3 Path B](docs/SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--17-sibling-bizapps) |
+| **Path B — Full 18-App Dev Rig** | Running all 18 BizApps, including [FP&A](docs/fpna-predictive-studio-showcase.md), with Spaces, Unified Inbox, Elections, Community and Artifacts from `next` | `scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com` | [SHOWCASE_GUIDE §3 Path B](docs/SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--18-sibling-bizapps) |
 | **Path C — Loom World Simulation** | Extending causal rules, appending monthly cycles & running all 21 CI gates | `npm run validate:loom && npm run generate` | [SHOWCASE_GUIDE §3 Path C](docs/SHOWCASE_GUIDE.md#path-c--re-running--extending-the-loom-causal-simulation--21-validation-gates) |
 
 ---
@@ -427,7 +427,7 @@ and the failure-mode table for a red run.
 ---
 
 > [!IMPORTANT]
-> ### Ready to Explore the Entire 17-App Federation?
+> ### Ready to Explore the Entire 18-App Federation?
 > Jump into the **[Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** for all **29 HiDPI screenshots**, **3 complete setup paths**, **12 live `Sage` AI executive prompts**, full entity & artifact tables, and troubleshooting.
 
 ---

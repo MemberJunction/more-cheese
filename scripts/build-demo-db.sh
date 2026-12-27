@@ -1,29 +1,36 @@
 #!/bin/zsh
 # build-demo-db.sh — build the More Cheese demo database from nothing: MJ, the BizApps it composes, collaboration and
-# voting, More Cheese's own schema and data, then its spaces, unified inbox, and elections.
+# voting, More Cheese's own schema and data, then its spaces, unified inbox, elections, and FP&A showcase.
 #
 # Install and upgrade normally run migrations only, but this demo also needs what no migration can carry: spaces have
-# to be created by their owners, Unified Inbox accounts/rules/threads must be seeded and synced, and elections run
-# through voting's engines (see load-spaces.mjs, load-inbox.mjs, and load-elections.mjs). Until bizapps-collaboration
-# and bizapps-voting are released and listed in mj-app.json, this script is how anyone other than the person who built
-# the demo gets one.
+# to be created by their owners, Unified Inbox accounts/rules/threads must be seeded and synced, elections run
+# through voting's engines, and FP&A forecasts use live data (see load-spaces.mjs, load-inbox.mjs, load-elections.mjs,
+# and load-fpna-showcase.mjs). Until bizapps-collaboration and bizapps-voting are released and listed in mj-app.json,
+# this script is how anyone other than the person who built the demo gets one.
 #
 # It needs an `mj dev workspace`: one parent folder holding MJ and the sibling repos below, built, with
-# @mj-biz-apps/collaboration-server and @mj-biz-apps/voting-server loaded through dynamicPackages.server in MJ's
-# mj.config.cjs (a local wiring edit, never committed to MJ). DB_* come from the environment or MJ's .env.
-# Whenever the `inbox` step is due (any `--from` up through `inbox`), INBOX_HMAC_SECRET is also required for
-# `load-inbox.mjs --sync`; it is resolved up front — before `create` drops the database — from the environment,
-# `<workspace>/MJ/packages/MJAPI/.env`, or `<workspace>/MJ/.env` (generate one with `openssl rand -hex 32` and add
-# `INBOX_HMAC_SECRET=<value>` to `packages/MJAPI/.env`, matching MJAPI).
+# @mj-biz-apps/collaboration-server, @mj-biz-apps/voting-server and @mj-biz-apps/fpna-server loaded through
+# dynamicPackages.server in MJ's mj.config.cjs (a local wiring edit, never committed to MJ). DB_* come from the
+# environment or MJ's .env. Whenever the `inbox` step is due (any `--from` up through `inbox`), INBOX_HMAC_SECRET is
+# also required for `load-inbox.mjs --sync`; it is resolved up front — before `create` drops the database — from the
+# environment, `<workspace>/MJ/packages/MJAPI/.env`, or `<workspace>/MJ/.env` (generate one with `openssl rand -hex 32`
+# and add `INBOX_HMAC_SECRET=<value>` to `packages/MJAPI/.env`, matching MJAPI).
 #
 #   scripts/build-demo-db.sh --ws ~/Projects/mj-spaces-ws --db MJ_MoreCheese_Demo [--presenter you@example.com]
-#                            [--logs ../demo-db-logs] [--from <step>]
+#                            [--logs ../demo-db-logs] [--from <step>] [--with-fpna] [--skip-ml] [--sidecar-url <url>]
 #
 # --presenter makes your own user as a copy of the template user (mj user clone), seats it where the template sits,
 # wires its Unified Inbox connected accounts (`Personal`, `Org Shared`, and `Native Virtual` Collaboration Spaces),
 # puts it on the open elections' rolls and gives it voting's Election Inspector role (so standards comments show
 # their writers). Sign in with that email afterwards. --from resumes at a step after a failure: create, mj, apps,
-# more-cheese, codegen, data, presenter, spaces, inbox, elections. The create step DROPS the database if it exists.
+# more-cheese, codegen, data, presenter, spaces, inbox, elections, fpna. The create step DROPS the database if it exists.
+# If MJAPI is offline, the build finishes and prints a --from fpna command to run after restarting MJAPI
+# against this database. --with-fpna and --from fpna always require the loader to succeed.
+# --sidecar-url sets the Predictive Studio v2 endpoint for the ML seed; MJAPI must also have
+# PREDICTIVE_STUDIO_SIDECAR_URL pointed at that same sidecar and a matching STORAGE_LOCAL_ROOT
+# (default ~/.memberjunction/storage) so Sobol+HiGHS optimization and trained model loading succeed.
+# --skip-ml loads treasury only (still needs MJAPI).
+# See docs/fpna-predictive-studio-showcase.md for setup.
 # Restart MJAPI when it finishes (with `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` and the same `INBOX_HMAC_SECRET`):
 # it caches what it read before the loaders' backdating.
 #
@@ -31,10 +38,10 @@
 
 set -u
 zmodload zsh/zutil
-zparseopts -D -E -A opt -ws: -db: -presenter: -logs: -from:
+zparseopts -D -E -F -A opt -ws: -db: -presenter: -logs: -from: -with-fpna -skip-ml -sidecar-url: || exit 2
 WS=${opt[--ws]:-}; DB=${opt[--db]:-}; PRESENTER=${opt[--presenter]:-}
 REPO=$PWD; LOGS=${opt[--logs]:-$REPO/../demo-db-logs}; FROM=${opt[--from]:-create}
-[[ -n $WS && -n $DB ]] || { echo "usage: scripts/build-demo-db.sh --ws <workspace> --db <database> [--presenter <email>]"; exit 2; }
+[[ -n $WS && -n $DB ]] || { echo "usage: scripts/build-demo-db.sh --ws <workspace> --db <database> [--presenter <email>] [--from <step>] [--with-fpna] [--skip-ml] [--sidecar-url <url>]"; exit 2; }
 [[ -f $REPO/mj-app.json && -d $WS/MJ ]] || { echo "run from the More Cheese repo root, with --ws holding MJ"; exit 2; }
 CALLER_INBOX_HMAC_SECRET=${INBOX_HMAC_SECRET:-}
 [[ -n ${DB_HOST:-} ]] || { set -a; source $WS/MJ/.env 2>/dev/null || source ~/Projects/MJ/.env; set +a; }
@@ -45,18 +52,18 @@ CLI=$WS/MJ/packages/MJCLI/bin/run.js
 
 # The apps in install order, each repo:schema.
 # Committees (C4 v6.3) depends on Common, Tasks, Collaboration, and Voting;
-# Sales depends on Common, Tasks, Accounting, Orders, and Contracts;
+# Sales depends on Common, Tasks, Accounting, Orders, and Contracts. FP&A follows Sales.
 # Planning & Referrals depend on Common and Tasks; Marketplace depends on Common and Orders.
 APPS=(common:__mj_BizAppsCommon tasks:__mj_BizAppsTasks accounting:__mj_BizAppsAccounting orders:__mj_BizAppsOrders
       collaboration:__mj_BizAppsCollaboration voting:__mj_BizAppsVoting committees:__mj_BizAppsCommittees
       forms:__mj_BizAppsForms community:__mj_BizAppsCommunity issues:__mj_BizAppsIssues sonar:__mj_BizAppsSonar
       secure-messaging:__mj_BizAppsSecureMessaging contracts:__mj_BizAppsContracts planning:__mj_BizAppsPlanning
-      sales:__mj_BizAppsSales marketplace:__mj_BizAppsMarketplace referrals:__mj_BizAppsReferrals)
+      sales:__mj_BizAppsSales fpna:__mj_BizAppsFPNA marketplace:__mj_BizAppsMarketplace referrals:__mj_BizAppsReferrals)
 # bizapps-issues' .mj-sync.json leaves its predictive-scoring folders out of directoryOrder, so a push takes them
 # alphabetically and saves the scoring binding before the ML model it names (an FK failure that rolls back the whole
 # push). The demo doesn't use Issues' predictive scoring, so those folders stay out until Issues orders them.
 typeset -A SKIP=(issues ml-model-scoring-bindings,ml-models,ml-training-pipelines,record-processes)
-STEPS=(create mj apps more-cheese codegen data presenter spaces inbox elections)
+STEPS=(create mj apps more-cheese codegen data presenter spaces inbox elections fpna)
 
 step() { echo; echo "===== $(date +%T) $1 ====="; }
 ok() { [[ $1 == 0 ]] || { echo "===== STOP: $2 failed (exit $1); log in $LOGS. Resume with --from $3 ====="; exit 1; }; }
@@ -227,6 +234,23 @@ fi
 if due elections; then
   step "elections (load-elections.mjs)"
   node scripts/load-elections.mjs --mj $WS/MJ $P > "$LOGS/load-elections.log" 2>&1; s=$?; tail -12 "$LOGS/load-elections.log"; ok $s "load-elections" elections
+fi
+if due fpna; then
+  FPNA_ARGS=()
+  (( ${+opt[--sidecar-url]} )) && FPNA_ARGS+=(--sidecar-url "${opt[--sidecar-url]}")
+  (( ${+opt[--skip-ml]} )) && FPNA_ARGS+=(--skip-ml)
+  api=${MJAPI_URL:-http://localhost:${GRAPHQL_PORT:-4000}}
+  if [[ $FROM != fpna && ${+opt[--with-fpna]} == 0 ]] && ! curl -sf --max-time 2 "${api%/}/healthcheck" >/dev/null; then
+    step "NOTICE: $DB is built. FP&A deferred because MJAPI is not ready at $api."
+    print -r -- "Restart MJAPI with DB_DATABASE=$DB, then resume from the More Cheese root:"
+    resume=(scripts/build-demo-db.sh --ws "$WS" --db "$DB" --from fpna "${P[@]}" "${FPNA_ARGS[@]}")
+    (( ${+opt[--logs]} )) && resume+=(--logs "$LOGS")
+    print -r -- "${(@q)resume}"
+    exit 0
+  fi
+  step "FP&A showcase (load-fpna-showcase.mjs)"
+  node scripts/load-fpna-showcase.mjs --mj "$WS/MJ" --fpna "$WS/bizapps-fpna" "${P[@]}" "${FPNA_ARGS[@]}" > "$LOGS/load-fpna-showcase.log" 2>&1
+  s=$?; tail -12 "$LOGS/load-fpna-showcase.log"; ok $s "load-fpna-showcase" fpna
 fi
 
 step "done: $DB is built. Restart MJAPI against it (DB_DATABASE=$DB MJ_MOCK_COMM_DIR=$REPO/data/inbox with the same INBOX_HMAC_SECRET) before signing in."
