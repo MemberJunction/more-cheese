@@ -23,8 +23,8 @@ Every committed screenshot in `docs/images/guide/*.png` must satisfy all six cri
 
 Never run screenshot captures against a shared dev database or occupied ports. Stand up an isolated database and server pair:
 
-1. **Create a clean linked workspace** holding `MJ@next`, the 17 BizApps declared in `mj-app.json`, and `more-cheese` (see [`docs/SHOWCASE_GUIDE.md`](SHOWCASE_GUIDE.md) Path B).
-2. **Build the full Loom + Spaces + Elections + Community database:**
+1. **Create a clean linked workspace** holding `MJ@next`, the 17 BizApps declared in `mj-app.json`, and `more-cheese` (see [`docs/SHOWCASE_GUIDE.md`](SHOWCASE_GUIDE.md) Path B), with `INBOX_HMAC_SECRET` (generated via `openssl rand -hex 32`) and `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` set in `MJ/packages/MJAPI/.env`.
+2. **Build the full Loom + Spaces + Unified Inbox + Elections + Community database:**
 
    ```sh
    scripts/build-demo-db.sh \

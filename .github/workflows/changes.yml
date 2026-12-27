@@ -44,6 +44,9 @@ jobs:
           node scripts/build-spaces-plan.mjs --check
           node scripts/build-elections-plan.mjs --check
 
+      - name: Unified Inbox demo dataset is valid and canonically aligned
+        run: npm run inbox:validate
+
       # The release-version rule only ever runs on the release commit, where a mistake is
       # most expensive and least recoverable — so its fixtures run here, on every PR, rather
       # than waiting for publish.yml to be the first thing that exercises them.
