@@ -409,7 +409,10 @@ test('seedInboxWithProvider --sync succeeds for an Owner second presenter under 
     );
 });
 
-test('build-demo-db.sh checks INBOX_HMAC_SECRET before create drops the database', () => {
+test('build-demo-db.sh checks INBOX_HMAC_SECRET before create drops the database', (t) => {
+    if (spawnSync('zsh', ['--version']).error?.code === 'ENOENT') {
+        return t.skip('zsh is unavailable for the build-demo-db.sh CLI test');
+    }
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'build-demo-db-preflight-'));
     try {
         const fakeWs = path.join(tmp, 'ws');
