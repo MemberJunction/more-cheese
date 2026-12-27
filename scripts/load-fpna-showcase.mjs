@@ -28,6 +28,26 @@ export const ICF_FPNA_SHOWCASE_SPEC = Object.freeze({
     { code: 'ICF-LAB', city: 'Burlington', currency: 'USD' },
   ],
   assumptionSets: ['Production', 'Base', 'Outperform', 'Downside'],
+  // ICF nonprofit monthly Reserves Distribution Policy: sweep cash above the
+  // forecasted 30-day high-water mark of 2× monthly operating expenses into reserves.
+  reservesPolicy: {
+    name: 'ICF Nonprofit 2× OpEx Monthly Reserves Policy',
+    cadence: 'monthly',
+    floorType: 'MonthsOfOpex',
+    floorMonths: 2,
+    lookaheadDays: 30,
+    scopeType: 'Company',
+    distributionYearStartMonth: 1,
+    distributionYearStartDay: 1,
+    openingCashMaxAgeDays: 14,
+    effectiveFrom: '2026-01-01T00:00:00Z',
+    companies: [
+      { code: 'ICF-HQ', currency: 'USD', monthlyOpexBaseline: 215000 },
+      { code: 'ICF-EU', currency: 'EUR', monthlyOpexBaseline: 90000 },
+      { code: 'ICF-LAB', currency: 'USD', monthlyOpexBaseline: 46500 },
+    ],
+    notes: 'Nonprofit 2× monthly OpEx reserves sweep: cash above the forecasted high-water mark of 2× monthly operating expenses sweeps monthly into ICF reserves.',
+  },
   brandKitId: 'D862EB80-5635-5870-A342-C85C173EF39B',
   brandKitName: 'ICF Artisan Heritage Brand Kit',
   // FY27 Model 4 MILP candidates use FP&A's CapitalCandidateSpec. All amounts are
@@ -136,9 +156,101 @@ export function validateShowcasePrerequisites(paths, { skipMl = false } = {}, ha
   }
 }
 
+export function validateReservesDistributionPolicy(policy, entities = ICF_FPNA_SHOWCASE_SPEC.entities) {
+  if (!policy || typeof policy !== 'object') {
+    throw new Error('Reserves distribution policy must be an object');
+  }
+  if (policy.cadence !== 'monthly') {
+    throw new Error(`Reserves distribution policy cadence must be 'monthly' (got ${policy.cadence})`);
+  }
+  if (policy.floorType !== 'MonthsOfOpex') {
+    throw new Error(`Reserves distribution policy floorType must be 'MonthsOfOpex' (got ${policy.floorType})`);
+  }
+  if (typeof policy.floorMonths !== 'number' || !Number.isFinite(policy.floorMonths) || policy.floorMonths <= 0) {
+    throw new Error('Reserves distribution policy floorMonths must be a positive number');
+  }
+  if (!Number.isInteger(policy.lookaheadDays) || policy.lookaheadDays <= 0) {
+    throw new Error('Reserves distribution policy lookaheadDays must be a positive integer');
+  }
+  if (!Number.isInteger(policy.distributionYearStartMonth) || policy.distributionYearStartMonth < 1 || policy.distributionYearStartMonth > 12) {
+    throw new Error('Reserves distribution policy distributionYearStartMonth must be 1..12');
+  }
+  if (!Number.isInteger(policy.distributionYearStartDay) || policy.distributionYearStartDay < 1 || policy.distributionYearStartDay > 28) {
+    throw new Error('Reserves distribution policy distributionYearStartDay must be 1..28');
+  }
+  if (!Number.isInteger(policy.openingCashMaxAgeDays) || policy.openingCashMaxAgeDays <= 0) {
+    throw new Error('Reserves distribution policy openingCashMaxAgeDays must be a positive integer');
+  }
+  if (typeof policy.effectiveFrom !== 'string' || Number.isNaN(Date.parse(policy.effectiveFrom))) {
+    throw new Error('Reserves distribution policy effectiveFrom must be a valid ISO timestamp');
+  }
+  if (!Array.isArray(policy.companies) || policy.companies.length === 0) {
+    throw new Error('Reserves distribution policy requires at least one company baseline');
+  }
+  const entityByCode = new Map(entities.map((e) => [e.code, e]));
+  const seen = new Set();
+  for (const row of policy.companies) {
+    const entity = entityByCode.get(row?.code);
+    if (!entity) throw new Error(`Unknown reserves policy company code: ${row?.code}`);
+    if (seen.has(row.code)) throw new Error(`Duplicate reserves policy company code: ${row.code}`);
+    if (row.currency !== entity.currency) {
+      throw new Error(`Reserves policy currency mismatch for ${row.code}: expected ${entity.currency}, got ${row.currency}`);
+    }
+    if (typeof row.monthlyOpexBaseline !== 'number' || !Number.isFinite(row.monthlyOpexBaseline) || row.monthlyOpexBaseline <= 0) {
+      throw new Error(`Reserves policy monthlyOpexBaseline for ${row.code} must be positive`);
+    }
+    seen.add(row.code);
+  }
+  for (const entity of entities) {
+    if (!seen.has(entity.code)) {
+      throw new Error(`Reserves distribution policy is missing ICF entity ${entity.code}`);
+    }
+  }
+  return policy;
+}
+
+/**
+ * Compute the monthly reserve sweep above the forecasted high-water mark of
+ * `floorMonths × monthlyOpexBaseline` (2× monthly OpEx for ICF).
+ */
+export function computeMonthlyReserveSweep(policy, companyCode, forecastedMinCash) {
+  validateReservesDistributionPolicy(policy);
+  if (typeof forecastedMinCash !== 'number' || !Number.isFinite(forecastedMinCash)) {
+    throw new Error('forecastedMinCash must be a finite number');
+  }
+  const company = policy.companies.find((c) => c.code === companyCode);
+  if (!company) throw new Error(`Unknown ICF company code: ${companyCode}`);
+  const highWaterMarkFloor = Number((policy.floorMonths * company.monthlyOpexBaseline).toFixed(4));
+  const sweepAmount = Number(Math.max(0, forecastedMinCash - highWaterMarkFloor).toFixed(4));
+  return {
+    companyCode: company.code,
+    currency: company.currency,
+    monthlyOpexBaseline: company.monthlyOpexBaseline,
+    floorMonths: policy.floorMonths,
+    highWaterMarkFloor,
+    forecastedMinCash,
+    sweepAmount,
+  };
+}
+
 export function buildFpnaSeedPlan(opts, paths = resolveRepoPaths(opts), jsonOut = '<temp>/board-pack.json') {
-  const { brandKitId, boardPack } = ICF_FPNA_SHOWCASE_SPEC;
-  const steps = [{ id: 'treasury', script: paths.seedScript, args: [] }];
+  const { brandKitId, boardPack, reservesPolicy } = ICF_FPNA_SHOWCASE_SPEC;
+  validateReservesDistributionPolicy(reservesPolicy);
+  const steps = [
+    { id: 'treasury', script: paths.seedScript, args: [] },
+    {
+      id: 'reserves-policy',
+      name: reservesPolicy.name,
+      cadence: reservesPolicy.cadence,
+      floorType: reservesPolicy.floorType,
+      floorMonths: reservesPolicy.floorMonths,
+      lookaheadDays: reservesPolicy.lookaheadDays,
+      companies: reservesPolicy.companies.map((c) => ({
+        ...c,
+        highWaterMarkFloor: c.monthlyOpexBaseline * reservesPolicy.floorMonths,
+      })),
+    },
+  ];
   if (!opts.skipMl) {
     // The sibling seed must version the same ICF doc and slides IDs on reruns.
     // Collaboration homes, anchors and grants are keyed by those IDs, never by title.
@@ -380,6 +492,83 @@ async function preflight(sql, pool, env, opts) {
   }
 }
 
+// Idempotently enforce ICF's nonprofit 2× monthly OpEx Reserves Distribution Policy
+// across all three ICF companies (updating active rows in-place so existing
+// DistributionBatch foreign keys stay intact).
+const APPLY_RESERVES_POLICY_SQL = `
+  SET NOCOUNT ON;
+  SET XACT_ABORT ON;
+  BEGIN TRANSACTION;
+
+  DECLARE @desired TABLE (
+    CompanyCode nvarchar(50) PRIMARY KEY,
+    CompanyID uniqueidentifier NOT NULL,
+    MonthlyOpexBaseline decimal(19, 4) NOT NULL
+  );
+
+  INSERT @desired (CompanyCode, CompanyID, MonthlyOpexBaseline)
+    SELECT j.code, cp.ID, j.monthlyOpexBaseline
+    FROM OPENJSON(@reservesPolicies) WITH (
+      code nvarchar(50) '$.code',
+      monthlyOpexBaseline decimal(19, 4) '$.monthlyOpexBaseline'
+    ) j
+    JOIN __mj_BizAppsAccounting.CompanyProfile cp ON cp.CompanyCode = j.code;
+
+  IF (SELECT COUNT(*) FROM @desired) <> (SELECT COUNT(*) FROM OPENJSON(@reservesPolicies))
+    THROW 50005, 'Missing ICF company profile for Reserves Distribution Policy. Run treasury seed first.', 1;
+
+  UPDATE dp SET
+    FloorType = @floorType,
+    FloorAmount = NULL,
+    FloorMonths = @floorMonths,
+    MonthlyOpexBaseline = d.MonthlyOpexBaseline,
+    LookaheadDays = @lookaheadDays,
+    DistributionYearStartMonth = @yearStartMonth,
+    DistributionYearStartDay = @yearStartDay,
+    OpeningCashMaxAgeDays = @openingCashMaxAgeDays,
+    ScopeType = @scopeType,
+    Status = 'Active'
+  FROM __mj_BizAppsFPNA.DistributionPolicy dp
+  JOIN @desired d ON d.CompanyID = dp.CompanyID
+  WHERE dp.Status = 'Active';
+
+  INSERT __mj_BizAppsFPNA.DistributionPolicy
+    (ID, CompanyID, FloorType, FloorAmount, FloorMonths, MonthlyOpexBaseline,
+     LookaheadDays, DistributionYearStartMonth, DistributionYearStartDay,
+     EffectiveFrom, OpeningCashMaxAgeDays, ScopeType, Status)
+    SELECT NEWID(), d.CompanyID, @floorType, NULL, @floorMonths, d.MonthlyOpexBaseline,
+      @lookaheadDays, @yearStartMonth, @yearStartDay,
+      @effectiveFrom, @openingCashMaxAgeDays, @scopeType, 'Active'
+    FROM @desired d
+    WHERE NOT EXISTS (
+      SELECT 1 FROM __mj_BizAppsFPNA.DistributionPolicy dp WITH (UPDLOCK, HOLDLOCK)
+      WHERE dp.CompanyID = d.CompanyID AND dp.Status = 'Active'
+    );
+
+  COMMIT TRANSACTION;
+  SELECT CompanyCode, MonthlyOpexBaseline, (MonthlyOpexBaseline * @floorMonths) AS ReserveFloor
+  FROM @desired
+  ORDER BY CompanyCode;
+`;
+
+async function applyReservesDistributionPolicy(sql, pool, policy) {
+  validateReservesDistributionPolicy(policy);
+  const { recordset } = await pool.request()
+    .input('reservesPolicies', sql.NVarChar(sql.MAX), JSON.stringify(policy.companies))
+    .input('floorType', sql.NVarChar(20), policy.floorType)
+    .input('floorMonths', sql.Decimal(9, 4), policy.floorMonths)
+    .input('lookaheadDays', sql.Int, policy.lookaheadDays)
+    .input('yearStartMonth', sql.TinyInt, policy.distributionYearStartMonth)
+    .input('yearStartDay', sql.TinyInt, policy.distributionYearStartDay)
+    .input('openingCashMaxAgeDays', sql.Int, policy.openingCashMaxAgeDays)
+    .input('scopeType', sql.NVarChar(20), policy.scopeType)
+    .input('effectiveFrom', sql.DateTimeOffset, new Date(policy.effectiveFrom))
+    .query(APPLY_RESERVES_POLICY_SQL);
+  console.log(
+    `Applied ${policy.name} (${policy.floorMonths}× OpEx, ${policy.lookaheadDays}-day monthly sweep) across ${recordset.length} ICF companies.`,
+  );
+}
+
 async function linkBoardPack(sql, pool, step, artifacts) {
   const { recordset } = await pool.request()
     .input('spaces', sql.NVarChar(sql.MAX), JSON.stringify(step.spaces))
@@ -449,8 +638,9 @@ async function main() {
     if (!opts.skipMl) temp = mkdtempSync(join(tmpdir(), 'icf-fpna-'));
     const jsonOut = temp && join(temp, 'board-pack.json');
     const { steps } = buildFpnaSeedPlan(opts, paths, jsonOut);
-    const [treasury, ml, link] = steps;
+    const [treasury, , ml, link] = steps;
     await runSeed(treasury, paths, env);
+    await applyReservesDistributionPolicy(sql, pool, ICF_FPNA_SHOWCASE_SPEC.reservesPolicy);
     if (opts.skipMl) {
       console.log('Treasury only (--skip-ml). Skipped training, board pack generation and linking.');
       return;

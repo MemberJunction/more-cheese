@@ -76,15 +76,26 @@ the demo database before presenting.
 `bizapps-fpna/scripts/seed-more-cheese-fpna.mjs` upserts the three companies and
 the Production, Base, Outperform and Downside assumption sets on the CASH plan.
 
-| Company | Location | Opening cash |
-| --- | --- | ---: |
-| ICF-HQ | Madison | USD 685,000 |
-| ICF-EU | Basel | EUR 340,000 |
-| ICF-LAB | Burlington | USD 192,500 |
+| Company | Location | Opening cash | Monthly OpEx baseline | 2× OpEx reserve floor |
+| --- | --- | ---: | ---: | ---: |
+| ICF-HQ | Madison | USD 685,000 | USD 215,000 | USD 430,000 |
+| ICF-EU | Basel | EUR 340,000 | EUR 90,000 | EUR 180,000 |
+| ICF-LAB | Burlington | USD 192,500 | USD 46,500 | USD 93,000 |
+
+### ICF nonprofit `2× OpEx` monthly Reserves Distribution Policy
+
+Immediately after the treasury seed runs (on both full runs and `--skip-ml` runs),
+`scripts/load-fpna-showcase.mjs` applies ICF's nonprofit **2× OpEx monthly Reserves
+Distribution Policy** across all three legal entities (`FloorType = 'MonthsOfOpex'`,
+`FloorMonths = 2`, `LookaheadDays = 30`, `ScopeType = 'Company'`). Each month,
+operating cash projected above the forecasted 30-day high-water mark of **2× monthly
+operating expenses** is eligible to sweep into ICF's designated federation reserves
+and endowments while preserving a two-month operating cushion.
 
 In **FP&A → Cash Flow**, compare opening balances, budgets and the weekly cash
 floor. Inspect the bridge from the seed snapshot to the weekly snapshot, then the
-HQ distribution batch pending approval when headroom allows.
+HQ distribution batch pending approval when headroom above the 2× OpEx reserve floor
+allows.
 
 `bizapps-fpna/scripts/seed-more-cheese-fpna-ml.mjs` owns live Predictive Studio v2
 training, calibration and the seven FP&A actions. No model weights ship with
