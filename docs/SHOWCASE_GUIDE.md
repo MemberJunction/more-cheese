@@ -574,7 +574,7 @@ Six full-length ICF research publications (`1,512–2,470` words each) ship in `
 
 #### 8.3 Executive Board Decks & Conference Keynotes (`MJ Slides` — 5 Structured 16:9 Decks)
 
-Five `SlideDeckEngine`-validated presentations (`9–10` slides each) ship in `metadata/artifacts/slides/` with custom ICF brand palettes (*ICF Executive Board Governance Theme* and *ICF Midnight Cellar & Harvest Gold*), 16:9 structured layouts (`Title`, `BigNumber` 2×2 KPI grids, `TwoColumn`, `Comparison`, `Quote`), and full presenter notes — including the **Q4 2026 Executive Board Financial, Endowment & Strategic Plan Review** (shown below), **ICF 2026 Annual Conference Keynote**, **World Cheese Cup 2026 Judge Calibration Masterclass**, **ICF-STD-101 v2.0 Scientific Briefing**, and **FY2027 Commercial & Marketplace Growth Strategy**.
+Five `SlideDeckEngine`-validated presentations (`12–14` slides each, **`64 / 64` slides at `✓ Optimal · 0 Overflow`**) ship in `metadata/artifacts/slides/` bound to the **ICF Artisan Heritage Brand Kit v2** with paired surface-matched logos (`ForLightSurface` + `ForDarkSurface`), 4 distinct brand aesthetics (*Plenary Dark*, *Executive Board Light*, *Warm Ivory World Cheese Cup*, and *Scientific Navy/Teal*), full MJ Slides v2 editorial layouts (`Title` Hero Covers, 4-card `KpiStrip`, dramatic `SectionHeader` dividers, `BigNumber`, connected 4-node `Timeline`, `Comparison`, `TwoColumn`, executive Markdown tables, `FullBleedImage`, `Quote`, and live embedded `EntityView`/`SavedQuery` blocks), and rich presenter notes — including the **Q4 2026 Executive Board Financial, Endowment & Strategic Plan Review** (shown below), **ICF 2026 Annual Conference Keynote**, **World Cheese Cup 2026 Judge Calibration Masterclass**, **ICF-STD-101 v2.0 Scientific Briefing**, and **FY2027 Commercial & Marketplace Growth Strategy**.
 
 ![Executive Board Deck in MJ Slides](./images/guide/28-mj-slides-conference-keynote.png)
 
@@ -638,11 +638,11 @@ Every artifact below ships directly in `metadata/artifacts/`, is synced into `MJ
 | **MJ Doc** | `docs/whey-valorization-biogas-heat-recovery-2026.md` | `ICF-RES-2026-04` — Anaerobic whey digester CAPEX/payback & chiller heat recovery for mid-scale creameries |
 | **MJ Doc** | `docs/sensory-defect-lexicon-gc-proteolysis-2026.md` | `ICF-RES-2026-05` — Standardized sensory defect scoring lexicon paired with GC-MS proteolysis benchmarks |
 | **MJ Doc** | `docs/nextgen-creamery-succession-apprentice-study-2026.md` | `ICF-RES-2026-06` — Creamery ownership succession, cooperative buyouts & affineur apprentice retention |
-| **MJ Slides** | `slides/q4-2026-executive-board-review.json` | 10-slide 16:9 Governance deck — Q4 financial close, endowment reserve, strategic plan & renewals |
-| **MJ Slides** | `slides/icf-2026-annual-conference-keynote.json` | 10-slide 16:9 Keynote — ICF 2026 Annual Congress state-of-the-federation plenary deck |
-| **MJ Slides** | `slides/world-cheese-cup-2026-judge-calibration.json` | 10-slide training deck — Blind sensory calibration, scoring rubrics & medal cutoffs |
-| **MJ Slides** | `slides/icf-std-101-v2-scientific-briefing.json` | 9-slide technical briefing — Raw-milk aging equivalence evidence for `ICF-STD-101 v2.0` |
-| **MJ Slides** | `slides/fy2027-commercial-marketplace-strategy.json` | 9-slide commercial deck — Corporate sponsorship tiers, Artisan Marketplace GMV & referral growth |
+| **MJ Slides** | `slides/q4-2026-executive-board-review.json` | 14-slide 16:9 Governance deck — Hero Cover, 4-card KPI Strip, live Combo & Pie embeds, Section Divider, pending AI suggestion, risk register & voting motions |
+| **MJ Slides** | `slides/icf-2026-annual-conference-keynote.json` | 13-slide 16:9 Plenary Dark keynote — Midnight Cellar Hero Cover, 4-card KPI Strip, Section Divider, BigNumber, 4-node Timeline & live Map/Query embeds |
+| **MJ Slides** | `slides/world-cheese-cup-2026-judge-calibration.json` | 13-slide Warm Ivory masterclass — 100-point rubric, 5-vial GC-MS table, terroir vs. defect comparison, live Medals Pivot & Bar Chart embeds |
+| **MJ Slides** | `slides/icf-std-101-v2-scientific-briefing.json` | 12-slide Scientific Navy/Teal briefing — Raw-milk hurdle kinetics (`R² = 0.884` vs. `R² = 0.312`), 3-pathway matrix, live Advocacy Timeline & 4-node ratification roadmap |
+| **MJ Slides** | `slides/fy2027-commercial-marketplace-strategy.json` | 12-slide commercial deck — `$16.5M` Marketplace GMV, `$1.18M` sponsorship pipeline, live Deals Kanban & Revenue Query embeds & 90-day 4-node launch plan |
 | **MJ Sheets** | `sheets/fy2026-2027-icf-consolidated-budget.json` | 4-tab live operating budget (`$6.84M` → `$8.07M`), cross-sheet dues rollups, endowment model & charts |
 | **MJ Sheets** | `sheets/farmstead-creamery-unit-economics.json` | 4-tab creamery P&L simulator — milk yield, affinage shrink, cold-chain freight & wholesale margin |
 | **MJ Sheets** | `sheets/icf-membership-retention-sponsorship-tracker.json` | 4-tab cohort retention, chapter renewal forecasting & corporate sponsorship revenue tracker |
