@@ -1,7 +1,27 @@
 {
   "entity": "MJ: ML Training Pipelines",
   "filePattern": "**/.*.json",
-  "defaults": {
-    "Status": "Published"
+  "pull": {
+    "createNewFileIfNotFound": true,
+    "newFileName": ".ps-model-rebuild.json",
+    "appendRecordsToExistingFile": false,
+    "updateExistingRecords": true,
+    "excludeFields": [
+      "__mj_CreatedAt",
+      "__mj_UpdatedAt",
+      "__mj_DeletedAt"
+    ],
+    "ignoreNullFields": true,
+    "ignoreVirtualFields": true,
+    "lookupFields": {
+      "TargetEntityID": {
+        "entity": "MJ: Entities",
+        "field": "Name"
+      },
+      "AlgorithmID": {
+        "entity": "MJ: ML Algorithms",
+        "field": "Name"
+      }
+    }
   }
 }

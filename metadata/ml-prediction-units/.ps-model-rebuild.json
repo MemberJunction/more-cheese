@@ -1,0 +1,30 @@
+[
+  {
+    "fields": {
+      "LineageRootID": "2CD30970-BB54-4E0F-B275-84017F882EBE",
+      "Version": 1,
+      "Name": "MoreCheese: Member Renewal Signals — RenewalOutcome unit",
+      "Description": "Drafted by the Model Development Agent from the plan's target (MoreCheese: Member Renewal Signals.RenewalOutcome).",
+      "UnitRows": "{\"decisionDate\":{\"advance\":\"each-run\",\"date\":\"2026-12-15\",\"kind\":\"fixed\"},\"filter\":[],\"grainEntity\":\"MoreCheese: Member Renewal Signals\",\"kind\":\"grain\"}",
+      "LabelRule": "{\"column\":\"RenewalOutcome\",\"kind\":\"column\"}",
+      "LabelWindowDays": 1,
+      "LabelGapDays": 0,
+      "TaskType": "{\"adverseIndex\":0,\"classOrder\":[\"Lapsed\",\"Renewed\"],\"kind\":\"binary\"}",
+      "LabelVersion": 1,
+      "Censoring": "{\"cutoff\":{\"at\":\"2026-12-16\",\"kind\":\"fixed\"},\"rule\":\"exclude-unresolved\"}",
+      "ChangeHistoryPolicy": "{\"externalSourceRows\":\"ineligible\",\"onUncoveredRow\":\"exclude-and-count\"}",
+      "GroupKey": "PersonID",
+      "DecisionSpec": "{\"action\":\"review\",\"actorRole\":\"analyst\",\"capacityPerPeriod\":null,\"period\":\"month\"}",
+      "IncumbentHeuristic": "{\"kind\":\"none\"}",
+      "AuthoredBy": "{\"kind\":\"system\",\"component\":\"pipeline-builder\"}",
+      "SkipEmbeddings": false
+    },
+    "primaryKey": {
+      "ID": "2CD30970-BB54-4E0F-B275-84017F882EBE"
+    },
+    "sync": {
+      "lastModified": "2026-12-15T23:22:24.843Z",
+      "checksum": "f8ddcb4ff83876085948544790e0a79c75fc7bb9241f81f9be6fd3bdcb873f26"
+    }
+  }
+]

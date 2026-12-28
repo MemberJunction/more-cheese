@@ -1,0 +1,26 @@
+[
+  {
+    "primaryKey": {
+      "ID": "A93F4310-3A1A-409C-BA17-9522AF747A8F"
+    },
+    "fields": {
+      "Name": "MoreCheese: Score Member Renewal Signals (PS)",
+      "Description": "Scores every Member Renewal Signals row with the rebuilt Member Renewal Risk pipeline (88F21AF6-E859-49A9-96BF-52E1F49D7C50). Opts in to Predictive Studio auto-train: on a fresh install (or whenever the pipeline has no reusable Published artifact on this server) the first run trains, evaluates, publishes and binds the model, then scores.",
+      "EntityID": "@lookup:MJ: Entities.Name=MoreCheese: Member Renewal Signals",
+      "Status": "Active",
+      "WorkType": "ML Model",
+      "ScopeType": "Filter",
+      "ScopeFilter": "(1=1)",
+      "OnChangeEnabled": false,
+      "ScheduleEnabled": true,
+      "CronExpression": "0 3 * * *",
+      "Timezone": "UTC",
+      "OnDemandEnabled": true,
+      "SkipUnchanged": false,
+      "BatchSize": 100,
+      "MaxConcurrency": 1,
+      "SkipEmbeddings": false,
+      "Configuration": "{\"primaryKeyField\":\"ID\",\"autoTrain\":{\"pipelineId\":\"88F21AF6-E859-49A9-96BF-52E1F49D7C50\",\"binding\":{\"featureName\":\"Identify members at risk of not renewing their membership at their next renew… (PS)\",\"mode\":\"Scheduled\"}}}"
+    }
+  }
+]
