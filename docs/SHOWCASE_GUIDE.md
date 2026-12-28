@@ -17,7 +17,7 @@
    - [Path A — One-Command OpenApp Install (`mj app install`)](#path-a--one-command-openapp-install-mj-app-install)
    - [Path B — Full Linked Multi-Repo Developer Setup (`next` against `MJ@next` & 18 Sibling BizApps)](#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--18-sibling-bizapps)
    - [Path C — Re-Running & Extending the Loom Causal Simulation + 21 Validation Gates](#path-c--re-running--extending-the-loom-causal-simulation--21-validation-gates)
-4. [Deep Visual Walkthrough of Every Functional Area (29 HiDPI Screenshots)](#4-deep-visual-walkthrough-of-every-functional-area-29-hidpi-screenshots)
+4. [Deep Visual Walkthrough of Every Functional Area (36 HiDPI Screenshots)](#4-deep-visual-walkthrough-of-every-functional-area-29-hidpi-screenshots)
    - [Chapter 1 — Federation Overview & Core Member CRM (`Home`, `MoreCheese`, `Common`)](#chapter-1--federation-overview--core-member-crm-home-morecheese-common)
    - [Chapter 2 — Commerce, General Ledger & Member Engagement Intelligence (`Orders`, `Accounting`, `Sonar`)](#chapter-2--commerce-general-ledger--member-engagement-intelligence-orders-accounting-sonar)
    - [Chapter 3 — Governance, Spaces, Committees v6.3 C4 & Democratic Voting (`Collaboration`, `Committees`, `Voting`)](#chapter-3--governance-spaces-committees-v63-c4--democratic-voting-collaboration-committees-voting)
@@ -352,7 +352,7 @@ npm run build:site                    # Builds the 1,553-file ICF public static 
 
 ---
 
-## 4. Deep Visual Walkthrough of Every Functional Area (29 HiDPI Screenshots)
+## 4. Deep Visual Walkthrough of Every Functional Area (36 HiDPI Screenshots)
 
 Every screenshot below was captured live at **`1440×900 @2x`** Retina resolution in the linked More Cheese workspace, authenticated as **Marguerite Ashdown** (CEO, International Cheese Federation).
 
@@ -570,6 +570,8 @@ Six full-length ICF research publications (`1,512–2,470` words each) ship in `
 5. **`ICF-RES-2026-05`** — *ICF Sensory Defect Lexicon & Gas-Chromatography Proteolysis Benchmark*
 6. **`ICF-RES-2026-06`** — *Next-Generation Creamery Succession, Cooperative Buyouts & Apprentice Retention Study*
 
+In **MJ Docs Studio**, `ICF-RES-2026-01` renders with the custom **ICF Brand Kit masthead**, an interactive **Document Outline** surfacing `2` live governed MJ Blocks (`ICF Advocacy & Policy`, `Committee Term Roster`), real-time Yjs presence (`CD`), **`● Suggesting View`**, and **`Review 2`** inline margin comments:
+
 ![Publication-Grade Research Report in MJ Docs](./images/guide/27-mj-docs-research-report.png)
 
 #### 8.3 Executive Board Decks & Conference Keynotes (`MJ Slides` — 5 Structured 16:9 Decks)
@@ -582,8 +584,57 @@ Five `SlideDeckEngine`-validated presentations (`12–14` slides each, **`64 / 6
 
 Five `SpreadsheetEngine`-validated 4-tab workbooks ship in `metadata/artifacts/sheets/` with **`390` live formulas (`0` errors)** and **`14` live Range Charts** — highlighted below by **`FY2026–2027 ICF Consolidated Operating Budget, Chapter Dues & Endowment Reserve Model`** (`Executive Summary`, `Chapter Dues`, `Program Expenses`, `Endowment Reserve`), showing cross-sheet dues rollups (`$2,880,000.00` → `$3,157,000.00`, `+9.6%`), total operating revenue (`$6,840,000.00` → `$8,067,000.00`, `+17.9%`), and a live `ICF Revenue Engines` comparison bar chart.
 
+In **MJ Sheets Studio**, the 4-tab operating budget surfaces **39 live formulas**, an inline AI cell suggestion on **`C6`** (`$1,040,000.00 → $1,120,000.00`, `+$80k`), the collapsible right-docked **`Charts & Model Insights`** inspector, and a floating **`ICF Revenue Engines: FY26 Forecast vs FY27 Budget ($)`** comparison bar chart (`$2.88M` vs `$3.16M`):
+
 ![Multi-Tab Operating Budget & Live Range Chart in MJ Sheets](./images/guide/29-mj-sheets-consolidated-budget.png)
 
+---
+
+### Chapter 9 — Unified Inbox, Workflow Studio, Core Analytical Charts, Split Drawers, FP&A Reserves Policy & Slides Presenter View
+
+The newest MemberJunction platform capabilities shine directly on the International Cheese Federation dataset — captured live as Executive Director **Claire Dubois** (`demo.user@morecheese.org`):
+
+#### 9.1 Unified Inbox & Deterministic Front Door (`Inbox`, `Common`, `Sales`)
+
+Claire's **Unified Inbox** brings **Email, Calendar, Slack, Microsoft Teams**, an Org Shared mailbox (`members@morecheese.org`), and native **MJ Collaboration Spaces** into one zero-flash workspace backed by **`MJ: User Views`** (`Inbox`, `Needs Reply`, `Starred`, `Snoozed`, `Archive`, `Sent`). Opening **Lukas Brenner**'s Platinum Equipment Pavilion thread (**`ICF-SPN-2026-001`** — *Alpine Vat & Curd Systems*) immediately computes deterministic `$0` Front Door context: explicit cross-system discrepancy badges, docked **`MJRecordPreviewCardController`** cards (`People`, `Deals`), pluggable **`BaseInboxMessageAction`** actions (`Log Communication`, `Link to Deal`), and a WYSIWYG rich reply composer with a 10-second undo outbox.
+
+![Unified Inbox Front Door — Claire Dubois & Lukas Brenner ICF-SPN-2026-001](./images/guide/30-unified-inbox-front-door-claire.png)
+
+#### 9.2 Workflow Studio, Obstacle-Avoiding Orthogonal Canvas & Docked `Agent Manager` (`Workflows`)
+
+**Workflow Studio** renders multi-step automation such as **`ICF Morning Grant Triage`** as a versioned **Workflow Artifact** routed by MemberJunction's framework-agnostic **`@memberjunction/diagram-core`** obstacle-avoiding orthogonal router. Builders switch seamlessly between **Basic Mode** and **Pro Mode** (`Canvas | Split Playbook | Playbook`) and co-edit live with the docked **`Agent Manager`** slide-in without leaving the canvas.
+
+![Workflow Studio Orthogonal Canvas & Docked Agent Manager](./images/guide/31-workflow-studio-orthogonal-canvas.png)
+
+#### 9.3 Safe Preview (`Test Run`) & Zero-Side-Effect Simulation (`Workflows`)
+
+Before publishing or activating a scheduled workflow, **Safe Preview (`Test Run`)** simulates multi-step execution entirely in memory (**`Simulated · 0 external sends`**) with pinned sample fixtures and explicit AI cost guardrails — ensuring zero real emails, Slack posts, or database mutations occur during testing.
+
+![Workflow Safe Preview Test Run Panel](./images/guide/32-workflow-safe-preview-and-chat-artifact.png)
+
+#### 9.4 Core L0/L1 Analytical Charts & Saved Views (`Data Explorer`, `Orders`)
+
+MemberJunction's core L0/L1 charting and pivot engines power **Data Explorer**, **Dashboards**, **MJ Docs**, **MJ Sheets**, and **MJ Slides** uniformly. Here, the saved view **`Orders — Monthly Revenue & Average Ticket`** renders a live dual-axis **Combo Chart** over ICF's confirmed sales orders across all 12 months of 2026 — pairing monthly `Total Gross` bars with a white-haloed `Avg Order Value` trend line and direct peak callouts (**`$98.01K`** / **`12,251.09`**).
+
+![Data Explorer ICF Monthly Order Revenue Combo Chart](./images/guide/33-data-explorer-combo-chart-and-pivot.png)
+
+#### 9.5 Responsive Split Drawer & Governed Document Snapshots (`Library`, `MJ Docs`, `MJ Sheets`)
+
+Clicking **`Split`** on any Library card opens the full collaborative editor in a responsive side-by-side **Split Drawer** without losing your browsing position — shown here displaying **`ICF-RES-2026-06`** (*Next-Generation Creamery Succession, Cooperative Buyouts & Apprentice Retention Study*) with its Brand Kit masthead, `Read / Write / Suggest` modes, and live-to-frozen **HMAC-SHA256** snapshot governance.
+
+![Responsive Split Drawer for MJ Docs & Sheets beside Library](./images/guide/34-docs-sheets-split-drawer-and-frozen.png)
+
+#### 9.6 Nonprofit FP&A `2× OpEx` Reserves Policy & Multi-Company Forecast (`FP&A`, `Treasury`)
+
+**BizApps FP&A** consolidates 13-week rolling cash forecasts across all three ICF legal entities (**`ICF-HQ`** Madison, **`ICF-EU`** Basel, and **`ICF-LAB`** Burlington) — showing **`$1,217,500.00`** opening cash, **`+$157,667.74`** week-over-week bridge variance, 6 live cash-flow streams, 1-click **`Board Pack`** generation, and ICF's nonprofit **`2× OpEx` monthly Reserves Distribution Policy** enforcing a **`$703,000.00`** combined operating reserve floor (`$430K` HQ + `€180K` EU + `$93K` Lab).
+
+![ICF Nonprofit 2x OpEx Reserves Policy & Multi-Company FP&A Cash Forecast](./images/guide/35-fpna-reserves-policy-and-board-pack.png)
+
+#### 9.7 Live Slides Presenter View & Brand Kit Presentation Mode (`MJ Slides`, `Brand Kits`)
+
+Launching **Presenter View** on the **`ICF 2026 Annual Conference Keynote`** activates **`❄ Presentation Snapshot`** mode (pausing live embedded queries so figures stay rock-steady on stage), renders the fixed-coordinate 16:9 *Plenary Dark* hero slide with paired reversed ICF Brand Kit logos, and pairs it with an **Elapsed Timer**, a live **Next-Slide** miniature (`A $71.8B Global Craft Renaissance` 4-card `KpiStrip`), and scrollable **Speaker Notes**.
+
+![MJ Slides Live Presenter View with Presentation Snapshot, Next-Slide Miniature, and Speaker Notes](./images/guide/36-slides-presenter-view-and-brand-kits.png)
 ---
 
 ## 5. AI Chief of Staff & Analytics Prompt Cookbook (12 Ready-to-Run Prompts)

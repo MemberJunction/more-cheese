@@ -12,8 +12,8 @@
 > **More Cheese** models the fictional **International Cheese Federation (ICF)** — a global trade and professional association of artisan cheesemakers, creameries, affineurs, and industry partners headquartered in Madison, Wisconsin with chapters across North America and Europe. It demonstrates how **18 independent `@mj-biz-apps/*` OpenApps** compose with a thin, additive domain schema (`morecheese_members`), a multi-year causally simulated **[Loom](https://github.com/MemberJunction/loom)** universe, **16 native `MJ Docs` / `MJ Slides` / `MJ Sheets` artifacts**, and live **`Sage` AI Chief of Staff** orchestration.
 
 > [!TIP]
-> ### 📖 Looking for the Full Walkthrough, Setup Recipes & All 29 Screenshots?
-> **Read the [Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** — featuring **29 HiDPI screenshots** from the demo, **3 step-by-step installation paths** (OpenApp install, 18-app linked dev rig, and Loom simulation), **12 ready-to-run `Sage` AI prompts**, complete schema & artifact inventories, and troubleshooting.
+> ### 📖 Looking for the Full Walkthrough, Setup Recipes & All 36 Screenshots?
+> **Read the [Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** — featuring **36 HiDPI screenshots** from the demo, **3 step-by-step installation paths** (OpenApp install, 18-app linked dev rig, and Loom simulation), **12 ready-to-run `Sage` AI prompts**, complete schema & artifact inventories, and troubleshooting.
 
 ![International Cheese Federation Home & Composed App Switcher](docs/images/guide/01-federation-home-app-switcher.png)
 
@@ -25,9 +25,37 @@
 
 ---
 
+## ✨ Latest Platform Highlights — Unified Inbox, Workflow Studio, Elevated Docs/Sheets/Slides, Core Charts & FP&A
+
+Every capability below is running **live** on the International Cheese Federation workspace (`1440×900 @2x` HiDPI, signed in as ICF Executive Director *Claire Dubois*):
+
+| Unified Inbox & Deterministic Front Door (`Inbox`) | Workflow Studio & Docked `Agent Manager` (`Workflows`) |
+| :---: | :---: |
+| ![ICF Unified Inbox Front Door — Claire & Lukas Brenner](docs/images/guide/30-unified-inbox-front-door-claire.png) | ![ICF Workflow Studio Orthogonal Canvas & Agent Manager](docs/images/guide/31-workflow-studio-orthogonal-canvas.png) |
+| Multi-channel Email/Teams/Slack/Spaces, `MJ: User Views`, Front Door discrepancy badges, docked record cards & pluggable actions | Obstacle-avoiding orthogonal connectors (`@memberjunction/diagram-core`), Basic/Pro toggle & docked `Agent Manager` co-editing |
+
+| Elevated MJ Docs Studio & Live Blocks (`Library`) | Elevated MJ Sheets Studio & Inline AI Suggestions (`Library`) |
+| :---: | :---: |
+| ![ICF Research Report in MJ Docs Studio](docs/images/guide/27-mj-docs-research-report.png) | ![ICF Consolidated Budget in MJ Sheets Studio](docs/images/guide/29-mj-sheets-consolidated-budget.png) |
+| ICF Brand Kit masthead, `2` Live MJ Blocks, Yjs co-editing, `● Suggesting View` & `Review 2` margin comments | 4-tab model, 39 live formulas, inline AI suggestion on `C6 (+$80k)`, `Charts & Model Insights` & live comparison charts |
+
+| Live Slides Presenter View & Brand Kits (`MJ Slides`) | Core Data Explorer Dual-Axis Combo Chart (`Data Explorer`) |
+| :---: | :---: |
+| ![ICF Keynote in MJ Slides Presenter View](docs/images/guide/36-slides-presenter-view-and-brand-kits.png) | ![ICF Monthly Order Revenue Combo Chart](docs/images/guide/33-data-explorer-combo-chart-and-pivot.png) |
+| `❄ Presentation Snapshot` pause bar, fixed-coordinate 16:9 *Plenary Dark* stage, Next-Slide miniature & Speaker Notes | Live dual-axis `Orders — Monthly Revenue & Average Ticket` Combo Chart with peak callouts (`$98.01K`) |
+
+| Nonprofit FP&A `2× OpEx` Reserves Policy (`FP&A`) | Responsive Docs/Sheets Split Drawer (`Library`) |
+| :---: | :---: |
+| ![ICF Nonprofit 2x OpEx Reserves Policy & Multi-Company Forecast](docs/images/guide/35-fpna-reserves-policy-and-board-pack.png) | ![Responsive Split Drawer beside Library](docs/images/guide/34-docs-sheets-split-drawer-and-frozen.png) |
+| Consolidated `ICF-HQ` / `ICF-EU` / `ICF-LAB` cash forecast (`$1.22M`), `$703K` `2× OpEx` reserve floor & 1-click `Board Pack` | Side-by-side Split Drawer editing with Brand Kit masthead, `Read / Write / Suggest` & HMAC-SHA256 frozen snapshots |
+
+*See full narrative walkthroughs (plus Safe Preview `Test Run` & Unified Library Hub) in [Chapter 8](docs/SHOWCASE_GUIDE.md#chapter-8--native-knowledge-artifacts-research-reports-mj-docs-board-decks-mj-slides--live-financial-workbooks-mj-sheets) & [Chapter 9](docs/SHOWCASE_GUIDE.md#chapter-9--unified-inbox-workflow-studio-core-analytical-charts-split-drawers-fpa-reserves-policy--slides-presenter-view).*
+
+---
+
 ## 🖼️ Visual Tour of the International Cheese Federation
 
-Below are **12 curated highlights** captured from a live More Cheese instance (`1440×900 @2x` HiDPI, signed in as ICF CEO *Marguerite Ashdown*). See **[all 29 screenshots and full chapter narratives in `docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md#4-deep-visual-walkthrough-of-every-functional-area-29-hidpi-screenshots)**.
+Below are **12 curated highlights** captured from a live More Cheese instance (`1440×900 @2x` HiDPI, signed in as ICF CEO *Marguerite Ashdown*). See **[all 36 screenshots and full chapter narratives in `docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md#4-deep-visual-walkthrough-of-every-functional-area-36-hidpi-screenshots)**.
 
 ### 1. Core CRM, Member Profiles & Revenue (`Common`, `MoreCheese`, `Orders`, `Accounting`, `Sonar`)
 
@@ -384,13 +412,13 @@ After a monthly run merges, an existing demo database needs only the loaders and
 
 ### Refreshing README & Showcase Guide Screenshots
 
-All `29` HiDPI (`1440×900 @2x`) screenshots under `docs/images/guide/` are cataloged and verified by a reusable capture + validation harness:
+All `36` HiDPI (`1440×900 @2x`) screenshots under `docs/images/guide/` are cataloged and verified by a reusable capture + validation harness:
 
 ```sh
-# List all 29 shot specifications
+# List all 36 shot specifications
 npm run screenshots:refresh -- --list
 
-# Verify dimensions (2880x1800), PNG integrity & < 400 KB budget across all 29 PNGs
+# Verify dimensions (2880x1800), PNG integrity & < 400 KB budget across all 36 PNGs
 npm run screenshots:refresh -- --verify-only
 
 # Re-capture a subset or full set against a live Explorer instance (authenticated as ICF staff)
@@ -428,7 +456,7 @@ and the failure-mode table for a red run.
 
 > [!IMPORTANT]
 > ### Ready to Explore the Entire 18-App Federation?
-> Jump into the **[Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** for all **29 HiDPI screenshots**, **3 complete setup paths**, **12 live `Sage` AI executive prompts**, full entity & artifact tables, and troubleshooting.
+> Jump into the **[Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** for all **36 HiDPI screenshots**, **3 complete setup paths**, **12 live `Sage` AI executive prompts**, full entity & artifact tables, and troubleshooting.
 
 ---
 

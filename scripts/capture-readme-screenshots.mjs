@@ -52,7 +52,7 @@ export const FORBIDDEN_PATTERNS = Object.freeze([
 ]);
 
 /**
- * Authoritative 29-shot catalog spanning all 17 composed BizApps + morecheese_members + MJ AI + SQL Queries + Library Docs/Slides/Sheets.
+ * Authoritative 36-shot catalog spanning all 17 composed BizApps + morecheese_members + MJ AI + SQL Queries + Library Docs/Slides/Sheets.
  */
 export const SHOT_SPECS = Object.freeze([
   {
@@ -344,7 +344,77 @@ export const SHOT_SPECS = Object.freeze([
     pillar: 'artifacts',
     appName: 'Library',
     route: '/app/library/Library',
-    caption: '4-tab FY2026–2027 ICF Consolidated Operating Budget with 96 live cross-sheet formulas and live Range Charts.',
+    caption: '4-tab FY2026–2027 ICF Consolidated Operating Budget with live cross-sheet formulas, inline AI cell suggestions, and Charts & Model Insights.',
+  },
+  {
+    id: 'unified-inbox-front-door',
+    filename: '30-unified-inbox-front-door-claire.png',
+    title: 'Unified Inbox Front Door — Claire Dubois & Lukas Brenner (ICF-SPN-2026-001)',
+    domain: 'Unified Inbox + Front Door + Common + Sales',
+    pillar: 'inbox',
+    appName: 'Inbox',
+    route: '/app/inbox/Inbox',
+    caption: 'Multi-channel Unified Inbox showing deterministic Front Door entity links, cross-system discrepancy badges, docked record cards, and MJ: User Views.',
+  },
+  {
+    id: 'workflow-studio-canvas',
+    filename: '31-workflow-studio-orthogonal-canvas.png',
+    title: 'Workflow Studio — Orthogonal Canvas & Docked Agent Manager',
+    domain: 'Workflows + Diagram Core + Agent Manager',
+    pillar: 'workflows',
+    appName: 'Workflows',
+    route: '/app/workflows/Workflows',
+    caption: 'ICF Morning Grant Triage workflow with obstacle-avoiding orthogonal connectors, Basic/Pro mode toggle, and docked Agent Manager co-editing.',
+  },
+  {
+    id: 'workflow-safe-preview',
+    filename: '32-workflow-safe-preview-and-chat-artifact.png',
+    title: 'Workflow Safe Preview (Test Run) & Simulation',
+    domain: 'Workflows',
+    pillar: 'workflows',
+    appName: 'Workflows',
+    route: '/app/workflows/Workflows',
+    caption: 'Right-docked Safe Preview (Test Run) simulating multi-step workflows in memory with zero external sends and sample fixtures.',
+  },
+  {
+    id: 'data-explorer-combo-chart',
+    filename: '33-data-explorer-combo-chart-and-pivot.png',
+    title: 'Data Explorer — ICF Monthly Order Revenue Combo Chart',
+    domain: 'Data Explorer + Core Charts + Orders',
+    pillar: 'analytics',
+    appName: 'Data Explorer',
+    route: '/app/data-explorer/Views',
+    caption: 'Real ICF Order Headers dual-axis Combo Chart plotting monthly Total Gross bookings and Avg Order Value with peak callouts.',
+  },
+  {
+    id: 'docs-sheets-split-drawer',
+    filename: '34-docs-sheets-split-drawer-and-frozen.png',
+    title: 'Responsive Split Drawer & Governed Document Snapshots',
+    domain: 'Library + MJ Docs & Sheets',
+    pillar: 'artifacts',
+    appName: 'Library',
+    route: '/app/library/Library',
+    caption: 'Responsive Split Drawer rendering ICF-RES-2026-06 beside the Library grid with Brand Kit masthead and live/frozen governance controls.',
+  },
+  {
+    id: 'fpna-reserves-policy',
+    filename: '35-fpna-reserves-policy-and-board-pack.png',
+    title: 'Nonprofit FP&A — 2x OpEx Reserves Policy & Multi-Company Forecast',
+    domain: 'FP&A + Treasury',
+    pillar: 'finance',
+    appName: 'FP&A',
+    route: '/app/fpa/Cash%20Flow',
+    caption: 'Consolidated ICF cash forecast across ICF-HQ, ICF-EU, and ICF-LAB enforcing the 2x monthly OpEx reserves floor with 1-click Board Pack export.',
+  },
+  {
+    id: 'slides-presenter-view',
+    filename: '36-slides-presenter-view-and-brand-kits.png',
+    title: 'MJ Slides Presenter View & Brand Kit Presentation Mode',
+    domain: 'MJ Slides + Brand Kits',
+    pillar: 'artifacts',
+    appName: 'Library',
+    route: '/app/library/Library',
+    caption: 'Live Slides Presenter View with Presentation Snapshot freeze bar, Next-Slide miniature, elapsed timer, Speaker Notes, and paired ICF logos.',
   },
 ]);
 
