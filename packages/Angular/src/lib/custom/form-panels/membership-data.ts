@@ -21,7 +21,7 @@ export interface MemberProfileRow {
 }
 
 /** Predictive Studio feature attribution driver. */
-export interface PredictionDriver {
+export interface PredictionDriver {  // case-violation-ok-legacy-back-compat: Legacy exported type contract (>14d) — renaming breaks consumers
     name: string;
     importance: number;
     relativePct: number;
@@ -47,7 +47,7 @@ export interface PersonPredictionInfo {
 }
 
 /** Historical scoring run record for a person. */
-export interface PredictionHistoryItem {
+export interface PredictionHistoryItem {  // case-violation-ok-legacy-back-compat: Legacy exported type contract (>14d) — renaming breaks consumers
     id: string;
     completedAt: string | null;
     formattedDate: string;
@@ -103,15 +103,15 @@ export interface PersonMembership {
 
 const PROFILE_FIELDS = ['ID', 'MemberNumber', 'Segment', 'Region', 'CountryName', 'City', 'State', 'JoinDate', 'OrganizationID', 'Organization', 'RenewalProbability', 'RenewalStatus', 'RenewalScoredAt'];
 
-function Quote(value: string): string {
+function quote(value: string): string {
     return value.replace(/'/g, "''");
 }
 
-function ViewOf(provider?: IMetadataProvider): RunView {
+function viewOf(provider?: IMetadataProvider): RunView {
     return provider ? RunView.FromMetadataProvider(provider) : new RunView();
 }
 
-function ResultsOrThrow<T>(result: RunViewResult<T>, what: string): T[] {
+function resultsOrThrow<T>(result: RunViewResult<T>, what: string): T[] {
     if (!result.Success) {
         throw new Error(result.ErrorMessage || `Could not load ${what}.`);
     }
@@ -119,7 +119,7 @@ function ResultsOrThrow<T>(result: RunViewResult<T>, what: string): T[] {
 }
 
 /** A date-only value (stored as UTC midnight) as "Oct 7, 2027". */
-function FormatDateOnly(dateStr: string | null): string {
+function formatDateOnly(dateStr: string | null): string {
     if (!dateStr) return '—';
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return dateStr;
@@ -137,15 +137,15 @@ export function FormatMembershipStatus(row: MembershipStatusRow | null): Members
             return {
                 Status: 'Current',
                 PillClass: 'active',
-                Detail: `${tier} · expires ${FormatDateOnly(row.MembershipExpiresOn)}`,
-                Tooltip: `Last membership purchase ${FormatDateOnly(row.LastMembershipPurchaseDate)} · ${purchases}`,
+                Detail: `${tier} · expires ${formatDateOnly(row.MembershipExpiresOn)}`,
+                Tooltip: `Last membership purchase ${formatDateOnly(row.LastMembershipPurchaseDate)} · ${purchases}`,
             };
         case 'Lapsed':
             return {
                 Status: 'Lapsed',
                 PillClass: 'risk-high',
-                Detail: `${tier} · lapsed ${FormatDateOnly(row.MembershipExpiresOn)}`,
-                Tooltip: `Last membership purchase ${FormatDateOnly(row.LastMembershipPurchaseDate)} · ${purchases}`,
+                Detail: `${tier} · lapsed ${formatDateOnly(row.MembershipExpiresOn)}`,
+                Tooltip: `Last membership purchase ${formatDateOnly(row.LastMembershipPurchaseDate)} · ${purchases}`,
             };
         default:
             return {
@@ -157,7 +157,7 @@ export function FormatMembershipStatus(row: MembershipStatusRow | null): Members
     }
 }
 
-function IsRunQueryProvider(provider: IMetadataProvider): provider is IMetadataProvider & IRunQueryProvider {
+function isRunQueryProvider(provider: IMetadataProvider): provider is IMetadataProvider & IRunQueryProvider {
     return typeof (provider as Partial<IRunQueryProvider>).RunQuery === 'function';
 }
 
@@ -165,9 +165,9 @@ function IsRunQueryProvider(provider: IMetadataProvider): provider is IMetadataP
  * Runs the "Membership Status" stored query for one person. Never throws: a missing query or a failed
  * run returns null so the rest of the panel still renders.
  */
-async function LoadMembershipStatus(personID: string, provider?: IMetadataProvider): Promise<MembershipStatusInfo | null> {
+async function loadMembershipStatus(personID: string, provider?: IMetadataProvider): Promise<MembershipStatusInfo | null> {
     try {
-        const rq = provider && IsRunQueryProvider(provider) ? new RunQuery(provider) : new RunQuery();
+        const rq = provider && isRunQueryProvider(provider) ? new RunQuery(provider) : new RunQuery();
         const result = await rq.RunQuery({ QueryName: MEMBERSHIP_STATUS_QUERY, Parameters: { PersonID: personID } });
         if (!result.Success) {
             console.warn(`More Cheese: "${MEMBERSHIP_STATUS_QUERY}" query failed for person ${personID}: ${result.ErrorMessage}`);
@@ -495,7 +495,7 @@ export function PredictionRowsFilter(provider?: IMetadataProvider): string {
 }
 
 export function PredictionDetailFilter(recordIDs: string[], provider?: IMetadataProvider): string {
-    const ids = recordIDs.map((id) => `'${Quote(id)}'`).join(', ');
+    const ids = recordIDs.map((id) => `'${quote(id)}'`).join(', ');
     return `RecordID IN (${ids}) AND ${PredictionRowsFilter(provider)}`;
 }
 
@@ -523,15 +523,15 @@ export function NotAMemberRenewalInfo(): PersonPredictionInfo {
  * status, and up to {@link PREDICTION_HISTORY_ROWS} recent Predictive Studio prediction rows.
  */
 export async function LoadMembershipForPerson(personID: string, provider?: IMetadataProvider): Promise<PersonMembership> {
-    const rv = ViewOf(provider);
-    const statusPromise = LoadMembershipStatus(personID, provider);
+    const rv = viewOf(provider);
+    const statusPromise = loadMembershipStatus(personID, provider);
     const profiles = await rv.RunView<MemberProfileRow>({
         EntityName: 'MoreCheese: Member Profiles',
-        ExtraFilter: `PersonID = '${Quote(personID)}'`,
+        ExtraFilter: `PersonID = '${quote(personID)}'`,
         Fields: PROFILE_FIELDS,
         ResultType: 'simple',
     });
-    const profileRows = ResultsOrThrow(profiles, 'the member profile');
+    const profileRows = resultsOrThrow(profiles, 'the member profile');
 
     // Predictions are recorded against whichever record the scoring process ran over: the Person
     // (older person-scoped models) or the Member Profile (Member Renewal Risk scores profiles).

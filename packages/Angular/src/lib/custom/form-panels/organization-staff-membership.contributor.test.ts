@@ -109,7 +109,7 @@ describe('QuotedIDs', () => {
     });
 });
 
-describe('MoreCheeseStaffContributor.Load', () => {
+describe('MoreCheeseStaffContributor.load', () => {
     it('reads the Membership Status query by organization, the four views for the staff, then predictions for each person and their member profiles', async () => {
         const payload = JSON.stringify({ output: { score: 0.65, class: 'Renewed', problemType: 'classification', target: 'RenewalNextYear' } });
         const runViews = vi.fn().mockResolvedValue([
@@ -122,7 +122,7 @@ describe('MoreCheeseStaffContributor.Load', () => {
         });
         const runQuery = vi.fn().mockResolvedValue({ Success: true, Results: [membership(A, 'Current', 'Individual')] });
         const provider = { RunViews: runViews, RunView: runView, RunQuery: runQuery, EntityByName: entityByName } as unknown as IMetadataProvider;
-        const res = await new MoreCheeseStaffContributor().Load({ OrganizationID: ORG, Staff: staff.slice(0, 1), Provider: provider });
+        const res = await new MoreCheeseStaffContributor().load({ OrganizationID: ORG, Staff: staff.slice(0, 1), Provider: provider });
         expect(runQuery.mock.calls[0][0]).toEqual({ QueryName: 'Membership Status', Parameters: { OrganizationID: ORG } });
         const views = runViews.mock.calls[0][0];
         expect(views.map((v: { EntityName: string }) => v.EntityName)).toEqual([
@@ -157,6 +157,6 @@ describe('MoreCheeseStaffContributor.Load', () => {
             EntityByName: entityByName,
             RunQuery: vi.fn().mockResolvedValue({ Success: false, ErrorMessage: 'Query not found', Results: [] }),
         } as unknown as IMetadataProvider;
-        await expect(new MoreCheeseStaffContributor().Load({ OrganizationID: ORG, Staff: staff.slice(0, 1), Provider: provider })).rejects.toThrow('Query not found');
+        await expect(new MoreCheeseStaffContributor().load({ OrganizationID: ORG, Staff: staff.slice(0, 1), Provider: provider })).rejects.toThrow('Query not found');
     });
 });

@@ -421,7 +421,7 @@ export class PersonMembershipComponent implements OnChanges {
 
     public ngOnChanges(changes: SimpleChanges): void {
         if (changes['PersonID'] || changes['Provider']) {
-            void this.Load();
+            void this.load();
         }
     }
 
@@ -484,7 +484,7 @@ export class PersonMembershipComponent implements OnChanges {
         return this.ExpandedPayloads.has(id);
     }
 
-    private async Load(): Promise<void> {
+    private async load(): Promise<void> {
         if (!this.PersonID) {
             this.Data = null;
             return;
