@@ -384,6 +384,9 @@ test('4. Unified Appender Parity: CLI and compiled TS Server helper produce deep
         fs.symlinkSync(path.join(REPO_ROOT, 'data', 'spaces'), path.join(tmpRepo, 'data', 'spaces'));
         fs.symlinkSync(path.join(REPO_ROOT, 'data', 'ruleset'), path.join(tmpRepo, 'data', 'ruleset'));
         fs.symlinkSync(path.join(REPO_ROOT, 'generated'), path.join(tmpRepo, 'generated'));
+        for (const dir of ['metadata', 'vault', 'data/plans']) {
+            fs.symlinkSync(path.join(REPO_ROOT, dir), path.join(tmpRepo, dir));
+        }
         fs.symlinkSync(path.join(REPO_ROOT, 'config'), path.join(tmpRepo, 'config'));
 
         const cycleOut = runLoomInboxTicks({
@@ -430,6 +433,7 @@ test('5. Packaged npm tarball ships inbox-fixtures/, resolves outside repo, stag
         // Verify all required fixtures + shared core module are packed in the tarball
         for (const rel of [
             'inbox-fixtures/manifest.json',
+            'inbox-fixtures/semantic-mentions.plan.json',
             'inbox-fixtures/collaboration-wiring.json',
             'inbox-fixtures/demo.user@morecheese.org.json',
             'inbox-fixtures/members@morecheese.org.json',
@@ -463,6 +467,9 @@ test('5. Packaged npm tarball ships inbox-fixtures/, resolves outside repo, stag
         const writableDir = path.join(tmpRoot, 'writable-inbox');
         pkgDemoMod.PrepareWritableMoreCheeseInboxDir(writableDir);
         assert.ok(fs.existsSync(path.join(writableDir, 'demo.user@morecheese.org.json')));
+
+        assert.equal(fs.readFileSync(path.join(writableDir, 'semantic-mentions.plan.json'), 'utf8'),
+            fs.readFileSync(path.join(INBOX_DIR, 'semantic-mentions.plan.json'), 'utf8'));
 
         const appendRes = pkgAppenderMod.AppendMoreCheeseLoomInboxTick({
             OutputDir: writableDir,
@@ -932,4 +939,35 @@ test('7. Zero edits to historical SQL migrations in git working tree', () => {
         }).trim();
         assert.equal(statusOut, '', `Historical migrations must not be modified; found: ${statusOut}`);
     }
+});
+
+test('semantic scenarios resolve 13 verbatim spans and preserve an earlier agreement and later dismissal probe', () => {
+    const { manifest } = loadInboxSeedPlan(INBOX_DIR);
+    const read = (file) => JSON.parse(fs.readFileSync(path.join(INBOX_DIR, file), 'utf8'));
+    const plan = read(manifest.semanticMentionsFile);
+    const mailbox = read(plan.mailbox + '.json');
+    const messages = new Map([...mailbox.Messages, ...mailbox.TeamsMessages].map((msg) => [msg.ID, msg]));
+    const { A, B, C, D } = plan.scenarios;
+    assert.deepEqual([A, B, C, D].map((s) => s.anchors.length), [7, 2, 2, 2]);
+    assert.deepEqual(new Set(A.anchors.map((a) => a.visualCategory)),
+        new Set(['EntityRecord', 'DocumentOrPolicy', 'SimilarOrCommitment']));
+    for (const scenario of [A, B, C, D]) {
+        const message = messages.get(scenario.messageId);
+        let previousEnd = 0;
+        for (const span of scenario.anchors) {
+            assert.ok(plan.targets[span.target]);
+            assert.ok(span.start >= previousEnd);
+            assert.equal(message.Body.slice(span.start, span.end), span.text);
+            previousEnd = span.end;
+        }
+    }
+    const source = messages.get(plan.targets.commitment.messageId);
+    assert.equal(source.ChatID, B.threadId);
+    assert.ok(source.Body.includes(B.anchors[1].text));
+    assert.ok(source.CreatedAt < messages.get(B.messageId).CreatedAt);
+    const later = messages.get(C.afterDismissal.messageId);
+    assert.equal(later.ThreadID, C.threadId);
+    assert.ok(later.Body.includes(C.afterDismissal.suppressedText));
+    assert.ok(!later.Body.includes(C.anchors[1].text));
+    assert.equal(C.afterDismissal.target, C.anchors[1].target);
 });

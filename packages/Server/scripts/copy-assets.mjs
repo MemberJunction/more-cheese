@@ -3,7 +3,7 @@
  * Copies non-TypeScript runtime assets into `@mj-biz-apps/more-cheese-server` build outputs:
  *   1. `src/loom-inbox-core.mjs` + `src/loom-inbox-core.d.mts` -> `dist/`
  *   2. Baseline Unified Inbox fixtures from `../../data/inbox/` -> `inbox-fixtures/`
- *      (clean copy of the 4 static JSON files only — never transient `.chunks/` or `.append.ndjson`)
+ *      (clean copy of the 5 static JSON files only — never transient `.chunks/` or `.append.ndjson`)
  *   3. ICF Workflow Safe Preview fixtures from `../../data/workflows/icf-preview-fixtures.json`
  *      -> `workflow-fixtures/icf-preview-fixtures.json`
  */
@@ -31,6 +31,7 @@ const repoInboxDir = path.join(repoRoot, 'data', 'inbox');
 const pkgFixturesDir = path.join(pkgRoot, 'inbox-fixtures');
 const staticFiles = [
     'manifest.json',
+    'semantic-mentions.plan.json',
     'collaboration-wiring.json',
     'demo.user@morecheese.org.json',
     'members@morecheese.org.json',

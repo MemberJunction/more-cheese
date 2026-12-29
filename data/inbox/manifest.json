@@ -4,6 +4,7 @@
   "description": "International Cheese Federation (ICF) multi-month, multi-source Unified Inbox demo dataset wired for LocalJsonMultiSource (Email, Calendar, Slack, Teams) and native MJCollaboration (bizapps-collaboration Spaces).",
   "providerDriver": "LocalJsonMultiSource",
   "collaborationDriver": "MJCollaboration",
+  "semanticMentionsFile": "semantic-mentions.plan.json",
   "asOfDate": "2026-12-25",
   "coverageStart": "2026-07-08",
   "coverageEnd": "2026-12-25",
