@@ -35,7 +35,8 @@
  *     valid SchemaVersion 2 `DiagramDocument` structure (§2.3), semantic MJ tokens only, valid
  *     UUIDs & collection links in `metadata/collections/.icf-library-collections.json`, exact
  *     SHA-256 `ContentHash` / `ContentSizeBytes`, non-overlapping geometry, crisp 2–5 word edge
- *     labels, and zero personal data or third-party branding.
+ *     labels, ER schema/FK/SQL-zone parity against `packages/Entities/src/generated/entities/*.ts`
+ *     and `data/domain.json`, and zero personal data or third-party branding.
  */
 
 import crypto from 'node:crypto';
@@ -1386,6 +1387,226 @@ export function validateLibraryDiagramDocument(doc, label = 'diagram') {
   };
 }
 
+function normalizeSchemaKey(raw) {
+  return String(raw ?? '')
+    .toLowerCase()
+    .replace(/^morecheese:\s*/i, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+/**
+ * Parses CodeGen-generated MoreCheese entity classes under `packages/Entities/src/generated/entities/*.ts`
+ * into a schema/column/FK catalog keyed by normalized base table name (e.g. `competitionentry`).
+ * Zero dependencies — reads the generated Zod schema field descriptions and `@RegisterClass` JSDoc headers.
+ */
+export function parseMoreCheeseGeneratedEntities(repoRoot) {
+  const entitiesDir = path.join(repoRoot, 'packages', 'Entities', 'src', 'generated', 'entities');
+  if (!fs.existsSync(entitiesDir)) return null;
+
+  const byTable = new Map();
+  const files = fs
+    .readdirSync(entitiesDir)
+    .filter((f) => f.endsWith('.ts'))
+    .sort();
+
+  for (const file of files) {
+    const src = fs.readFileSync(path.join(entitiesDir, file), 'utf8');
+
+    // 1. Parse Zod schema blocks keyed by entity display name
+    const fieldsByEntityName = new Map();
+    const zodRegex =
+      /\/\*\*\s*\n\s*\*\s*zod schema definition for the entity ([^\n]+?)\s*\n\s*\*\/\s*\nexport const \w+Schema = z\.object\(\{([\s\S]*?)\n\}\);/g;
+    for (const zm of src.matchAll(zodRegex)) {
+      const entityName = zm[1].trim();
+      const body = zm[2];
+      const fields = new Map();
+      const fieldRegex = /^\s{4}([A-Za-z0-9_]+):\s*z\.[\s\S]*?\.describe\(`([\s\S]*?)`\),/gm;
+      for (const fm of body.matchAll(fieldRegex)) {
+        const fieldName = fm[1];
+        const desc = fm[2];
+        const sqlTypeMatch = /\* SQL Data Type:\s*([^\n*]+)/.exec(desc);
+        const fkMatch = /\* Related Entity\/Foreign Key:\s*([^\n*(]+)/.exec(desc);
+        fields.set(fieldName, {
+          name: fieldName,
+          sqlType: sqlTypeMatch ? sqlTypeMatch[1].trim() : null,
+          isFk: Boolean(fkMatch),
+          relatedEntity: fkMatch ? fkMatch[1].trim() : null,
+        });
+      }
+      fieldsByEntityName.set(entityName, fields);
+    }
+
+    // 2. Pair each @RegisterClass entity header with its Schema, Base Table, and Zod fields
+    const classRegex = /\/\*\*([\s\S]*?)\*\/\s*\n@RegisterClass\(BaseEntity,\s*'([^']+)'\)/g;
+    for (const cm of src.matchAll(classRegex)) {
+      const jsdoc = cm[1];
+      const entityName = cm[2].trim();
+      const schemaMatch = /\* Schema:\s*([A-Za-z0-9_]+)/.exec(jsdoc);
+      const tableMatch = /\* Base Table:\s*([A-Za-z0-9_]+)/.exec(jsdoc);
+      if (!schemaMatch || !tableMatch) continue;
+      const schema = schemaMatch[1].trim();
+      const baseTable = tableMatch[1].trim();
+      const fields = fieldsByEntityName.get(entityName) ?? new Map();
+      byTable.set(normalizeSchemaKey(baseTable), {
+        entityName,
+        schema,
+        baseTable,
+        fields,
+      });
+    }
+  }
+
+  return byTable;
+}
+
+const RELATED_ENTITY_PARENT_ALIASES = Object.freeze({
+  'MJ_BizApps_Common: People': ['commonperson', 'person', 'people'],
+  'MJ_BizApps_Common: Organizations': ['commonorganization', 'organization', 'organizations'],
+  'MoreCheese: Certifications': ['certification', 'certifications'],
+  'MoreCheese: Courses': ['course', 'courses'],
+});
+
+const BIZAPPS_ER_DOMAIN_MAP = Object.freeze({
+  'commonrelationship': 'Relationship',
+  'ordersorderheader': 'Order',
+  'orderspaymentheader': 'Payment',
+  'orderspayment': 'Payment',
+  'committeescommittee': 'Committee',
+  'votingelection': 'VotingElection',
+});
+
+/**
+ * Validates ER `SemanticModel.Entities`, FK badges, SQL schema zones, and solid FK parent edges
+ * against MoreCheese generated entity classes (`packages/Entities/src/generated/entities/*.ts`)
+ * and BizApps schemas (`data/domain.json`, `generated/gl-accounts/`).
+ */
+export function validateErSemanticModelSchema(doc, repoRoot, label = 'er-diagram') {
+  const errors = [];
+  if (!isPlainObject(doc) || doc.SemanticModel?.Kind !== 'er' || !isPlainObject(doc.SemanticModel.Entities)) {
+    return errors;
+  }
+
+  const mcEntities = parseMoreCheeseGeneratedEntities(repoRoot);
+  const nodeById = new Map((doc.Nodes ?? []).map((n) => [n.ID, n]));
+  const groupById = new Map((doc.Groups ?? []).map((g) => [g.ID, g]));
+
+  // 1. Validate MoreCheese-owned entities against CodeGen entity classes
+  if (mcEntities && mcEntities.size > 0) {
+    for (const [nodeId, cols] of Object.entries(doc.SemanticModel.Entities)) {
+      const node = nodeById.get(nodeId);
+      if (!node || !Array.isArray(cols)) continue;
+      const mcEnt = mcEntities.get(normalizeSchemaKey(node.Label));
+      if (!mcEnt) continue;
+
+      // (a) Every listed column must exist on the generated entity; FK flags must match real FKs
+      for (const col of cols) {
+        const colName = String(col?.Name ?? '');
+        const fieldDef = mcEnt.fields.get(colName);
+        if (!fieldDef) {
+          errors.push(
+            `${label}.SemanticModel.Entities.${nodeId} (${mcEnt.schema}.${mcEnt.baseTable}): column '${colName}' does not exist in generated entity class`
+          );
+          continue;
+        }
+        if (col.FK === true && !fieldDef.isFk) {
+          errors.push(
+            `${label}.SemanticModel.Entities.${nodeId} (${mcEnt.schema}.${mcEnt.baseTable}): column '${colName}' is marked FK=true but is not a foreign key`
+          );
+        }
+      }
+
+      // (b) Every FK badge on a MoreCheese node must name real FK column(s)
+      for (const badge of node.Badges ?? []) {
+        if (badge?.Label === 'FK') {
+          const fkNames = String(badge.Value ?? '')
+            .split(/[/,&]+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          for (const fkName of fkNames) {
+            const fieldDef = mcEnt.fields.get(fkName);
+            if (!fieldDef || !fieldDef.isFk) {
+              errors.push(
+                `${label}.Nodes.${nodeId} (${mcEnt.schema}.${mcEnt.baseTable}): FK badge '${fkName}' is not a valid foreign key column`
+              );
+            }
+          }
+        }
+      }
+
+      // (c) Parent SQL zone group must match the entity's actual SQL schema
+      if (node.GroupID) {
+        const grp = groupById.get(node.GroupID);
+        if (grp && !String(grp.Label ?? '').toLowerCase().includes(mcEnt.schema.toLowerCase())) {
+          errors.push(
+            `${label}.Nodes.${nodeId} (${mcEnt.schema}.${mcEnt.baseTable}): sits in group '${grp.Label}' instead of schema '${mcEnt.schema}'`
+          );
+        }
+      }
+
+      // (d) Solid ER parent edges targeting this MoreCheese entity must originate from a real FK parent
+      const allowedParentKeys = new Set();
+      for (const fieldDef of mcEnt.fields.values()) {
+        if (!fieldDef.isFk || !fieldDef.relatedEntity) continue;
+        const aliases = RELATED_ENTITY_PARENT_ALIASES[fieldDef.relatedEntity] ?? [normalizeSchemaKey(fieldDef.relatedEntity)];
+        for (const a of aliases) allowedParentKeys.add(a);
+      }
+      for (const edge of doc.Edges ?? []) {
+        if (edge.TargetNodeID !== nodeId || edge.LineStyle === 'dashed') continue;
+        const srcNode = nodeById.get(edge.SourceNodeID);
+        if (!srcNode) continue;
+        const srcKey = normalizeSchemaKey(srcNode.Label);
+        if (!allowedParentKeys.has(srcKey)) {
+          errors.push(
+            `${label}.Edges.${edge.ID}: solid FK edge '${srcNode.Label}' -> '${node.Label}' does not match any FK parent of ${mcEnt.schema}.${mcEnt.baseTable}`
+          );
+        }
+      }
+    }
+  }
+
+  // 2. Validate BizApps entities against data/domain.json & generated/gl-accounts when present
+  const domainPath = path.join(repoRoot, 'data', 'domain.json');
+  if (fs.existsSync(domainPath)) {
+    const dom = JSON.parse(fs.readFileSync(domainPath, 'utf8'));
+    const domEntities = dom?.entities ?? {};
+    for (const [nodeId, cols] of Object.entries(doc.SemanticModel.Entities)) {
+      const node = nodeById.get(nodeId);
+      if (!node || !Array.isArray(cols)) continue;
+      const domName = BIZAPPS_ER_DOMAIN_MAP[normalizeSchemaKey(node.Label)];
+      if (!domName || !domEntities[domName]?.fields) continue;
+      const validFields = new Set(['ID', ...Object.keys(domEntities[domName].fields)]);
+      for (const col of cols) {
+        const colName = String(col?.Name ?? '');
+        if (!validFields.has(colName)) {
+          errors.push(
+            `${label}.SemanticModel.Entities.${nodeId} (${node.Label}): column '${colName}' does not exist on BizApps schema '${domName}'`
+          );
+        }
+      }
+    }
+  }
+
+  const glPath = path.join(repoRoot, 'generated', 'gl-accounts', '.gl-accounts.json');
+  if (fs.existsSync(glPath)) {
+    const glRows = JSON.parse(fs.readFileSync(glPath, 'utf8'));
+    const glFields = new Set(['ID', ...Object.keys(glRows?.[0]?.fields ?? {})]);
+    for (const [nodeId, cols] of Object.entries(doc.SemanticModel.Entities)) {
+      const node = nodeById.get(nodeId);
+      if (!node || normalizeSchemaKey(node.Label) !== 'accountingglaccount' || !Array.isArray(cols)) continue;
+      for (const col of cols) {
+        const colName = String(col?.Name ?? '');
+        if (!glFields.has(colName)) {
+          errors.push(
+            `${label}.SemanticModel.Entities.${nodeId} (${node.Label}): column '${colName}' does not exist on Accounting GLAccount`
+          );
+        }
+      }
+    }
+  }
+
+  return errors;
+}
+
 /**
  * Validates `metadata/artifacts/.diagrams.json`, its external `@file:diagrams/*.json` SchemaVersion 2
  * documents, global UUID uniqueness, SHA-256 content hashes, and links inside
@@ -1508,8 +1729,9 @@ export function validateLibraryDiagramArtifacts(repoRoot, registerUUID, errors) 
           seenDocIds.add(normDocId);
         }
         const docResult = validateLibraryDiagramDocument(doc, relDoc);
-        errors.push(...docResult.errors);
-        if (docResult.errors.length === 0) {
+        const erSchemaErrors = validateErSemanticModelSchema(doc, repoRoot, relDoc);
+        errors.push(...docResult.errors, ...erSchemaErrors);
+        if (docResult.errors.length === 0 && erSchemaErrors.length === 0) {
           summary.libraryDiagrams++;
         }
         summary.libraryDiagramNodes += docResult.nodeCount;

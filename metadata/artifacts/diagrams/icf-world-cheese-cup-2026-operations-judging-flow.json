@@ -89,7 +89,7 @@
       "ID": "phase-awards",
       "Kind": "group",
       "Label": "4. Medal Certification & Gala Publication",
-      "Subtitle": "Super Gold >= 96 · Space Archive",
+      "Subtitle": "Super Gold >= 94 · Space Archive",
       "PageID": "page-wcc-ops",
       "LayerID": "layer-main",
       "ZIndex": 4,
@@ -107,8 +107,8 @@
       "Kind": "start-end",
       "Type": "Intake",
       "Label": "Creamery Entry Registration",
-      "Subtitle": "423 Global Wheels · Portal Intake",
-      "Description": "Artisan creameries submit entry dossiers, milk-type declarations, and batch lot numbers through the ICF competition portal.",
+      "Subtitle": "94 Entries (2026) · 423 History (2014–2026)",
+      "Description": "Artisan creameries submit entry dossiers, milk-type declarations, and batch lot numbers through the ICF competition portal (94 entries in 2026; 423 all-years seeded history across 6 styles).",
       "Icon": "fa-solid fa-trophy",
       "AccentColor": "var(--mj-brand-primary)",
       "Status": "success",
@@ -116,13 +116,14 @@
       "LayerID": "layer-main",
       "ZIndex": 20,
       "GroupID": "phase-intake",
-      "Position": { "X": 470, "Y": 100 },
-      "Size": { "Width": 260, "Height": 84 },
+      "Position": { "X": 450, "Y": 100 },
+      "Size": { "Width": 300, "Height": 84 },
       "Ports": [
         { "ID": "wcc-start-bottom", "Direction": "output", "Side": "bottom" }
       ],
       "Badges": [
-        { "Label": "Entries", "Value": "423", "Tone": "brand" }
+        { "Label": "2026", "Value": "94 Lots", "Tone": "brand" },
+        { "Label": "Archive", "Value": "423 (6 Styles)", "Tone": "neutral" }
       ]
     },
     {
@@ -202,8 +203,8 @@
       "Kind": "process",
       "Type": "Operations",
       "Label": "Temper & Stage Flights",
-      "Subtitle": "Alpine · Bloomy · Washed · Blue",
-      "Description": "Tempers wheels to category-specific serving temperatures (14-18 C) and assigns balanced judging tables.",
+      "Subtitle": "6 Styles · 14.5–16.5 C Tempering",
+      "Description": "Tempers wheels to core 14.5–16.5 C across all 6 competition styles (Alpine, Blue, Washed, Soft-Ripened, Fresh, Aged Cheddar) and assigns balanced judging tables.",
       "Icon": "fa-solid fa-layer-group",
       "AccentColor": "var(--mj-status-info)",
       "Status": "default",
@@ -226,8 +227,8 @@
       "Kind": "subprocess",
       "Type": "Judging",
       "Label": "100-Point Blind Rubric Scoring",
-      "Subtitle": "Flavor 45 · Body 30 · Aroma 15 · Rind 10",
-      "Description": "Three calibrated judges independently score each wheel against the ICF sensory rubric and defect lexicon.",
+      "Subtitle": "Flavor 45 · Body 25 · Rind 15 · Typicity 10 · Harmony 5",
+      "Description": "Three calibrated judges independently score each wheel against the ICF 5-dimension sensory rubric and defect lexicon.",
       "Icon": "fa-solid fa-clipboard-check",
       "AccentColor": "var(--mj-status-warning)",
       "Status": "running",
@@ -235,8 +236,8 @@
       "LayerID": "layer-main",
       "ZIndex": 25,
       "GroupID": "phase-sensory",
-      "Position": { "X": 450, "Y": 860 },
-      "Size": { "Width": 300, "Height": 92 },
+      "Position": { "X": 420, "Y": 860 },
+      "Size": { "Width": 360, "Height": 92 },
       "Ports": [
         { "ID": "wcc-panel-score-top", "Direction": "input", "Side": "top" },
         { "ID": "wcc-panel-score-bottom", "Direction": "output", "Side": "bottom" }
@@ -299,8 +300,8 @@
       "Kind": "data",
       "Type": "Calculation",
       "Label": "Compute Medal Standings",
-      "Subtitle": "Super Gold >= 96 · Gold >= 92",
-      "Description": "Applies verified category thresholds to assign Super Gold, Gold, Silver, and Bronze tiers across all flights.",
+      "Subtitle": "Super Gold >= 94 · Gold >= 90",
+      "Description": "Applies verified category thresholds (Super Gold >= 94, Gold >= 90, Silver >= 85, Bronze >= 80) to assign medal tiers across all flights.",
       "Icon": "fa-solid fa-medal",
       "AccentColor": "var(--mj-status-success)",
       "Status": "default",
@@ -529,7 +530,7 @@
     {
       "ID": "ann-wcc-kpi-medals",
       "Kind": "callout",
-      "Text": "KPI: 423 WCC Entries Across 4 Styles",
+      "Text": "KPI: 423 WCC Entries (2014–2026) · 6 Styles (94 in 2026)",
       "PageID": "page-wcc-ops",
       "LayerID": "layer-notes",
       "ZIndex": 30,

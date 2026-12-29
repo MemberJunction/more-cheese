@@ -6,6 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  parseMoreCheeseGeneratedEntities,
+  validateErSemanticModelSchema,
   validateLibraryDiagramDocument,
   validateMoreCheeseWorkflows,
   validateNunjucksTemplateSyntax,
@@ -19,6 +21,12 @@ function makeTempFixtureTree(mutator = null) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-wf-gate-'));
   fs.cpSync(path.join(REPO_ROOT, 'metadata'), path.join(dir, 'metadata'), { recursive: true });
   fs.cpSync(path.join(REPO_ROOT, 'data', 'workflows'), path.join(dir, 'data', 'workflows'), { recursive: true });
+  fs.cpSync(path.join(REPO_ROOT, 'data', 'domain.json'), path.join(dir, 'data', 'domain.json'));
+  fs.cpSync(
+    path.join(REPO_ROOT, 'packages', 'Entities', 'src', 'generated', 'entities'),
+    path.join(dir, 'packages', 'Entities', 'src', 'generated', 'entities'),
+    { recursive: true },
+  );
   if (mutator) mutator(dir);
   return dir;
 }
@@ -446,4 +454,58 @@ test('Library Diagram validator rejects wrong SchemaVersion, dangling refs, hard
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('ER schema validator compares MoreCheese & BizApps ER columns, FKs, SQL zones, and FK parent edges against generated entities and domain.json', () => {
+  const mcEntities = parseMoreCheeseGeneratedEntities(REPO_ROOT);
+  assert.ok(mcEntities && mcEntities.size >= 4);
+  assert.equal(mcEntities.get('competitionentry')?.schema, 'morecheese_events');
+  assert.equal(mcEntities.get('membercertification')?.schema, 'morecheese_learning');
+  assert.equal(mcEntities.get('memberprofile')?.schema, 'morecheese_members');
+  assert.equal(mcEntities.get('organizationprofile')?.schema, 'morecheese_members');
+
+  const erPath = path.join(
+    REPO_ROOT,
+    'metadata',
+    'artifacts',
+    'diagrams',
+    'icf-enterprise-architecture-creamery-data-model.json',
+  );
+  const cleanEr = JSON.parse(fs.readFileSync(erPath, 'utf8'));
+  assert.deepEqual(validateErSemanticModelSchema(cleanEr, REPO_ROOT, 'er-clean'), []);
+
+  // Inject nonexistent MoreCheese columns, wrong FK badges, wrong SQL zone, wrong FK parent edge, and wrong BizApps columns
+  const brokenEr = structuredClone(cleanEr);
+  brokenEr.SemanticModel.Entities['ent-competition-entry'].push(
+    { Name: 'MemberProfileID', Type: 'uniqueidentifier', FK: true },
+    { Name: 'Score', Type: 'decimal(5,2)' },
+  );
+  brokenEr.SemanticModel.Entities['ent-member-cert'].push({ Name: 'AwardedDate', Type: 'date' });
+  brokenEr.SemanticModel.Entities['ent-member-profile'].push({ Name: 'CheeseFocus', Type: 'nvarchar(100)' });
+  brokenEr.SemanticModel.Entities['ent-org-profile'].push({ Name: 'AccreditationTier', Type: 'nvarchar(64)' });
+  brokenEr.SemanticModel.Entities['ent-payment'].push({ Name: 'OrderHeaderID', Type: 'uniqueidentifier', FK: true });
+  brokenEr.SemanticModel.Entities['ent-order-header'].push({ Name: 'PersonID', Type: 'uniqueidentifier', FK: true });
+  brokenEr.SemanticModel.Entities['ent-election'].push({ Name: 'CommitteeID', Type: 'uniqueidentifier', FK: true });
+
+  // Wrong FK badge & wrong SQL zone on Competition Entry
+  const ceNode = brokenEr.Nodes.find((n) => n.ID === 'ent-competition-entry');
+  ceNode.Badges = [{ Label: 'FK', Value: 'MemberProfileID', Tone: 'warning' }];
+  ceNode.GroupID = 'zone-morecheese-members';
+
+  // Wrong FK parent edge: MemberProfile -> CompetitionEntry (real parent is Common: Person)
+  const e5 = brokenEr.Edges.find((e) => e.ID === 'e-er-5');
+  e5.SourceNodeID = 'ent-member-profile';
+
+  const erErrors = validateErSemanticModelSchema(brokenEr, REPO_ROOT, 'er-broken');
+  assert.ok(erErrors.some((e) => e.includes("column 'MemberProfileID' does not exist")));
+  assert.ok(erErrors.some((e) => e.includes("column 'Score' does not exist")));
+  assert.ok(erErrors.some((e) => e.includes("column 'AwardedDate' does not exist")));
+  assert.ok(erErrors.some((e) => e.includes("column 'CheeseFocus' does not exist")));
+  assert.ok(erErrors.some((e) => e.includes("column 'AccreditationTier' does not exist")));
+  assert.ok(erErrors.some((e) => e.includes("FK badge 'MemberProfileID' is not a valid foreign key")));
+  assert.ok(erErrors.some((e) => e.includes("instead of schema 'morecheese_events'")));
+  assert.ok(erErrors.some((e) => e.includes("solid FK edge 'Member Profile' -> 'Competition Entry'")));
+  assert.ok(erErrors.some((e) => e.includes("column 'OrderHeaderID' does not exist")));
+  assert.ok(erErrors.some((e) => e.includes("column 'PersonID' does not exist")));
+  assert.ok(erErrors.some((e) => e.includes("column 'CommitteeID' does not exist")));
 });

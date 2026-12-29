@@ -352,7 +352,7 @@ More Cheese follows MemberJunction's **Publish-Then-No-Breaking-Changes Policy**
    NODE_OPTIONS=--max-old-space-size=16384 npx mj sync push --dir ./metadata --format=json
    ```
 
-> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds **6 flagship shaded vertical ICF MJ Flow workflows (`MC-1`–`MC-6`)**, 7 Nunjucks workflow prompt templates, 2 scheduled workflow jobs, ML training pipelines, record processes, showcase views, and **19 native Library artifacts** (`6` MJ Docs, `5` MJ Slides, `5` MJ Sheets, and `3` SchemaVersion 2 MJ Diagrams).
+> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds **6 flagship shaded vertical ICF MJ Flow workflows (`MC-1`–`MC-6`)**, 7 Nunjucks workflow prompt templates, 2 scheduled workflow jobs, ML training pipelines, record processes, showcase views, and **19 native Library artifacts** (`6` MJ Docs, `5` MJ Slides, `5` MJ Sheets, and `3` SchemaVersion 2 MJ Diagrams — note that pushing `metadata/artifacts/.diagrams.json` requires a MemberJunction host with the MJ Diagrams `Artifact Types` `Diagram` record seeded).
 
 ### 📊 Role dashboards, local components and saved views (`config/`)
 
