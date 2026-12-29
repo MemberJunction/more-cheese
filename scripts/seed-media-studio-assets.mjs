@@ -136,7 +136,7 @@ const RENDITIONS = [
     format: 'mp4',
     width: 1280,
     height: 720,
-    durationSeconds: 31.08,
+    durationSeconds: 31.27,
   },
   {
     id: 'D986945E-B3D3-42B2-A332-4D01BA9A05B6',
@@ -148,7 +148,7 @@ const RENDITIONS = [
     format: 'mp3',
     width: null,
     height: null,
-    durationSeconds: 38.99,
+    durationSeconds: 47.96,
   },
 ];
 

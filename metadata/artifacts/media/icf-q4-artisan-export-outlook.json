@@ -44,10 +44,10 @@
       "Format": "mp4",
       "Width": 1280,
       "Height": 720,
-      "DurationTicks": 31080,
-      "SizeBytes": 424950,
+      "DurationTicks": 31270,
+      "SizeBytes": 443152,
       "Status": "Ready",
-      "CreatedAt": "2026-12-28T17:08:00.000Z"
+      "CreatedAt": "2026-12-29T18:43:00.000Z"
     }
   },
   "DataBindingsById": {
@@ -106,15 +106,30 @@
         "VoiceTone": "Authoritative, warm, evidence-driven cooperative stewardship"
       }
     },
+    "NarrationSettings": {
+      "InheritFromBrandKit": false,
+      "TTSModelID": "F2B9433E-F36B-1410-8DA0-00021F8B792E",
+      "TTSModelName": "OpenAI TTS",
+      "TTSVendorName": "OpenAI",
+      "VoiceID": "coral",
+      "VoiceName": "Coral",
+      "Speed": 1.02,
+      "Instructions": "Warm, authoritative executive motion-briefing narrator for an international artisan food federation."
+    },
     "SpeakersById": {
       "spk-claire": {
         "SpeakerID": "spk-claire",
         "Name": "Claire Dubois",
         "Role": "ICF Executive Director",
-        "Provider": "ElevenLabs",
-        "VoiceID": "icf-claire-editorial",
+        "Provider": "OpenAI",
+        "TTSModelID": "F2B9433E-F36B-1410-8DA0-00021F8B792E",
+        "TTSModelName": "OpenAI TTS",
+        "TTSVendorName": "OpenAI",
+        "VoiceID": "coral",
+        "VoiceName": "Coral",
         "Language": "en-US",
-        "SpeakingRate": 1
+        "SpeakingRate": 1.02,
+        "Instructions": "Warm, authoritative executive motion-briefing narrator for an international artisan food federation."
       }
     },
     "BeatsById": {
@@ -201,28 +216,28 @@
         "OrderKey": "VNpwB",
         "BeatID": "beat-01-opening",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 4420
+        "DurationTicks": 4581
       },
       "line-02": {
         "LineID": "line-02",
         "OrderKey": "kMuvj",
         "BeatID": "beat-02-kpis",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 9780
+        "DurationTicks": 9857
       },
       "line-03": {
         "LineID": "line-03",
         "OrderKey": "sMOrJ",
         "BeatID": "beat-03-heritage",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 8590
+        "DurationTicks": 8681
       },
       "line-04": {
         "LineID": "line-04",
         "OrderKey": "wfXpb",
         "BeatID": "beat-04-closing",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 6520
+        "DurationTicks": 6715
       }
     },
     "AudioTracksById": {
@@ -380,8 +395,8 @@
           "MimeType": "video/mp4",
           "Width": 1280,
           "Height": 720,
-          "DurationSeconds": 31.08,
-          "FileSizeBytes": 424950
+          "DurationSeconds": 31.27,
+          "FileSizeBytes": 443152
         }
       },
       "PosterFileID": "94256A25-9821-44F2-A687-6BD04804649E",
@@ -392,9 +407,9 @@
         "Seed": 20261228,
         "Fps": 12,
         "DurationByFormat": {
-          "16:9": 31.08
+          "16:9": 31.27
         },
-        "RenderedAt": "2026-12-28T17:08:00.000Z"
+        "RenderedAt": "2026-12-29T18:43:00.000Z"
       }
     }
   }
