@@ -552,7 +552,7 @@ More Cheese ships **`34` curated ICF analytical queries** (`config/queries/`, al
 
 ### Chapter 8 — Native Knowledge Artifacts: Research Reports (`MJ Docs`), Board Decks (`MJ Slides`), Live Financial Workbooks (`MJ Sheets`) & Interactive Diagrams (`MJ Diagrams`)
 
-More Cheese ships **`19` publication-grade native artifacts** under `metadata/artifacts/` — filed directly into the unified **Library** and Collaboration Space Libraries (`Research Reports`, `Executive Presentations`, `Analytics & Data Models`) and linked via `scripts/link-showcase-artifacts.mjs`.
+More Cheese ships **`19` publication-grade native artifacts** under `metadata/artifacts/` — filed directly into the unified **Library** collections (`ICF Research Reports`, `ICF Executive Presentations`, `ICF Analytics & Data Models` in `metadata/collections/.icf-library-collections.json`), with the Docs, Slides, and Sheets also linked into Collaboration Space Libraries via `scripts/link-showcase-artifacts.mjs`.
 
 #### 8.1 Unified Federation Library (`Library` — Docs, Slides, Sheets & Connected Dropbox)
 
@@ -700,7 +700,7 @@ Rather than forking upstream CRM, Order, Event, or Governance tables, More Chees
 
 ### 6.2 Flagship Native Artifacts (`metadata/artifacts/` — 19 Publication-Grade Deliverables)
 
-Every artifact below ships directly in `metadata/artifacts/`, is synced into `MJ: Artifacts` + `MJ: Artifact Versions` via `mj sync push`, and is filed into ICF Library Collections (`metadata/collections/.icf-library-collections.json`) and Collaboration Space Libraries via `scripts/link-showcase-artifacts.mjs`:
+Every artifact below ships directly in `metadata/artifacts/`, is synced into `MJ: Artifacts` + `MJ: Artifact Versions` via `mj sync push`, and is filed into the ICF Library Collections (`metadata/collections/.icf-library-collections.json`), with the Docs, Slides, and Sheets also linked into Collaboration Space Libraries via `scripts/link-showcase-artifacts.mjs`:
 
 | Format | Artifact File (`metadata/artifacts/`) | Executive Scope & Verified Metrics |
 |---|---|---|

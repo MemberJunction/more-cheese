@@ -120,26 +120,6 @@ const SHOWCASE_LINKS = [
     folder: 'Analytics & Data Models',
     spaces: ['ICF Executive Board of Directors', 'Membership Team', 'Membership & Outreach Committee'],
   },
-
-  // ── 3 Interactive Architecture, Operations & Lifecycle Diagrams (MJ Diagrams) ──
-  {
-    artifactId: '57E3A056-60D5-42C7-9EE5-838CCD8FA5F6',
-    versionId: 'D237E5EB-CD1A-4A82-B22A-A6F26FE8C5F0',
-    folder: 'Executive Presentations',
-    spaces: ['2026 World Cheese Championship Operations', 'World Cheese Awards Judges Council', 'Awards & Competition Committee'],
-  },
-  {
-    artifactId: '984DD143-CE48-42D2-ADE6-5A2B37CEC016',
-    versionId: '13CA3C74-5A69-496B-9623-1227C1719E52',
-    folder: 'Analytics & Data Models',
-    spaces: ['ICF Global Standards Hub', 'ICF Staff', 'ICF Executive Board of Directors'],
-  },
-  {
-    artifactId: '53DB4CB3-29EE-4BE8-BDAF-AAC11527454A',
-    versionId: '1EE2E9A9-7814-48E3-BB32-02C14CC66325',
-    folder: 'Research Reports',
-    spaces: ['2026 Master Affineur Apprenticeship Cohort', 'Education Committee', 'Succession & Next-Generation Makers'],
-  },
 ];
 
 const DEFAULT_GRANT_EMAILS = [

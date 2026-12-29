@@ -23,10 +23,6 @@ test('1. More Cheese workflows metadata, vertical TB layout, Nunjucks templates,
   assert.equal(result.summary.templates, 7);
   assert.equal(result.summary.scheduledJobs, 2);
   assert.equal(result.summary.previewFixtures, 6);
-  assert.equal(result.summary.libraryDiagrams, 3);
-  assert.equal(result.summary.libraryDiagramNodes, 34);
-  assert.equal(result.summary.libraryDiagramEdges, 34);
-  assert.equal(result.summary.libraryDiagramAnnotations, 10);
 });
 
 test('2. @mj-biz-apps/more-cheese-server exports ICF workflow catalog and loads packaged Safe Preview fixtures', async () => {

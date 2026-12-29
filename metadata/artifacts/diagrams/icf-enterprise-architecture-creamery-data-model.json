@@ -17,7 +17,7 @@
       "ID": "page-icf-er",
       "Name": "Enterprise SQL & Domain Model",
       "Order": 0,
-      "Size": { "Width": 2000, "Height": 1160 },
+      "Size": { "Width": 2000, "Height": 1180 },
       "BackgroundToken": "--mj-bg-canvas"
     }
   ],
@@ -120,7 +120,8 @@
       "Size": { "Width": 220, "Height": 130 },
       "Ports": [
         { "ID": "ent-person-right", "Direction": "output", "Side": "right" },
-        { "ID": "ent-person-bottom", "Direction": "output", "Side": "bottom" }
+        { "ID": "ent-person-bottom-orders", "Direction": "output", "Side": "bottom", "OffsetRatio": 0.25 },
+        { "ID": "ent-person-bottom-rel", "Direction": "output", "Side": "bottom", "OffsetRatio": 0.75 }
       ],
       "Badges": [
         { "Label": "PK", "Value": "ID", "Tone": "brand" },
@@ -166,7 +167,7 @@
       "LayerID": "layer-main",
       "ZIndex": 22,
       "GroupID": "zone-common",
-      "Position": { "X": 270, "Y": 350 },
+      "Position": { "X": 270, "Y": 370 },
       "Size": { "Width": 220, "Height": 130 },
       "Ports": [
         { "ID": "ent-relationship-top", "Direction": "input", "Side": "top" },
@@ -195,7 +196,8 @@
       "Size": { "Width": 220, "Height": 130 },
       "Ports": [
         { "ID": "ent-member-profile-left", "Direction": "input", "Side": "left" },
-        { "ID": "ent-member-profile-bottom", "Direction": "output", "Side": "bottom" },
+        { "ID": "ent-member-profile-bottom-sonar", "Direction": "output", "Side": "bottom", "OffsetRatio": 0.25 },
+        { "ID": "ent-member-profile-bottom", "Direction": "output", "Side": "bottom", "OffsetRatio": 0.7 },
         { "ID": "ent-member-profile-right", "Direction": "output", "Side": "right" }
       ],
       "Badges": [
@@ -244,7 +246,7 @@
       "Position": { "X": 830, "Y": 350 },
       "Size": { "Width": 220, "Height": 130 },
       "Ports": [
-        { "ID": "ent-competition-entry-top", "Direction": "input", "Side": "top" }
+        { "ID": "ent-competition-entry-top", "Direction": "input", "Side": "top", "OffsetRatio": 0.7 }
       ],
       "Badges": [
         { "Label": "FK", "Value": "MemberProfileID", "Tone": "warning" }
@@ -291,7 +293,7 @@
       "Position": { "X": 70, "Y": 670 },
       "Size": { "Width": 220, "Height": 130 },
       "Ports": [
-        { "ID": "ent-order-header-top", "Direction": "input", "Side": "top" },
+        { "ID": "ent-order-header-top", "Direction": "input", "Side": "top", "OffsetRatio": 0.25 },
         { "ID": "ent-order-header-right", "Direction": "output", "Side": "right" },
         { "ID": "ent-order-header-bottom", "Direction": "output", "Side": "bottom" }
       ],
@@ -340,7 +342,8 @@
       "Position": { "X": 270, "Y": 910 },
       "Size": { "Width": 220, "Height": 130 },
       "Ports": [
-        { "ID": "ent-gl-entry-top", "Direction": "input", "Side": "top" }
+        { "ID": "ent-gl-entry-top", "Direction": "input", "Side": "top" },
+        { "ID": "ent-gl-entry-right", "Direction": "input", "Side": "right" }
       ],
       "Badges": [
         { "Label": "GL", "Value": "Balanced", "Tone": "neutral" }
@@ -409,8 +412,8 @@
       "Position": { "X": 1020, "Y": 910 },
       "Size": { "Width": 240, "Height": 130 },
       "Ports": [
-        { "ID": "ent-sonar-score-top", "Direction": "input", "Side": "top" },
-        { "ID": "ent-sonar-score-left", "Direction": "input", "Side": "left" }
+        { "ID": "ent-sonar-score-left-eng", "Direction": "input", "Side": "left", "OffsetRatio": 0.3 },
+        { "ID": "ent-sonar-score-left-spend", "Direction": "input", "Side": "left", "OffsetRatio": 0.75 }
       ],
       "Badges": [
         { "Label": "FK", "Value": "PersonID", "Tone": "brand" }
@@ -421,7 +424,7 @@
     {
       "ID": "e-er-1",
       "SourceNodeID": "ent-person",
-      "SourcePortID": "ent-person-bottom",
+      "SourcePortID": "ent-person-bottom-rel",
       "SourceSide": "bottom",
       "TargetNodeID": "ent-relationship",
       "TargetPortID": "ent-relationship-left",
@@ -433,6 +436,9 @@
       "Color": "var(--mj-brand-primary)",
       "SourceCardinality": "one",
       "TargetCardinality": "zero-or-many",
+      "Waypoints": [
+        { "X": 235, "Y": 435 }
+      ],
       "PageID": "page-icf-er",
       "LayerID": "layer-main",
       "ZIndex": 10
@@ -452,6 +458,9 @@
       "Color": "var(--mj-brand-primary)",
       "SourceCardinality": "one",
       "TargetCardinality": "zero-or-many",
+      "Waypoints": [
+        { "X": 580, "Y": 435 }
+      ],
       "PageID": "page-icf-er",
       "LayerID": "layer-main",
       "ZIndex": 11
@@ -471,6 +480,12 @@
       "Color": "var(--mj-status-success)",
       "SourceCardinality": "one",
       "TargetCardinality": "zero-or-one",
+      "Waypoints": [
+        { "X": 380, "Y": 175 },
+        { "X": 380, "Y": 276 },
+        { "X": 748, "Y": 276 },
+        { "X": 748, "Y": 175 }
+      ],
       "PageID": "page-icf-er",
       "LayerID": "layer-main",
       "ZIndex": 12
@@ -528,6 +543,11 @@
       "Color": "var(--mj-status-info)",
       "SourceCardinality": "one",
       "TargetCardinality": "zero-or-many",
+      "Waypoints": [
+        { "X": 1140, "Y": 175 },
+        { "X": 1140, "Y": 292 },
+        { "X": 1340, "Y": 292 }
+      ],
       "PageID": "page-icf-er",
       "LayerID": "layer-main",
       "ZIndex": 15
@@ -535,7 +555,7 @@
     {
       "ID": "e-er-7",
       "SourceNodeID": "ent-person",
-      "SourcePortID": "ent-person-bottom",
+      "SourcePortID": "ent-person-bottom-orders",
       "SourceSide": "bottom",
       "TargetNodeID": "ent-order-header",
       "TargetPortID": "ent-order-header-top",
@@ -576,8 +596,8 @@
       "SourcePortID": "ent-payment-bottom",
       "SourceSide": "bottom",
       "TargetNodeID": "ent-gl-entry",
-      "TargetPortID": "ent-gl-entry-top",
-      "TargetSide": "top",
+      "TargetPortID": "ent-gl-entry-right",
+      "TargetSide": "right",
       "Label": "Posts GL batch",
       "Routing": "orthogonal",
       "LineStyle": "solid",
@@ -585,6 +605,9 @@
       "Color": "var(--mj-brand-secondary)",
       "SourceCardinality": "one-or-many",
       "TargetCardinality": "one",
+      "Waypoints": [
+        { "X": 580, "Y": 975 }
+      ],
       "PageID": "page-icf-er",
       "LayerID": "layer-main",
       "ZIndex": 18
@@ -611,11 +634,11 @@
     {
       "ID": "e-er-11",
       "SourceNodeID": "ent-member-profile",
-      "SourcePortID": "ent-member-profile-bottom",
+      "SourcePortID": "ent-member-profile-bottom-sonar",
       "SourceSide": "bottom",
       "TargetNodeID": "ent-sonar-score",
-      "TargetPortID": "ent-sonar-score-top",
-      "TargetSide": "top",
+      "TargetPortID": "ent-sonar-score-left-eng",
+      "TargetSide": "left",
       "Label": "Feeds engagement",
       "Routing": "orthogonal",
       "LineStyle": "dashed",
@@ -623,6 +646,13 @@
       "Color": "var(--mj-brand-primary)",
       "SourceCardinality": "one",
       "TargetCardinality": "zero-or-many",
+      "Waypoints": [
+        { "X": 885, "Y": 284 },
+        { "X": 768, "Y": 284 },
+        { "X": 768, "Y": 848 },
+        { "X": 960, "Y": 848 },
+        { "X": 960, "Y": 949 }
+      ],
       "PageID": "page-icf-er",
       "LayerID": "layer-main",
       "ZIndex": 20
@@ -633,7 +663,7 @@
       "SourcePortID": "ent-order-header-bottom",
       "SourceSide": "bottom",
       "TargetNodeID": "ent-sonar-score",
-      "TargetPortID": "ent-sonar-score-left",
+      "TargetPortID": "ent-sonar-score-left-spend",
       "TargetSide": "left",
       "Label": "Supplies spend",
       "Routing": "orthogonal",
@@ -642,6 +672,11 @@
       "Color": "var(--mj-brand-primary)",
       "SourceCardinality": "zero-or-many",
       "TargetCardinality": "one",
+      "Waypoints": [
+        { "X": 180, "Y": 1098 },
+        { "X": 760, "Y": 1098 },
+        { "X": 760, "Y": 1008 }
+      ],
       "PageID": "page-icf-er",
       "LayerID": "layer-main",
       "ZIndex": 21

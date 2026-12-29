@@ -1234,6 +1234,11 @@ export function validateLibraryDiagramDocument(doc, label = 'diagram') {
       if (ed.TargetCardinality !== undefined && !LIBRARY_DIAGRAM_CARDINALITIES.has(ed.TargetCardinality)) {
         errors.push(`${ctx}: invalid TargetCardinality '${ed.TargetCardinality}'`);
       }
+      if (ed.Waypoints !== undefined) {
+        if (!Array.isArray(ed.Waypoints) || ed.Waypoints.some((wp) => !isValidPoint(wp))) {
+          errors.push(`${ctx}: Waypoints must be an array of finite {X, Y} points`);
+        }
+      }
       if (typeof ed.Label !== 'string' || !ed.Label.trim()) {
         errors.push(`${ctx}: edge requires crisp 2–5 word Label`);
       } else {

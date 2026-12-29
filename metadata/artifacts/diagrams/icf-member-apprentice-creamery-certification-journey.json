@@ -17,7 +17,7 @@
       "ID": "page-cert-journey",
       "Name": "Certification Lifecycle Swimlanes",
       "Order": 0,
-      "Size": { "Width": 1860, "Height": 1280 },
+      "Size": { "Width": 1920, "Height": 1280 },
       "BackgroundToken": "--mj-bg-canvas"
     }
   ],
@@ -49,7 +49,7 @@
       "LayerID": "layer-main",
       "ZIndex": 1,
       "Position": { "X": 40, "Y": 40 },
-      "Size": { "Width": 1760, "Height": 220 },
+      "Size": { "Width": 1840, "Height": 220 },
       "AccentColor": "var(--mj-brand-primary)",
       "Orientation": "horizontal",
       "Padding": 24,
@@ -64,7 +64,7 @@
       "LayerID": "layer-main",
       "ZIndex": 2,
       "Position": { "X": 40, "Y": 300 },
-      "Size": { "Width": 1760, "Height": 230 },
+      "Size": { "Width": 1840, "Height": 230 },
       "AccentColor": "var(--mj-status-info)",
       "Orientation": "horizontal",
       "Padding": 24,
@@ -79,7 +79,7 @@
       "LayerID": "layer-main",
       "ZIndex": 3,
       "Position": { "X": 40, "Y": 570 },
-      "Size": { "Width": 1760, "Height": 230 },
+      "Size": { "Width": 1840, "Height": 230 },
       "AccentColor": "var(--mj-status-warning)",
       "Orientation": "horizontal",
       "Padding": 24,
@@ -94,7 +94,7 @@
       "LayerID": "layer-main",
       "ZIndex": 4,
       "Position": { "X": 40, "Y": 840 },
-      "Size": { "Width": 1760, "Height": 220 },
+      "Size": { "Width": 1840, "Height": 220 },
       "AccentColor": "var(--mj-status-success)",
       "Orientation": "horizontal",
       "Padding": 24,
@@ -163,11 +163,12 @@
       "LayerID": "layer-main",
       "ZIndex": 22,
       "GroupID": "lane-applicant",
-      "Position": { "X": 460, "Y": 108 },
-      "Size": { "Width": 240, "Height": 92 },
+      "Position": { "X": 500, "Y": 108 },
+      "Size": { "Width": 264, "Height": 92 },
       "Ports": [
         { "ID": "cert-coursework-left", "Direction": "input", "Side": "left" },
-        { "ID": "cert-coursework-bottom", "Direction": "output", "Side": "bottom" }
+        { "ID": "cert-coursework-bottom-refresh", "Direction": "input", "Side": "bottom", "OffsetRatio": 0.18 },
+        { "ID": "cert-coursework-bottom", "Direction": "output", "Side": "bottom", "OffsetRatio": 0.55 }
       ],
       "Badges": [
         { "Label": "Target", "Value": "40 CEUs", "Tone": "brand" }
@@ -187,7 +188,7 @@
       "LayerID": "layer-main",
       "ZIndex": 23,
       "GroupID": "lane-academy",
-      "Position": { "X": 680, "Y": 368 },
+      "Position": { "X": 700, "Y": 368 },
       "Size": { "Width": 250, "Height": 104 },
       "Ports": [
         { "ID": "cert-ceu-gate-left", "Direction": "input", "Side": "left" },
@@ -359,7 +360,7 @@
       "LayerID": "layer-main",
       "ZIndex": 30,
       "GroupID": "lane-renewal",
-      "Position": { "X": 460, "Y": 910 },
+      "Position": { "X": 700, "Y": 910 },
       "Size": { "Width": 240, "Height": 92 },
       "Ports": [
         { "ID": "cert-lapse-review-right", "Direction": "input", "Side": "right" },
@@ -403,6 +404,10 @@
       "StrokeWidth": 2,
       "Color": "var(--mj-status-info)",
       "EndMarker": "arrow",
+      "Waypoints": [
+        { "X": 456, "Y": 420 },
+        { "X": 456, "Y": 154 }
+      ],
       "PageID": "page-cert-journey",
       "LayerID": "layer-main",
       "ZIndex": 11
@@ -421,6 +426,9 @@
       "StrokeWidth": 2,
       "Color": "var(--mj-status-info)",
       "EndMarker": "arrow",
+      "Waypoints": [
+        { "X": 645, "Y": 420 }
+      ],
       "PageID": "page-cert-journey",
       "LayerID": "layer-main",
       "ZIndex": 12
@@ -493,6 +501,11 @@
       "StrokeWidth": 2,
       "Color": "var(--mj-status-warning)",
       "EndMarker": "arrow",
+      "Waypoints": [
+        { "X": 1410, "Y": 154 },
+        { "X": 1410, "Y": 598 },
+        { "X": 1210, "Y": 598 }
+      ],
       "PageID": "page-cert-journey",
       "LayerID": "layer-main",
       "ZIndex": 16
@@ -547,6 +560,10 @@
       "StrokeWidth": 2,
       "Color": "var(--mj-status-success)",
       "EndMarker": "arrow",
+      "Waypoints": [
+        { "X": 1806, "Y": 154 },
+        { "X": 1806, "Y": 956 }
+      ],
       "PageID": "page-cert-journey",
       "LayerID": "layer-main",
       "ZIndex": 19
@@ -575,14 +592,17 @@
       "SourcePortID": "cert-lapse-review-left",
       "SourceSide": "left",
       "TargetNodeID": "cert-coursework",
-      "TargetPortID": "cert-coursework-left",
-      "TargetSide": "left",
+      "TargetPortID": "cert-coursework-bottom-refresh",
+      "TargetSide": "bottom",
       "Label": "Re-enroll refresher",
       "Routing": "orthogonal",
       "LineStyle": "dashed",
       "StrokeWidth": 2,
       "Color": "var(--mj-brand-primary)",
       "EndMarker": "arrow",
+      "Waypoints": [
+        { "X": 548, "Y": 956 }
+      ],
       "PageID": "page-cert-journey",
       "LayerID": "layer-main",
       "ZIndex": 21

@@ -401,6 +401,7 @@ test('Library Diagram validator rejects wrong SchemaVersion, dangling refs, hard
   broken.Edges[0].Label = 'Go';
   broken.Edges[1].Label = 'This connector label is far too verbose for a clean visual pill on canvas';
   broken.Edges[2].TargetNodeID = 'nonexistent-node';
+  broken.Edges[0].Waypoints = [{ X: 'bad', Y: 100 }];
   broken.Nodes[0].LayerID = 'layer-notes'; // layer mismatch with parent group
   broken.Annotations[0].Position = { X: 390, Y: 100 }; // overlaps node & group
   const brokenRes = validateLibraryDiagramDocument(broken, 'wcc-broken');
@@ -409,6 +410,7 @@ test('Library Diagram validator rejects wrong SchemaVersion, dangling refs, hard
   assert.ok(brokenRes.errors.some((e) => e.includes('must contain at least 2 words')));
   assert.ok(brokenRes.errors.some((e) => e.includes('exceeds 36 chars / 5 words')));
   assert.ok(brokenRes.errors.some((e) => e.includes("dangling TargetNodeID 'nonexistent-node'")));
+  assert.ok(brokenRes.errors.some((e) => e.includes('Waypoints must be an array of finite {X, Y} points')));
   assert.ok(brokenRes.errors.some((e) => e.includes("must match parent Group")));
   assert.ok(brokenRes.errors.some((e) => e.includes('overlaps node')));
 
