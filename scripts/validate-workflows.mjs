@@ -14,13 +14,14 @@
  *     100% reachability, zero cycles, zero ambiguous unconditional forks, valid `StepType`
  *     configurations (`Decision`, `Human`, `Wait`, `External`, `ForEach`, `Prompt`, `Action`,
  *     `Sub-Agent`), valid `decisions.<key>.<question>.<field>` path conditions, non-overlapping
- *     canvas geometry, and concise non-clipping edge labels (<= 26 chars, <= 4 words; strictly
- *     within the <= 36 char visual pill ceiling).
- *  4. Every Flow workflow carries a valid TB `TypeConfiguration.diagram` overlay (§2.5.1) with
- *     `SchemaVersion: 1`, `Direction: 'TB'`, lowercase step/path UUID keys, mirrored node geometry,
- *     decision diamonds on branching steps, shaded phase zone boxes (`GroupsByID`) with semantic
- *     `AccentToken` names (zero hardcoded hex/rgb/hsl colors), and non-overlapping callout/sticky
- *     annotations (`AnnotationsByID`).
+ *     canvas geometry, and concise non-clipping edge labels (2–4 words, <= 26 chars; strictly
+ *     within the 2–5 word / <= 36 char visual pill ceiling).
+ *  4. Every Flow workflow carries a valid TB `TypeConfiguration.diagram` overlay (§2.5.1, §5.9)
+ *     with `SchemaVersion: 1`, `Direction: 'TB'`, lowercase step/path UUID keys, mirrored node
+ *     geometry, decision diamonds exclusively on Decision / multi-branch steps, at least 3
+ *     shaded phase zone boxes (`GroupsByID`) with allowlisted semantic MJ `AccentToken` names,
+ *     at least 2 non-overlapping callout/sticky annotations (`AnnotationsByID`) restricted to
+ *     §2.5.1 fields, and zero hardcoded CSS colors or primitive tokens.
  *  5. Every `@file:` prompt template exists and compiles cleanly under Nunjucks syntax rules
  *     (zero-dep strict lexer/parser + real `nunjucks.compile()` whenever resolvable).
  *  6. Scheduled jobs link cleanly to shipped Flow agents with valid 6-field cron expressions
@@ -63,14 +64,58 @@ const DECISION_ALLOWED_FIELDS = Object.freeze({
   Score: new Set(['value', 'confidence', 'probabilities']),
 });
 const MAX_EDGE_LABEL_LENGTH = 26;
+const MIN_EDGE_LABEL_WORDS = 2;
 const MAX_EDGE_LABEL_WORDS = 4;
 const MIN_VERTICAL_STEP_GUTTER = 100;
+const MIN_DIAGRAM_GROUPS = 3;
+const MIN_DIAGRAM_ANNOTATIONS = 2;
 const CRON_6_FIELD_REGEX = /^(\S+\s+){5}\S+$/;
 const NON_ICF_EMAIL_REGEX = /\b[A-Za-z0-9._%+-]+@(?!morecheese\.(?:example|org)\b|lakemail\.example\b|quillpost\.example\b|mailhaven\.example\b|postfield\.example\b|bluebarn\.example\b|alpinevat\.example\b|normandieculture\.example\b|glacierchain\.example\b|reedmeredairysystems\.example\b|verhoevendaughtersfine\.example\b|fernholtdairy\.example\b|nowhere\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi;
 const SECRET_MARKER_REGEX = /\b(client-secret|sk-proj-[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/gi;
 const FORBIDDEN_BRANDING_REGEX = new RegExp(`\\b(${['vis' + 'io', 'lucid' + 'chart'].join('|')})\\b`, 'gi');
-const HARDCODED_COLOR_REGEX = /(?:^|[^A-Za-z0-9_-])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|\b(?:rgba?|hsla?)\s*\(/i;
-const SEMANTIC_ACCENT_TOKEN_REGEX = /^--mj-(?:brand|status|text|bg|border)-[a-z0-9-]+$/;
+const HARDCODED_CSS_COLOR_FUNC_REGEX = /\b(?:rgba?|hsla?|hwb|oklab|oklch|lab|lch|color|color-mix|light-dark)\s*\(/i;
+const HARDCODED_HEX_ANY_REGEX = /(?:^|[^A-Za-z0-9_-])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?=$|[^A-Za-z0-9_-])/;
+const HARDCODED_HEX_LONG_REGEX = /(?:^|[^A-Za-z0-9_-])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?=$|[^A-Za-z0-9_-])/;
+const PROSE_COLOR_EXEMPT_KEYS = new Set(['Text', 'Label']);
+// Allowlist of real MJ semantic accent tokens defined in both MJ `_tokens.scss` and
+// `@memberjunction/diagram-core` headless light/dark role tables.
+const ALLOWED_SEMANTIC_ACCENT_TOKENS = new Set([
+  '--mj-brand-primary',
+  '--mj-brand-secondary',
+  '--mj-brand-accent',
+  '--mj-status-info',
+  '--mj-status-info-border',
+  '--mj-status-info-text',
+  '--mj-status-success',
+  '--mj-status-success-border',
+  '--mj-status-success-text',
+  '--mj-status-warning',
+  '--mj-status-warning-border',
+  '--mj-status-warning-text',
+  '--mj-status-error',
+  '--mj-status-error-border',
+  '--mj-status-error-text',
+  '--mj-border-default',
+  '--mj-border-strong',
+  '--mj-text-secondary',
+  '--mj-text-muted',
+]);
+const ALLOWED_SEMANTIC_THEME_TOKENS = new Set([
+  ...ALLOWED_SEMANTIC_ACCENT_TOKENS,
+  '--mj-bg-page',
+  '--mj-bg-canvas',
+  '--mj-bg-surface',
+  '--mj-bg-surface-elevated',
+  '--mj-bg-surface-card',
+  '--mj-bg-surface-sunken',
+  '--mj-border-subtle',
+  '--mj-text-primary',
+  '--mj-text-inverse',
+  '--mj-status-info-bg',
+  '--mj-status-success-bg',
+  '--mj-status-warning-bg',
+  '--mj-status-error-bg',
+]);
 
 const DIAGRAM_TOP_LEVEL_KEYS = new Set([
   'SchemaVersion',
@@ -84,6 +129,8 @@ const DIAGRAM_TOP_LEVEL_KEYS = new Set([
 const DIAGRAM_THEME_KEYS = new Set(['BrandKitID', 'BrandKitVersionID', 'PresetID', 'Appearance', 'Tokens']);
 const DIAGRAM_NODE_KEYS = new Set(['Position', 'Size', 'GroupID', 'Shape', 'Collapsed', 'AccentToken']);
 const DIAGRAM_EDGE_KEYS = new Set(['Routing', 'Waypoints', 'LabelPlacement']);
+// §2.5.1 group fields plus `AccentToken` explicitly required by the MC-M01 slice brief
+// for shaded phase zone boxes (mirroring `NodesByStepID.AccentToken` and PR1-M07 zone tinting).
 const DIAGRAM_GROUP_KEYS = new Set([
   'ID',
   'Kind',
@@ -94,7 +141,8 @@ const DIAGRAM_GROUP_KEYS = new Set([
   'Orientation',
   'AccentToken',
 ]);
-const DIAGRAM_ANNOTATION_KEYS = new Set(['ID', 'Kind', 'Text', 'Position', 'Size', 'Anchor', 'Tone', 'Locked']);
+// Strictly matches §2.5.1 annotation fields (no unapproved `Tone` or `Locked` fields).
+const DIAGRAM_ANNOTATION_KEYS = new Set(['ID', 'Kind', 'Text', 'Position', 'Size', 'Anchor']);
 const DIAGRAM_SHAPES = new Set([
   'start-end',
   'process',
@@ -112,7 +160,6 @@ const DIAGRAM_ROUTINGS = new Set(['orthogonal', 'curved', 'straight']);
 const DIAGRAM_LABEL_PLACEMENTS = new Set(['start', 'middle', 'end']);
 const DIAGRAM_GROUP_KINDS = new Set(['group', 'swimlane']);
 const DIAGRAM_ANNOTATION_KINDS = new Set(['callout', 'sticky', 'label']);
-const DIAGRAM_TONES = new Set(['neutral', 'brand', 'success', 'warning', 'error', 'info']);
 const DIAGRAM_APPEARANCES = new Set(['system', 'light', 'dark']);
 
 function buildExtraDenylistRegex() {
@@ -383,9 +430,10 @@ function isValidSize(s) {
   return isPlainObject(s) && Number.isFinite(s.Width) && s.Width > 0 && Number.isFinite(s.Height) && s.Height > 0;
 }
 
-function scanDiagramForHardcodedColors(node, pathLabel, errors) {
+function scanDiagramForHardcodedColors(node, pathLabel, errors, keyName = '') {
   if (typeof node === 'string') {
-    if (HARDCODED_COLOR_REGEX.test(node)) {
+    const hexRegex = PROSE_COLOR_EXEMPT_KEYS.has(keyName) ? HARDCODED_HEX_LONG_REGEX : HARDCODED_HEX_ANY_REGEX;
+    if (HARDCODED_CSS_COLOR_FUNC_REGEX.test(node) || hexRegex.test(node)) {
       errors.push(`${pathLabel}: hardcoded color value '${node}' is forbidden — use semantic MJ design tokens`);
     }
     if (/--mj-color-/i.test(node)) {
@@ -394,10 +442,10 @@ function scanDiagramForHardcodedColors(node, pathLabel, errors) {
     return;
   }
   if (Array.isArray(node)) {
-    node.forEach((item, idx) => scanDiagramForHardcodedColors(item, `${pathLabel}[${idx}]`, errors));
+    node.forEach((item, idx) => scanDiagramForHardcodedColors(item, `${pathLabel}[${idx}]`, errors, keyName));
   } else if (isPlainObject(node)) {
     for (const [k, v] of Object.entries(node)) {
-      scanDiagramForHardcodedColors(v, `${pathLabel}.${k}`, errors);
+      scanDiagramForHardcodedColors(v, `${pathLabel}.${k}`, errors, k);
     }
   }
 }
@@ -444,6 +492,19 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
       if (diagram.Theme.Appearance !== undefined && !DIAGRAM_APPEARANCES.has(diagram.Theme.Appearance)) {
         errors.push(`${label}.diagram.Theme.Appearance: invalid value '${diagram.Theme.Appearance}'`);
       }
+      if (diagram.Theme.Tokens !== undefined) {
+        if (!isPlainObject(diagram.Theme.Tokens)) {
+          errors.push(`${label}.diagram.Theme.Tokens: must be an object`);
+        } else {
+          for (const [tKey, tVal] of Object.entries(diagram.Theme.Tokens)) {
+            if (typeof tVal !== 'string' || !ALLOWED_SEMANTIC_THEME_TOKENS.has(tVal)) {
+              errors.push(
+                `${label}.diagram.Theme.Tokens.${tKey}: token '${tVal}' must be an allowlisted semantic MJ design token`
+              );
+            }
+          }
+        }
+      }
     }
   }
 
@@ -481,13 +542,16 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
     }
   }
 
-  // Validate GroupsByID (shaded phase zones)
+  // Validate GroupsByID (shaded phase zones — §5.9 requires >= 3 shaded phases)
   const groupsMap = diagram.GroupsByID;
   const groupBoxes = new Map();
-  if (!isPlainObject(groupsMap) || Object.keys(groupsMap).length < 2) {
-    errors.push(`${label}.diagram.GroupsByID: must define at least 2 shaded stage/phase zone boxes`);
+  if (!isPlainObject(groupsMap)) {
+    errors.push(`${label}.diagram.GroupsByID: must define at least ${MIN_DIAGRAM_GROUPS} shaded stage/phase zone boxes (§5.9)`);
   } else {
     const groupEntries = Object.entries(groupsMap);
+    if (groupEntries.length < MIN_DIAGRAM_GROUPS) {
+      errors.push(`${label}.diagram.GroupsByID: must define at least ${MIN_DIAGRAM_GROUPS} shaded stage/phase zone boxes (§5.9)`);
+    }
     for (const [gKey, grp] of groupEntries) {
       if (RESERVED_OBJECT_KEYS.has(gKey) || !LOWERCASE_SLUG_REGEX.test(gKey)) {
         errors.push(`${label}.diagram.GroupsByID: group key '${gKey}' must be a lowercase slug`);
@@ -519,9 +583,9 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
           Height: grp.Size.Height,
         });
       }
-      if (typeof grp.AccentToken !== 'string' || !SEMANTIC_ACCENT_TOKEN_REGEX.test(grp.AccentToken)) {
+      if (typeof grp.AccentToken !== 'string' || !ALLOWED_SEMANTIC_ACCENT_TOKENS.has(grp.AccentToken)) {
         errors.push(
-          `${label}.diagram.GroupsByID.${gKey}: AccentToken '${grp.AccentToken}' must be a semantic MJ token (e.g. '--mj-status-info')`
+          `${label}.diagram.GroupsByID.${gKey}: AccentToken '${grp.AccentToken}' must be an allowlisted semantic MJ design token (e.g. '--mj-status-info')`
         );
       }
       if (grp.Orientation !== undefined && grp.Orientation !== 'vertical' && grp.Orientation !== 'horizontal') {
@@ -602,6 +666,10 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
           errors.push(
             `${label}.diagram.NodesByStepID.${nKey} (${step.fields?.Name}): branching step must use Shape 'decision' (got '${node.Shape}')`
           );
+        } else if (!isBranching && node.Shape === 'decision') {
+          errors.push(
+            `${label}.diagram.NodesByStepID.${nKey} (${step.fields?.Name}): non-branching ${step.fields?.StepType} step must not use Shape 'decision'`
+          );
         }
       }
       if (typeof node.GroupID !== 'string' || !groupBoxes.has(node.GroupID)) {
@@ -620,9 +688,9 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
           );
         }
       }
-      if (node.AccentToken !== undefined && (typeof node.AccentToken !== 'string' || !SEMANTIC_ACCENT_TOKEN_REGEX.test(node.AccentToken))) {
+      if (node.AccentToken !== undefined && (typeof node.AccentToken !== 'string' || !ALLOWED_SEMANTIC_ACCENT_TOKENS.has(node.AccentToken))) {
         errors.push(
-          `${label}.diagram.NodesByStepID.${nKey}: AccentToken '${node.AccentToken}' must be a semantic MJ token`
+          `${label}.diagram.NodesByStepID.${nKey}: AccentToken '${node.AccentToken}' must be an allowlisted semantic MJ design token`
         );
       }
       if (node.Collapsed !== undefined && typeof node.Collapsed !== 'boolean') {
@@ -675,14 +743,22 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
     }
   }
 
-  // Validate AnnotationsByID (callout/sticky notes)
+  // Validate AnnotationsByID (callout/sticky notes — §5.9 requires >= 2 readable notes)
   const annotationsMap = diagram.AnnotationsByID;
   const annotationBoxes = [];
-  if (!isPlainObject(annotationsMap) || Object.keys(annotationsMap).length < 1) {
-    errors.push(`${label}.diagram.AnnotationsByID: must define at least 1 callout or sticky annotation note`);
+  if (!isPlainObject(annotationsMap)) {
+    errors.push(
+      `${label}.diagram.AnnotationsByID: must define at least ${MIN_DIAGRAM_ANNOTATIONS} callout or sticky annotation notes (§5.9)`
+    );
   } else {
+    const annotationEntries = Object.entries(annotationsMap);
+    if (annotationEntries.length < MIN_DIAGRAM_ANNOTATIONS) {
+      errors.push(
+        `${label}.diagram.AnnotationsByID: must define at least ${MIN_DIAGRAM_ANNOTATIONS} callout or sticky annotation notes (§5.9)`
+      );
+    }
     let calloutOrStickyCount = 0;
-    for (const [aKey, ann] of Object.entries(annotationsMap)) {
+    for (const [aKey, ann] of annotationEntries) {
       if (RESERVED_OBJECT_KEYS.has(aKey) || !LOWERCASE_SLUG_REGEX.test(aKey)) {
         errors.push(`${label}.diagram.AnnotationsByID: annotation key '${aKey}' must be a lowercase slug`);
         continue;
@@ -714,12 +790,6 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
           Height: ann.Size.Height,
         });
       }
-      if (ann.Tone !== undefined && !DIAGRAM_TONES.has(ann.Tone)) {
-        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: invalid Tone '${ann.Tone}'`);
-      }
-      if (ann.Locked !== undefined && typeof ann.Locked !== 'boolean') {
-        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: Locked must be boolean`);
-      }
       if (ann.Anchor !== undefined) {
         if (!isPlainObject(ann.Anchor) || ann.Anchor.PageID !== 'flow') {
           errors.push(`${label}.diagram.AnnotationsByID.${aKey}.Anchor: must specify PageID 'flow'`);
@@ -743,8 +813,10 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
       }
     }
 
-    if (calloutOrStickyCount === 0) {
-      errors.push(`${label}.diagram.AnnotationsByID: must include at least one 'callout' or 'sticky' note`);
+    if (annotationEntries.length >= MIN_DIAGRAM_ANNOTATIONS && calloutOrStickyCount < MIN_DIAGRAM_ANNOTATIONS) {
+      errors.push(
+        `${label}.diagram.AnnotationsByID: must include at least ${MIN_DIAGRAM_ANNOTATIONS} 'callout' or 'sticky' notes (§5.9)`
+      );
     }
 
     // Ensure annotations do not collide with step cards, phase groups, or each other
@@ -1168,8 +1240,13 @@ export function validateMoreCheeseWorkflows(repoRoot = DEFAULT_ROOT, options = {
           errors.push(`${relFile} (${name}/${originName}): path requires concise human-readable Description`);
         } else {
           const trimmedDesc = pf.Description.trim();
-          const wordCount = trimmedDesc.split(/\s+/).length;
-          if (trimmedDesc.length > MAX_EDGE_LABEL_LENGTH || wordCount > MAX_EDGE_LABEL_WORDS) {
+          const tokens = trimmedDesc.split(/\s+/);
+          const wordCount = tokens.filter((t) => /[A-Za-z0-9]/.test(t)).length;
+          if (wordCount < MIN_EDGE_LABEL_WORDS) {
+            errors.push(
+              `${relFile} (${name}/${originName}): path Description '${trimmedDesc}' must contain at least ${MIN_EDGE_LABEL_WORDS} words (use crisp ${MIN_EDGE_LABEL_WORDS}-${MAX_EDGE_LABEL_WORDS} word phrases)`
+            );
+          } else if (trimmedDesc.length > MAX_EDGE_LABEL_LENGTH || tokens.length > MAX_EDGE_LABEL_WORDS) {
             errors.push(
               `${relFile} (${name}/${originName}): path Description '${trimmedDesc}' exceeds ${MAX_EDGE_LABEL_LENGTH} chars / ${MAX_EDGE_LABEL_WORDS} words (keep edge pills crisp)`
             );
@@ -1395,6 +1472,7 @@ export function validateMoreCheeseWorkflows(repoRoot = DEFAULT_ROOT, options = {
       scheduledJobs: scheduledJobCount,
       previewFixtures: fixtureWorkflowCount,
       uniqueUUIDs: seenUUIDs.size,
+      extraDenylistChecked: buildExtraDenylistRegex() !== null,
     },
   };
 }
@@ -1409,6 +1487,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(1);
   }
   const s = result.summary;
+  if (!s.extraDenylistChecked) {
+    console.log(
+      '::notice::MORE_CHEESE_EXTRA_DENYLIST is not set; optional custom name/company denylist check skipped (ICF email, secret, and third-party branding hygiene checks ran).'
+    );
+  }
   console.log(
     `✅ More Cheese Workflows valid — ${s.flowWorkflows} Flow workflows (${s.diagramOverlays} TB diagram overlays, ` +
       `${s.diagramGroups} phase groups, ${s.diagramAnnotations} annotations), ${s.totalSteps} steps, ${s.totalPaths} paths, ` +

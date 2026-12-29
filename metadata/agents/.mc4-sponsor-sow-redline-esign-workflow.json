@@ -35,7 +35,7 @@
               "Size": { "Width": 260, "Height": 96 },
               "GroupID": "contract-review",
               "Shape": "document",
-              "AccentToken": "--mj-text-violet"
+              "AccentToken": "--mj-brand-accent"
             },
             "fd4e1311-84ac-4043-b5a0-fcc2d988b904": {
               "Position": { "X": 420, "Y": 588 },
@@ -160,8 +160,7 @@
               "Kind": "callout",
               "Text": "Redline Policy: Liability cap deviations, IP changes, or multi-year exclusivity (such as GlacierChain CTR-ICF-SPN-2026-003) pause for Legal Counsel sign-off (48h SLA).",
               "Position": { "X": 1080, "Y": 580 },
-              "Size": { "Width": 280, "Height": 124 },
-              "Tone": "warning",
+              "Size": { "Width": 280, "Height": 132 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -173,8 +172,7 @@
               "Kind": "sticky",
               "Text": "Durable External Wait: Suspends cleanly on eSignature correlationKey for up to 7 days (168h) before archiving the executed PDF and relinking billing orders.",
               "Position": { "X": 1080, "Y": 1296 },
-              "Size": { "Width": 280, "Height": 120 },
-              "Tone": "info",
+              "Size": { "Width": 280, "Height": 124 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -406,7 +404,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Dispatch e-Signature Envelope&AgentID=@parent:AgentID",
                   "Condition": null,
                   "Priority": 100,
-                  "Description": "Logged"
+                  "Description": "Clearance logged"
                 }
               }
             ]
@@ -497,7 +495,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Download Executed SOW PDF&AgentID=@parent:AgentID",
                   "Condition": null,
                   "Priority": 100,
-                  "Description": "Signed"
+                  "Description": "Sponsor signed"
                 }
               }
             ]

@@ -136,10 +136,9 @@
             "note-tier-threshold": {
               "ID": "note-tier-threshold",
               "Kind": "callout",
-              "Text": "Executive Gate: Commitments >= $50K or Keynote Pavilion rights pause for CEO Marguerite Ashdown sign-off (48h SLA). Claire Dubois tracks Alpine Vat ($85K) and Fromagerie Saint-Clair ($48K) in the ICF sponsor register.",
+              "Text": "Executive Gate: Deals >= $50K or Keynote Pavilion rights pause for CEO Marguerite Ashdown sign-off (48h SLA). Claire Dubois tracks Alpine Vat ($85K) and Fromagerie Saint-Clair ($48K) in the ICF register.",
               "Position": { "X": 1080, "Y": 580 },
-              "Size": { "Width": 280, "Height": 124 },
-              "Tone": "warning",
+              "Size": { "Width": 280, "Height": 152 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -149,10 +148,9 @@
             "note-billing-invariant": {
               "ID": "note-billing-invariant",
               "Kind": "sticky",
-              "Text": "Compiled Invariant: bizapps-orders enforces invoice pricing and GL posting rules before the approved brief publishes to the World Cheese Cup Collaboration Space.",
+              "Text": "Compiled Invariants: bizapps-orders enforces invoice pricing while bizapps-accounting owns GL posting before the approved brief publishes to the World Cheese Cup Space.",
               "Position": { "X": 1080, "Y": 1088 },
-              "Size": { "Width": 280, "Height": 116 },
-              "Tone": "success",
+              "Size": { "Width": 280, "Height": 132 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",

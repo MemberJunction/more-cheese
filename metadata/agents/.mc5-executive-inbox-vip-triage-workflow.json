@@ -42,7 +42,7 @@
               "Size": { "Width": 260, "Height": 96 },
               "GroupID": "lane-dispatch",
               "Shape": "document",
-              "AccentToken": "--mj-text-violet"
+              "AccentToken": "--mj-brand-accent"
             },
             "dad9e478-8e7d-4628-a7ab-839020df51b1": {
               "Position": { "X": 120, "Y": 812 },
@@ -116,7 +116,7 @@
               "Position": { "X": 60, "Y": 540 },
               "Size": { "Width": 1060, "Height": 404 },
               "Orientation": "vertical",
-              "AccentToken": "--mj-text-violet"
+              "AccentToken": "--mj-brand-accent"
             },
             "executive-approval": {
               "ID": "executive-approval",
@@ -134,8 +134,7 @@
               "Kind": "callout",
               "Text": "Three-Lane Routing: Platinum sponsors (Henri Dubois, Lukas Brenner) and Board chairs escalate to CEO; member desk inquiries auto-tag; bulk newsletters archive cleanly.",
               "Position": { "X": 1180, "Y": 304 },
-              "Size": { "Width": 280, "Height": 124 },
-              "Tone": "brand",
+              "Size": { "Width": 280, "Height": 132 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -147,8 +146,7 @@
               "Kind": "sticky",
               "Text": "No Auto-Send: VIP replies are saved strictly as Unified Inbox drafts pending Marguerite Ashdown's 24h sign-off. Claire Dubois's briefing tracks executive SLA metrics.",
               "Position": { "X": 1180, "Y": 1076 },
-              "Size": { "Width": 280, "Height": 120 },
-              "Tone": "warning",
+              "Size": { "Width": 280, "Height": 124 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -279,7 +277,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Archive Trade Newsletter&AgentID=@parent:AgentID",
                   "Condition": "decisions.inboxRoute.lane.value === 'newsletter_archive'",
                   "Priority": 100,
-                  "Description": "Newsletter"
+                  "Description": "Trade newsletter"
                 }
               }
             ]

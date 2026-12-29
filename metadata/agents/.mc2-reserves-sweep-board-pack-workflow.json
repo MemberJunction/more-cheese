@@ -49,7 +49,7 @@
               "Size": { "Width": 260, "Height": 96 },
               "GroupID": "ledger-liquidity",
               "Shape": "document",
-              "AccentToken": "--mj-text-violet"
+              "AccentToken": "--mj-brand-accent"
             },
             "d65b2c37-f0b7-492b-bdfa-c19aea33aef0": {
               "Position": { "X": 420, "Y": 1012 },
@@ -149,8 +149,7 @@
               "Kind": "sticky",
               "Text": "Monthly Schedule: Runs 1st of month at 06:00 UTC (RunImmediatelyIfNeverRun: false). Double-entry GL seals and 1,000-path Monte Carlo remain compiled invariants.",
               "Position": { "X": 1080, "Y": 100 },
-              "Size": { "Width": 280, "Height": 116 },
-              "Tone": "info",
+              "Size": { "Width": 280, "Height": 124 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -162,8 +161,7 @@
               "Kind": "callout",
               "Text": "ICF 2x OpEx Policy: Excess headroom routes to CFO/CEO approval (72h SLA); liquidity breach risk triggers a 13-week Reverse Stress Test before compiling the Board Pack.",
               "Position": { "X": 1080, "Y": 1004 },
-              "Size": { "Width": 280, "Height": 124 },
-              "Tone": "warning",
+              "Size": { "Width": 280, "Height": 132 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",

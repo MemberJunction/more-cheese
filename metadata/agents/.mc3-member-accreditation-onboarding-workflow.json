@@ -42,7 +42,7 @@
               "Size": { "Width": 260, "Height": 96 },
               "GroupID": "application-intake",
               "Shape": "document",
-              "AccentToken": "--mj-text-violet"
+              "AccentToken": "--mj-brand-accent"
             },
             "cf26e114-5a3e-4776-a9c1-41dfff216b15": {
               "Position": { "X": 420, "Y": 736 },
@@ -145,8 +145,7 @@
               "Kind": "sticky",
               "Text": "Artisan Grounding: Maps creamery scale and milk focus (such as Speltmoor Farmstead) to regional chapter, Raw-Milk Affineur committee, and HACCP certification.",
               "Position": { "X": 1080, "Y": 516 },
-              "Size": { "Width": 280, "Height": 116 },
-              "Tone": "info",
+              "Size": { "Width": 280, "Height": 124 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -158,8 +157,7 @@
               "Kind": "callout",
               "Text": "Fail-Closed Guard: Requires applicant-scoped duesOrderFilter and paidOrderCount > 0 after the 72h wait. Unsettled applicants route to Member Onboarding follow-up.",
               "Position": { "X": 1080, "Y": 1216 },
-              "Size": { "Width": 280, "Height": 124 },
-              "Tone": "warning",
+              "Size": { "Width": 280, "Height": 132 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -245,7 +243,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Match Chapter and Committee&AgentID=@parent:AgentID",
                   "Condition": null,
                   "Priority": 100,
-                  "Description": "Analyzed"
+                  "Description": "Responses analyzed"
                 }
               }
             ]

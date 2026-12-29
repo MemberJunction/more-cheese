@@ -42,14 +42,14 @@
               "Size": { "Width": 260, "Height": 96 },
               "GroupID": "outreach-synthesis",
               "Shape": "subprocess",
-              "AccentToken": "--mj-text-violet"
+              "AccentToken": "--mj-brand-accent"
             },
             "3c3ba0c3-15f8-430b-b0ce-efb031730125": {
               "Position": { "X": 320, "Y": 800 },
               "Size": { "Width": 260, "Height": 96 },
               "GroupID": "outreach-synthesis",
               "Shape": "subprocess",
-              "AccentToken": "--mj-text-violet"
+              "AccentToken": "--mj-brand-accent"
             },
             "0a84f9d6-8a83-44b2-9cbb-d1aac4d33611": {
               "Position": { "X": 320, "Y": 1076 },
@@ -116,7 +116,7 @@
               "Position": { "X": 160, "Y": 528 },
               "Size": { "Width": 580, "Height": 404 },
               "Orientation": "vertical",
-              "AccentToken": "--mj-text-violet"
+              "AccentToken": "--mj-brand-accent"
             },
             "approval-renewal": {
               "ID": "approval-renewal",
@@ -134,8 +134,7 @@
               "Kind": "callout",
               "Text": "Bounded Weekly Loop: Runs Mondays 13:00 UTC after ML scoring (03:00) and Sonar (05:00). ForEach caps at 10 creameries (RenewalProbability < 0.65) before delegating to the Retention Specialist.",
               "Position": { "X": 800, "Y": 580 },
-              "Size": { "Width": 280, "Height": 124 },
-              "Tone": "brand",
+              "Size": { "Width": 280, "Height": 132 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -147,8 +146,7 @@
               "Kind": "sticky",
               "Text": "Safe Preview Mode: Spawn Renewals runs with Preview=true scoped to approvedSubscriptionId so weekly runs never mutate arbitrary memberships.",
               "Position": { "X": 800, "Y": 1492 },
-              "Size": { "Width": 280, "Height": 116 },
-              "Tone": "success",
+              "Size": { "Width": 280, "Height": 124 },
               "Anchor": {
                 "Kind": "node",
                 "PageID": "flow",
@@ -325,7 +323,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=VP Membership Rescue Approval&AgentID=@parent:AgentID",
                   "Condition": null,
                   "Priority": 100,
-                  "Description": "Prioritized"
+                  "Description": "Cohort prioritized"
                 }
               }
             ]

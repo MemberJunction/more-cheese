@@ -128,7 +128,7 @@ test('violation: Safe Preview fixture with unknown step ID fails gate', () => {
   }
 });
 
-test('violation: squished horizontal spacing or verbose edge label paragraphs fail visual SOP gate', () => {
+test('violation: squished horizontal spacing, 1-word connector labels, or verbose edge label paragraphs fail visual SOP gate', () => {
   const dir = makeTempFixtureTree((root) => {
     const wfPath = path.join(root, 'metadata/agents/.mc1-platinum-sponsor-lifecycle-workflow.json');
     const data = JSON.parse(fs.readFileSync(wfPath, 'utf8'));
@@ -136,9 +136,11 @@ test('violation: squished horizontal spacing or verbose edge label paragraphs fa
     // Collapse step 1 onto the same Y row as step 0 (squished horizontal)
     steps[1].fields.PositionY = steps[0].fields.PositionY;
     steps[1].fields.PositionX = steps[0].fields.PositionX + 300;
-    // Stuff a verbose paragraph onto the connector label
+    // Stuff a verbose paragraph onto step 0's connector label
     steps[0].relatedEntities['MJ: AI Agent Step Paths'][0].fields.Description =
       'This is an overly verbose paragraph explaining why this connector runs next';
+    // Shrink step 1's connector label down to a single word
+    steps[1].relatedEntities['MJ: AI Agent Step Paths'][0].fields.Description = 'Ready';
     fs.writeFileSync(wfPath, JSON.stringify(data, null, 2));
   });
   try {
@@ -146,6 +148,7 @@ test('violation: squished horizontal spacing or verbose edge label paragraphs fa
     assert.equal(result.valid, false);
     assert.ok(result.errors.some((e) => e.includes('vertical top-to-bottom spacing')));
     assert.ok(result.errors.some((e) => e.includes('keep edge pills crisp')));
+    assert.ok(result.errors.some((e) => e.includes('must contain at least 2 words')));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -237,15 +240,17 @@ test('violation: uppercase UUID keys, non-decision branching shape, and geometry
   }
 });
 
-test('violation: hardcoded hex colors, primitive tokens, missing annotations, and overlapping notes fail overlay gate', () => {
+test('violation: hardcoded hex/oklch colors, nonexistent tokens, primitive tokens, missing annotations, and overlapping notes fail overlay gate', () => {
   const dir = makeTempFixtureTree((root) => {
     const mc3Path = path.join(root, 'metadata', 'agents', '.mc3-member-accreditation-onboarding-workflow.json');
     const mc3 = JSON.parse(fs.readFileSync(mc3Path, 'utf8'));
     const d3 = mc3[0].fields.TypeConfiguration.diagram;
     d3.GroupsByID['application-intake'].AccentToken = '#264FAF';
     d3.GroupsByID['dues-settlement'].AccentToken = '--mj-color-brand-500';
-    // Move an annotation directly on top of a phase group
+    d3.GroupsByID['welcome-followup'].AccentToken = '--mj-status-bogus';
+    // Move an annotation directly on top of a phase group and embed oklch() color
     d3.AnnotationsByID['note-creamery-matching'].Position = { X: 120, Y: 120 };
+    d3.AnnotationsByID['note-creamery-matching'].Text = 'Use oklch(0.62 0.19 260) for banner highlight.';
     fs.writeFileSync(mc3Path, JSON.stringify(mc3, null, 2));
 
     const mc6Path = path.join(root, 'metadata', 'agents', '.mc6-at-risk-member-renewal-rescue-workflow.json');
@@ -256,13 +261,60 @@ test('violation: hardcoded hex colors, primitive tokens, missing annotations, an
   try {
     const result = validateMoreCheeseWorkflows(dir);
     assert.equal(result.valid, false);
-    assert.ok(result.errors.some((e) => e.includes('hardcoded color value')));
+    assert.ok(result.errors.some((e) => e.includes('hardcoded color value') && e.includes('#264FAF')));
+    assert.ok(result.errors.some((e) => e.includes('hardcoded color value') && e.includes('oklch(')));
     assert.ok(result.errors.some((e) => e.includes('primitive token')));
+    assert.ok(result.errors.some((e) => e.includes('--mj-status-bogus') && e.includes('allowlisted semantic MJ design token')));
     assert.ok(result.errors.some((e) => e.includes('overlaps phase group')));
-    assert.ok(result.errors.some((e) => e.includes('must define at least 1 callout or sticky annotation note')));
+    assert.ok(result.errors.some((e) => e.includes('must define at least 2 callout or sticky annotation notes')));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('violation: fewer than 3 phase groups, fewer than 2 notes, diamond on non-branching step, and unapproved annotation fields fail §2.5.1/§5.9 gate', () => {
+  const dir = makeTempFixtureTree((root) => {
+    // Drop MC-1 down to 2 groups and 1 note, put a decision diamond on a non-branching Action step,
+    // and inject unapproved Tone/Locked fields onto an annotation.
+    const mc1Path = path.join(root, 'metadata', 'agents', '.mc1-platinum-sponsor-lifecycle-workflow.json');
+    const mc1 = JSON.parse(fs.readFileSync(mc1Path, 'utf8'));
+    const d1 = mc1[0].fields.TypeConfiguration.diagram;
+    delete d1.GroupsByID['execution-launch'];
+    delete d1.AnnotationsByID['note-billing-invariant'];
+    d1.AnnotationsByID['note-tier-threshold'].Tone = 'warning';
+    d1.AnnotationsByID['note-tier-threshold'].Locked = false;
+    // Non-branching starting Action step must not use 'decision' shape
+    d1.NodesByStepID['719e11c2-eb25-4128-96a0-5dc28a2bc289'].Shape = 'decision';
+    fs.writeFileSync(mc1Path, JSON.stringify(mc1, null, 2));
+
+    // Also test hwb() / color-mix() in note text on MC-2
+    const mc2Path = path.join(root, 'metadata', 'agents', '.mc2-reserves-sweep-board-pack-workflow.json');
+    const mc2 = JSON.parse(fs.readFileSync(mc2Path, 'utf8'));
+    mc2[0].fields.TypeConfiguration.diagram.AnnotationsByID['note-schedule-cadence'].Text =
+      'Tint via hwb(194 0% 0%) or color(display-p3 0.2 0.4 0.8).';
+    fs.writeFileSync(mc2Path, JSON.stringify(mc2, null, 2));
+  });
+  try {
+    const result = validateMoreCheeseWorkflows(dir);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((e) => e.includes('must define at least 3 shaded stage/phase zone boxes')));
+    assert.ok(result.errors.some((e) => e.includes('must define at least 2 callout or sticky annotation notes')));
+    assert.ok(result.errors.some((e) => e.includes("non-branching Action step must not use Shape 'decision'")));
+    assert.ok(result.errors.some((e) => e.includes("unsupported property 'Tone'")));
+    assert.ok(result.errors.some((e) => e.includes("unsupported property 'Locked'")));
+    assert.ok(result.errors.some((e) => e.includes('hardcoded color value') && e.includes('hwb(')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('prose number references like #1234 in annotation Text do not false-positive as hex colors', () => {
+  const mc1Path = path.join(REPO_ROOT, 'metadata', 'agents', '.mc1-platinum-sponsor-lifecycle-workflow.json');
+  const mc1 = JSON.parse(fs.readFileSync(mc1Path, 'utf8'));
+  mc1[0].fields.TypeConfiguration.diagram.AnnotationsByID['note-tier-threshold'].Text =
+    'Executive Gate: see order #1234 and batch #404 in the ICF sponsor register.';
+  const direct = validateWorkflowDiagramOverlay(mc1[0], mc1[0].relatedEntities['MJ: AI Agent Steps'], 'mc1-prose');
+  assert.deepEqual(direct.errors, []);
 });
 
 test('violation: third-party branding, non-ICF email, or extra denylist personal markers in diagram overlay fail cleanliness gate', () => {
@@ -299,8 +351,11 @@ test('pure validateWorkflowDiagramOverlay helper and CLI exit status on clean vs
   assert.equal(direct.annotationCount, 2);
 
   const scriptPath = path.join(HERE, 'validate-workflows.mjs');
-  const okRun = spawnSync(process.execPath, [scriptPath], { cwd: REPO_ROOT, encoding: 'utf8' });
+  const cleanEnv = { ...process.env };
+  delete cleanEnv.MORE_CHEESE_EXTRA_DENYLIST;
+  const okRun = spawnSync(process.execPath, [scriptPath], { cwd: REPO_ROOT, encoding: 'utf8', env: cleanEnv });
   assert.equal(okRun.status, 0, okRun.stderr);
+  assert.match(okRun.stdout, /::notice::MORE_CHEESE_EXTRA_DENYLIST is not set/);
   assert.match(okRun.stdout, /6 TB diagram overlays, 18 phase groups, 12 annotations/);
 
   const badDir = makeTempFixtureTree((root) => {
@@ -312,7 +367,7 @@ test('pure validateWorkflowDiagramOverlay helper and CLI exit status on clean vs
   try {
     const failRun = spawnSync(process.execPath, [scriptPath], { cwd: badDir, encoding: 'utf8' });
     assert.equal(failRun.status, 1);
-    assert.match(failRun.stderr, /must define at least 2 shaded stage\/phase zone boxes/);
+    assert.match(failRun.stderr, /must define at least 3 shaded stage\/phase zone boxes/);
   } finally {
     fs.rmSync(badDir, { recursive: true, force: true });
   }
