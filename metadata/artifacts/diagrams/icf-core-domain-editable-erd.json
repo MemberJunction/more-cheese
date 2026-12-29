@@ -1,0 +1,2218 @@
+{
+  "SchemaVersion": 2,
+  "ID": "icf-core-domain-erd-v2",
+  "Title": "ICF Core Domain Editable ERD",
+  "Description": "International Cheese Federation (ICF) domain model across Members, Events & Competitions, and Learning & Certifications with shaded schema zones and crow-foot relationships.",
+  "Direction": "horizontal",
+  "DefaultRouting": "orthogonal",
+  "GridSize": 24,
+  "Preset": "erd",
+  "Pages": [
+    {
+      "ID": "page_erd_1",
+      "Name": "ERD",
+      "Order": 0
+    }
+  ],
+  "Layers": [
+    {
+      "ID": "layer_erd_main",
+      "PageID": "page_erd_1",
+      "Name": "Schema",
+      "Order": 0,
+      "Visible": true,
+      "Locked": false
+    }
+  ],
+  "Annotations": [
+    {
+      "ID": "note_icf_erd_governance",
+      "Kind": "sticky",
+      "Text": "ICF Data Governance: Editing this Library Diagram never mutates SQL tables or foreign keys. Use \"+ Add from Schema / Entities\" to bring in Accounting or Orders.",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "Position": {
+        "X": 676,
+        "Y": 392
+      },
+      "Size": {
+        "Width": 274,
+        "Height": 126
+      },
+      "Tone": "info"
+    }
+  ],
+  "Nodes": [
+    {
+      "ID": "erd_entity_9f493be6-006b-4fc2-986c-d15ab527e65b",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "MoreCheese: Competition Entries",
+      "Subtitle": "morecheese_events",
+      "Position": {
+        "X": 56,
+        "Y": 84
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 236
+      },
+      "Ports": [
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:erd-agg:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Left)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:erd-agg:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Right)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:150a3741-7dc3-445c-9c78-85fcef7992c3:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:150a3741-7dc3-445c-9c78-85fcef7992c3:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:288c5441-ce57-45f4-9955-3aa3e52db704:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "EntryKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:288c5441-ce57-45f4-9955-3aa3e52db704:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "EntryKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:92dd1df5-83c7-487a-8b9b-99e263c5875e:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "PersonID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:92dd1df5-83c7-487a-8b9b-99e263c5875e:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "PersonID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:46d0584d-8063-41c5-9684-cc8371f28e4b:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "OrganizationID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:46d0584d-8063-41c5-9684-cc8371f28e4b:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "OrganizationID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:ef4319ff-b470-44f1-8931-dc182fbabf11:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "EntryYear",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:ef4319ff-b470-44f1-8931-dc182fbabf11:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "EntryYear",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:a2129745-3476-4908-aaaa-35fd4a4ca92b:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "Category",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:a2129745-3476-4908-aaaa-35fd4a4ca92b:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "Category",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:9b0d5bca-163b-40b3-9268-1ef5cee4483f:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "ProductName",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "9f493be6-006b-4fc2-986c-d15ab527e65b:field:9b0d5bca-163b-40b3-9268-1ef5cee4483f:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "ProductName",
+          "Category": "erd-field"
+        }
+      ],
+      "GroupID": "zone_schema_morecheese_events",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "LayoutPin": "auto",
+      "ErdBinding": {
+        "EntityID": "9F493BE6-006B-4FC2-986C-D15AB527E65B",
+        "EntityName": "MoreCheese: Competition Entries",
+        "SchemaName": "morecheese_events",
+        "CapturedAt": "2026-12-28T16:00:00Z",
+        "FieldSignatureHash": "51fde0b956483e6e",
+        "FieldSelection": "selected",
+        "VisibleFieldNames": [
+          "ID",
+          "EntryKey",
+          "PersonID",
+          "OrganizationID",
+          "EntryYear",
+          "Category",
+          "ProductName"
+        ],
+        "FieldOverrides": {},
+        "Fields": [
+          {
+            "FieldID": "150A3741-7DC3-445C-9C78-85FCEF7992C3",
+            "Name": "ID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 1,
+            "Nullable": false,
+            "PrimaryKey": true
+          },
+          {
+            "FieldID": "288C5441-CE57-45F4-9955-3AA3E52DB704",
+            "Name": "EntryKey",
+            "Type": "nvarchar",
+            "Ordinal": 2,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "92DD1DF5-83C7-487A-8B9B-99E263C5875E",
+            "Name": "PersonID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 3,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "46D0584D-8063-41C5-9684-CC8371F28E4B",
+            "Name": "OrganizationID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 4,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "EF4319FF-B470-44F1-8931-DC182FBABF11",
+            "Name": "EntryYear",
+            "Type": "int",
+            "Ordinal": 5,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "A2129745-3476-4908-AAAA-35FD4A4CA92B",
+            "Name": "Category",
+            "Type": "nvarchar",
+            "Ordinal": 6,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "9B0D5BCA-163B-40B3-9268-1EF5CEE4483F",
+            "Name": "ProductName",
+            "Type": "nvarchar",
+            "Ordinal": 7,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "67EAF2F0-0B72-4794-8880-E0BA4F900542",
+            "Name": "Result",
+            "Type": "nvarchar",
+            "Ordinal": 8,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "92F08FB2-A82C-4149-8893-1A3C78D2C932",
+            "Name": "IsSharedDemo",
+            "Type": "bit",
+            "Ordinal": 9,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "366F1231-CF05-42AD-AFC5-84403D860A66",
+            "Name": "Person",
+            "Type": "nvarchar",
+            "Ordinal": 12,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "0EAD38C3-3C9A-4447-9F96-DED688C870C9",
+            "Name": "Organization",
+            "Type": "nvarchar",
+            "Ordinal": 13,
+            "Nullable": true,
+            "PrimaryKey": false
+          }
+        ]
+      }
+    },
+    {
+      "ID": "erd_entity_dc863c47-c1fa-4c3f-92d1-df7f8a7bc153",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "MoreCheese: Event Registrations",
+      "Subtitle": "morecheese_events",
+      "Position": {
+        "X": 360,
+        "Y": 84
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 236
+      },
+      "Ports": [
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:erd-agg:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Left)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:erd-agg:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Right)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:a04c813a-2c44-4d63-bba9-bd5b0a70cf70:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:a04c813a-2c44-4d63-bba9-bd5b0a70cf70:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:ef681974-0b57-47ef-9a8c-86e058df172e:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "RegKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:ef681974-0b57-47ef-9a8c-86e058df172e:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "RegKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:84bf9b95-cef9-4ad3-b807-95578fa1fea1:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "PersonID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:84bf9b95-cef9-4ad3-b807-95578fa1fea1:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "PersonID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:a10b7340-6a2d-430c-8587-1bf283644d8c:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "EventID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:a10b7340-6a2d-430c-8587-1bf283644d8c:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "EventID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:aa10bba2-6c17-42af-9228-4d7585f38d3a:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "RegisteredOn",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:aa10bba2-6c17-42af-9228-4d7585f38d3a:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "RegisteredOn",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:c6260bbf-d011-4db0-843b-d262a7868c5d:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "Attended",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:c6260bbf-d011-4db0-843b-d262a7868c5d:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "Attended",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:f297f16c-1253-4c19-ada4-db257ae91646:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "IsSharedDemo",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:f297f16c-1253-4c19-ada4-db257ae91646:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "IsSharedDemo",
+          "Category": "erd-field"
+        }
+      ],
+      "GroupID": "zone_schema_morecheese_events",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "LayoutPin": "auto",
+      "ErdBinding": {
+        "EntityID": "DC863C47-C1FA-4C3F-92D1-DF7F8A7BC153",
+        "EntityName": "MoreCheese: Event Registrations",
+        "SchemaName": "morecheese_events",
+        "CapturedAt": "2026-12-28T16:00:00Z",
+        "FieldSignatureHash": "dd1cd4a0377b21b5",
+        "FieldSelection": "selected",
+        "VisibleFieldNames": [
+          "ID",
+          "RegKey",
+          "PersonID",
+          "EventID",
+          "RegisteredOn",
+          "Attended",
+          "IsSharedDemo"
+        ],
+        "FieldOverrides": {},
+        "Fields": [
+          {
+            "FieldID": "A04C813A-2C44-4D63-BBA9-BD5B0A70CF70",
+            "Name": "ID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 1,
+            "Nullable": false,
+            "PrimaryKey": true
+          },
+          {
+            "FieldID": "EF681974-0B57-47EF-9A8C-86E058DF172E",
+            "Name": "RegKey",
+            "Type": "nvarchar",
+            "Ordinal": 2,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "84BF9B95-CEF9-4AD3-B807-95578FA1FEA1",
+            "Name": "PersonID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 3,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "A10B7340-6A2D-430C-8587-1BF283644D8C",
+            "Name": "EventID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 4,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "AA10BBA2-6C17-42AF-9228-4D7585F38D3A",
+            "Name": "RegisteredOn",
+            "Type": "date",
+            "Ordinal": 5,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "C6260BBF-D011-4DB0-843B-D262A7868C5D",
+            "Name": "Attended",
+            "Type": "bit",
+            "Ordinal": 6,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "F297F16C-1253-4C19-ADA4-DB257AE91646",
+            "Name": "IsSharedDemo",
+            "Type": "bit",
+            "Ordinal": 7,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "238863F8-A7B8-48D4-A99C-150253A61DA2",
+            "Name": "Person",
+            "Type": "nvarchar",
+            "Ordinal": 10,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "B43A6AEF-4C29-4080-9E08-8D3C3F13EFE0",
+            "Name": "Event",
+            "Type": "nvarchar",
+            "Ordinal": 11,
+            "Nullable": false,
+            "PrimaryKey": false
+          }
+        ]
+      }
+    },
+    {
+      "ID": "erd_entity_cb9a5230-39c0-49ee-a5bc-238d3536b39b",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "MoreCheese: Events",
+      "Subtitle": "morecheese_events",
+      "Position": {
+        "X": 664,
+        "Y": 84
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 236
+      },
+      "Ports": [
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:erd-agg:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Left)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:erd-agg:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Right)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:d9a3fc07-efe5-48df-9f0b-3749a13f99a1:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:d9a3fc07-efe5-48df-9f0b-3749a13f99a1:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:ceb59a83-a25f-44f7-9182-b48eb4d587b3:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "EventKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:ceb59a83-a25f-44f7-9182-b48eb4d587b3:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "EventKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:8a853b0d-1298-4428-a194-4add53c17d99:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "Name",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:8a853b0d-1298-4428-a194-4add53c17d99:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "Name",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:40e4eac3-edb5-4ae1-af99-593c4d74460a:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "EventType",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:40e4eac3-edb5-4ae1-af99-593c4d74460a:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "EventType",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:1647e597-b94b-4c47-af58-8194da4812d8:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "EventDate",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:1647e597-b94b-4c47-af58-8194da4812d8:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "EventDate",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:a86a565f-68d9-47cc-8931-f000a6d1422c:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "IsVirtual",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:a86a565f-68d9-47cc-8931-f000a6d1422c:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "IsVirtual",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:e5ba2927-942d-419f-82a4-4a6f01d6cca8:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "IsPaid",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:e5ba2927-942d-419f-82a4-4a6f01d6cca8:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "IsPaid",
+          "Category": "erd-field"
+        }
+      ],
+      "GroupID": "zone_schema_morecheese_events",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "LayoutPin": "auto",
+      "ErdBinding": {
+        "EntityID": "CB9A5230-39C0-49EE-A5BC-238D3536B39B",
+        "EntityName": "MoreCheese: Events",
+        "SchemaName": "morecheese_events",
+        "CapturedAt": "2026-12-28T16:00:00Z",
+        "FieldSignatureHash": "2d6d8456b25c7371",
+        "FieldSelection": "selected",
+        "VisibleFieldNames": [
+          "ID",
+          "EventKey",
+          "Name",
+          "EventType",
+          "EventDate",
+          "IsVirtual",
+          "IsPaid"
+        ],
+        "FieldOverrides": {},
+        "Fields": [
+          {
+            "FieldID": "D9A3FC07-EFE5-48DF-9F0B-3749A13F99A1",
+            "Name": "ID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 1,
+            "Nullable": false,
+            "PrimaryKey": true
+          },
+          {
+            "FieldID": "CEB59A83-A25F-44F7-9182-B48EB4D587B3",
+            "Name": "EventKey",
+            "Type": "nvarchar",
+            "Ordinal": 2,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "8A853B0D-1298-4428-A194-4ADD53C17D99",
+            "Name": "Name",
+            "Type": "nvarchar",
+            "Ordinal": 3,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "40E4EAC3-EDB5-4AE1-AF99-593C4D74460A",
+            "Name": "EventType",
+            "Type": "nvarchar",
+            "Ordinal": 4,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "1647E597-B94B-4C47-AF58-8194DA4812D8",
+            "Name": "EventDate",
+            "Type": "date",
+            "Ordinal": 5,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "A86A565F-68D9-47CC-8931-F000A6D1422C",
+            "Name": "IsVirtual",
+            "Type": "bit",
+            "Ordinal": 6,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "E5BA2927-942D-419F-82A4-4A6F01D6CCA8",
+            "Name": "IsPaid",
+            "Type": "bit",
+            "Ordinal": 7,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "DD914D99-2B94-4BBB-8642-C1C261782F79",
+            "Name": "City",
+            "Type": "nvarchar",
+            "Ordinal": 8,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "7A636AE3-36AD-4DA4-A173-867C55B139C9",
+            "Name": "State",
+            "Type": "nvarchar",
+            "Ordinal": 9,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "8DA63195-2484-4EEA-84B6-4F4B5609C358",
+            "Name": "Latitude",
+            "Type": "decimal",
+            "Ordinal": 10,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "9A507AEA-F589-475B-BED7-2543568BF839",
+            "Name": "Longitude",
+            "Type": "decimal",
+            "Ordinal": 11,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "A8001744-46FA-49DA-82B3-7AFD88AB9DBF",
+            "Name": "IsSharedDemo",
+            "Type": "bit",
+            "Ordinal": 12,
+            "Nullable": false,
+            "PrimaryKey": false
+          }
+        ]
+      }
+    },
+    {
+      "ID": "erd_entity_49df9400-9c38-422c-8db6-1373d5392e35",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "MoreCheese: Certifications",
+      "Subtitle": "morecheese_learning",
+      "Position": {
+        "X": 56,
+        "Y": 416
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 212
+      },
+      "Ports": [
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:erd-agg:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.13679245283018868,
+          "Multiple": true,
+          "Label": "Aggregate (Left)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:erd-agg:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.13679245283018868,
+          "Multiple": true,
+          "Label": "Aggregate (Right)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:e4647eb2-0d66-47b2-8808-d4ab32f91f9a:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.330188679245283,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:e4647eb2-0d66-47b2-8808-d4ab32f91f9a:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.330188679245283,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:7c06cc50-44fa-4742-a899-d15aa8c5bcbb:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.44339622641509435,
+          "Multiple": true,
+          "Label": "CertKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:7c06cc50-44fa-4742-a899-d15aa8c5bcbb:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.44339622641509435,
+          "Multiple": true,
+          "Label": "CertKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:57379c3b-8913-402e-900b-52be638a9035:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5566037735849056,
+          "Multiple": true,
+          "Label": "Name",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:57379c3b-8913-402e-900b-52be638a9035:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5566037735849056,
+          "Multiple": true,
+          "Label": "Name",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:dbedee9b-8f33-44c1-9fe0-ee9fb7beb959:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.6698113207547169,
+          "Multiple": true,
+          "Label": "Description",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:dbedee9b-8f33-44c1-9fe0-ee9fb7beb959:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.6698113207547169,
+          "Multiple": true,
+          "Label": "Description",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:944d7084-2abd-4b6e-bc9b-93d6bd5d2366:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.7830188679245284,
+          "Multiple": true,
+          "Label": "ValidYears",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:944d7084-2abd-4b6e-bc9b-93d6bd5d2366:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.7830188679245284,
+          "Multiple": true,
+          "Label": "ValidYears",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:6aae4039-b297-44b1-9379-544a91d1fc50:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.8962264150943396,
+          "Multiple": true,
+          "Label": "IsSharedDemo",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "49df9400-9c38-422c-8db6-1373d5392e35:field:6aae4039-b297-44b1-9379-544a91d1fc50:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.8962264150943396,
+          "Multiple": true,
+          "Label": "IsSharedDemo",
+          "Category": "erd-field"
+        }
+      ],
+      "GroupID": "zone_schema_morecheese_learning",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "LayoutPin": "auto",
+      "ErdBinding": {
+        "EntityID": "49DF9400-9C38-422C-8DB6-1373D5392E35",
+        "EntityName": "MoreCheese: Certifications",
+        "SchemaName": "morecheese_learning",
+        "CapturedAt": "2026-12-28T16:00:00Z",
+        "FieldSignatureHash": "dbfb905b1ac5b8d3",
+        "FieldSelection": "all",
+        "VisibleFieldNames": [
+          "ID",
+          "CertKey",
+          "Name",
+          "Description",
+          "ValidYears",
+          "IsSharedDemo"
+        ],
+        "FieldOverrides": {},
+        "Fields": [
+          {
+            "FieldID": "E4647EB2-0D66-47B2-8808-D4AB32F91F9A",
+            "Name": "ID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 1,
+            "Nullable": false,
+            "PrimaryKey": true
+          },
+          {
+            "FieldID": "7C06CC50-44FA-4742-A899-D15AA8C5BCBB",
+            "Name": "CertKey",
+            "Type": "nvarchar",
+            "Ordinal": 2,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "57379C3B-8913-402E-900B-52BE638A9035",
+            "Name": "Name",
+            "Type": "nvarchar",
+            "Ordinal": 3,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "DBEDEE9B-8F33-44C1-9FE0-EE9FB7BEB959",
+            "Name": "Description",
+            "Type": "nvarchar",
+            "Ordinal": 4,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "944D7084-2ABD-4B6E-BC9B-93D6BD5D2366",
+            "Name": "ValidYears",
+            "Type": "int",
+            "Ordinal": 5,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "6AAE4039-B297-44B1-9379-544A91D1FC50",
+            "Name": "IsSharedDemo",
+            "Type": "bit",
+            "Ordinal": 6,
+            "Nullable": false,
+            "PrimaryKey": false
+          }
+        ]
+      }
+    },
+    {
+      "ID": "erd_entity_a3e60af2-d7ca-407e-a1d3-34320e851892",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "MoreCheese: Courses",
+      "Subtitle": "morecheese_learning",
+      "Position": {
+        "X": 360,
+        "Y": 416
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 212
+      },
+      "Ports": [
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:erd-agg:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.13679245283018868,
+          "Multiple": true,
+          "Label": "Aggregate (Left)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:erd-agg:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.13679245283018868,
+          "Multiple": true,
+          "Label": "Aggregate (Right)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:44ad68bd-c6df-4e03-a78f-8853b294f578:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.330188679245283,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:44ad68bd-c6df-4e03-a78f-8853b294f578:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.330188679245283,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:9a7c9ff2-ad80-4e7a-8bfd-b8cc0f7d7bee:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.44339622641509435,
+          "Multiple": true,
+          "Label": "CourseKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:9a7c9ff2-ad80-4e7a-8bfd-b8cc0f7d7bee:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.44339622641509435,
+          "Multiple": true,
+          "Label": "CourseKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:ddd3066b-eb4b-4ca6-94d3-ff1dffd8a4a6:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5566037735849056,
+          "Multiple": true,
+          "Label": "Name",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:ddd3066b-eb4b-4ca6-94d3-ff1dffd8a4a6:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5566037735849056,
+          "Multiple": true,
+          "Label": "Name",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:8d374d1b-9bd2-47f0-8522-f4c6b274f6ed:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.6698113207547169,
+          "Multiple": true,
+          "Label": "StartDate",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:8d374d1b-9bd2-47f0-8522-f4c6b274f6ed:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.6698113207547169,
+          "Multiple": true,
+          "Label": "StartDate",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:eec71add-2e31-4de9-9402-fc844d514619:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.7830188679245284,
+          "Multiple": true,
+          "Label": "DurationWeeks",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:eec71add-2e31-4de9-9402-fc844d514619:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.7830188679245284,
+          "Multiple": true,
+          "Label": "DurationWeeks",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:dd75f718-67d8-413a-8de0-0f25327c2528:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.8962264150943396,
+          "Multiple": true,
+          "Label": "IsSharedDemo",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3e60af2-d7ca-407e-a1d3-34320e851892:field:dd75f718-67d8-413a-8de0-0f25327c2528:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.8962264150943396,
+          "Multiple": true,
+          "Label": "IsSharedDemo",
+          "Category": "erd-field"
+        }
+      ],
+      "GroupID": "zone_schema_morecheese_learning",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "LayoutPin": "auto",
+      "ErdBinding": {
+        "EntityID": "A3E60AF2-D7CA-407E-A1D3-34320E851892",
+        "EntityName": "MoreCheese: Courses",
+        "SchemaName": "morecheese_learning",
+        "CapturedAt": "2026-12-28T16:00:00Z",
+        "FieldSignatureHash": "31f44517918d636d",
+        "FieldSelection": "all",
+        "VisibleFieldNames": [
+          "ID",
+          "CourseKey",
+          "Name",
+          "StartDate",
+          "DurationWeeks",
+          "IsSharedDemo"
+        ],
+        "FieldOverrides": {},
+        "Fields": [
+          {
+            "FieldID": "44AD68BD-C6DF-4E03-A78F-8853B294F578",
+            "Name": "ID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 1,
+            "Nullable": false,
+            "PrimaryKey": true
+          },
+          {
+            "FieldID": "9A7C9FF2-AD80-4E7A-8BFD-B8CC0F7D7BEE",
+            "Name": "CourseKey",
+            "Type": "nvarchar",
+            "Ordinal": 2,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "DDD3066B-EB4B-4CA6-94D3-FF1DFFD8A4A6",
+            "Name": "Name",
+            "Type": "nvarchar",
+            "Ordinal": 3,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "8D374D1B-9BD2-47F0-8522-F4C6B274F6ED",
+            "Name": "StartDate",
+            "Type": "date",
+            "Ordinal": 4,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "EEC71ADD-2E31-4DE9-9402-FC844D514619",
+            "Name": "DurationWeeks",
+            "Type": "int",
+            "Ordinal": 5,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "DD75F718-67D8-413A-8DE0-0F25327C2528",
+            "Name": "IsSharedDemo",
+            "Type": "bit",
+            "Ordinal": 6,
+            "Nullable": false,
+            "PrimaryKey": false
+          }
+        ]
+      }
+    },
+    {
+      "ID": "erd_entity_be4d97e0-48de-4240-a09f-8b39ad4bd043",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "MoreCheese: Member Profiles",
+      "Subtitle": "morecheese_members",
+      "Position": {
+        "X": 56,
+        "Y": 724
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 236
+      },
+      "Ports": [
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:erd-agg:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Left)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:erd-agg:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Right)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:6cc3a35f-b085-4ca9-a6a1-3d3217a7e2df:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:6cc3a35f-b085-4ca9-a6a1-3d3217a7e2df:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:7cbedd07-513a-48bc-949b-a4ca8436387a:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "PersonID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:7cbedd07-513a-48bc-949b-a4ca8436387a:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "PersonID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:f8b9a4ad-bd44-4f5d-9c6f-0b23eec84c8b:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "OrganizationID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:f8b9a4ad-bd44-4f5d-9c6f-0b23eec84c8b:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "OrganizationID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:cdf8f3e5-f527-44b0-be23-10b8431c3a19:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "MemberNumber",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:cdf8f3e5-f527-44b0-be23-10b8431c3a19:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "MemberNumber",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:e0442068-ae13-4cc6-a5aa-6e2ebe16ef0f:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "Segment",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:e0442068-ae13-4cc6-a5aa-6e2ebe16ef0f:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "Segment",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:8fa7894d-19e6-4662-82d9-c923a8a8ca57:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "Region",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:8fa7894d-19e6-4662-82d9-c923a8a8ca57:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "Region",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:f7abfedc-4679-5f9f-a967-d409e25b35e0:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "Country",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "be4d97e0-48de-4240-a09f-8b39ad4bd043:field:f7abfedc-4679-5f9f-a967-d409e25b35e0:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "Country",
+          "Category": "erd-field"
+        }
+      ],
+      "GroupID": "zone_schema_morecheese_members",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "LayoutPin": "auto",
+      "ErdBinding": {
+        "EntityID": "BE4D97E0-48DE-4240-A09F-8B39AD4BD043",
+        "EntityName": "MoreCheese: Member Profiles",
+        "SchemaName": "morecheese_members",
+        "CapturedAt": "2026-12-28T16:00:00Z",
+        "FieldSignatureHash": "c2918af5fdeed7cd",
+        "FieldSelection": "selected",
+        "VisibleFieldNames": [
+          "ID",
+          "PersonID",
+          "OrganizationID",
+          "MemberNumber",
+          "Segment",
+          "Region",
+          "Country"
+        ],
+        "FieldOverrides": {},
+        "Fields": [
+          {
+            "FieldID": "6CC3A35F-B085-4CA9-A6A1-3D3217A7E2DF",
+            "Name": "ID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 1,
+            "Nullable": false,
+            "PrimaryKey": true
+          },
+          {
+            "FieldID": "7CBEDD07-513A-48BC-949B-A4CA8436387A",
+            "Name": "PersonID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 2,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "F8B9A4AD-BD44-4F5D-9C6F-0B23EEC84C8B",
+            "Name": "OrganizationID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 3,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "CDF8F3E5-F527-44B0-BE23-10B8431C3A19",
+            "Name": "MemberNumber",
+            "Type": "nvarchar",
+            "Ordinal": 4,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "E0442068-AE13-4CC6-A5AA-6E2EBE16EF0F",
+            "Name": "Segment",
+            "Type": "nvarchar",
+            "Ordinal": 5,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "8FA7894D-19E6-4662-82D9-C923A8A8CA57",
+            "Name": "Region",
+            "Type": "nvarchar",
+            "Ordinal": 6,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "F7ABFEDC-4679-5F9F-A967-D409E25B35E0",
+            "Name": "Country",
+            "Type": "nvarchar",
+            "Ordinal": 7,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "8525A745-6CF9-5446-8D79-40BB1F26BA7B",
+            "Name": "CountryName",
+            "Type": "nvarchar",
+            "Ordinal": 8,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "7CFDB7CD-97C9-491E-B94D-62C5776F40A9",
+            "Name": "City",
+            "Type": "nvarchar",
+            "Ordinal": 9,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "111789CA-B374-4BAF-8EAE-8F19487156AC",
+            "Name": "State",
+            "Type": "nvarchar",
+            "Ordinal": 10,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "09F8E8AD-3B49-5539-992F-0DCB940FAEF8",
+            "Name": "AddressLine1",
+            "Type": "nvarchar",
+            "Ordinal": 11,
+            "Nullable": true,
+            "PrimaryKey": false
+          }
+        ]
+      }
+    },
+    {
+      "ID": "erd_entity_16538f9b-e025-460d-9505-bd03a7648ec5",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "MoreCheese: Membership Periods",
+      "Subtitle": "morecheese_members",
+      "Position": {
+        "X": 360,
+        "Y": 724
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 236
+      },
+      "Ports": [
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:erd-agg:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Left)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:erd-agg:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Right)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:57391a05-3228-45c5-927a-10249a275c53:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:57391a05-3228-45c5-927a-10249a275c53:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:020e84fa-a521-45fd-93ba-1cb0c0d5aa4f:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "PeriodKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:020e84fa-a521-45fd-93ba-1cb0c0d5aa4f:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "PeriodKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:524ea3e8-b69d-4648-814c-09521c4051fe:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "PersonID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:524ea3e8-b69d-4648-814c-09521c4051fe:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "PersonID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:af860254-0c86-4efe-aecd-b3e11a10b73f:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "MembershipTier",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:af860254-0c86-4efe-aecd-b3e11a10b73f:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "MembershipTier",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:58e134cf-48e2-4d0c-ab8a-4cb9bdf3883f:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "DuesAmount",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:58e134cf-48e2-4d0c-ab8a-4cb9bdf3883f:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "DuesAmount",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:37b6ff5c-c0f1-4e0c-ae7c-05e5f6f06149:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "StartDate",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:37b6ff5c-c0f1-4e0c-ae7c-05e5f6f06149:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "StartDate",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:ce20aa70-1692-41c3-a67c-f7fa8d245c10:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "EndDate",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "16538f9b-e025-460d-9505-bd03a7648ec5:field:ce20aa70-1692-41c3-a67c-f7fa8d245c10:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "EndDate",
+          "Category": "erd-field"
+        }
+      ],
+      "GroupID": "zone_schema_morecheese_members",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "LayoutPin": "auto",
+      "ErdBinding": {
+        "EntityID": "16538F9B-E025-460D-9505-BD03A7648EC5",
+        "EntityName": "MoreCheese: Membership Periods",
+        "SchemaName": "morecheese_members",
+        "CapturedAt": "2026-12-28T16:00:00Z",
+        "FieldSignatureHash": "b16aac0005c6bca5",
+        "FieldSelection": "selected",
+        "VisibleFieldNames": [
+          "ID",
+          "PeriodKey",
+          "PersonID",
+          "MembershipTier",
+          "DuesAmount",
+          "StartDate",
+          "EndDate"
+        ],
+        "FieldOverrides": {},
+        "Fields": [
+          {
+            "FieldID": "57391A05-3228-45C5-927A-10249A275C53",
+            "Name": "ID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 1,
+            "Nullable": false,
+            "PrimaryKey": true
+          },
+          {
+            "FieldID": "020E84FA-A521-45FD-93BA-1CB0C0D5AA4F",
+            "Name": "PeriodKey",
+            "Type": "nvarchar",
+            "Ordinal": 2,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "524EA3E8-B69D-4648-814C-09521C4051FE",
+            "Name": "PersonID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 3,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "AF860254-0C86-4EFE-AECD-B3E11A10B73F",
+            "Name": "MembershipTier",
+            "Type": "nvarchar",
+            "Ordinal": 4,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "58E134CF-48E2-4D0C-AB8A-4CB9BDF3883F",
+            "Name": "DuesAmount",
+            "Type": "decimal",
+            "Ordinal": 5,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "37B6FF5C-C0F1-4E0C-AE7C-05E5F6F06149",
+            "Name": "StartDate",
+            "Type": "date",
+            "Ordinal": 6,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "CE20AA70-1692-41C3-A67C-F7FA8D245C10",
+            "Name": "EndDate",
+            "Type": "date",
+            "Ordinal": 7,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "89D84B86-0813-4420-9CBE-5CD635E79610",
+            "Name": "RenewalDate",
+            "Type": "date",
+            "Ordinal": 8,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "66AB3F67-D88F-4002-9601-8F45FF1E9943",
+            "Name": "Status",
+            "Type": "nvarchar",
+            "Ordinal": 9,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "C9DE47D6-DB85-4D66-A081-63DE219A4A3E",
+            "Name": "CancellationDate",
+            "Type": "date",
+            "Ordinal": 10,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "A0ECE410-43FB-492C-B0C2-6233AE2D8306",
+            "Name": "CancellationReason",
+            "Type": "nvarchar",
+            "Ordinal": 11,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "CA8E63E8-3B64-464F-BADE-DF254BFEA236",
+            "Name": "AutoRenew",
+            "Type": "bit",
+            "Ordinal": 12,
+            "Nullable": false,
+            "PrimaryKey": false
+          }
+        ]
+      }
+    },
+    {
+      "ID": "erd_entity_a3d95071-b312-40e2-aef3-f90d8ef881ad",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "MoreCheese: Organization Profiles",
+      "Subtitle": "morecheese_members",
+      "Position": {
+        "X": 664,
+        "Y": 724
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 236
+      },
+      "Ports": [
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:erd-agg:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Left)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:erd-agg:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.1228813559322034,
+          "Multiple": true,
+          "Label": "Aggregate (Right)",
+          "Category": "erd-aggregate"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:8b0403a8-0517-4aa3-93ac-aea730576a3d:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:8b0403a8-0517-4aa3-93ac-aea730576a3d:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.2966101694915254,
+          "Multiple": true,
+          "Label": "ID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:1a222081-1065-4574-9e04-e94d98517c15:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "OrganizationID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:1a222081-1065-4574-9e04-e94d98517c15:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.3983050847457627,
+          "Multiple": true,
+          "Label": "OrganizationID",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:374c2bb9-65d2-43da-a546-0c196254ca7e:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "OrgKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:374c2bb9-65d2-43da-a546-0c196254ca7e:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5,
+          "Multiple": true,
+          "Label": "OrgKey",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:6de789b0-6c3c-4773-90a6-5db6cfbe3c3e:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "Type",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:6de789b0-6c3c-4773-90a6-5db6cfbe3c3e:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.6016949152542372,
+          "Multiple": true,
+          "Label": "Type",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:57f15499-1fef-42ea-b670-39b2dc619eec:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "Region",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:57f15499-1fef-42ea-b670-39b2dc619eec:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.7033898305084746,
+          "Multiple": true,
+          "Label": "Region",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:624be089-c964-5dec-9a6b-d5a26beb3e96:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "Country",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:624be089-c964-5dec-9a6b-d5a26beb3e96:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.8050847457627118,
+          "Multiple": true,
+          "Label": "Country",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:470d361b-988e-5fe3-90ce-2029b9295df9:left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "CountryName",
+          "Category": "erd-field"
+        },
+        {
+          "ID": "a3d95071-b312-40e2-aef3-f90d8ef881ad:field:470d361b-988e-5fe3-90ce-2029b9295df9:right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.9067796610169492,
+          "Multiple": true,
+          "Label": "CountryName",
+          "Category": "erd-field"
+        }
+      ],
+      "GroupID": "zone_schema_morecheese_members",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "LayoutPin": "auto",
+      "ErdBinding": {
+        "EntityID": "A3D95071-B312-40E2-AEF3-F90D8EF881AD",
+        "EntityName": "MoreCheese: Organization Profiles",
+        "SchemaName": "morecheese_members",
+        "CapturedAt": "2026-12-28T16:00:00Z",
+        "FieldSignatureHash": "d5e52c6ae1febe5b",
+        "FieldSelection": "selected",
+        "VisibleFieldNames": [
+          "ID",
+          "OrganizationID",
+          "OrgKey",
+          "Type",
+          "Region",
+          "Country",
+          "CountryName"
+        ],
+        "FieldOverrides": {},
+        "Fields": [
+          {
+            "FieldID": "8B0403A8-0517-4AA3-93AC-AEA730576A3D",
+            "Name": "ID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 1,
+            "Nullable": false,
+            "PrimaryKey": true
+          },
+          {
+            "FieldID": "1A222081-1065-4574-9E04-E94D98517C15",
+            "Name": "OrganizationID",
+            "Type": "uniqueidentifier",
+            "Ordinal": 2,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "374C2BB9-65D2-43DA-A546-0C196254CA7E",
+            "Name": "OrgKey",
+            "Type": "nvarchar",
+            "Ordinal": 3,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "6DE789B0-6C3C-4773-90A6-5DB6CFBE3C3E",
+            "Name": "Type",
+            "Type": "nvarchar",
+            "Ordinal": 4,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "57F15499-1FEF-42EA-B670-39B2DC619EEC",
+            "Name": "Region",
+            "Type": "nvarchar",
+            "Ordinal": 5,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "624BE089-C964-5DEC-9A6B-D5A26BEB3E96",
+            "Name": "Country",
+            "Type": "nvarchar",
+            "Ordinal": 6,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "470D361B-988E-5FE3-90CE-2029B9295DF9",
+            "Name": "CountryName",
+            "Type": "nvarchar",
+            "Ordinal": 7,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "684BF7FE-98E7-49D0-B09A-683437C9A001",
+            "Name": "City",
+            "Type": "nvarchar",
+            "Ordinal": 8,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "433F7946-73D6-4C5D-914E-DF56E9FEB40C",
+            "Name": "State",
+            "Type": "nvarchar",
+            "Ordinal": 9,
+            "Nullable": false,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "810AE581-536A-57A5-BF86-E7920C1F9F06",
+            "Name": "AddressLine1",
+            "Type": "nvarchar",
+            "Ordinal": 10,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "AA86249D-5460-508C-9A16-AAD74BEBD2F8",
+            "Name": "PostalCode",
+            "Type": "nvarchar",
+            "Ordinal": 11,
+            "Nullable": true,
+            "PrimaryKey": false
+          },
+          {
+            "FieldID": "D9A30AE8-3A82-4695-8179-3AA94D94C2B9",
+            "Name": "Latitude",
+            "Type": "decimal",
+            "Ordinal": 12,
+            "Nullable": false,
+            "PrimaryKey": false
+          }
+        ]
+      }
+    }
+  ],
+  "Edges": [
+    {
+      "ID": "fk_dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:a10b7340-6a2d-430c-8587-1bf283644d8c->cb9a5230-39c0-49ee-a5bc-238d3536b39b:d9a3fc07-efe5-48df-9f0b-3749a13f99a1",
+      "SourceNodeID": "erd_entity_cb9a5230-39c0-49ee-a5bc-238d3536b39b",
+      "SourcePortID": "cb9a5230-39c0-49ee-a5bc-238d3536b39b:field:d9a3fc07-efe5-48df-9f0b-3749a13f99a1:right",
+      "SourceSide": "right",
+      "TargetNodeID": "erd_entity_dc863c47-c1fa-4c3f-92d1-df7f8a7bc153",
+      "TargetPortID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:field:a10b7340-6a2d-430c-8587-1bf283644d8c:left",
+      "TargetSide": "left",
+      "Label": "EventID",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StartMarker": "one",
+      "EndMarker": "zero-or-many",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "Origin": "schema",
+      "ForeignKey": {
+        "RelationshipID": "dc863c47-c1fa-4c3f-92d1-df7f8a7bc153:a10b7340-6a2d-430c-8587-1bf283644d8c->cb9a5230-39c0-49ee-a5bc-238d3536b39b:d9a3fc07-efe5-48df-9f0b-3749a13f99a1",
+        "Name": "EventID",
+        "ChildEntityID": "DC863C47-C1FA-4C3F-92D1-DF7F8A7BC153",
+        "ParentEntityID": "CB9A5230-39C0-49EE-A5BC-238D3536B39B",
+        "Pairs": [
+          {
+            "ChildFieldID": "A10B7340-6A2D-430C-8587-1BF283644D8C",
+            "ParentFieldID": "D9A3FC07-EFE5-48DF-9F0B-3749A13F99A1"
+          }
+        ],
+        "Optional": false,
+        "Unique": false
+      }
+    }
+  ],
+  "Groups": [
+    {
+      "ID": "zone_schema_morecheese_events",
+      "Kind": "group",
+      "Label": "morecheese_events",
+      "Subtitle": "morecheese_events",
+      "SchemaName": "morecheese_events",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "Position": {
+        "X": 32,
+        "Y": 20
+      },
+      "Size": {
+        "Width": 904,
+        "Height": 324
+      },
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "zone_schema_morecheese_learning",
+      "Kind": "group",
+      "Label": "morecheese_learning",
+      "Subtitle": "morecheese_learning",
+      "SchemaName": "morecheese_learning",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "Position": {
+        "X": 32,
+        "Y": 352
+      },
+      "Size": {
+        "Width": 600,
+        "Height": 300
+      },
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "zone_schema_morecheese_members",
+      "Kind": "group",
+      "Label": "morecheese_members",
+      "Subtitle": "morecheese_members",
+      "SchemaName": "morecheese_members",
+      "PageID": "page_erd_1",
+      "LayerID": "layer_erd_main",
+      "Position": {
+        "X": 32,
+        "Y": 660
+      },
+      "Size": {
+        "Width": 904,
+        "Height": 324
+      },
+      "Padding": 24,
+      "HeaderHeight": 40
+    }
+  ],
+  "Metadata": {
+    "SourceOrigin": "entity-admin"
+  }
+}

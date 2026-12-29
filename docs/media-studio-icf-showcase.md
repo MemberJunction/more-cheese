@@ -39,3 +39,10 @@
 ### 6. Inline Playable Media Embed Inside an ICF MJ Document
 
 ![MJ Document showing live inline Playable Media Video Production embed with ICF Brand Kit badge and Document Outline](./images/media-studio/06-doc-slide-media-embed.png)
+
+---
+
+## Companion ICF Visual & Workflow Showcases
+
+- **[ICF Diagrams, Editable Custom ERDs & Live Data-Bound Org Charts Showcase](diagrams-editable-erd-live-data-showcase.md)** — `ICF Architecture & Live Diagrams` collection (`ICF Core Domain Editable ERD` + `ICF Leadership & Standards Committee Live Org Chart` with viewer-scoped RLS+FLS) and React 19 parity
+- **[ICF Flagship MJ Workflows Guide (`MC-1`–`MC-6`)](WORKFLOWS_SHOWCASE_GUIDE.md)** — Workflow-IS-A-Diagram orchestration built on the same `@memberjunction/diagram-core` engine

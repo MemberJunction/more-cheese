@@ -302,5 +302,48 @@
     "primaryKey": {
       "ID": "8B4F2C91-3A6E-4D17-9F02-1C8E4B7A5D00"
     }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ParentID": null,
+      "Name": "ICF Architecture & Live Diagrams",
+      "Description": "Editable Custom ERDs and Live Data-Bound Org Charts showcasing MemberJunction Library Diagrams (v2), crow's-foot FK auto-wiring, schema drift detection, and viewer-scoped RLS+FLS live entity binding.",
+      "Icon": "fa-solid fa-diagram-project",
+      "Color": "#0F766E",
+      "Sequence": 5,
+      "OwnerID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "relatedEntities": {
+      "MJ: Collection Artifacts": [
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0005-1CF0-4D1A-A001-000000000001",
+            "ArtifactVersionID": "C10F0005-1CF0-4D1A-B001-000000000001",
+            "Sequence": 1,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "9C5A3D82-4B7F-4E28-A103-2D9F5C8B6E01"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "C10F0005-1CF0-4D1A-A002-000000000002",
+            "ArtifactVersionID": "C10F0005-1CF0-4D1A-B002-000000000002",
+            "Sequence": 2,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "9C5A3D82-4B7F-4E28-A103-2D9F5C8B6E02"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "9C5A3D82-4B7F-4E28-A103-2D9F5C8B6E00"
+    }
   }
 ]
