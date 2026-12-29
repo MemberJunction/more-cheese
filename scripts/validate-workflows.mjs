@@ -14,15 +14,22 @@
  *     100% reachability, zero cycles, zero ambiguous unconditional forks, valid `StepType`
  *     configurations (`Decision`, `Human`, `Wait`, `External`, `ForEach`, `Prompt`, `Action`,
  *     `Sub-Agent`), valid `decisions.<key>.<question>.<field>` path conditions, non-overlapping
- *     canvas geometry, and concise non-clipping edge labels (<= 26 chars, <= 4 words).
- *  4. Every `@file:` prompt template exists and compiles cleanly under Nunjucks syntax rules
+ *     canvas geometry, and concise non-clipping edge labels (<= 26 chars, <= 4 words; strictly
+ *     within the <= 36 char visual pill ceiling).
+ *  4. Every Flow workflow carries a valid TB `TypeConfiguration.diagram` overlay (§2.5.1) with
+ *     `SchemaVersion: 1`, `Direction: 'TB'`, lowercase step/path UUID keys, mirrored node geometry,
+ *     decision diamonds on branching steps, shaded phase zone boxes (`GroupsByID`) with semantic
+ *     `AccentToken` names (zero hardcoded hex/rgb/hsl colors), and non-overlapping callout/sticky
+ *     annotations (`AnnotationsByID`).
+ *  5. Every `@file:` prompt template exists and compiles cleanly under Nunjucks syntax rules
  *     (zero-dep strict lexer/parser + real `nunjucks.compile()` whenever resolvable).
- *  5. Scheduled jobs link cleanly to shipped Flow agents with valid 6-field cron expressions
+ *  6. Scheduled jobs link cleanly to shipped Flow agents with valid 6-field cron expressions
  *     and `RunImmediatelyIfNeverRun: false`.
- *  6. `data/workflows/icf-preview-fixtures.json` covers every flagship workflow (MC-1..MC-6),
+ *  7. `data/workflows/icf-preview-fixtures.json` covers every flagship workflow (MC-1..MC-6),
  *     references real step IDs, and cross-checks canonical ICF IDs against `generated/`,
  *     `data/inbox/`, and `metadata/record-processes/`.
- *  7. Strict ICF public-cleanliness hygiene (zero personal/proprietary strings or emails).
+ *  8. Strict ICF public-cleanliness hygiene (zero personal/proprietary strings, emails, or
+ *     competitor branding).
  */
 
 import fs from 'node:fs';
@@ -34,6 +41,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(HERE, '..');
 
 const UUID_REGEX = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+const LOWERCASE_UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const LOWERCASE_SLUG_REGEX = /^[a-z][a-z0-9-]*$/;
+const RESERVED_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const DECISION_KEY_REGEX = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const VALID_STEP_TYPES = new Set([
   'Action',
@@ -58,6 +68,52 @@ const MIN_VERTICAL_STEP_GUTTER = 100;
 const CRON_6_FIELD_REGEX = /^(\S+\s+){5}\S+$/;
 const NON_ICF_EMAIL_REGEX = /\b[A-Za-z0-9._%+-]+@(?!morecheese\.(?:example|org)\b|lakemail\.example\b|quillpost\.example\b|mailhaven\.example\b|postfield\.example\b|bluebarn\.example\b|alpinevat\.example\b|normandieculture\.example\b|glacierchain\.example\b|reedmeredairysystems\.example\b|verhoevendaughtersfine\.example\b|fernholtdairy\.example\b|nowhere\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi;
 const SECRET_MARKER_REGEX = /\b(client-secret|sk-proj-[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/gi;
+const FORBIDDEN_BRANDING_REGEX = new RegExp(`\\b(${['vis' + 'io', 'lucid' + 'chart'].join('|')})\\b`, 'gi');
+const HARDCODED_COLOR_REGEX = /(?:^|[^A-Za-z0-9_-])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|\b(?:rgba?|hsla?)\s*\(/i;
+const SEMANTIC_ACCENT_TOKEN_REGEX = /^--mj-(?:brand|status|text|bg|border)-[a-z0-9-]+$/;
+
+const DIAGRAM_TOP_LEVEL_KEYS = new Set([
+  'SchemaVersion',
+  'Direction',
+  'Theme',
+  'NodesByStepID',
+  'EdgesByPathID',
+  'GroupsByID',
+  'AnnotationsByID',
+]);
+const DIAGRAM_THEME_KEYS = new Set(['BrandKitID', 'BrandKitVersionID', 'PresetID', 'Appearance', 'Tokens']);
+const DIAGRAM_NODE_KEYS = new Set(['Position', 'Size', 'GroupID', 'Shape', 'Collapsed', 'AccentToken']);
+const DIAGRAM_EDGE_KEYS = new Set(['Routing', 'Waypoints', 'LabelPlacement']);
+const DIAGRAM_GROUP_KEYS = new Set([
+  'ID',
+  'Kind',
+  'Label',
+  'Position',
+  'Size',
+  'ParentGroupID',
+  'Orientation',
+  'AccentToken',
+]);
+const DIAGRAM_ANNOTATION_KEYS = new Set(['ID', 'Kind', 'Text', 'Position', 'Size', 'Anchor', 'Tone', 'Locked']);
+const DIAGRAM_SHAPES = new Set([
+  'start-end',
+  'process',
+  'decision',
+  'subprocess',
+  'manual-operation',
+  'document',
+  'data',
+  'database',
+  'actor',
+  'note',
+  'custom',
+]);
+const DIAGRAM_ROUTINGS = new Set(['orthogonal', 'curved', 'straight']);
+const DIAGRAM_LABEL_PLACEMENTS = new Set(['start', 'middle', 'end']);
+const DIAGRAM_GROUP_KINDS = new Set(['group', 'swimlane']);
+const DIAGRAM_ANNOTATION_KINDS = new Set(['callout', 'sticky', 'label']);
+const DIAGRAM_TONES = new Set(['neutral', 'brand', 'success', 'warning', 'error', 'info']);
+const DIAGRAM_APPEARANCES = new Set(['system', 'light', 'dark']);
 
 function buildExtraDenylistRegex() {
   const raw = String(process.env.MORE_CHEESE_EXTRA_DENYLIST ?? '').trim();
@@ -259,6 +315,10 @@ function checkCleanliness(text, label, errors) {
   if (secretMatches && secretMatches.length > 0) {
     errors.push(`${label}: forbidden secret/credential marker detected: ${[...new Set(secretMatches)].join(', ')}`);
   }
+  const brandingMatches = text.match(FORBIDDEN_BRANDING_REGEX);
+  if (brandingMatches && brandingMatches.length > 0) {
+    errors.push(`${label}: forbidden third-party branding detected: ${[...new Set(brandingMatches)].join(', ')}`);
+  }
   const extraDenylist = buildExtraDenylistRegex();
   if (extraDenylist) {
     const extraMatches = text.match(extraDenylist);
@@ -292,6 +352,433 @@ function rectanglesOverlap(a, b) {
   const bx2 = bx1 + b.Width;
   const by2 = by1 + b.Height;
   return ax1 < bx2 && ax2 > bx1 && ay1 < by2 && ay2 > by1;
+}
+
+function rectangleContains(outer, inner) {
+  return (
+    inner.PositionX >= outer.PositionX &&
+    inner.PositionY >= outer.PositionY &&
+    inner.PositionX + inner.Width <= outer.PositionX + outer.Width &&
+    inner.PositionY + inner.Height <= outer.PositionY + outer.Height
+  );
+}
+
+function isPlainObject(val) {
+  return val !== null && typeof val === 'object' && !Array.isArray(val);
+}
+
+function checkAllowedKeys(obj, allowed, ctx, errors) {
+  for (const key of Object.keys(obj)) {
+    if (RESERVED_OBJECT_KEYS.has(key) || !allowed.has(key)) {
+      errors.push(`${ctx}: unsupported property '${key}'`);
+    }
+  }
+}
+
+function isValidPoint(p) {
+  return isPlainObject(p) && Number.isFinite(p.X) && Number.isFinite(p.Y);
+}
+
+function isValidSize(s) {
+  return isPlainObject(s) && Number.isFinite(s.Width) && s.Width > 0 && Number.isFinite(s.Height) && s.Height > 0;
+}
+
+function scanDiagramForHardcodedColors(node, pathLabel, errors) {
+  if (typeof node === 'string') {
+    if (HARDCODED_COLOR_REGEX.test(node)) {
+      errors.push(`${pathLabel}: hardcoded color value '${node}' is forbidden — use semantic MJ design tokens`);
+    }
+    if (/--mj-color-/i.test(node)) {
+      errors.push(`${pathLabel}: primitive token '${node}' is forbidden — use semantic MJ design tokens`);
+    }
+    return;
+  }
+  if (Array.isArray(node)) {
+    node.forEach((item, idx) => scanDiagramForHardcodedColors(item, `${pathLabel}[${idx}]`, errors));
+  } else if (isPlainObject(node)) {
+    for (const [k, v] of Object.entries(node)) {
+      scanDiagramForHardcodedColors(v, `${pathLabel}.${k}`, errors);
+    }
+  }
+}
+
+/**
+ * Validates `AIAgent.TypeConfiguration.diagram` overlay compliance with §2.5.1 and §5.9:
+ * - SchemaVersion 1, Direction 'TB', lowercase step/path UUID keys, lowercase group/note slugs
+ * - Exact geometry mirroring against step PositionX/PositionY/Width/Height
+ * - Decision diamonds ('decision') on every Decision / multi-branch step
+ * - Non-overlapping shaded phase groups with semantic AccentToken names and member containment
+ * - Non-overlapping callout/sticky annotations with valid structural anchors
+ * - Zero hardcoded colors (hex/rgb/hsl) or primitive tokens
+ */
+export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
+  const errors = [];
+  const typeCfg = parseMaybeJsonObject(row?.fields?.TypeConfiguration);
+  if (!typeCfg || !isPlainObject(typeCfg.diagram)) {
+    errors.push(`${label}: Flow workflow must define TypeConfiguration.diagram overlay (§2.5.1)`);
+    return { errors, groupCount: 0, annotationCount: 0 };
+  }
+
+  const diagram = typeCfg.diagram;
+  checkAllowedKeys(diagram, DIAGRAM_TOP_LEVEL_KEYS, `${label}.diagram`, errors);
+  scanDiagramForHardcodedColors(diagram, `${label}.diagram`, errors);
+
+  if (diagram.SchemaVersion !== 1) {
+    errors.push(`${label}.diagram: SchemaVersion must be integer 1 (got ${JSON.stringify(diagram.SchemaVersion)})`);
+  }
+  if (diagram.Direction !== 'TB') {
+    errors.push(`${label}.diagram: Direction must be 'TB' for flagship vertical workflows (got ${JSON.stringify(diagram.Direction)})`);
+  }
+
+  if (diagram.Theme !== undefined) {
+    if (!isPlainObject(diagram.Theme)) {
+      errors.push(`${label}.diagram.Theme: must be an object`);
+    } else {
+      checkAllowedKeys(diagram.Theme, DIAGRAM_THEME_KEYS, `${label}.diagram.Theme`, errors);
+      if (diagram.Theme.BrandKitID !== undefined && !LOWERCASE_UUID_REGEX.test(String(diagram.Theme.BrandKitID))) {
+        errors.push(`${label}.diagram.Theme.BrandKitID: must be a lowercase UUID`);
+      }
+      if (diagram.Theme.BrandKitVersionID !== undefined && !LOWERCASE_UUID_REGEX.test(String(diagram.Theme.BrandKitVersionID))) {
+        errors.push(`${label}.diagram.Theme.BrandKitVersionID: must be a lowercase UUID`);
+      }
+      if (diagram.Theme.Appearance !== undefined && !DIAGRAM_APPEARANCES.has(diagram.Theme.Appearance)) {
+        errors.push(`${label}.diagram.Theme.Appearance: invalid value '${diagram.Theme.Appearance}'`);
+      }
+    }
+  }
+
+  // Index real steps and paths by lowercase UUID
+  const stepByLowerId = new Map();
+  const outgoingCountByLowerId = new Map();
+  const pathByLowerId = new Map();
+  const stepBoxes = [];
+  for (const step of steps) {
+    const rawId = String(step?.primaryKey?.ID ?? '');
+    if (!UUID_REGEX.test(rawId)) continue;
+    const lowerId = rawId.toLowerCase();
+    stepByLowerId.set(lowerId, step);
+    const paths = step?.relatedEntities?.['MJ: AI Agent Step Paths'] ?? [];
+    outgoingCountByLowerId.set(lowerId, paths.length);
+    for (const p of paths) {
+      const pid = String(p?.primaryKey?.ID ?? '');
+      if (UUID_REGEX.test(pid)) pathByLowerId.set(pid.toLowerCase(), p);
+    }
+    const sf = step?.fields ?? {};
+    if (
+      Number.isFinite(sf.PositionX) &&
+      Number.isFinite(sf.PositionY) &&
+      Number.isFinite(sf.Width) &&
+      Number.isFinite(sf.Height)
+    ) {
+      stepBoxes.push({
+        id: lowerId,
+        name: sf.Name ?? lowerId,
+        PositionX: sf.PositionX,
+        PositionY: sf.PositionY,
+        Width: sf.Width,
+        Height: sf.Height,
+      });
+    }
+  }
+
+  // Validate GroupsByID (shaded phase zones)
+  const groupsMap = diagram.GroupsByID;
+  const groupBoxes = new Map();
+  if (!isPlainObject(groupsMap) || Object.keys(groupsMap).length < 2) {
+    errors.push(`${label}.diagram.GroupsByID: must define at least 2 shaded stage/phase zone boxes`);
+  } else {
+    const groupEntries = Object.entries(groupsMap);
+    for (const [gKey, grp] of groupEntries) {
+      if (RESERVED_OBJECT_KEYS.has(gKey) || !LOWERCASE_SLUG_REGEX.test(gKey)) {
+        errors.push(`${label}.diagram.GroupsByID: group key '${gKey}' must be a lowercase slug`);
+        continue;
+      }
+      if (!isPlainObject(grp)) {
+        errors.push(`${label}.diagram.GroupsByID.${gKey}: must be an object`);
+        continue;
+      }
+      checkAllowedKeys(grp, DIAGRAM_GROUP_KEYS, `${label}.diagram.GroupsByID.${gKey}`, errors);
+      if (grp.ID !== gKey) {
+        errors.push(`${label}.diagram.GroupsByID.${gKey}: ID '${grp.ID}' must equal map key '${gKey}'`);
+      }
+      if (!DIAGRAM_GROUP_KINDS.has(grp.Kind)) {
+        errors.push(`${label}.diagram.GroupsByID.${gKey}: Kind must be 'group' or 'swimlane'`);
+      }
+      if (typeof grp.Label !== 'string' || grp.Label.trim().length === 0) {
+        errors.push(`${label}.diagram.GroupsByID.${gKey}: Label must be a non-empty string`);
+      }
+      if (!isValidPoint(grp.Position) || !isValidSize(grp.Size)) {
+        errors.push(`${label}.diagram.GroupsByID.${gKey}: Position and positive Size are required`);
+      } else {
+        groupBoxes.set(gKey, {
+          id: gKey,
+          parentId: grp.ParentGroupID ?? null,
+          PositionX: grp.Position.X,
+          PositionY: grp.Position.Y,
+          Width: grp.Size.Width,
+          Height: grp.Size.Height,
+        });
+      }
+      if (typeof grp.AccentToken !== 'string' || !SEMANTIC_ACCENT_TOKEN_REGEX.test(grp.AccentToken)) {
+        errors.push(
+          `${label}.diagram.GroupsByID.${gKey}: AccentToken '${grp.AccentToken}' must be a semantic MJ token (e.g. '--mj-status-info')`
+        );
+      }
+      if (grp.Orientation !== undefined && grp.Orientation !== 'vertical' && grp.Orientation !== 'horizontal') {
+        errors.push(`${label}.diagram.GroupsByID.${gKey}: invalid Orientation '${grp.Orientation}'`);
+      }
+      if (grp.ParentGroupID !== undefined && grp.ParentGroupID !== null) {
+        if (!Object.hasOwn(groupsMap, grp.ParentGroupID) || grp.ParentGroupID === gKey) {
+          errors.push(`${label}.diagram.GroupsByID.${gKey}: invalid ParentGroupID '${grp.ParentGroupID}'`);
+        }
+      }
+    }
+
+    // Check group parent cycles & sibling group overlaps
+    for (const [gKey] of groupEntries) {
+      const seen = new Set([gKey]);
+      let cur = groupsMap[gKey]?.ParentGroupID;
+      while (cur) {
+        if (seen.has(cur)) {
+          errors.push(`${label}.diagram.GroupsByID.${gKey}: cyclic ParentGroupID hierarchy`);
+          break;
+        }
+        seen.add(cur);
+        cur = groupsMap[cur]?.ParentGroupID;
+      }
+    }
+    const groupBoxList = [...groupBoxes.values()];
+    for (let i = 0; i < groupBoxList.length; i++) {
+      for (let j = i + 1; j < groupBoxList.length; j++) {
+        if (groupBoxList[i].parentId === groupBoxList[j].parentId && rectanglesOverlap(groupBoxList[i], groupBoxList[j])) {
+          errors.push(
+            `${label}.diagram.GroupsByID: overlapping sibling phase groups '${groupBoxList[i].id}' and '${groupBoxList[j].id}'`
+          );
+        }
+      }
+    }
+  }
+
+  // Validate NodesByStepID
+  const nodesMap = diagram.NodesByStepID;
+  if (!isPlainObject(nodesMap)) {
+    errors.push(`${label}.diagram.NodesByStepID: must be an object keyed by lowercase step UUID`);
+  } else {
+    for (const [nKey, node] of Object.entries(nodesMap)) {
+      if (!LOWERCASE_UUID_REGEX.test(nKey)) {
+        errors.push(`${label}.diagram.NodesByStepID: key '${nKey}' must be a lowercase UUID (§2.5.1)`);
+        continue;
+      }
+      const step = stepByLowerId.get(nKey);
+      if (!step) {
+        errors.push(`${label}.diagram.NodesByStepID: key '${nKey}' does not match any step on this workflow`);
+        continue;
+      }
+      if (!isPlainObject(node)) {
+        errors.push(`${label}.diagram.NodesByStepID.${nKey}: must be an object`);
+        continue;
+      }
+      checkAllowedKeys(node, DIAGRAM_NODE_KEYS, `${label}.diagram.NodesByStepID.${nKey}`, errors);
+      if (!isValidPoint(node.Position) || !isValidSize(node.Size)) {
+        errors.push(`${label}.diagram.NodesByStepID.${nKey}: Position and positive Size are required`);
+      } else {
+        const sf = step.fields ?? {};
+        if (
+          node.Position.X !== sf.PositionX ||
+          node.Position.Y !== sf.PositionY ||
+          node.Size.Width !== sf.Width ||
+          node.Size.Height !== sf.Height
+        ) {
+          errors.push(
+            `${label}.diagram.NodesByStepID.${nKey} (${sf.Name}): overlay geometry must mirror step PositionX/PositionY/Width/Height`
+          );
+        }
+      }
+      if (!DIAGRAM_SHAPES.has(node.Shape)) {
+        errors.push(`${label}.diagram.NodesByStepID.${nKey}: invalid Shape '${node.Shape}'`);
+      } else {
+        const isBranching = step.fields?.StepType === 'Decision' || (outgoingCountByLowerId.get(nKey) ?? 0) >= 2;
+        if (isBranching && node.Shape !== 'decision') {
+          errors.push(
+            `${label}.diagram.NodesByStepID.${nKey} (${step.fields?.Name}): branching step must use Shape 'decision' (got '${node.Shape}')`
+          );
+        }
+      }
+      if (typeof node.GroupID !== 'string' || !groupBoxes.has(node.GroupID)) {
+        errors.push(`${label}.diagram.NodesByStepID.${nKey}: GroupID '${node.GroupID}' must reference a group in GroupsByID`);
+      } else if (isValidPoint(node.Position) && isValidSize(node.Size)) {
+        const gBox = groupBoxes.get(node.GroupID);
+        const nBox = {
+          PositionX: node.Position.X,
+          PositionY: node.Position.Y,
+          Width: node.Size.Width,
+          Height: node.Size.Height,
+        };
+        if (!rectangleContains(gBox, nBox)) {
+          errors.push(
+            `${label}.diagram.NodesByStepID.${nKey} (${step.fields?.Name}): node bounds extend outside phase group '${node.GroupID}'`
+          );
+        }
+      }
+      if (node.AccentToken !== undefined && (typeof node.AccentToken !== 'string' || !SEMANTIC_ACCENT_TOKEN_REGEX.test(node.AccentToken))) {
+        errors.push(
+          `${label}.diagram.NodesByStepID.${nKey}: AccentToken '${node.AccentToken}' must be a semantic MJ token`
+        );
+      }
+      if (node.Collapsed !== undefined && typeof node.Collapsed !== 'boolean') {
+        errors.push(`${label}.diagram.NodesByStepID.${nKey}: Collapsed must be boolean`);
+      }
+    }
+
+    for (const [lowerStepId, step] of stepByLowerId.entries()) {
+      if (!Object.hasOwn(nodesMap, lowerStepId)) {
+        errors.push(`${label}.diagram.NodesByStepID: missing visual entry for step '${step.fields?.Name}' (${lowerStepId})`);
+      }
+    }
+  }
+
+  // Validate EdgesByPathID
+  const edgesMap = diagram.EdgesByPathID;
+  if (!isPlainObject(edgesMap)) {
+    errors.push(`${label}.diagram.EdgesByPathID: must be an object keyed by lowercase path UUID`);
+  } else {
+    for (const [eKey, edge] of Object.entries(edgesMap)) {
+      if (!LOWERCASE_UUID_REGEX.test(eKey)) {
+        errors.push(`${label}.diagram.EdgesByPathID: key '${eKey}' must be a lowercase UUID (§2.5.1)`);
+        continue;
+      }
+      if (!pathByLowerId.has(eKey)) {
+        errors.push(`${label}.diagram.EdgesByPathID: key '${eKey}' does not match any path on this workflow`);
+        continue;
+      }
+      if (!isPlainObject(edge)) {
+        errors.push(`${label}.diagram.EdgesByPathID.${eKey}: must be an object`);
+        continue;
+      }
+      checkAllowedKeys(edge, DIAGRAM_EDGE_KEYS, `${label}.diagram.EdgesByPathID.${eKey}`, errors);
+      if (edge.Routing !== undefined && !DIAGRAM_ROUTINGS.has(edge.Routing)) {
+        errors.push(`${label}.diagram.EdgesByPathID.${eKey}: invalid Routing '${edge.Routing}'`);
+      }
+      if (edge.LabelPlacement !== undefined && !DIAGRAM_LABEL_PLACEMENTS.has(edge.LabelPlacement)) {
+        errors.push(`${label}.diagram.EdgesByPathID.${eKey}: invalid LabelPlacement '${edge.LabelPlacement}'`);
+      }
+      if (edge.Waypoints !== undefined) {
+        if (!Array.isArray(edge.Waypoints) || !edge.Waypoints.every(isValidPoint)) {
+          errors.push(`${label}.diagram.EdgesByPathID.${eKey}: Waypoints must be an array of finite {X, Y} points`);
+        }
+      }
+    }
+    for (const lowerPathId of pathByLowerId.keys()) {
+      if (!Object.hasOwn(edgesMap, lowerPathId)) {
+        errors.push(`${label}.diagram.EdgesByPathID: missing visual entry for path '${lowerPathId}'`);
+      }
+    }
+  }
+
+  // Validate AnnotationsByID (callout/sticky notes)
+  const annotationsMap = diagram.AnnotationsByID;
+  const annotationBoxes = [];
+  if (!isPlainObject(annotationsMap) || Object.keys(annotationsMap).length < 1) {
+    errors.push(`${label}.diagram.AnnotationsByID: must define at least 1 callout or sticky annotation note`);
+  } else {
+    let calloutOrStickyCount = 0;
+    for (const [aKey, ann] of Object.entries(annotationsMap)) {
+      if (RESERVED_OBJECT_KEYS.has(aKey) || !LOWERCASE_SLUG_REGEX.test(aKey)) {
+        errors.push(`${label}.diagram.AnnotationsByID: annotation key '${aKey}' must be a lowercase slug`);
+        continue;
+      }
+      if (!isPlainObject(ann)) {
+        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: must be an object`);
+        continue;
+      }
+      checkAllowedKeys(ann, DIAGRAM_ANNOTATION_KEYS, `${label}.diagram.AnnotationsByID.${aKey}`, errors);
+      if (ann.ID !== aKey) {
+        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: ID '${ann.ID}' must equal map key '${aKey}'`);
+      }
+      if (!DIAGRAM_ANNOTATION_KINDS.has(ann.Kind)) {
+        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: invalid Kind '${ann.Kind}'`);
+      } else if (ann.Kind === 'callout' || ann.Kind === 'sticky') {
+        calloutOrStickyCount++;
+      }
+      if (typeof ann.Text !== 'string' || ann.Text.trim().length === 0) {
+        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: Text must be a non-empty string`);
+      }
+      if (!isValidPoint(ann.Position) || !isValidSize(ann.Size)) {
+        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: Position and positive Size are required`);
+      } else {
+        annotationBoxes.push({
+          id: aKey,
+          PositionX: ann.Position.X,
+          PositionY: ann.Position.Y,
+          Width: ann.Size.Width,
+          Height: ann.Size.Height,
+        });
+      }
+      if (ann.Tone !== undefined && !DIAGRAM_TONES.has(ann.Tone)) {
+        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: invalid Tone '${ann.Tone}'`);
+      }
+      if (ann.Locked !== undefined && typeof ann.Locked !== 'boolean') {
+        errors.push(`${label}.diagram.AnnotationsByID.${aKey}: Locked must be boolean`);
+      }
+      if (ann.Anchor !== undefined) {
+        if (!isPlainObject(ann.Anchor) || ann.Anchor.PageID !== 'flow') {
+          errors.push(`${label}.diagram.AnnotationsByID.${aKey}.Anchor: must specify PageID 'flow'`);
+        } else if (ann.Anchor.Kind === 'canvas') {
+          if (!isValidPoint(ann.Anchor.Point)) {
+            errors.push(`${label}.diagram.AnnotationsByID.${aKey}.Anchor: canvas anchor requires finite Point`);
+          }
+        } else {
+          const eid = String(ann.Anchor.ElementID ?? '');
+          const validRef =
+            (ann.Anchor.Kind === 'node' && LOWERCASE_UUID_REGEX.test(eid) && stepByLowerId.has(eid)) ||
+            (ann.Anchor.Kind === 'edge' && LOWERCASE_UUID_REGEX.test(eid) && pathByLowerId.has(eid)) ||
+            (ann.Anchor.Kind === 'group' && groupBoxes.has(eid)) ||
+            (ann.Anchor.Kind === 'annotation' && Object.hasOwn(annotationsMap, eid) && eid !== aKey);
+          if (!validRef) {
+            errors.push(
+              `${label}.diagram.AnnotationsByID.${aKey}.Anchor: unresolved ${ann.Anchor.Kind} ElementID '${eid}'`
+            );
+          }
+        }
+      }
+    }
+
+    if (calloutOrStickyCount === 0) {
+      errors.push(`${label}.diagram.AnnotationsByID: must include at least one 'callout' or 'sticky' note`);
+    }
+
+    // Ensure annotations do not collide with step cards, phase groups, or each other
+    for (let i = 0; i < annotationBoxes.length; i++) {
+      const aBox = annotationBoxes[i];
+      for (let j = i + 1; j < annotationBoxes.length; j++) {
+        if (rectanglesOverlap(aBox, annotationBoxes[j])) {
+          errors.push(
+            `${label}.diagram.AnnotationsByID: overlapping annotations '${aBox.id}' and '${annotationBoxes[j].id}'`
+          );
+        }
+      }
+      for (const sBox of stepBoxes) {
+        if (rectanglesOverlap(aBox, sBox)) {
+          errors.push(
+            `${label}.diagram.AnnotationsByID: annotation '${aBox.id}' overlaps step card '${sBox.name}'`
+          );
+        }
+      }
+      for (const gBox of groupBoxes.values()) {
+        if (rectanglesOverlap(aBox, gBox)) {
+          errors.push(
+            `${label}.diagram.AnnotationsByID: annotation '${aBox.id}' overlaps phase group '${gBox.id}'`
+          );
+        }
+      }
+    }
+  }
+
+  return {
+    errors,
+    groupCount: isPlainObject(groupsMap) ? Object.keys(groupsMap).length : 0,
+    annotationCount: isPlainObject(annotationsMap) ? Object.keys(annotationsMap).length : 0,
+  };
 }
 
 function loadCanonicalIdSet(filePath) {
@@ -436,6 +923,9 @@ export function validateMoreCheeseWorkflows(repoRoot = DEFAULT_ROOT, options = {
   const stepIdsByAgentId = new Map();
   let totalSteps = 0;
   let totalPaths = 0;
+  let diagramOverlays = 0;
+  let diagramGroups = 0;
+  let diagramAnnotations = 0;
 
   for (const file of agentFiles) {
     const relFile = path.relative(repoRoot, file);
@@ -761,6 +1251,15 @@ export function validateMoreCheeseWorkflows(repoRoot = DEFAULT_ROOT, options = {
     for (const sName of stepByName.keys()) {
       if (color.get(sName) === 0) dfs(sName);
     }
+
+    // Validate TypeConfiguration.diagram TB overlay (§2.5.1 / §5.9)
+    const overlayResult = validateWorkflowDiagramOverlay(row, steps, `${relFile} (${name})`);
+    errors.push(...overlayResult.errors);
+    if (overlayResult.errors.length === 0) {
+      diagramOverlays++;
+    }
+    diagramGroups += overlayResult.groupCount;
+    diagramAnnotations += overlayResult.annotationCount;
   }
 
   // 5. Scheduled Jobs
@@ -890,6 +1389,9 @@ export function validateMoreCheeseWorkflows(repoRoot = DEFAULT_ROOT, options = {
       flowWorkflows: flowAgentsById.size,
       totalSteps,
       totalPaths,
+      diagramOverlays,
+      diagramGroups,
+      diagramAnnotations,
       scheduledJobs: scheduledJobCount,
       previewFixtures: fixtureWorkflowCount,
       uniqueUUIDs: seenUUIDs.size,
@@ -908,7 +1410,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   const s = result.summary;
   console.log(
-    `✅ More Cheese Workflows valid — ${s.flowWorkflows} Flow workflows, ${s.totalSteps} steps, ${s.totalPaths} paths, ` +
+    `✅ More Cheese Workflows valid — ${s.flowWorkflows} Flow workflows (${s.diagramOverlays} TB diagram overlays, ` +
+      `${s.diagramGroups} phase groups, ${s.diagramAnnotations} annotations), ${s.totalSteps} steps, ${s.totalPaths} paths, ` +
       `${s.prompts} prompts (${s.templates} Nunjucks templates${s.nunjucksCompiled ? `, ${s.nunjucksCompiled} nunjucks.compile() verified` : ''}), ` +
       `${s.scheduledJobs} scheduled jobs, ${s.previewFixtures} Safe Preview fixtures, ${s.uniqueUUIDs} unique UUIDs.`
   );

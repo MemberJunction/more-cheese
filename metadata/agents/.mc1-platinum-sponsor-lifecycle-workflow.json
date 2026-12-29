@@ -12,7 +12,156 @@
       "InvocationMode": "Any",
       "ExecutionOrder": 0,
       "ExposeAsAction": false,
-      "IconClass": "fa-solid fa-handshake"
+      "IconClass": "fa-solid fa-handshake",
+      "TypeConfiguration": {
+        "diagram": {
+          "SchemaVersion": 1,
+          "Direction": "TB",
+          "Theme": {
+            "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+            "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+            "Appearance": "system"
+          },
+          "NodesByStepID": {
+            "719e11c2-eb25-4128-96a0-5dc28a2bc289": {
+              "Position": { "X": 420, "Y": 100 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "intake-context",
+              "Shape": "start-end",
+              "AccentToken": "--mj-brand-primary"
+            },
+            "55152a09-296b-42ea-a16c-21e79e2ff640": {
+              "Position": { "X": 420, "Y": 312 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "intake-context",
+              "Shape": "document",
+              "AccentToken": "--mj-status-info"
+            },
+            "72d0de88-e5c8-4d99-b3fd-25af48d24650": {
+              "Position": { "X": 420, "Y": 588 },
+              "Size": { "Width": 260, "Height": 108 },
+              "GroupID": "triage-governance",
+              "Shape": "decision",
+              "AccentToken": "--mj-status-warning"
+            },
+            "32387327-7de7-4898-bb2f-35939e235a1d": {
+              "Position": { "X": 140, "Y": 812 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "triage-governance",
+              "Shape": "manual-operation",
+              "AccentToken": "--mj-status-warning"
+            },
+            "a4f9bcc7-8b12-4c06-907d-34ba923cb59c": {
+              "Position": { "X": 700, "Y": 812 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "triage-governance",
+              "Shape": "process",
+              "AccentToken": "--mj-status-info"
+            },
+            "6e6bc9ca-53b2-4828-9e8d-fea9a2e57800": {
+              "Position": { "X": 420, "Y": 1088 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "execution-launch",
+              "Shape": "document",
+              "AccentToken": "--mj-status-success"
+            },
+            "e173e469-09e0-4806-93fb-ae09d12ce882": {
+              "Position": { "X": 420, "Y": 1300 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "execution-launch",
+              "Shape": "start-end",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "EdgesByPathID": {
+            "1a35a465-c7af-4960-806a-3ce17d64f976": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "8605d5fd-9c37-422c-8a45-7afd5605efff": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "8eddaded-d086-4e14-9b29-449db5de5000": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "5bb4cdf3-bfda-4deb-b642-0e693de4d8e7": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "2b7ed82a-25dd-418f-a11b-11bb81b97fe6": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "53a66000-9e9a-4e62-b4eb-f9aac49c17cb": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "070f2385-1348-4280-972e-c0c04a01a0c8": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            }
+          },
+          "GroupsByID": {
+            "intake-context": {
+              "ID": "intake-context",
+              "Kind": "group",
+              "Label": "1. Deal Intake & ROI Synthesis",
+              "Position": { "X": 80, "Y": 40 },
+              "Size": { "Width": 940, "Height": 404 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-info"
+            },
+            "triage-governance": {
+              "ID": "triage-governance",
+              "Kind": "group",
+              "Label": "2. Tier Triage & Executive Approval",
+              "Position": { "X": 80, "Y": 528 },
+              "Size": { "Width": 940, "Height": 416 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-warning"
+            },
+            "execution-launch": {
+              "ID": "execution-launch",
+              "Kind": "group",
+              "Label": "3. Invoicing & Pavilion Launch",
+              "Position": { "X": 80, "Y": 1028 },
+              "Size": { "Width": 940, "Height": 404 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "AnnotationsByID": {
+            "note-tier-threshold": {
+              "ID": "note-tier-threshold",
+              "Kind": "callout",
+              "Text": "Executive Gate: Commitments >= $50K or Keynote Pavilion rights pause for CEO Marguerite Ashdown sign-off (48h SLA). Claire Dubois tracks Alpine Vat ($85K) and Fromagerie Saint-Clair ($48K) in the ICF sponsor register.",
+              "Position": { "X": 1080, "Y": 580 },
+              "Size": { "Width": 280, "Height": 124 },
+              "Tone": "warning",
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "72d0de88-e5c8-4d99-b3fd-25af48d24650"
+              }
+            },
+            "note-billing-invariant": {
+              "ID": "note-billing-invariant",
+              "Kind": "sticky",
+              "Text": "Compiled Invariant: bizapps-orders enforces invoice pricing and GL posting rules before the approved brief publishes to the World Cheese Cup Collaboration Space.",
+              "Position": { "X": 1080, "Y": 1088 },
+              "Size": { "Width": 280, "Height": 116 },
+              "Tone": "success",
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "6e6bc9ca-53b2-4828-9e8d-fea9a2e57800"
+              }
+            }
+          }
+        }
+      }
     },
     "relatedEntities": {
       "MJ: AI Agent Prompts": [],
@@ -41,7 +190,7 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 60,
+            "PositionY": 100,
             "Width": 260,
             "Height": 96
           },
@@ -75,7 +224,7 @@
             "PromptID": "@lookup:MJ: AI Prompts.Name=ICF Workflow: Sponsor ROI and Renewal Brief",
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 256,
+            "PositionY": 312,
             "Width": 260,
             "Height": 96
           },
@@ -130,9 +279,9 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 452,
+            "PositionY": 588,
             "Width": 260,
-            "Height": 96
+            "Height": 108
           },
           "relatedEntities": {
             "MJ: AI Agent Step Paths": [
@@ -179,8 +328,8 @@
               "expiresInHours": 48
             },
             "Status": "Active",
-            "PositionX": 160,
-            "PositionY": 648,
+            "PositionX": 140,
+            "PositionY": 812,
             "Width": 260,
             "Height": 96
           },
@@ -223,8 +372,8 @@
               "ActivityID": "renewalActivityId"
             },
             "Status": "Active",
-            "PositionX": 680,
-            "PositionY": 648,
+            "PositionX": 700,
+            "PositionY": 812,
             "Width": 260,
             "Height": 96
           },
@@ -270,7 +419,7 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 844,
+            "PositionY": 1088,
             "Width": 260,
             "Height": 96
           },
@@ -309,7 +458,7 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 1040,
+            "PositionY": 1300,
             "Width": 260,
             "Height": 96
           }

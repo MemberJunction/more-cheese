@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -7,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   validateMoreCheeseWorkflows,
   validateNunjucksTemplateSyntax,
+  validateWorkflowDiagramOverlay,
 } from './validate-workflows.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -24,6 +26,9 @@ test('committed More Cheese workflows, Nunjucks templates, schedules, and Safe P
   const result = validateMoreCheeseWorkflows(REPO_ROOT);
   assert.equal(result.valid, true, `Expected valid workflows, got errors:\n${result.errors.join('\n')}`);
   assert.equal(result.summary.flowWorkflows, 6);
+  assert.equal(result.summary.diagramOverlays, 6);
+  assert.equal(result.summary.diagramGroups, 18);
+  assert.equal(result.summary.diagramAnnotations, 12);
   assert.equal(result.summary.scheduledJobs, 2);
   assert.equal(result.summary.previewFixtures, 6);
   assert.equal(result.summary.templates, 7);
@@ -176,5 +181,139 @@ test('violation: unsupported ForEach LoopBodyType Prompt fails runtime compatibi
     assert.ok(result.errors.some((e) => e.includes("ForEach LoopBodyType 'Prompt' is unsupported at runtime")));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('violation: missing TypeConfiguration.diagram or non-TB Direction fails overlay gate', () => {
+  const dir = makeTempFixtureTree((root) => {
+    const mc1Path = path.join(root, 'metadata', 'agents', '.mc1-platinum-sponsor-lifecycle-workflow.json');
+    const mc1 = JSON.parse(fs.readFileSync(mc1Path, 'utf8'));
+    delete mc1[0].fields.TypeConfiguration;
+    fs.writeFileSync(mc1Path, JSON.stringify(mc1, null, 2));
+
+    const mc2Path = path.join(root, 'metadata', 'agents', '.mc2-reserves-sweep-board-pack-workflow.json');
+    const mc2 = JSON.parse(fs.readFileSync(mc2Path, 'utf8'));
+    mc2[0].fields.TypeConfiguration.diagram.Direction = 'LR';
+    mc2[0].fields.TypeConfiguration.diagram.SchemaVersion = 2;
+    fs.writeFileSync(mc2Path, JSON.stringify(mc2, null, 2));
+  });
+  try {
+    const result = validateMoreCheeseWorkflows(dir);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((e) => e.includes('must define TypeConfiguration.diagram overlay')));
+    assert.ok(result.errors.some((e) => e.includes("Direction must be 'TB'")));
+    assert.ok(result.errors.some((e) => e.includes('SchemaVersion must be integer 1')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('violation: uppercase UUID keys, non-decision branching shape, and geometry mirror drift fail overlay gate', () => {
+  const dir = makeTempFixtureTree((root) => {
+    const mc1Path = path.join(root, 'metadata', 'agents', '.mc1-platinum-sponsor-lifecycle-workflow.json');
+    const mc1 = JSON.parse(fs.readFileSync(mc1Path, 'utf8'));
+    const diagram = mc1[0].fields.TypeConfiguration.diagram;
+    const firstStepKey = Object.keys(diagram.NodesByStepID)[0];
+    diagram.NodesByStepID[firstStepKey.toUpperCase()] = diagram.NodesByStepID[firstStepKey];
+    delete diagram.NodesByStepID[firstStepKey];
+    const firstEdgeKey = Object.keys(diagram.EdgesByPathID)[0];
+    diagram.EdgesByPathID[firstEdgeKey.toUpperCase()] = diagram.EdgesByPathID[firstEdgeKey];
+    delete diagram.EdgesByPathID[firstEdgeKey];
+    // Downgrade Decision step diamond to plain process + drift mirror Y
+    const decisionKey = '72d0de88-e5c8-4d99-b3fd-25af48d24650';
+    diagram.NodesByStepID[decisionKey].Shape = 'process';
+    diagram.NodesByStepID[decisionKey].Position.Y += 12;
+    fs.writeFileSync(mc1Path, JSON.stringify(mc1, null, 2));
+  });
+  try {
+    const result = validateMoreCheeseWorkflows(dir);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((e) => e.includes('NodesByStepID') && e.includes('must be a lowercase UUID')));
+    assert.ok(result.errors.some((e) => e.includes('EdgesByPathID') && e.includes('must be a lowercase UUID')));
+    assert.ok(result.errors.some((e) => e.includes("branching step must use Shape 'decision'")));
+    assert.ok(result.errors.some((e) => e.includes('overlay geometry must mirror step')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('violation: hardcoded hex colors, primitive tokens, missing annotations, and overlapping notes fail overlay gate', () => {
+  const dir = makeTempFixtureTree((root) => {
+    const mc3Path = path.join(root, 'metadata', 'agents', '.mc3-member-accreditation-onboarding-workflow.json');
+    const mc3 = JSON.parse(fs.readFileSync(mc3Path, 'utf8'));
+    const d3 = mc3[0].fields.TypeConfiguration.diagram;
+    d3.GroupsByID['application-intake'].AccentToken = '#264FAF';
+    d3.GroupsByID['dues-settlement'].AccentToken = '--mj-color-brand-500';
+    // Move an annotation directly on top of a phase group
+    d3.AnnotationsByID['note-creamery-matching'].Position = { X: 120, Y: 120 };
+    fs.writeFileSync(mc3Path, JSON.stringify(mc3, null, 2));
+
+    const mc6Path = path.join(root, 'metadata', 'agents', '.mc6-at-risk-member-renewal-rescue-workflow.json');
+    const mc6 = JSON.parse(fs.readFileSync(mc6Path, 'utf8'));
+    mc6[0].fields.TypeConfiguration.diagram.AnnotationsByID = {};
+    fs.writeFileSync(mc6Path, JSON.stringify(mc6, null, 2));
+  });
+  try {
+    const result = validateMoreCheeseWorkflows(dir);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((e) => e.includes('hardcoded color value')));
+    assert.ok(result.errors.some((e) => e.includes('primitive token')));
+    assert.ok(result.errors.some((e) => e.includes('overlaps phase group')));
+    assert.ok(result.errors.some((e) => e.includes('must define at least 1 callout or sticky annotation note')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('violation: third-party branding, non-ICF email, or extra denylist personal markers in diagram overlay fail cleanliness gate', () => {
+  const brandA = 'Lucid' + 'chart';
+  const brandB = 'Vis' + 'io';
+  const prevDenylist = process.env.MORE_CHEESE_EXTRA_DENYLIST;
+  process.env.MORE_CHEESE_EXTRA_DENYLIST = 'PrivateCorpMarker';
+  const dir = makeTempFixtureTree((root) => {
+    const mc4Path = path.join(root, 'metadata', 'agents', '.mc4-sponsor-sow-redline-esign-workflow.json');
+    const mc4 = JSON.parse(fs.readFileSync(mc4Path, 'utf8'));
+    mc4[0].fields.TypeConfiguration.diagram.AnnotationsByID['note-legal-fallback'].Text =
+      `Exported from ${brandA} and ${brandB} for PrivateCorpMarker (owner@private-corp.invalid).`;
+    fs.writeFileSync(mc4Path, JSON.stringify(mc4, null, 2));
+  });
+  try {
+    const result = validateMoreCheeseWorkflows(dir);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((e) => e.includes('forbidden third-party branding')));
+    assert.ok(result.errors.some((e) => e.includes('denylisted marker detected')));
+    assert.ok(result.errors.some((e) => e.includes('non-ICF email detected')));
+  } finally {
+    if (prevDenylist === undefined) delete process.env.MORE_CHEESE_EXTRA_DENYLIST;
+    else process.env.MORE_CHEESE_EXTRA_DENYLIST = prevDenylist;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('pure validateWorkflowDiagramOverlay helper and CLI exit status on clean vs broken trees', () => {
+  const mc5Path = path.join(REPO_ROOT, 'metadata', 'agents', '.mc5-executive-inbox-vip-triage-workflow.json');
+  const mc5 = JSON.parse(fs.readFileSync(mc5Path, 'utf8'));
+  const direct = validateWorkflowDiagramOverlay(mc5[0], mc5[0].relatedEntities['MJ: AI Agent Steps'], 'mc5');
+  assert.deepEqual(direct.errors, []);
+  assert.equal(direct.groupCount, 3);
+  assert.equal(direct.annotationCount, 2);
+
+  const scriptPath = path.join(HERE, 'validate-workflows.mjs');
+  const okRun = spawnSync(process.execPath, [scriptPath], { cwd: REPO_ROOT, encoding: 'utf8' });
+  assert.equal(okRun.status, 0, okRun.stderr);
+  assert.match(okRun.stdout, /6 TB diagram overlays, 18 phase groups, 12 annotations/);
+
+  const badDir = makeTempFixtureTree((root) => {
+    const wfPath = path.join(root, 'metadata', 'agents', '.mc1-platinum-sponsor-lifecycle-workflow.json');
+    const wf = JSON.parse(fs.readFileSync(wfPath, 'utf8'));
+    wf[0].fields.TypeConfiguration.diagram.GroupsByID = {};
+    fs.writeFileSync(wfPath, JSON.stringify(wf, null, 2));
+  });
+  try {
+    const failRun = spawnSync(process.execPath, [scriptPath], { cwd: badDir, encoding: 'utf8' });
+    assert.equal(failRun.status, 1);
+    assert.match(failRun.stderr, /must define at least 2 shaded stage\/phase zone boxes/);
+  } finally {
+    fs.rmSync(badDir, { recursive: true, force: true });
   }
 });

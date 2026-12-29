@@ -14,6 +14,9 @@ test('1. More Cheese workflows metadata, vertical TB layout, Nunjucks templates,
   const result = validateMoreCheeseWorkflows(REPO_ROOT);
   assert.equal(result.valid, true, result.errors.join('\n'));
   assert.equal(result.summary.flowWorkflows, 6);
+  assert.equal(result.summary.diagramOverlays, 6);
+  assert.equal(result.summary.diagramGroups, 18);
+  assert.equal(result.summary.diagramAnnotations, 12);
   assert.equal(result.summary.totalSteps, 46);
   assert.equal(result.summary.totalPaths, 43);
   assert.equal(result.summary.prompts, 7);
