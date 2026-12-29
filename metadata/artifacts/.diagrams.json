@@ -2,6 +2,82 @@
   {
     "fields": {
       "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF Core Domain Editable ERD",
+      "Description": "Editable Library Diagram ERD covering International Cheese Federation Members, Events & Competitions, and Learning & Certifications schemas with shaded schema zones, crow's-foot FK connectors, governance callouts, and non-blocking schema drift detection.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Diagram",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF Core Domain Editable ERD",
+            "Description": "Editable Library Diagram ERD covering International Cheese Federation Members, Events & Competitions, and Learning & Certifications schemas with shaded schema zones, crow's-foot FK connectors, governance callouts, and non-blocking schema drift detection.",
+            "Content": "@file:diagrams/icf-core-domain-editable-erd.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.diagram+json",
+            "FileName": "icf-core-domain-editable-erd.mjdiagram.json",
+            "ContentHash": "1f2a94732d18d03cd445477aa7b12940071a484d80ac3be2d9cbf16fe035fe92",
+            "ContentSizeBytes": "71054",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0005-1CF0-4D1A-B001-000000000001"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0005-1CF0-4D1A-A001-000000000001"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF Leadership & Standards Committee (Live Org Chart)",
+      "Description": "Live data-bound ICF organization chart backed by MJ_BizApps_Common: People (SupervisorPersonID) and a cross-entity Fromagerie Saint-Clair Platinum Sponsor card, demonstrating viewer-scoped RLS+FLS masking alongside durable pinned cards, shaded committee zones, and dotted-line Jury Rubric Advisor relationships.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Diagram",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF Leadership & Standards Committee (Live Org Chart)",
+            "Description": "Live data-bound ICF organization chart backed by MJ_BizApps_Common: People (SupervisorPersonID) and a cross-entity Fromagerie Saint-Clair Platinum Sponsor card, demonstrating viewer-scoped RLS+FLS masking alongside durable pinned cards, shaded committee zones, and dotted-line Jury Rubric Advisor relationships.",
+            "Content": "@file:diagrams/icf-leadership-standards-org-chart.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.diagram+json",
+            "FileName": "icf-leadership-standards-org-chart.mjdiagram.json",
+            "ContentHash": "ef7761fda2520826fff8e4be07d29b1836e6f46775334f55261ad74c6d57a958",
+            "ContentSizeBytes": "6904",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0005-1CF0-4D1A-B002-000000000002"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0005-1CF0-4D1A-A002-000000000002"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
       "Name": "ICF World Cheese Cup 2026 — End-to-End Operations & Judging Flow",
       "Description": "Interactive SchemaVersion 2 vertical operations and blind sensory judging diagram for the 2026 International Cheese Federation World Cheese Cup with 4 shaded phase boxes, Cold-Chain and Judge Spread decision diamonds, sticky governance notes, crisp connector labels, and live KPI callout cards.",
       "TypeID": "@lookup:MJ: Artifact Types.Name=Diagram",

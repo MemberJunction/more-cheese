@@ -1,0 +1,17 @@
+[
+  {
+    "primaryKey": {
+      "ID": "B1C6084B-82D8-4205-8F46-412B42B83A94"
+    },
+    "fields": {
+      "GraphID": "@lookup:MJ: Graphs.Name=MJ Canon",
+      "Name": "Sponsor receiving policy",
+      "ConceptTypeID": "@lookup:MJ: Graph Concept Types.Name=Policy",
+      "AuthorityTierID": "@lookup:MJ: Graph Authority Tiers.Name=Executive SOP",
+      "Description": "For World Cheese Cup 2026, the ICF receiving team records its sign-off and the sponsor confirms delivery before ICF publishes the pavilion announcement.",
+      "Origin": "Declared",
+      "Status": "Approved",
+      "EffectiveFrom": "2026-12-01T15:00:00Z"
+    }
+  }
+]

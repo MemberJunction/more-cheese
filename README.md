@@ -53,6 +53,29 @@ Every capability below is running **live** on the International Cheese Federatio
 
 ---
 
+## 🎨 MJ Media Studio, Editable Custom ERDs & Live Data-Bound Diagrams
+
+More Cheese ships out-of-the-box Library examples spanning **MJ Media Productions** (Image, Video & Audio — [Media Showcase](docs/media-studio-icf-showcase.md)), **Workflow-IS-A-Diagram** (`MC-1`–`MC-6` — [Workflows Guide](docs/WORKFLOWS_SHOWCASE_GUIDE.md)), **Editable Custom ERDs**, and **Live Data-Bound Org Charts** ([Full Diagrams, Editable ERDs & Live Data Showcase](docs/diagrams-editable-erd-live-data-showcase.md)):
+
+| ICF Core Domain Editable ERD (`Library Diagram Studio`) | ICF Leadership & Standards Live Org Chart (`FLS Guard Active`) |
+| :---: | :---: |
+| ![ICF Core Domain Editable ERD with shaded schema zones, crow-foot FKs, and live schema drift banner](docs/images/diagrams/01-editable-erd-studio-light.png) | ![ICF Leadership and Standards Committee Live Org Chart with People.SupervisorPersonID, dotted Jury Rubric Advisor link, and FLS Guard Active](docs/images/diagrams/03-live-org-chart-fls-light.png) |
+| Shaded schema zones (`morecheese_events`, `morecheese_learning`, `morecheese_members`), `+ Add from Schema / Entities`, crow's-foot FKs & non-blocking Schema Drift refresh | Live `People.SupervisorPersonID` reporting lines + cross-entity Sponsor card, durable pinned cards/zones/dotted links & per-viewer server-side RLS + FLS masking |
+
+---
+
+## Span-Level Semantic Mention Hyperlinks & Dropbox/Canon Intelligence
+
+**Can Claire release the World Cheese Cup announcement?** Henri’s email brings the draft order, the Dropbox contingency review, an MJ research report and the receiving policy into one conversation. In Teams, Noor’s earlier commitment explains why receiving sign-off alone is insufficient. The sponsor must also confirm delivery.
+
+[Walk through the four Inbox scenarios](docs/SHOWCASE_GUIDE.md#icf-semantic-mentions) to compare the two pavilion offers and dismiss an unrelated billing case.
+
+| Henri’s email · light | Henri’s email · dark |
+|---|---|
+| ![Draft order, supporting documents and similar issue](docs/images/guide/38-inbox-semantic-mentions-email-light.png) | ![The same seven mentions in dark mode](docs/images/guide/39-inbox-semantic-mentions-email-dark.png) |
+| **Confirmed commitment · dark** | **Teams source · dark** |
+| ![Solid amber underline after Claire confirms the commitment](docs/images/guide/40-inbox-semantic-mentions-confirmed-dark.png) | ![Noor’s earlier agreement in the commitment preview](docs/images/guide/41-inbox-semantic-mentions-teams-dark.png) |
+
 ## 🖼️ Visual Tour of the International Cheese Federation
 
 Below are **12 curated highlights** captured from a live More Cheese instance (`1440×900 @2x` HiDPI, signed in as ICF CEO *Marguerite Ashdown*). See **[all 36 screenshots and full chapter narratives in `docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md#4-deep-visual-walkthrough-of-every-functional-area-36-hidpi-screenshots)**.

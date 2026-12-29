@@ -16,6 +16,7 @@
  * Plain Node, stdlib only (no DB, no network, no npm install).
  * New here; no sibling-repo port.
  */
+import { isDeepStrictEqual } from 'node:util';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -380,9 +381,217 @@ export function resolveRequiredT0Entities(requiredEntries, resolverTargets, cano
     return { resolved, errors };
 }
 
-function validateCanonicalCrossChecks(repoRoot, allMessages, combinedText, manifest, errors) {
+// ── RULE 8e — Published semantic examples must stay within the reviewed ICF cast and copy.
+// Mark the approved spans independently of the JSON offsets so a coordinated change to
+// both the mailbox and the plan cannot accidentally publish unrelated correspondence.
+const PRESENTER = 'demo.user@morecheese.org';
+const HENRI = 'henri.dubois.000107@lakemail.example';
+const NOOR = 'n.rahimi@morecheese.example';
+const CHAT = 'teams-1on1-rahimi';
+const AGREEMENT = 'hold the announcement until the sponsor confirms delivery';
+const INVOICE_THREAD = 'thread-saint-clair-invoice';
+const SEMANTIC_EXAMPLES = {
+    A: {
+        messageId: 'mc-semantic-pavilion', threadId: 'thread-saint-clair-cold-chain',
+        subject: 'Saint-Clair — World Cheese Cup pavilion and cold-chain review',
+        copy: 'Bonjour Claire,\n\nBefore we finalize [draft|ORDER-44821] for [organization|Fromagerie Saint-Clair] at [meeting|World Cheese Cup 2026], could you send the [dropbox|cold-chain contingency review] and the [artifact|Transatlantic Cold-Chain & Tariff Impact Analysis]?\n\nWe also need to follow the [policy|sponsor receiving policy] and resolve the [issue|previous invoice routing issue] before confirming delivery.\n\nMerci,\nHenri Dubois',
+    },
+    B: {
+        messageId: 'tms-semantic-release', threadId: CHAT,
+        copy: `Claire, can we publish [person|Henri Dubois]’s pavilion announcement once the receiving team signs off? I’m checking our earlier commitment to [commitment|${AGREEMENT}].`,
+    },
+    C: {
+        messageId: 'mc-semantic-invoice', threadId: INVOICE_THREAD, subject: 'Checking the billing contact',
+        copy: 'Could you check invoice [sale|ORD-X-ICF-000107:2026:3]? Our accounts team is concerned about the [issue|earlier invoice routing problem] after the billing contact changed.',
+    },
+    D: {
+        messageId: 'tms-semantic-comparison', threadId: CHAT,
+        copy: 'Can you compare the Platinum Equipment Pavilion deal [deal|ICF-SPN-2026-001] with Henri’s keynote pavilion order [draft|ORDER-44821] before we release the sponsor briefing?',
+    },
+};
+
+function expectedSpans(copy) {
+    const anchors = [];
+    let removed = 0;
+    const body = copy.replace(/\[(\w+)\|([^\]]+)\]/g, (token, target, text, offset) => {
+        const start = offset - removed;
+        removed += token.length - text.length;
+        const visualCategory = ['issue', 'commitment'].includes(target) ? 'SimilarOrCommitment'
+            : ['dropbox', 'artifact', 'policy'].includes(target) ? 'DocumentOrPolicy' : 'EntityRecord';
+        anchors.push({ text, start, end: start + text.length, target, visualCategory });
+        return text;
+    });
+    return { body, anchors };
+}
+
+function validateSemanticMessage(mailbox, example, errors) {
+    const { messageId, threadId, subject, copy } = example;
+    const messages = subject ? mailbox.Messages : mailbox.TeamsMessages;
+    const msg = messages?.find((row) => row.ID === messageId);
+    const { body } = expectedSpans(copy);
+    const allowedFields = subject
+        ? ['ThreadID', 'Folder', 'Direction', 'From', 'FromName', 'To', 'ToRecipients', 'CCRecipients', 'BCCRecipients',
+            'Subject', 'HTMLBody', 'IsArchived', 'IsStarred', 'SnoozedUntil', 'InternetMessageID', 'ReceivedAt']
+        : ['ChatID', 'ReplyToMessageID', 'SenderEmail', 'SenderName', 'BodyHTML'];
+    const allowed = new Set(['ID', 'Body', 'CreatedAt', 'IsRead', ...allowedFields]);
+    if (msg && Object.keys(msg).some((key) => !allowed.has(key))) errors.push(`${messageId}: unexpected message fields`);
+    const validEnvelope = subject
+        ? msg?.ThreadID === threadId && msg.Subject === subject && msg.From === HENRI && msg.FromName === 'Henri Dubois'
+            && msg.Folder === 'Inbox' && msg.Direction === 'Inbound' && msg.To === PRESENTER && isDeepStrictEqual(msg.ToRecipients, [PRESENTER])
+            && isDeepStrictEqual(msg.CCRecipients, []) && isDeepStrictEqual(msg.BCCRecipients, [])
+            && msg.InternetMessageID === `<${messageId}@lakemail.example>`
+        : msg?.ChatID === CHAT && msg.SenderName === 'Noor Rahimi' && msg.SenderEmail === NOOR
+            && msg.ReplyToMessageID === (messageId === SEMANTIC_EXAMPLES.B.messageId ? 'tms-semantic-agreement' : null);
+    if (!validEnvelope || msg?.Body !== body) errors.push(`${messageId}: missing or unapproved ICF message or participants`);
+    // Only the fixture's small formatting vocabulary is allowed, including nested inline runs.
+    const html = String((subject ? msg?.HTMLBody : msg?.BodyHTML) ?? '');
+    const rendered = html.replaceAll('</p><p>', '\n\n').replaceAll('<br/>', '\n')
+        .replace(/<\/?(?:p|strong|em)>/g, '').replaceAll('&amp;', '&');
+    if (rendered !== body || (messageId === SEMANTIC_EXAMPLES.A.messageId && !/<strong>[^<]*<em>[^<]+<\/em><\/strong>/.test(html))) {
+        errors.push(`${messageId}: HTML must preserve approved text and formatting`);
+    }
+    return msg;
+}
+
+function validateSemanticThreads(mailbox, targets, errors) {
+    const threads = new Set(Object.values(SEMANTIC_EXAMPLES).map((e) => e.threadId));
+    const ids = new Set(Object.values(SEMANTIC_EXAMPLES).map((e) => e.messageId));
+    ids.add('mc-semantic-followup');
+    ids.add('tms-semantic-agreement');
+    for (const msg of [...(mailbox.Messages ?? []), ...(mailbox.TeamsMessages ?? [])]) {
+        if (threads.has(msg?.ThreadID ?? msg?.ChatID) && !ids.has(msg.ID)) errors.push('Unreviewed message in semantic thread');
+    }
+    const chat = mailbox.TeamsChats?.find((row) => row.ID === CHAT);
+    const participants = [{ Email: PRESENTER, Name: 'Claire Dubois' }, { Email: NOOR, Name: 'Noor Rahimi' }];
+    if (chat?.ChatType !== 'OneOnOne' || !isDeepStrictEqual(chat.Participants, participants)
+        || chat.Topic !== 'Noor Rahimi — Sponsor briefing') errors.push('Invalid private ICF Teams chat');
+    const original = validateSemanticMessage(mailbox, {
+        messageId: 'tms-semantic-agreement', threadId: CHAT,
+        copy: `Claire, we agreed to ${AGREEMENT}. I’ll keep the Saint-Clair copy on hold.`,
+    }, errors);
+    const reply = mailbox.TeamsMessages?.find((m) => m.ID === SEMANTIC_EXAMPLES.B.messageId);
+    if (!isDeepStrictEqual(targets.commitment, { chatId: CHAT, messageId: original?.ID })
+        || reply?.ReplyToMessageID !== original?.ID || !(Date.parse(original?.CreatedAt) < Date.parse(reply?.CreatedAt))) {
+        errors.push('Missing earlier authorized Teams commitment');
+    }
+    const later = validateSemanticMessage(mailbox, {
+        messageId: 'mc-semantic-followup', threadId: INVOICE_THREAD, subject: 'Re: Checking the billing contact',
+        copy: 'Could you confirm who received ORD-X-ICF-000107:2026:3? We want to avoid sending the invoice to the old billing contact again.',
+    }, errors);
+    const invoice = mailbox.Messages?.find((m) => m.ID === SEMANTIC_EXAMPLES.C.messageId);
+    if (!(Date.parse(later?.ReceivedAt) > Date.parse(invoice?.ReceivedAt))) errors.push('Missing later invoice follow-up');
+}
+
+function validateSemanticRecords(targets, records, errors) {
+    const orders = 'MJ_BizApps_Orders: Order Headers';
+    const required = {
+        draft: [orders, 'OrderNumber', 'ORDER-44821'],
+        sale: [orders, 'OrderNumber', 'ORD-X-ICF-000107:2026:3'],
+        person: ['MJ_BizApps_Common: People', 'Email', HENRI],
+        organization: ['MJ_BizApps_Common: Organizations', 'Name', 'Fromagerie Saint-Clair'],
+        meeting: ['MJ_BizApps_Tasks: Meetings', 'Name', 'World Cheese Cup 2026'],
+        issue: ['MJ_BizApps_Issues: Issues', 'IssueNumber', 'MC-0117'],
+        deal: ['MJ_BizApps_Sales: Deals', 'DealNumber', 'ICF-SPN-2026-001'],
+    };
+    for (const [name, [entity, field, key]] of Object.entries(required)) {
+        const row = records.get(entity)?.find((r) => r.fields[field] === key);
+        if (!row || !isDeepStrictEqual(targets[name], { entity, recordId: row.id, key })) {
+            errors.push(`Invalid semantic record: ${name} (${key})`);
+            continue;
+        }
+        if (entity === orders && (row.fields.Status !== (name === 'draft' ? 'Draft' : 'Confirmed')
+            || row.fields.OrderType !== 'Sale' || row.fields.BillToPersonID !== targets.person?.recordId)) {
+            errors.push(`Incorrect order status or bill-to person for ${key}`);
+        }
+        if (name === 'person' && row.fields.DisplayName !== 'Henri Dubois') errors.push('Incorrect Henri Dubois record');
+        if (name === 'deal' && !row.fields.Name?.includes('Platinum Equipment Pavilion')) errors.push('Incorrect equipment deal');
+    }
+}
+
+function validateSemanticDocuments(root, targets, errors) {
+    const read = (file) => readJson(path.join(root, file), errors);
+    const contains = (file, text) => fs.existsSync(path.join(root, file)) && fs.readFileSync(path.join(root, file), 'utf8').includes(text);
+    const account = read('config/file-storage-accounts/.636e204b.json')?.[0];
+    const source = read('config/content-sources/.content-sources.json')?.find((r) => r.fields.Name === 'More Cheese vault — internal (Dropbox)');
+    let storage;
+    try {
+        storage = JSON.parse(source?.fields.Configuration ?? '{}');
+    } catch {
+        errors.push('Invalid internal Dropbox source configuration');
+    }
+    const deck = 'vault/internal/decks/2019/2019-10-31-cold-chain-and-credential-review.md';
+    const title = 'Cold-chain contingency review and member complaint response';
+    if (!account?.fields.IncludeInGlobalSearch || account.fields.ProviderID !== '@lookup:MJ: File Storage Providers.Name=Dropbox'
+        || account.fields.Name !== 'More Cheese Dropbox' || storage?.PathPrefix !== 'vault/internal'
+        || storage.FileStorageProviderKey !== 'Dropbox Storage'
+        || !contains(deck, `title: "${title}"`) || !isDeepStrictEqual(targets.dropbox, {
+            accountId: account.primaryKey?.ID, contentSourceId: source.primaryKey?.ID, path: deck, title,
+        })) errors.push('Invalid Dropbox deck provenance');
+
+    const doc = 'docs/transatlantic-cold-chain-tariff-analysis-2026.md';
+    const report = read('metadata/artifacts/.research-reports.json')?.find((r) =>
+        r.relatedEntities?.['MJ: Artifact Versions']?.some((v) => v.fields.Content === '@file:' + doc));
+    const artifactPath = 'metadata/artifacts/' + doc;
+    if (read('metadata/artifacts/.mj-sync.json')?.entity !== 'MJ: Artifacts'
+        || !report?.fields?.Name?.startsWith('Transatlantic Cold-Chain & Tariff Impact Analysis')
+        || !contains(artifactPath, '# ' + report.fields.Name) || report.fields.Visibility !== 'Always'
+        || !isDeepStrictEqual(targets.artifact, { entity: 'MJ: Artifacts', recordId: report.primaryKey?.ID, path: artifactPath })) {
+        errors.push('Invalid MJ artifact provenance');
+    }
+
+    const policy = read('metadata/graph-concepts/.sponsor-receiving.json')?.[0];
+    const fields = policy?.fields;
+    if (read('metadata/graph-concepts/.mj-sync.json')?.entity !== 'MJ: Graph Concepts'
+        || !read('metadata/.mj-sync.json')?.directoryOrder?.includes('graph-concepts')
+        || fields?.Name !== 'Sponsor receiving policy' || fields.Status !== 'Approved' || fields.Origin !== 'Declared'
+        || ['ApprovalMode', 'ApprovedByUserID', 'ApprovedAt'].some((field) => field in fields)
+        || !(Date.parse(fields.EffectiveFrom) <= Date.parse('2026-12-25')) || fields.EffectiveTo != null
+        || fields.GraphID !== '@lookup:MJ: Graphs.Name=MJ Canon' || fields.ConceptTypeID !== '@lookup:MJ: Graph Concept Types.Name=Policy'
+        || fields.AuthorityTierID !== '@lookup:MJ: Graph Authority Tiers.Name=Executive SOP'
+        || !isDeepStrictEqual(targets.policy, { entity: 'MJ: Graph Concepts', recordId: policy.primaryKey?.ID, graph: 'MJ Canon', authority: 'Executive SOP' })) {
+        errors.push('Invalid governed Canon policy');
+    }
+}
+
+function validateSemanticMentions(root, mailbox, manifest, records, errors) {
+    const file = 'semantic-mentions.plan.json';
+    const plan = readJson(path.join(root, 'data/inbox', file), errors);
+    const december = readJson(path.join(root, 'data/plans/2026-12-inbox-demo.plan.json'), errors);
+    const users = records.get('MJ: Users') ?? [];
+    const account = manifest.accounts?.find((a) => a.addressOrHandle === PRESENTER);
+    if (account?.accountScope !== 'Personal' || account.ownerUserId !== manifest.presenter?.userId
+        || account.fixtureFile !== PRESENTER + '.json' || account.syncPolicy?.FixtureFile !== account.fixtureFile
+        || !['Email', 'Teams'].every((channel) => account.syncPolicy.Sources?.includes(channel))) {
+        errors.push('Missing personal Email and Teams access for semantic demo');
+    }
+    if (manifest.semanticMentionsFile !== file || december?.semanticMentionsFile !== '../inbox/' + file
+        || plan?.mailbox !== PRESENTER || mailbox.Mailbox !== PRESENTER || manifest.presenter?.email !== PRESENTER
+        || !users.some((r) => r.id === manifest.presenter.userId && r.fields.Email === PRESENTER)
+        || !users.some((r) => r.fields.Email === NOOR && r.fields.Name === 'Noor Rahimi')) {
+        errors.push('Invalid semantic plan reference or ICF presenter/staff identity');
+    }
+    if (!plan?.targets || !plan.scenarios) return errors.push('Missing semantic targets or scenarios');
+    validateSemanticRecords(plan.targets, records, errors);
+    validateSemanticDocuments(root, plan.targets, errors);
+    validateSemanticThreads(mailbox, plan.targets, errors);
+    for (const [id, example] of Object.entries(SEMANTIC_EXAMPLES)) {
+        validateSemanticMessage(mailbox, example, errors);
+        const { messageId, threadId, subject, copy } = example;
+        const expected = { messageId, threadId, channel: subject ? 'Email' : 'Teams', anchors: expectedSpans(copy).anchors };
+        if (id === 'C') expected.afterDismissal = {
+            target: 'issue', messageId: 'mc-semantic-followup', suppressedText: 'sending the invoice to the old billing contact again',
+        };
+        if (!isDeepStrictEqual(plan.scenarios[id], expected)) errors.push(`Scenario ${id}: incorrect thread, anchors or visual categories`);
+    }
+    if (Object.keys(plan.targets).length !== 11 || Object.keys(plan.scenarios).length !== 4
+        || Object.keys(plan).length !== 4 || plan.offsets !== 'Body, UTF-16, zero-based, end exclusive') {
+        errors.push('Unexpected semantic plan content');
+    }
+}
+
+function validateCanonicalCrossChecks(repoRoot, allMessages, combinedText, manifest, demoMailbox, errors) {
     const generatedRoot = path.join(repoRoot, 'generated');
-    if (!fs.existsSync(generatedRoot)) return;
+    if (!fs.existsSync(generatedRoot)) return errors.push('Missing generated semantic records');
 
     const orgRows = loadGeneratedRows(generatedRoot, 'organizations');
     const salesAccountRows = loadGeneratedRows(generatedRoot, 'sales-accounts');
@@ -598,6 +807,7 @@ function validateCanonicalCrossChecks(repoRoot, allMessages, combinedText, manif
 
     // ── RULE 10d — Resolve every REQUIRED_T0_ENTITIES token through configured entityResolverTargets ──
     const canonicalRecordsByEntity = loadCanonicalRecordsByEntity(repoRoot);
+    validateSemanticMentions(repoRoot, demoMailbox, manifest, canonicalRecordsByEntity, errors);
     if (canonicalRecordsByEntity.size > 0) {
         const t0Resolution = resolveRequiredT0Entities(
             REQUIRED_T0_ENTITIES,
@@ -972,6 +1182,7 @@ export function validateInboxDemoDataset(repoRoot = DEFAULT_REPO_ROOT) {
         [...demoScan.allMessages, ...membersScan.allMessages],
         combinedText,
         manifest,
+        demoMailbox,
         errors,
     );
 

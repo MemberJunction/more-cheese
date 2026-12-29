@@ -37,6 +37,7 @@ export const CONVERSATIONS_RESOURCE_TYPE_ID = '81D4BC3D-9FEB-EF11-B01A-286B35C04
 /** Static baseline fixture filenames packaged with `@mj-biz-apps/more-cheese-server`. */
 export const MORE_CHEESE_INBOX_FIXTURE_FILES: ReadonlyArray<string> = Object.freeze([
     'manifest.json',
+    'semantic-mentions.plan.json',
     'collaboration-wiring.json',
     'demo.user@morecheese.org.json',
     'members@morecheese.org.json',
@@ -375,7 +376,7 @@ export const MORE_CHEESE_ENTITY_RESOLVER_TARGETS: ReadonlyArray<MoreCheeseEntity
 
 /**
  * Resolve the absolute filesystem directory containing More Cheese's multi-source JSON
- * Unified Inbox fixtures (`manifest.json`, `demo.user@morecheese.org.json`,
+ * Unified Inbox fixtures (`manifest.json`, `semantic-mentions.plan.json`, `demo.user@morecheese.org.json`,
  * `members@morecheese.org.json`, `collaboration-wiring.json`).
  *
  * Resolution order:

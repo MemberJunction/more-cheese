@@ -60,7 +60,9 @@ More Cheese models the fictional **International Cheese Federation (ICF)** — a
 | **Collaboration & Community** | `87` Collaboration Spaces (`39` core + chapter/term sub-spaces) · `594` Space Chat Messages · `29` Community Forums · `1,356` Forum Posts (`90` Q&As, `3,440` Reactions, `4` Quadratic Idea Campaigns with `332` allocations) |
 | **Strategy, Revenue & Ecosystem** | `2` Active Strategic Plans · `10` Critical Numbers · `239` WBS Tasks · `18` Corporate Sponsorship Deals (`$512K` open pipeline) · `7` Active SOW Contracts (`$376K`) · `24` Artisan Dairy Marketplace Listings · `18` Verified Referral Specialists |
 | **Support, Surveys & Security** | `869` Form Responses (`2,760` answers across 2 published forms) · `103` Member Support Issues (`209` comments) · `50` End-to-End Encrypted Secure Threads (`238` messages) |
-| **Native Artifacts & Analytics** | `19` Flagship Artifacts (`6` Research Reports = `10,763` words · `5` Slide Decks · `5` Multi-Tab Workbooks with `390` live formulas & `14` Range Charts · `3` Interactive SchemaVersion 2 `MJ Diagrams`) · `6` Flagship `TB` Shaded MJ Flow Workflows · `34` ICF Curated SQL Queries (`127` approved system-wide) |
+| **Native Artifacts & Analytics** |  Flagship Artifacts ( Research Reports =  words ·  Slide Decks ·  Multi-Tab Workbooks with  live formulas &  Range Charts ·  Interactive SchemaVersion 2 ) ·  Flagship  Shaded MJ Flow Workflows ·  ICF Curated SQL Queries ( approved system-wide) |
+| **MJ Media Studio Productions** |  Flagship Pre-Rendered Playable Media Artifacts in **** & **Media Studio** ():  [, 3 PNG variants] ·  [, 31s 720p H.264/AAC MP4 + poster + WebVTT] ·  [, 39s  MP3 + 160-bar waveform peaks + WebVTT], seeded via  — see [ICF Media Studio Showcase](media-studio-icf-showcase.md) |
+| **MJ Diagrams (Editable ERDs, Live Org Charts & ICF Showcase Diagrams)** |  Flagship Library Diagrams ( [, shaded schema zones, crow's-foot FKs, live drift banner] ·  [ + cross-entity Sponsor card, viewer RLS+FLS ] ·  ·  · ) — see [ICF Diagrams, Editable ERDs & Live Data Showcase](diagrams-editable-erd-live-data-showcase.md) |
 
 ---
 
@@ -610,6 +612,23 @@ The newest MemberJunction platform capabilities shine directly on the Internatio
 Claire's **Unified Inbox** brings **Email, Calendar, Slack, Microsoft Teams**, an Org Shared mailbox (`members@morecheese.org`), and native **MJ Collaboration Spaces** into one zero-flash workspace backed by **`MJ: User Views`** (`Inbox`, `Needs Reply`, `Starred`, `Snoozed`, `Archive`, `Sent`). Opening **Lukas Brenner**'s Platinum Equipment Pavilion thread (**`ICF-SPN-2026-001`** — *Alpine Vat & Curd Systems*) immediately computes deterministic `$0` Front Door context: explicit cross-system discrepancy badges, docked **`MJRecordPreviewCardController`** cards (`People`, `Deals`), pluggable **`BaseInboxMessageAction`** actions (`Log Communication`, `Link to Deal`), and a WYSIWYG rich reply composer with a 10-second undo outbox.
 
 ![Unified Inbox Front Door — Claire Dubois & Lukas Brenner ICF-SPN-2026-001](./images/guide/30-unified-inbox-front-door-claire.png)
+
+<a id="icf-semantic-mentions"></a>
+
+##### Span-Level Semantic Mention Hyperlinks & Dropbox/Canon Intelligence
+
+Sign in as **Claire Dubois** (`demo.user@morecheese.org`) in an isolated ICF demo. Use an MJ host with semantic mentions enabled and explicit demo AI consent. The [fixture plan](../data/inbox/semantic-mentions.plan.json) lists the expected spans. Ordinary fixture loading makes no semantic predictions.
+
+1. **A · Read Henri’s request.** Open *Saint-Clair — World Cheese Cup pavilion and cold-chain review*. Solid blue identifies the draft **ORDER-44821**, Fromagerie Saint-Clair and World Cheese Cup 2026. Follow the dotted violet phrases to the Dropbox deck *Cold-chain contingency review and member complaint response*, the *Transatlantic Cold-Chain & Tariff Impact Analysis* MJ Doc and the governed **Sponsor receiving policy**. The dotted amber billing phrase suggests a similar case.
+2. **B · Verify the release condition.** In *Noor Rahimi — Sponsor briefing*, hover over “hold the announcement until the sponsor confirms delivery.” Read the December 23 agreement, choose **Confirm**, then reload. The underline should remain solid amber. Henri Dubois opens his People record.
+3. **C · Reject a misleading match.** In *Checking the billing contact*, open **ORD-X-ICF-000107:2026:3**, Henri’s confirmed sale. The suggested case **MC-0117** concerns another member’s former billing contact. Choose **Dismiss** on “earlier invoice routing problem.” Reprocess the later reply and verify permanent suppression even after reload. The sale should still open.
+4. **D · Compare the offers.** In Noor’s Teams chat, open **ICF-SPN-2026-001** for the World Cheese Congress Platinum Equipment Pavilion. Compare it with Saint-Clair’s draft keynote order **ORDER-44821** for the World Cheese Cup.
+
+| Henri’s email · light | Henri’s email · dark |
+|---|---|
+| ![Draft order, supporting documents and similar issue](./images/guide/38-inbox-semantic-mentions-email-light.png) | ![The same seven mentions in dark mode](./images/guide/39-inbox-semantic-mentions-email-dark.png) |
+| **Confirmed commitment · dark** | **Teams source · dark** |
+| ![Solid amber underline after Claire confirms the commitment](./images/guide/40-inbox-semantic-mentions-confirmed-dark.png) | ![Noor’s earlier agreement in the commitment preview](./images/guide/41-inbox-semantic-mentions-teams-dark.png) |
 
 #### 9.2 Flagship ICF MJ Flow Workflows (`MC-1`–`MC-6`) & Orthogonal Canvas (`Workflows`)
 

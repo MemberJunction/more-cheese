@@ -1,0 +1,265 @@
+{
+  "SchemaVersion": 2,
+  "ID": "icf-leadership-standards-org-v2",
+  "Title": "ICF Leadership & Standards Committee (Live Org Chart)",
+  "Description": "Live data-bound ICF organization chart backed by MJ_BizApps_Common: People (SupervisorPersonID) + Fromagerie Saint-Clair Platinum Sponsor card, with pinned leadership cards, Standards Committee zone, dotted-line Jury Rubric Advisor link, and live FLS protection.",
+  "Direction": "vertical",
+  "Pages": [
+    {
+      "ID": "page_icf_org",
+      "Name": "ICF Org & Standards",
+      "Order": 0
+    }
+  ],
+  "Layers": [
+    {
+      "ID": "layer_icf_org_main",
+      "PageID": "page_icf_org",
+      "Name": "Main",
+      "Order": 0,
+      "Visible": true,
+      "Locked": false
+    }
+  ],
+  "Groups": [
+    {
+      "ID": "grp_icf_leadership_live",
+      "Kind": "group",
+      "Label": "ICF Leadership & Standards Committee (Live People.SupervisorPersonID)",
+      "Subtitle": "Live RunView · RLS + FLS Protected",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main",
+      "Position": {
+        "X": 40,
+        "Y": 40
+      },
+      "Size": {
+        "Width": 1020,
+        "Height": 680
+      },
+      "Binding": {
+        "Kind": "DynamicDataGroup",
+        "Source": {
+          "Kind": "RunView",
+          "EntityName": "MJ_BizApps_Common: People",
+          "ExtraFilter": [
+            {
+              "Field": "Status",
+              "Operator": "eq",
+              "Value": "Active"
+            }
+          ],
+          "OrderBy": [
+            {
+              "Field": "DisplayName",
+              "Direction": "ASC"
+            }
+          ]
+        },
+        "RelationRule": {
+          "Kind": "SelfForeignKey",
+          "Field": "SupervisorPersonID"
+        },
+        "LayoutMode": "org-tree",
+        "TemplateSpec": {
+          "TitleField": "DisplayName",
+          "SubtitleField": "Title",
+          "StatusField": "Status",
+          "KpiFields": [
+            "Email",
+            "Phone"
+          ]
+        },
+        "RefreshMode": {
+          "Kind": "on-open"
+        }
+      }
+    },
+    {
+      "ID": "zone_standards_committee",
+      "Kind": "group",
+      "Label": "Raw-Milk Affinage Standards Committee",
+      "Subtitle": "Authored Shaded Zone (Durable Layer 2)",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main",
+      "Position": {
+        "X": 52,
+        "Y": 292
+      },
+      "Size": {
+        "Width": 300,
+        "Height": 416
+      }
+    }
+  ],
+  "Nodes": [
+    {
+      "ID": "handle_icf_standards_elena",
+      "Kind": "card",
+      "Label": "Elena Rodriguez",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main",
+      "Position": {
+        "X": 76,
+        "Y": 344
+      },
+      "Size": {
+        "Width": 252,
+        "Height": 158
+      },
+      "Ports": [],
+      "LayoutPin": "user",
+      "BoundRecordHandle": {
+        "PageID": "page_icf_org",
+        "OwnerID": "grp_icf_leadership_live",
+        "BindingKey": "MJ_BizApps_Common: People::ccfa1913-af56-545a-b63a-3916ffa4318b",
+        "Badges": [
+          "Standards Chair",
+          "Madison 2026 Jury"
+        ]
+      }
+    },
+    {
+      "ID": "handle_icf_standards_victor",
+      "Kind": "card",
+      "Label": "Victor Sandoval",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main",
+      "Position": {
+        "X": 76,
+        "Y": 540
+      },
+      "Size": {
+        "Width": 252,
+        "Height": 158
+      },
+      "Ports": [],
+      "LayoutPin": "auto",
+      "BoundRecordHandle": {
+        "PageID": "page_icf_org",
+        "OwnerID": "grp_icf_leadership_live",
+        "BindingKey": "MJ_BizApps_Common: People::4ae7d208-db44-5910-a44a-82fae6520415",
+        "Badges": [
+          "Dairy Science Lab"
+        ]
+      }
+    },
+    {
+      "ID": "handle_icf_summit_kate",
+      "Kind": "card",
+      "Label": "Kate O'Leary",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main",
+      "Position": {
+        "X": 400,
+        "Y": 344
+      },
+      "Size": {
+        "Width": 252,
+        "Height": 158
+      },
+      "Ports": [],
+      "LayoutPin": "auto",
+      "BoundRecordHandle": {
+        "PageID": "page_icf_org",
+        "OwnerID": "grp_icf_leadership_live",
+        "BindingKey": "MJ_BizApps_Common: People::1d0fed47-f850-561a-9cfb-649953199664",
+        "Badges": [
+          "Summit Lead"
+        ]
+      }
+    },
+    {
+      "ID": "node_sponsor_saint_clair",
+      "Kind": "card",
+      "Type": "LiveEntity",
+      "Label": "Fromagerie Saint-Clair",
+      "Subtitle": "Platinum Sponsor · Madison 2026",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main",
+      "Position": {
+        "X": 1120,
+        "Y": 332
+      },
+      "Size": {
+        "Width": 272,
+        "Height": 148
+      },
+      "Ports": [
+        {
+          "ID": "left",
+          "Direction": "both",
+          "Side": "left",
+          "OffsetRatio": 0.5
+        },
+        {
+          "ID": "right",
+          "Direction": "both",
+          "Side": "right",
+          "OffsetRatio": 0.5
+        }
+      ],
+      "LayoutPin": "user",
+      "Card": {
+        "Kind": "LiveEntityRecord",
+        "EntityName": "MJ_BizApps_Common: Organizations",
+        "RecordID": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B001",
+        "TemplateSpec": {
+          "TitleField": "Name",
+          "SubtitleField": "Description",
+          "StatusField": "Status",
+          "KpiFields": [
+            "Website"
+          ]
+        },
+        "RefreshMode": {
+          "Kind": "on-open"
+        }
+      }
+    }
+  ],
+  "Edges": [
+    {
+      "ID": "manual_jury_rubric_advisor",
+      "SourceNodeID": "handle_icf_standards_elena",
+      "TargetNodeID": "handle_icf_summit_kate",
+      "Label": "Jury Rubric Advisor",
+      "LineStyle": "dotted",
+      "Routing": "curved",
+      "EndMarker": "open-arrow",
+      "Origin": "user",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main"
+    },
+    {
+      "ID": "manual_sponsor_liaison",
+      "SourceNodeID": "handle_icf_summit_kate",
+      "TargetNodeID": "node_sponsor_saint_clair",
+      "Label": "Platinum Pavilion Sponsor",
+      "LineStyle": "dashed",
+      "Routing": "orthogonal",
+      "EndMarker": "arrow",
+      "Origin": "user",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main"
+    }
+  ],
+  "Annotations": [
+    {
+      "ID": "note_fls_governance",
+      "Kind": "sticky",
+      "Text": "FLS Guard Active: Sensitive fields on MJ_BizApps_Common: People are masked server-side per viewer before reaching the canvas. Pinned cards, shaded committee zones, and dotted Jury Rubric Advisor links survive every supervisor reorg.",
+      "PageID": "page_icf_org",
+      "LayerID": "layer_icf_org_main",
+      "Position": {
+        "X": 1120,
+        "Y": 96
+      },
+      "Size": {
+        "Width": 272,
+        "Height": 142
+      },
+      "Tone": "warning"
+    }
+  ]
+}

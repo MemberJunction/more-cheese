@@ -1,0 +1,154 @@
+[
+  {
+    "primaryKey": {
+      "ID": "9C5E3D02-4B7F-4E28-A013-2D9F5C8B6E01"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Name": "Summit headline contrast check (Variant B)",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0004-1CF0-4E1A-A001-000000000001",
+      "AnchorType": "ImageRegion",
+      "AnchorKey": "var-02:0.06,0.18,0.36,0.42",
+      "AnchorMetadata": {
+        "domain": "media",
+        "anchorType": "ImageRegion",
+        "variantId": "var-02",
+        "x": 0.06,
+        "y": 0.18,
+        "width": 0.36,
+        "height": 0.42,
+        "label": "Title Safe Zone"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "9C5E3D02-4B7F-4E28-A013-2D9F5C8B6E11"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "Message": "Left-third Heritage Navy gradient gives crisp 9.4:1 contrast for the Playfair Display Madison 2026 headline. Ready to lock Variant B for publication to the ICF Library.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "9C5E3D02-4B7F-4E28-A013-2D9F5C8B6E02"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+      "Name": "Beat 2 KPI Strip — Verify cold-chain metric",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0004-1CF0-4E1A-A002-000000000002",
+      "AnchorType": "TimelineRange",
+      "AnchorKey": "7000-16000:beat-02-kpis",
+      "AnchorMetadata": {
+        "domain": "media",
+        "anchorType": "TimelineRange",
+        "startTicks": 7000,
+        "endTicks": 16000,
+        "beatId": "beat-02-kpis",
+        "label": "KPI Strip — Trade Momentum (0:07–0:16)"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "9C5E3D02-4B7F-4E28-A013-2D9F5C8B6E12"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+            "Message": "Matches the Q4 Board deck (+14.6% YoY export growth, 98.4% cold-chain on-time). Notice we can tweak the footnote right in the typed slot inspector without re-running the LLM!",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "9C5E3D02-4B7F-4E28-A013-2D9F5C8B6E03"
+    },
+    "fields": {
+      "TypeID": "@lookup:MJ: Conversation Types.Code=COMMENT",
+      "CommentTypeID": "@lookup:MJ: Comment Types.Code=COMMENT",
+      "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "Name": "Chapter 3 — Cold-chain corridor booking date",
+      "IsArchived": false,
+      "Status": "Available",
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "IsPinned": false,
+      "ApplicationScope": "Global",
+      "SkipEmbeddings": true,
+      "LinkedEntityID": "@lookup:MJ: Entities.Name=MJ: Artifacts",
+      "LinkedRecordID": "C10F0004-1CF0-4E1A-A003-000000000003",
+      "AnchorType": "TimelineRange",
+      "AnchorKey": "42000-64000:chap-03-exports",
+      "AnchorMetadata": {
+        "domain": "media",
+        "anchorType": "TimelineRange",
+        "startTicks": 42000,
+        "endTicks": 64000,
+        "beatId": "chap-03-exports",
+        "label": "3. Cold-Chain Corridors & Marketplace (0:42–1:04)"
+      },
+      "IsResolved": false
+    },
+    "relatedEntities": {
+      "MJ: Conversation Details": [
+        {
+          "primaryKey": {
+            "ID": "9C5E3D02-4B7F-4E28-A013-2D9F5C8B6E13"
+          },
+          "fields": {
+            "ConversationID": "@parent:ID",
+            "Role": "User",
+            "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+            "Message": "Confirmed: 19% consolidated pallet savings into Toronto and Boston matches Q1 freight schedules. Audio loudness measures cleanly at -16.0 LUFS.",
+            "HiddenToUser": false,
+            "IsPinned": false,
+            "Status": "Complete",
+            "OriginalMessageChanged": false,
+            "SkipEmbeddings": true
+          }
+        }
+      ]
+    }
+  }
+]
