@@ -41,10 +41,10 @@ test('committed More Cheese workflows, Nunjucks templates, schedules, and Safe P
   assert.equal(result.summary.scheduledJobs, 2);
   assert.equal(result.summary.previewFixtures, 6);
   assert.equal(result.summary.templates, 7);
-  assert.equal(result.summary.libraryDiagrams, 3);
-  assert.equal(result.summary.libraryDiagramNodes, 34);
-  assert.equal(result.summary.libraryDiagramEdges, 34);
-  assert.equal(result.summary.libraryDiagramAnnotations, 10);
+  assert.equal(result.summary.libraryDiagrams, 5);
+  assert.equal(result.summary.libraryDiagramNodes, 46);
+  assert.equal(result.summary.libraryDiagramEdges, 37);
+  assert.equal(result.summary.libraryDiagramAnnotations, 12);
 });
 
 test('Nunjucks syntax validator catches unclosed tags, mismatched blocks, and nested delimiters', () => {
@@ -373,7 +373,7 @@ test('pure validateWorkflowDiagramOverlay helper and CLI exit status on clean vs
   assert.equal(okRun.status, 0, okRun.stderr);
   assert.match(okRun.stdout, /::notice::MORE_CHEESE_EXTRA_DENYLIST is not set/);
   assert.match(okRun.stdout, /6 TB diagram overlays, 18 phase groups, 12 annotations/);
-  assert.match(okRun.stdout, /3 Library Diagrams \(34 nodes, 34 edges, 10 annotations\)/);
+  assert.match(okRun.stdout, /5 Library Diagrams \(46 nodes, 37 edges, 12 annotations\)/);
 
   const badDir = makeTempFixtureTree((root) => {
     const wfPath = path.join(root, 'metadata', 'agents', '.mc1-platinum-sponsor-lifecycle-workflow.json');
