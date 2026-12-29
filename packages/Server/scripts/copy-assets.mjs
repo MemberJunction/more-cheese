@@ -4,6 +4,8 @@
  *   1. `src/loom-inbox-core.mjs` + `src/loom-inbox-core.d.mts` -> `dist/`
  *   2. Baseline Unified Inbox fixtures from `../../data/inbox/` -> `inbox-fixtures/`
  *      (clean copy of the 4 static JSON files only — never transient `.chunks/` or `.append.ndjson`)
+ *   3. ICF Workflow Safe Preview fixtures from `../../data/workflows/icf-preview-fixtures.json`
+ *      -> `workflow-fixtures/icf-preview-fixtures.json`
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,4 +46,12 @@ if (fs.existsSync(repoInboxDir)) {
         }
         fs.copyFileSync(src, path.join(pkgFixturesDir, fileName));
     }
+}
+
+const repoWorkflowFixture = path.join(repoRoot, 'data', 'workflows', 'icf-preview-fixtures.json');
+const pkgWorkflowFixturesDir = path.join(pkgRoot, 'workflow-fixtures');
+if (fs.existsSync(repoWorkflowFixture)) {
+    fs.rmSync(pkgWorkflowFixturesDir, { recursive: true, force: true });
+    fs.mkdirSync(pkgWorkflowFixturesDir, { recursive: true });
+    fs.copyFileSync(repoWorkflowFixture, path.join(pkgWorkflowFixturesDir, 'icf-preview-fixtures.json'));
 }

@@ -600,17 +600,30 @@ Claire's **Unified Inbox** brings **Email, Calendar, Slack, Microsoft Teams**, a
 
 ![Unified Inbox Front Door — Claire Dubois & Lukas Brenner ICF-SPN-2026-001](./images/guide/30-unified-inbox-front-door-claire.png)
 
-#### 9.2 Workflow Studio, Obstacle-Avoiding Orthogonal Canvas & Docked `Agent Manager` (`Workflows`)
+#### 9.2 Flagship ICF MJ Flow Workflows (`MC-1`–`MC-6`) & Orthogonal Canvas (`Workflows`)
 
-**Workflow Studio** renders multi-step automation such as **`ICF Morning Grant Triage`** as a versioned **Workflow Artifact** routed by MemberJunction's framework-agnostic **`@memberjunction/diagram-core`** obstacle-avoiding orthogonal router. Builders switch seamlessly between **Basic Mode** and **Pro Mode** (`Canvas | Split Playbook | Playbook`) and co-edit live with the docked **`Agent Manager`** slide-in without leaving the canvas.
+More Cheese ships **six first-class, Studio-inspectable MJ Flow workflows** under `metadata/agents/` organized in the **`International Cheese Federation`** category tree (see the dedicated [ICF Flagship Workflows Guide](WORKFLOWS_SHOWCASE_GUIDE.md) for full step-by-step blueprints, schedules, and Safe Preview fixtures):
 
-![Workflow Studio Orthogonal Canvas & Docked Agent Manager](./images/guide/31-workflow-studio-orthogonal-canvas.png)
+- **MC-1 (`ICF Sponsorship and Revenue`):** *ICF: Platinum Sponsor Renewal & Pavilion Lifecycle* (`Sales → AI Prompt → Decision → CEO Human Approval → Orders → Collaboration`)
+- **MC-2 (`ICF Treasury and Governance`):** *ICF: Monthly 2x OpEx Reserve Sweep & Board Pack* (`Accounting → FP&A Monte Carlo & Cash Variance → AI Commentary → Decision → CFO/CEO Approval or Reverse Stress Test → Board Pack`, monthly `0 0 6 1 * *` UTC)
+- **MC-3 (`ICF Membership and Operations`):** *ICF: Artisan Member Accreditation & Onboarding* (`Forms → Common → AI Chapter/Committee Match → Member Profile → 72h Wait → Applicant-Scoped Paid Dues Check → Welcome Kit`)
+- **MC-4 (`ICF Sponsorship and Revenue`):** *ICF: Sponsor SOW Legal Redline & e-Signature* (`Contracts → AI Redline Review → Decision → Legal Counsel Gate → MJ eSignature → Durable External Wait → Signed PDF → Sales Relink`)
+- **MC-5 (`ICF Membership and Operations`):** *ICF: Executive Inbox Triage & VIP Escalation* (`Unified Inbox → 3-Lane Decision → CEO VIP Reply Draft & Inbox Save → Human Sign-Off / Member Services / Newsletter Archive`)
+- **MC-6 (`ICF Membership and Operations`):** *ICF: At-Risk Member Renewal Rescue Loop* (`MoreCheese ML Renewal Risk → Common Party Signals → Bounded ForEach Execute AI Prompt Loop → ICF: Member Retention Specialist Sub-Agent → VP Membership Human Approval → 7d Wait → Orders Safe Renewal Preview`, weekly Mondays `0 0 13 * * 1` UTC)
 
-#### 9.3 Safe Preview (`Test Run`) & Zero-Side-Effect Simulation (`Workflows`)
+**Workflows Catalog** groups all six workflows cleanly under **`International Cheese Federation`** with miniature topology blueprints and schedule indicators, while **Workflow Studio** renders each graph top-to-bottom (`TB`) with MemberJunction's obstacle-avoiding orthogonal router (`@memberjunction/diagram-core`), crisp edge labels, Basic/Pro mode toggle, and docked **`Agent Manager`** co-editing:
 
-Before publishing or activating a scheduled workflow, **Safe Preview (`Test Run`)** simulates multi-step execution entirely in memory (**`Simulated · 0 external sends`**) with pinned sample fixtures and explicit AI cost guardrails — ensuring zero real emails, Slack posts, or database mutations occur during testing.
+![ICF Workflows Catalog — International Cheese Federation (MC-1 to MC-6)](./images/guide/37-workflows-icf-catalog.png)
 
-![Workflow Safe Preview Test Run Panel](./images/guide/32-workflow-safe-preview-and-chat-artifact.png)
+![ICF Platinum Sponsor Renewal & Pavilion Lifecycle in Workflow Studio](./images/guide/31-workflow-studio-orthogonal-canvas.png)
+
+![ICF Monthly 2x OpEx Reserve Sweep & Board Pack in Workflow Studio](./images/guide/38-workflow-mc2-reserves-board-pack.png)
+
+#### 9.3 Safe Preview (`Test Run`) & Zero-Side-Effect ICF Simulation (`Workflows`)
+
+Every flagship ICF workflow ships pinned synthetic fixtures in `data/workflows/icf-preview-fixtures.json` (also packaged in `@mj-biz-apps/more-cheese-server`). Clicking **Preview (`Test Run`)** simulates the full multi-step graph in memory (**`Simulated · 0 external sends · $0.00`**) against real canonical ICF records (*Alpine Vat & Curd Systems*, *Fromagerie Saint-Clair*, *GlacierChain*, *Speltmoor Farmstead*, *Mistlebrook Dairy*) with zero real emails, GL postings, or database mutations:
+
+![ICF Workflow Safe Preview Test Run Panel](./images/guide/32-workflow-safe-preview-and-chat-artifact.png)
 
 #### 9.4 Core L0/L1 Analytical Charts & Saved Views (`Data Explorer`, `Orders`)
 

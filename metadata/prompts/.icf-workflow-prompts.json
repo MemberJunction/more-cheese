@@ -1,0 +1,401 @@
+[
+  {
+    "primaryKey": {
+      "ID": "A7A96420-969D-41F6-849B-CBC7BDABE3E0"
+    },
+    "fields": {
+      "Name": "ICF Workflow: Sponsor ROI and Renewal Brief",
+      "Description": "Synthesizes sponsor deal economics, World Cheese Cup 2026 pavilion deliverables, and executive renewal recommendations for MC-1 Platinum Sponsor Renewal & Pavilion Lifecycle.",
+      "TypeID": "@lookup:MJ: AI Prompt Types.Name=Chat",
+      "CategoryID": "@lookup:MJ: AI Prompt Categories.Name=MoreCheese: Workflows",
+      "TemplateText": "@file:templates/workflows/icf-sponsor-roi-brief.template.md",
+      "Status": "Active",
+      "ResponseFormat": "JSON",
+      "SelectionStrategy": "Specific",
+      "PowerPreference": "Balanced",
+      "ParallelizationMode": "None",
+      "MaxRetries": 1,
+      "PromptRole": "System",
+      "PromptPosition": "First"
+    },
+    "relatedEntities": {
+      "MJ: AI Prompt Models": [
+        {
+          "primaryKey": {
+            "ID": "A6FC1C63-FBE8-463D-8F0D-7D8797F44102"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Google",
+            "Priority": 12
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "BBD609D6-EE5A-4B1B-B7D6-EACC3629F983"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Vertex AI",
+            "Priority": 11
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "BF18B9BA-6EF5-42DE-830E-71DD9611CF86"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=GPT-OSS-120B",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Cerebras",
+            "Priority": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "89F23AE3-BF56-4814-AAF0-E27008B77004"
+    },
+    "fields": {
+      "Name": "ICF Workflow: 2x OpEx Reserve and Board Commentary",
+      "Description": "Produces executive liquidity commentary comparing ICF operating cash against the 2x Monthly OpEx reserve policy floor, Monte Carlo trough percentiles, and cash variance drivers for MC-2.",
+      "TypeID": "@lookup:MJ: AI Prompt Types.Name=Chat",
+      "CategoryID": "@lookup:MJ: AI Prompt Categories.Name=MoreCheese: Workflows",
+      "TemplateText": "@file:templates/workflows/icf-treasury-board-commentary.template.md",
+      "Status": "Active",
+      "ResponseFormat": "JSON",
+      "SelectionStrategy": "Specific",
+      "PowerPreference": "Balanced",
+      "ParallelizationMode": "None",
+      "MaxRetries": 1,
+      "PromptRole": "System",
+      "PromptPosition": "First"
+    },
+    "relatedEntities": {
+      "MJ: AI Prompt Models": [
+        {
+          "primaryKey": {
+            "ID": "FB0B828A-ADF1-44A2-AED0-D59F8FB87FB1"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Google",
+            "Priority": 12
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "36B88926-A6F0-41A3-B415-350639B6CD1B"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Vertex AI",
+            "Priority": 11
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "6FB015E2-BCAC-402F-B704-D9E299249CED"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=GPT-OSS-120B",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Cerebras",
+            "Priority": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "C7680EFE-6BC0-4E5C-A1DE-9CEEE60CFE37"
+    },
+    "fields": {
+      "Name": "ICF Workflow: Creamery Chapter and Committee Match",
+      "Description": "Matches an incoming artisan creamery membership application to its ICF regional chapter, technical committee, and certification pathway for MC-3.",
+      "TypeID": "@lookup:MJ: AI Prompt Types.Name=Chat",
+      "CategoryID": "@lookup:MJ: AI Prompt Categories.Name=MoreCheese: Workflows",
+      "TemplateText": "@file:templates/workflows/icf-member-chapter-matcher.template.md",
+      "Status": "Active",
+      "ResponseFormat": "JSON",
+      "SelectionStrategy": "Specific",
+      "PowerPreference": "Lowest",
+      "ParallelizationMode": "None",
+      "MaxRetries": 1,
+      "PromptRole": "System",
+      "PromptPosition": "First"
+    },
+    "relatedEntities": {
+      "MJ: AI Prompt Models": [
+        {
+          "primaryKey": {
+            "ID": "E60DA8E2-F027-4C40-8A86-B1D1CACF9DDD"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Google",
+            "Priority": 12
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "F9960ABA-4061-442F-852D-E3F89286D573"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Vertex AI",
+            "Priority": 11
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "1D4D8528-196C-4FCD-8402-4C32A79C1502"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=GPT-OSS-120B",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Cerebras",
+            "Priority": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "F848DBDE-CAD7-4C60-85C8-A7EC9673C988"
+    },
+    "fields": {
+      "Name": "ICF Workflow: Sponsor SOW Redline and Clause Review",
+      "Description": "Reviews uploaded corporate sponsorship SOW clauses against standard ICF liability, IP licensing, exclusivity, and installment-payment terms for MC-4.",
+      "TypeID": "@lookup:MJ: AI Prompt Types.Name=Chat",
+      "CategoryID": "@lookup:MJ: AI Prompt Categories.Name=MoreCheese: Workflows",
+      "TemplateText": "@file:templates/workflows/icf-sow-clause-review.template.md",
+      "Status": "Active",
+      "ResponseFormat": "JSON",
+      "SelectionStrategy": "Specific",
+      "PowerPreference": "Balanced",
+      "ParallelizationMode": "None",
+      "MaxRetries": 1,
+      "PromptRole": "System",
+      "PromptPosition": "First"
+    },
+    "relatedEntities": {
+      "MJ: AI Prompt Models": [
+        {
+          "primaryKey": {
+            "ID": "B7771D87-7FA8-458C-A99E-F42DC7E73AD1"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Google",
+            "Priority": 12
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "B486E867-321D-4384-88DF-9ABBE1645F10"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Vertex AI",
+            "Priority": 11
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "722C4397-84CD-4B74-9C8A-92DD842DB6D6"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=GPT-OSS-120B",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Cerebras",
+            "Priority": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "A8DDB525-AE45-4748-8B00-930023C89F43"
+    },
+    "fields": {
+      "Name": "ICF Workflow: Executive VIP Reply Draft",
+      "Description": "Drafts a concise, executive-ready Unified Inbox reply in ICF CEO Marguerite Ashdown's voice for VIP sponsor, Board, and Committee Chair threads in MC-5.",
+      "TypeID": "@lookup:MJ: AI Prompt Types.Name=Chat",
+      "CategoryID": "@lookup:MJ: AI Prompt Categories.Name=MoreCheese: Workflows",
+      "TemplateText": "@file:templates/workflows/icf-exec-inbox-vip-draft.template.md",
+      "Status": "Active",
+      "ResponseFormat": "JSON",
+      "SelectionStrategy": "Specific",
+      "PowerPreference": "Balanced",
+      "ParallelizationMode": "None",
+      "MaxRetries": 1,
+      "PromptRole": "System",
+      "PromptPosition": "First"
+    },
+    "relatedEntities": {
+      "MJ: AI Prompt Models": [
+        {
+          "primaryKey": {
+            "ID": "4736BC08-8297-40ED-8B66-5CC83FC43D6F"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Google",
+            "Priority": 12
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "3261E739-0FFE-4A98-8DE9-10F1EDCFBE49"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Vertex AI",
+            "Priority": 11
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "B184C0BC-9E45-4C9E-B385-20C71CADCD76"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=GPT-OSS-120B",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Cerebras",
+            "Priority": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "65E92C83-F6AD-4F01-832E-8B021EFA6513"
+    },
+    "fields": {
+      "Name": "ICF Workflow: At-Risk Member Renewal Outreach",
+      "Description": "Runs inside the MC-6 ForEach loop to craft a personalized retention brief and renewal outreach draft for one at-risk ICF creamery member.",
+      "TypeID": "@lookup:MJ: AI Prompt Types.Name=Chat",
+      "CategoryID": "@lookup:MJ: AI Prompt Categories.Name=MoreCheese: Workflows",
+      "TemplateText": "@file:templates/workflows/icf-renewal-rescue-outreach.template.md",
+      "Status": "Active",
+      "ResponseFormat": "JSON",
+      "SelectionStrategy": "Specific",
+      "PowerPreference": "Lowest",
+      "ParallelizationMode": "None",
+      "MaxRetries": 1,
+      "PromptRole": "System",
+      "PromptPosition": "First"
+    },
+    "relatedEntities": {
+      "MJ: AI Prompt Models": [
+        {
+          "primaryKey": {
+            "ID": "22DBDFC9-203A-489F-B648-1E79030553AE"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Google",
+            "Priority": 12
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "99DD6952-E6F0-4734-B090-00777FA6A191"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Vertex AI",
+            "Priority": 11
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "B7A27712-0651-4ECF-BE73-0A70DF85A3AB"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=GPT-OSS-120B",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Cerebras",
+            "Priority": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "C8C1C4A3-BE98-4CBD-8217-8231B727AE4D"
+    },
+    "fields": {
+      "Name": "ICF: Member Retention Specialist System Prompt",
+      "Description": "System prompt for the ICF: Member Retention Specialist sub-agent invoked by MC-6 to prioritize weekly at-risk creamery outreach and retention incentives.",
+      "TypeID": "@lookup:MJ: AI Prompt Types.Name=Chat",
+      "CategoryID": "@lookup:MJ: AI Prompt Categories.Name=MoreCheese: Workflows",
+      "TemplateText": "@file:templates/workflows/icf-retention-specialist-agent.template.md",
+      "Status": "Active",
+      "ResponseFormat": "JSON",
+      "SelectionStrategy": "Specific",
+      "PowerPreference": "Balanced",
+      "ParallelizationMode": "None",
+      "MaxRetries": 1,
+      "PromptRole": "System",
+      "PromptPosition": "First"
+    },
+    "relatedEntities": {
+      "MJ: AI Prompt Models": [
+        {
+          "primaryKey": {
+            "ID": "FC5EB006-F273-450A-9F2C-B15871039BE1"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Google",
+            "Priority": 12
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "5FD97DE0-592F-4531-8931-78DF4F18D1C4"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=Gemini 3.5 Flash-Lite",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Vertex AI",
+            "Priority": 11
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "7AC6B7CF-5573-4839-AB04-46D9E6D61D22"
+          },
+          "fields": {
+            "PromptID": "@parent:ID",
+            "ModelID": "@lookup:MJ: AI Models.Name=GPT-OSS-120B",
+            "VendorID": "@lookup:MJ: AI Vendors.Name=Cerebras",
+            "Priority": 10
+          }
+        }
+      ]
+    }
+  }
+]

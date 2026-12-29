@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "name": "more-cheese-workflows-dogfood-phase2",
+  "description": "100% synthetic International Cheese Federation (ICF) Safe Preview fixtures for all six flagship More Cheese MJ Flow workflows (MC-1 through MC-6). Every Action fixture returns the exact raw Action output parameter names consumed by ActionOutputMapping, and every ID references a verified canonical record in generated/ or data/inbox/ so Workflow Artifact Studio Preview runs at $0.00 with zero external side effects.",
+  "organization": "International Cheese Federation (ICF)",
+  "companyId": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+  "workflows": [
+    {
+      "code": "MC-1",
+      "agentId": "BF6BCAF3-DAF5-424B-BE0D-4B3A59F13A0C",
+      "name": "ICF: Platinum Sponsor Renewal & Pavilion Lifecycle",
+      "category": "ICF Sponsorship and Revenue",
+      "triggerKind": "OnDemand",
+      "crossAppSpan": [
+        "Sales",
+        "AI Prompts",
+        "Tasks (Human Approval)",
+        "Orders",
+        "Collaboration"
+      ],
+      "canonicalRefs": {
+        "dealId": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+        "dealNumber": "ICF-SPN-2026-001",
+        "organizationId": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B001",
+        "organizationName": "Fromagerie Saint-Clair",
+        "pavilionSpaceId": "2AB41022-8DBD-58FA-9809-BC68941CE332",
+        "companyId": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30"
+      },
+      "previewInput": {
+        "dealId": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+        "dealNumber": "ICF-SPN-2026-001",
+        "sponsorName": "Alpine Vat & Curd Systems",
+        "amountUsd": 85000,
+        "orderId": "ORDER-44821",
+        "pavilionSpaceId": "2AB41022-8DBD-58FA-9809-BC68941CE332",
+        "deliveryPrincipalId": "C5045DB1-5FA7-5B3F-820E-2F9A9355643B"
+      },
+      "stepFixtures": {
+        "719E11C2-EB25-4128-96A0-5DC28A2BC289": {
+          "TotalCount": 2,
+          "Records": [
+            {
+              "ID": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+              "DealNumber": "ICF-SPN-2026-001",
+              "Name": "2026 World Cheese Congress — Platinum Equipment Pavilion",
+              "Amount": 85000
+            },
+            {
+              "ID": "887534BB-69B9-508B-9342-6251ACDF9CEE",
+              "DealNumber": "ICF-SPN-2026-003",
+              "Name": "Official Cold-Chain Logistics Partner & Congress Lounge",
+              "Amount": 72000
+            }
+          ]
+        },
+        "55152A09-296B-42EA-A16C-21E79E2FF640": {
+          "dealNumber": "ICF-SPN-2026-001",
+          "sponsorName": "Alpine Vat & Curd Systems",
+          "amountUsd": 85000,
+          "requiresExecutiveSignOff": true,
+          "deliverables": [
+            "40x40 ft Platinum Equipment Pavilion on Madison Finals floor",
+            "Opening Keynote sponsor recognition and live copper-vat demonstration"
+          ],
+          "executiveSummary": "Alpine Vat & Curd Systems commits $85,000 for the 2026 World Cheese Congress Platinum Equipment Pavilion, exceeding the $50K CEO sign-off threshold.",
+          "pavilionAnnouncement": "Welcome back Alpine Vat & Curd Systems as our 2026 World Cheese Congress Platinum Equipment Pavilion sponsor! Floorplan and demo slot coordination are now live in the Awards & Competition Space."
+        },
+        "72D0DE88-E5C8-4D99-B3FD-25AF48D24650": {
+          "tier": {
+            "value": "platinum_exec",
+            "confidence": 0.97
+          }
+        },
+        "32387327-7DE7-4898-BB2F-35939E235A1D": {
+          "decision": "Approved",
+          "decidedBy": "Marguerite Ashdown",
+          "notes": "Approved for WCC 2026 Keynote Pavilion and two-installment deposit schedule."
+        }
+      }
+    },
+    {
+      "code": "MC-2",
+      "agentId": "6157459A-94D9-42AF-9565-4570A557118C",
+      "name": "ICF: Monthly 2x OpEx Reserve Sweep & Board Pack",
+      "category": "ICF Treasury and Governance",
+      "triggerKind": "Schedule",
+      "cronExpression": "0 0 6 1 * *",
+      "timezone": "UTC",
+      "scheduledJobId": "157BFE34-671C-485A-9109-56507FE3F898",
+      "crossAppSpan": [
+        "Accounting",
+        "FP&A",
+        "AI Prompts",
+        "Tasks (Human Approval)",
+        "Library Artifacts"
+      ],
+      "canonicalRefs": {
+        "companyId": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+        "companyName": "International Cheese Federation",
+        "policyName": "ICF Nonprofit 2× OpEx Monthly Reserves Policy",
+        "approverUserId": "C5045DB1-5FA7-5B3F-820E-2F9A9355643B"
+      },
+      "previewInput": {
+        "companyId": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+        "periodLabel": "2026-12",
+        "reserveFloorMultiplier": 2
+      },
+      "stepFixtures": {
+        "04C9DE28-E4D1-48DD-AA8B-4A669D55BA3B": {
+          "BatchCount": 3,
+          "Batches": [
+            {
+              "batchNumber": "JE-ICF-2026-12-A",
+              "entryCount": 42,
+              "balanced": true
+            }
+          ]
+        },
+        "04613E2A-37AA-491E-BA02-897307F61DC3": {
+          "CashFloorBreachProbability": 0.02,
+          "P10DistributableHeadroom": 148500,
+          "TroughPercentiles": {
+            "p10": 692000,
+            "p50": 815000,
+            "p90": 934000
+          }
+        },
+        "903ABE4A-4C67-44CD-A045-C336A235F05F": {
+          "NetCashDelta": 64200,
+          "Reconciled": true,
+          "Factors": [
+            { "name": "Sponsorship Deposits", "delta": 82000 },
+            { "name": "Annual Dues Renewals", "delta": 41500 },
+            { "name": "Congress Venue & Lab Grants", "delta": -59300 }
+          ],
+          "TopMovers": [
+            "World Cheese Congress early-bird sponsor deposits (+$82,000)",
+            "Q4 annual member dues renewals (+$41,500)",
+            "Madison venue deposit and lab accreditation grants (-$59,300)"
+          ]
+        },
+        "9009BA49-EABB-46C0-92CF-2D7BB979761F": {
+          "policyStatus": "above_floor",
+          "distributableHeadroomUsd": 148500,
+          "cashFloorBreachProbability": 0.02,
+          "headline": "ICF operating cash clears the 2x Monthly OpEx high-water mark by $148.5K with a 2.0% P10 breach probability.",
+          "varianceDrivers": [
+            "World Cheese Congress early-bird sponsor deposits (+$82,000)",
+            "Q4 annual member dues renewals (+$41,500)"
+          ],
+          "boardRecommendation": "Approve monthly sweep of $148,500 excess cash into ICF Endowment Reserves and publish the Q4 Executive Board Review pack."
+        },
+        "D65B2C37-F0B7-492B-BDFA-C19AEA33AEF0": {
+          "action": {
+            "value": "sweep_and_publish",
+            "confidence": 0.96
+          }
+        },
+        "F0337882-7BE1-4C21-AC52-EF35A595364C": {
+          "decision": "Approved",
+          "decidedBy": "Marguerite Ashdown",
+          "notes": "2x OpEx reserve sweep approved; proceed with Board Pack publication."
+        }
+      }
+    },
+    {
+      "code": "MC-3",
+      "agentId": "1DD17660-8A48-41AB-9756-54C60AF6A5E0",
+      "name": "ICF: Artisan Member Accreditation & Onboarding",
+      "category": "ICF Membership and Operations",
+      "triggerKind": "OnDemand",
+      "crossAppSpan": [
+        "Forms",
+        "Common",
+        "MoreCheese",
+        "Orders",
+        "Committees"
+      ],
+      "canonicalRefs": {
+        "formId": "BFB4B471-6EBF-5DA5-9337-0C7E85B21270",
+        "formName": "Membership Application",
+        "organizationId": "8C51EA9E-3DA6-5BF7-BF23-740298C2C65B",
+        "organizationName": "Speltmoor Farmstead",
+        "committeeId": "91FA3DE1-D538-5FFB-BA9E-41A5EBA74010",
+        "committeeName": "Raw-Milk Affineur Subcommittee",
+        "certificationId": "E47053CA-362D-554B-ACEC-967CED84FFDE",
+        "certificationName": "Food Safety & HACCP Certificate"
+      },
+      "previewInput": {
+        "formId": "BFB4B471-6EBF-5DA5-9337-0C7E85B21270",
+        "formResponseId": "icf-app-speltmoor-2026-001",
+        "applicantName": "Clara Lindstrom",
+        "creameryName": "Speltmoor Farmstead",
+        "region": "NA",
+        "city": "Brattleboro",
+        "state": "US-VT",
+        "country": "US",
+        "cheeseFocus": "Raw-milk washed-rind cave-aged Alpine wheels",
+        "duesOrderFilter": "OrderNumber = 'ORD-ICF-DUES-SPELTMOOR-2026' AND Status = 'Paid'"
+      },
+      "stepFixtures": {
+        "C07D7244-5E60-4980-A3CC-E2B217573F1E": {
+          "PersonID": "6C0E4F1B-9A2D-5E7C-8B41-1D2E3F4A5B6C",
+          "Created": true
+        },
+        "70E5C410-6EE0-4A3C-8BF8-65E938950047": {
+          "recommendedChapter": "New England Chapter",
+          "recommendedCommittee": "Raw-Milk Affineur Subcommittee",
+          "recommendedCertification": "Food Safety & HACCP Certificate",
+          "memberProfileFields": {
+            "PersonID": "6C0E4F1B-9A2D-5E7C-8B41-1D2E3F4A5B6C",
+            "MemberNumber": "ICF-2026-NEW-001",
+            "JoinDate": "2026-10-15",
+            "Latitude": 42.8509,
+            "Longitude": -72.5579,
+            "Segment": "Producer",
+            "Region": "NA",
+            "City": "Brattleboro",
+            "State": "US-VT",
+            "Country": "US"
+          },
+          "welcomeNote": "Welcome to the International Cheese Federation, Speltmoor Farmstead! We have connected your team with the New England Chapter and Raw-Milk Affineur Subcommittee."
+        },
+        "556BACD5-EC65-4D26-A878-449C9C9EB9A7": {
+          "TotalCount": 1,
+          "Records": [
+            {
+              "ID": "9E4B7C2D-1F8A-5C3E-9A10-4D5E6F7A8B9C",
+              "OrderNumber": "ORD-ICF-DUES-SPELTMOOR-2026",
+              "Status": "Paid",
+              "TotalGross": 650
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "MC-4",
+      "agentId": "D489843A-1A90-4330-BD33-6E2E34D0896B",
+      "name": "ICF: Sponsor SOW Legal Redline & e-Signature",
+      "category": "ICF Sponsorship and Revenue",
+      "triggerKind": "OnDemand",
+      "crossAppSpan": [
+        "Contracts",
+        "AI Prompts",
+        "Tasks (Human Approval)",
+        "eSignature",
+        "Sales",
+        "Orders"
+      ],
+      "canonicalRefs": {
+        "contractId": "59740B0A-0154-558B-8E2B-A18E76AAA8D7",
+        "contractNumber": "CTR-ICF-SPN-2026-003",
+        "dealId": "887534BB-69B9-508B-9342-6251ACDF9CEE",
+        "dealNumber": "ICF-SPN-2026-003",
+        "companyId": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30"
+      },
+      "previewInput": {
+        "contractId": "59740B0A-0154-558B-8E2B-A18E76AAA8D7",
+        "contractPrimaryKey": {
+          "ID": "59740B0A-0154-558B-8E2B-A18E76AAA8D7"
+        },
+        "contractEntityId": "A1B2C3D4-E5F6-5789-8ABC-DEF012345678",
+        "contractNumber": "CTR-ICF-SPN-2026-003",
+        "envelopeTitle": "ICF 2026 Cold-Chain Logistics Partner SOW — GlacierChain",
+        "signatureAccountId": "7D9E2F10-4A3B-5C6D-8E9F-0123456789AB",
+        "signerMessage": "Please review and counter-sign the cleared 2026 World Cheese Congress Cold-Chain Logistics Partner SOW (CTR-ICF-SPN-2026-003).",
+        "documents": [
+          {
+            "filename": "CTR-ICF-SPN-2026-003-GlacierChain-SOW.pdf",
+            "contentBase64": "JVBERi0xLjQKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDAvS2lkcyBbXT4+CmVuZG9iagp0cmFpbGVyCjw8L1Jvb3QgMSAwIFI+PgolJUVPRgo=",
+            "contentType": "application/pdf"
+          }
+        ],
+        "recipients": [
+          {
+            "name": "Maarten van den Berg",
+            "email": "m.vandenberg@glacierchain.example",
+            "role": "Sponsor Signer",
+            "routingOrder": 1
+          },
+          {
+            "name": "Marguerite Ashdown",
+            "email": "m.ashdown@morecheese.example",
+            "role": "ICF CEO",
+            "routingOrder": 2
+          }
+        ],
+        "redlineNotes": "Sponsor requested 3-year category exclusivity and uncapped consequential damages for cold-storage downtime."
+      },
+      "stepFixtures": {
+        "2379398C-2796-41E9-A349-3668B6FE667C": {
+          "Record": {
+            "ID": "59740B0A-0154-558B-8E2B-A18E76AAA8D7",
+            "ContractNumber": "CTR-ICF-SPN-2026-003",
+            "Description": "Executed ICF corporate sponsorship and pavilion agreement for Official Cold-Chain Logistics Partner & Congress Lounge.",
+            "AutoRenew": true,
+            "RenewalNoticeDays": 60,
+            "CancellationWindowDays": 30
+          }
+        },
+        "E588D628-FCBD-4FB5-85A9-27F978152EFB": {
+          "contractNumber": "CTR-ICF-SPN-2026-003",
+          "deviationRisk": "material_deviation",
+          "flaggedClauses": [
+            {
+              "clause": "Liability",
+              "issue": "Uncapped consequential damages exceeds ICF 1x fee cap.",
+              "suggestedFallback": "Restore mutual consequential damages waiver and 1x SOW fee liability cap."
+            },
+            {
+              "clause": "Exclusivity",
+              "issue": "3-year blanket cold-chain exclusivity exceeds single-congress scope.",
+              "suggestedFallback": "Limit exclusivity to 2026 World Cheese Congress Refrigerated Freight category."
+            }
+          ],
+          "legalSummary": "Two material deviations detected (liability cap and multi-year exclusivity); route to Legal Counsel gate prior to e-Signature dispatch."
+        },
+        "FD4E1311-84AC-4043-B5A0-FCC2D988B904": {
+          "deviation": {
+            "value": "material_deviation",
+            "confidence": 0.98
+          }
+        },
+        "24CE4BBA-2EED-4DFB-9DF2-E997ED994EBA": {
+          "decision": "ApprovedWithFallback",
+          "decidedBy": "Marguerite Ashdown",
+          "notes": "Sponsor accepted 1x fee cap and 2026 congress-scoped exclusivity fallback."
+        },
+        "760C3A4A-80EC-4A4E-B651-EE78379EF0C8": {
+          "SignatureRequestID": "sig-icf-spn-2026-003",
+          "ExternalEnvelopeID": "env-icf-glacierchain-003",
+          "Status": "Sent"
+        }
+      }
+    },
+    {
+      "code": "MC-5",
+      "agentId": "0537275D-A9EF-4E66-B281-23387337D27B",
+      "name": "ICF: Executive Inbox Triage & VIP Escalation",
+      "category": "ICF Membership and Operations",
+      "triggerKind": "OnDemand",
+      "crossAppSpan": [
+        "Unified Inbox",
+        "AI Decision",
+        "AI Prompts",
+        "Tasks (Human Approval)"
+      ],
+      "canonicalRefs": {
+        "threadId": "thread-saint-clair-pavilion",
+        "messageId": "mc-msg-2026-10-001",
+        "senderEmail": "henri.dubois.000107@lakemail.example",
+        "organizationId": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B001",
+        "organizationName": "Fromagerie Saint-Clair",
+        "inboxAccountId": "A1F80410-9B2D-4C6E-8F11-000000000001"
+      },
+      "previewInput": {
+        "threadId": "thread-saint-clair-pavilion",
+        "messageId": "mc-msg-2026-10-001",
+        "from": "henri.dubois.000107@lakemail.example",
+        "subject": "Fromagerie Saint-Clair — World Cheese Cup 2026 Keynote Pavilion Sponsorship Inquiry"
+      },
+      "stepFixtures": {
+        "A70092F4-CA7D-45E2-8D40-19398D77CFBB": {
+          "ThreadJSON": {
+            "threadId": "thread-saint-clair-pavilion",
+            "source": "Email",
+            "from": "henri.dubois.000107@lakemail.example",
+            "organization": "Fromagerie Saint-Clair",
+            "subject": "Fromagerie Saint-Clair — World Cheese Cup 2026 Keynote Pavilion Sponsorship Inquiry"
+          }
+        },
+        "75798DFA-764A-4772-8542-2F4730E13B38": {
+          "lane": {
+            "value": "vip_sponsor_board",
+            "confidence": 0.99
+          }
+        },
+        "3F15777D-D2A9-47A9-B278-A08C22AC645C": {
+          "subject": "Re: Fromagerie Saint-Clair — World Cheese Cup 2026 Keynote Pavilion Sponsorship Inquiry",
+          "priority": "Urgent",
+          "draftReplyInstructions": "Warm executive welcome to Henri Dubois confirming reserved WCC 2026 Keynote Pavilion slot and introducing Ruben Castellanos for Madison floor logistics.",
+          "proposedReply": "Dear Henri, thank you for Fromagerie Saint-Clair's continued leadership in the France Chapter and your interest in the World Cheese Cup 2026 Keynote Pavilion. I have asked Ruben Castellanos to share our Madison floorplan and deposit schedule this week, and I would be delighted to connect briefly on Thursday to confirm your tasting showcase details. Warm regards, Marguerite Ashdown, CEO — International Cheese Federation.",
+          "followUpOwner": "Ruben Castellanos"
+        },
+        "DAD9E478-8E7D-4628-A7AB-839020DF51B1": {
+          "DraftMessageID": "draft-saint-clair-001",
+          "DraftBody": "Dear Henri, thank you for Fromagerie Saint-Clair's continued leadership..."
+        },
+        "7CB18237-D227-4178-899D-C1DD2A4D2AF4": {
+          "decision": "Approved",
+          "decidedBy": "Marguerite Ashdown",
+          "notes": "Approved executive reply to Henri Dubois (Fromagerie Saint-Clair); CC Ruben Castellanos."
+        }
+      }
+    },
+    {
+      "code": "MC-6",
+      "agentId": "16DA0F1B-543E-4937-BC6A-3C2E58D749B7",
+      "name": "ICF: At-Risk Member Renewal Rescue Loop",
+      "category": "ICF Membership and Operations",
+      "triggerKind": "Schedule",
+      "cronExpression": "0 0 13 * * 1",
+      "timezone": "UTC",
+      "scheduledJobId": "5F7D74A9-09B6-4C39-8289-FEC8C2F103F5",
+      "subAgentId": "C5FB4F0F-74B7-4943-8459-9087F13C582E",
+      "crossAppSpan": [
+        "MoreCheese (ML Renewal Risk)",
+        "Sonar",
+        "Common",
+        "ForEach Prompt Loop",
+        "Sub-Agent",
+        "Tasks (Human Approval)",
+        "Orders"
+      ],
+      "canonicalRefs": {
+        "recordProcessId": "CE98BCA3-DB7E-4244-80F6-7C4646763E5D",
+        "vpMembershipUserId": "AEC60CE2-171F-56A4-85B4-D85E88724414",
+        "sampleMemberProfileIds": [
+          "147EDE3E-6379-5017-982A-18CD58B07ECD",
+          "BC4CCB79-14E8-5F5E-9297-981424B34DA1"
+        ],
+        "sampleMemberNumbers": [
+          "ICF-000103",
+          "ICF-000104"
+        ]
+      },
+      "previewInput": {
+        "maxRenewalProbability": 0.65,
+        "batchLimit": 10,
+        "approvedSubscriptionId": "B8F12E34-7C5A-5910-8D23-4E5F6A7B8C9D"
+      },
+      "stepFixtures": {
+        "547A48F6-6C66-48C7-BE87-450BE2F61B8E": {
+          "TotalCount": 2,
+          "Records": [
+            {
+              "ID": "147EDE3E-6379-5017-982A-18CD58B07ECD",
+              "MemberNumber": "ICF-000103",
+              "Person": "Danielle Okafor",
+              "Organization": "Mistlebrook Dairy",
+              "Segment": "Producer",
+              "Region": "NA",
+              "RenewalProbability": 0.54
+            },
+            {
+              "ID": "BC4CCB79-14E8-5F5E-9297-981424B34DA1",
+              "MemberNumber": "ICF-000104",
+              "Person": "Priya Natarajan",
+              "Organization": "Larkhollow Creamery",
+              "Segment": "Producer",
+              "Region": "NA",
+              "RenewalProbability": 0.61
+            }
+          ]
+        },
+        "4695CC24-F458-432E-B887-45D9EF1DCDFE": {
+          "Roster": [
+            {
+              "memberNumber": "ICF-000103",
+              "sonarBand": "Watch",
+              "daysSinceLastEvent": 290
+            },
+            {
+              "memberNumber": "ICF-000104",
+              "sonarBand": "Watch",
+              "daysSinceLastEvent": 215
+            }
+          ],
+          "Warnings": []
+        },
+        "31199B63-C779-4049-934E-B0E69A66076B": {
+          "Response": [
+            {
+              "memberNumber": "ICF-000103",
+              "renewalProbability": 0.54,
+              "riskDriver": "No ICF event attendance in 290 days; Watch band in Sonar.",
+              "recommendedOffer": "Complimentary New England Chapter raw-milk roundtable seat + Dairy Academy CEU credit",
+              "outreachSubject": "Checking in from ICF — New England Chapter & Dairy Academy",
+              "outreachBody": "Hi Danielle, Desmond here from the International Cheese Federation. We would love to welcome Mistlebrook Dairy to our upcoming New England Chapter roundtable and apply a complimentary Dairy Academy CEU voucher ahead of your renewal."
+            },
+            {
+              "memberNumber": "ICF-000104",
+              "renewalProbability": 0.61,
+              "riskDriver": "No event attendance in 215 days; pending FSMA workshop registration.",
+              "recommendedOffer": "Priority registration for the Madison Food Safety & HACCP workshop",
+              "outreachSubject": "Checking in from ICF — Madison FSMA Workshop & Renewal",
+              "outreachBody": "Hi Priya, Desmond here from ICF. Since Larkhollow Creamery is right here in Madison, we reserved a priority seat for your team at next month's FSMA workshop as part of your upcoming renewal."
+            }
+          ]
+        },
+        "3C3BA0C3-15F8-430B-B0CE-EFB031730125": {
+          "cohortSize": 2,
+          "tier1Count": 1,
+          "tier2Count": 1,
+          "systemicTrends": [
+            "Producer members with >200 days since last event show highest renewal drop-off."
+          ],
+          "prioritizedQueue": [
+            {
+              "memberNumber": "ICF-000103",
+              "priorityTier": "Tier 1",
+              "recommendedAction": "Personal VP Membership call + New England Chapter invite"
+            },
+            {
+              "memberNumber": "ICF-000104",
+              "priorityTier": "Tier 2",
+              "recommendedAction": "Madison FSMA workshop invite + renewal payment link"
+            }
+          ],
+          "vpApprovalSummary": "Two at-risk NA producer creameries queued for Desmond Oyelaran approval (1 Tier-1 personal call, 1 Tier-2 workshop outreach)."
+        },
+        "0A84F9D6-8A83-44B2-9CBB-D1AAC4D33611": {
+          "decision": "Approved",
+          "decidedBy": "Desmond Oyelaran",
+          "notes": "Approved weekly rescue outreach for Mistlebrook Dairy and Larkhollow Creamery."
+        },
+        "EEBC3904-C111-4C8B-8B9D-7682D3A3B724": {
+          "Placed": 0,
+          "CandidateCount": 2,
+          "PreviewedOnly": true
+        }
+      }
+    }
+  ]
+}
