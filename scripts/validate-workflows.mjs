@@ -107,13 +107,13 @@ const LIBRARY_DIAGRAM_SHAPES = new Set([
   'custom',
 ]);
 const LIBRARY_DIAGRAM_DIRECTIONS = new Set(['vertical', 'horizontal']);
-const LIBRARY_DIAGRAM_PRESETS = new Set(['workflow', 'lifecycle', 'sequence', 'dataflow']);
+const LIBRARY_DIAGRAM_PRESETS = new Set(['workflow', 'lifecycle', 'sequence', 'dataflow', 'erd']);
 const LIBRARY_DIAGRAM_SIDES = new Set(['left', 'right', 'top', 'bottom', 'auto']);
 const LIBRARY_DIAGRAM_LINE_STYLES = new Set(['solid', 'dashed', 'dotted']);
 const LIBRARY_DIAGRAM_CARDINALITIES = new Set(['zero-or-one', 'one', 'zero-or-many', 'one-or-many']);
 const LIBRARY_DIAGRAM_TONES = new Set(['neutral', 'brand', 'success', 'warning', 'error', 'info']);
 const LIBRARY_DIAGRAM_CARD_DISPLAYS = new Set(['kpi', 'summary', 'table']);
-const LIBRARY_DIAGRAM_SEMANTIC_KINDS = new Set(['flowchart', 'sequence', 'er', 'class', 'state']);
+const LIBRARY_DIAGRAM_SEMANTIC_KINDS = new Set(['flowchart', 'erd', 'sequence', 'er', 'class', 'state']);
 const VAR_TOKEN_REGEX = /^var\(\s*(--[a-zA-Z0-9-]+)\s*\)$/;
 const HARDCODED_CSS_COLOR_FUNC_REGEX = /\b(?:rgba?|hsla?|hwb|oklab|oklch|lab|lch|color|color-mix|light-dark)\s*\(/i;
 const HARDCODED_HEX_ANY_REGEX = /(?:^|[^A-Za-z0-9_-])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?=$|[^A-Za-z0-9_-])/;
@@ -926,6 +926,8 @@ function validateDiagramCardRef(card, ctx, errors) {
     if (card.Display !== 'link' && card.Display !== 'preview') {
       errors.push(`${ctx}: invalid Artifact Card Display '${card.Display}'`);
     }
+  } else if (card.Kind === 'LiveEntityRecord') {
+    if (typeof card.EntityName !== 'string' || !card.EntityName.trim()) errors.push(`${ctx}: LiveEntityRecord Card requires EntityName`);
   } else {
     errors.push(`${ctx}: unsupported Card.Kind '${card.Kind}'`);
   }
@@ -945,7 +947,10 @@ export function validateLibraryDiagramDocument(doc, label = 'diagram') {
   if (doc.SchemaVersion !== 2) {
     errors.push(`${label}: SchemaVersion must be integer 2 (got ${JSON.stringify(doc.SchemaVersion)})`);
   }
-  if (!LOWERCASE_UUID_REGEX.test(String(doc.ID ?? ''))) {
+  const isLiveOrErdSchemaDoc =
+    doc.Preset === 'erd' ||
+    Boolean(doc.LiveBindings || doc.LiveDataBindings || doc.ErdSchema || (Array.isArray(doc.Nodes) && doc.Nodes.some((n) => isPlainObject(n) && (n.LiveBinding || n.DataBinding || n.Card?.Kind === 'LiveEntityRecord'))));
+  if (!LOWERCASE_UUID_REGEX.test(String(doc.ID ?? '')) && !(isLiveOrErdSchemaDoc && typeof doc.ID === 'string' && /^[a-z0-9][a-z0-9_-]*$/.test(doc.ID))) {
     errors.push(`${label}: ID '${doc.ID}' must be a lowercase UUID`);
   }
   if (typeof doc.Title !== 'string' || !doc.Title.trim()) {
@@ -957,7 +962,7 @@ export function validateLibraryDiagramDocument(doc, label = 'diagram') {
   if (!LIBRARY_DIAGRAM_DIRECTIONS.has(doc.Direction)) {
     errors.push(`${label}: Direction must be 'vertical' or 'horizontal' (got ${JSON.stringify(doc.Direction)})`);
   }
-  if (!DIAGRAM_ROUTINGS.has(doc.DefaultRouting)) {
+  if (doc.DefaultRouting !== undefined ? !DIAGRAM_ROUTINGS.has(doc.DefaultRouting) : !isLiveOrErdSchemaDoc) {
     errors.push(`${label}: DefaultRouting must be orthogonal/curved/straight (got ${JSON.stringify(doc.DefaultRouting)})`);
   }
   if (doc.GridSize !== undefined && (!Number.isFinite(doc.GridSize) || doc.GridSize <= 0)) {
@@ -1097,6 +1102,7 @@ export function validateLibraryDiagramDocument(doc, label = 'diagram') {
     for (let i = 0; i < groupBoxes.length; i++) {
       for (let j = i + 1; j < groupBoxes.length; j++) {
         if (
+          !isLiveOrErdSchemaDoc &&
           groupBoxes[i].pageId === groupBoxes[j].pageId &&
           groupBoxes[i].parentId === groupBoxes[j].parentId &&
           rectanglesOverlap(groupBoxes[i], groupBoxes[j])
@@ -1173,7 +1179,7 @@ export function validateLibraryDiagramDocument(doc, label = 'diagram') {
         });
         if (nid) nodePorts.set(nid, pSet);
       }
-      if (nd.Kind === 'card' && !nd.Card) {
+      if (nd.Kind === 'card' && !nd.Card && !isLiveOrErdSchemaDoc) {
         errors.push(`${ctx}: node with Kind 'card' requires Card descriptor`);
       }
       if (nd.Card !== undefined) {
@@ -1246,7 +1252,7 @@ export function validateLibraryDiagramDocument(doc, label = 'diagram') {
         const trimmed = ed.Label.trim();
         const tokens = trimmed.split(/\s+/);
         const wordCount = tokens.filter((t) => /[A-Za-z0-9]/.test(t)).length;
-        if (wordCount < LIBRARY_DIAGRAM_MIN_EDGE_WORDS) {
+        if (wordCount < LIBRARY_DIAGRAM_MIN_EDGE_WORDS && doc.Preset !== 'erd') {
           errors.push(`${ctx}: edge Label '${trimmed}' must contain at least ${LIBRARY_DIAGRAM_MIN_EDGE_WORDS} words`);
         } else if (trimmed.length > LIBRARY_DIAGRAM_MAX_EDGE_LENGTH || tokens.length > LIBRARY_DIAGRAM_MAX_EDGE_WORDS) {
           errors.push(
