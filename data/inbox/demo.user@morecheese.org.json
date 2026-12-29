@@ -650,6 +650,78 @@
       "InternetMessageID": "<mc-2026-12-011@lakemail.example>",
       "CreatedAt": "2026-12-25T14:42:00.000Z",
       "ReceivedAt": "2026-12-25T14:42:00.000Z"
+    },
+    {
+      "ID": "mc-semantic-invoice",
+      "ThreadID": "thread-saint-clair-invoice",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "henri.dubois.000107@lakemail.example",
+      "FromName": "Henri Dubois",
+      "To": "demo.user@morecheese.org",
+      "ToRecipients": [
+        "demo.user@morecheese.org"
+      ],
+      "CCRecipients": [],
+      "BCCRecipients": [],
+      "Subject": "Checking the billing contact",
+      "Body": "Could you check invoice ORD-X-ICF-000107:2026:3? Our accounts team is concerned about the earlier invoice routing problem after the billing contact changed.",
+      "HTMLBody": "<p>Could you check invoice <strong>ORD-X-ICF-000107:2026:3</strong>? Our accounts team is concerned about the <em>earlier invoice routing problem</em> after the billing contact changed.</p>",
+      "IsRead": false,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mc-semantic-invoice@lakemail.example>",
+      "CreatedAt": "2026-12-25T14:36:00.000Z",
+      "ReceivedAt": "2026-12-25T14:36:00.000Z"
+    },
+    {
+      "ID": "mc-semantic-followup",
+      "ThreadID": "thread-saint-clair-invoice",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "henri.dubois.000107@lakemail.example",
+      "FromName": "Henri Dubois",
+      "To": "demo.user@morecheese.org",
+      "ToRecipients": [
+        "demo.user@morecheese.org"
+      ],
+      "CCRecipients": [],
+      "BCCRecipients": [],
+      "Subject": "Re: Checking the billing contact",
+      "Body": "Could you confirm who received ORD-X-ICF-000107:2026:3? We want to avoid sending the invoice to the old billing contact again.",
+      "HTMLBody": "<p>Could you confirm who received <strong>ORD-X-ICF-000107:2026:3</strong>? We want to avoid sending the invoice to the old billing contact again.</p>",
+      "IsRead": false,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mc-semantic-followup@lakemail.example>",
+      "CreatedAt": "2026-12-25T14:48:00.000Z",
+      "ReceivedAt": "2026-12-25T14:48:00.000Z"
+    },
+    {
+      "ID": "mc-semantic-pavilion",
+      "ThreadID": "thread-saint-clair-cold-chain",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "henri.dubois.000107@lakemail.example",
+      "FromName": "Henri Dubois",
+      "To": "demo.user@morecheese.org",
+      "ToRecipients": [
+        "demo.user@morecheese.org"
+      ],
+      "CCRecipients": [],
+      "BCCRecipients": [],
+      "Subject": "Saint-Clair — World Cheese Cup pavilion and cold-chain review",
+      "Body": "Bonjour Claire,\n\nBefore we finalize ORDER-44821 for Fromagerie Saint-Clair at World Cheese Cup 2026, could you send the cold-chain contingency review and the Transatlantic Cold-Chain & Tariff Impact Analysis?\n\nWe also need to follow the sponsor receiving policy and resolve the previous invoice routing issue before confirming delivery.\n\nMerci,\nHenri Dubois",
+      "HTMLBody": "<p>Bonjour Claire,</p><p>Before we finalize <strong>ORDER-44821</strong> for <strong>Fromagerie Saint-Clair</strong> at <strong><em>World Cheese Cup 2026</em></strong>, could you send the <em>cold-chain contingency review</em> and the <strong>Transatlantic Cold-Chain <em>&amp; Tariff Impact Analysis</em></strong>?</p><p>We also need to follow the <strong>sponsor receiving policy</strong> and resolve the <em>previous invoice routing issue</em> before confirming delivery.</p><p>Merci,<br/>Henri Dubois</p>",
+      "IsRead": false,
+      "IsArchived": false,
+      "IsStarred": true,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<mc-semantic-pavilion@lakemail.example>",
+      "CreatedAt": "2026-12-25T14:59:00.000Z",
+      "ReceivedAt": "2026-12-25T14:59:00.000Z"
     }
   ],
   "Events": [
@@ -1871,6 +1943,24 @@
       "LastReadAt": "2026-12-23T15:00:00.000Z",
       "IsArchived": false,
       "SnoozedUntil": null
+    },
+    {
+      "ID": "teams-1on1-rahimi",
+      "Topic": "Noor Rahimi — Sponsor briefing",
+      "ChatType": "OneOnOne",
+      "Participants": [
+        {
+          "Email": "demo.user@morecheese.org",
+          "Name": "Claire Dubois"
+        },
+        {
+          "Email": "n.rahimi@morecheese.example",
+          "Name": "Noor Rahimi"
+        }
+      ],
+      "LastReadAt": "2026-12-23T16:00:00.000Z",
+      "IsArchived": false,
+      "SnoozedUntil": null
     }
   ],
   "TeamsMessages": [
@@ -1971,6 +2061,39 @@
       "Body": "Copy is ready and double-checked against the France Chapter bilingual glossary — just waiting on your approval!",
       "BodyHTML": "<p>Copy is ready and double-checked against the <strong>France Chapter</strong> bilingual glossary — just waiting on your approval!</p>",
       "CreatedAt": "2026-12-25T14:55:00.000Z",
+      "IsRead": false
+    },
+    {
+      "ID": "tms-semantic-agreement",
+      "ChatID": "teams-1on1-rahimi",
+      "ReplyToMessageID": null,
+      "SenderEmail": "n.rahimi@morecheese.example",
+      "SenderName": "Noor Rahimi",
+      "Body": "Claire, we agreed to hold the announcement until the sponsor confirms delivery. I’ll keep the Saint-Clair copy on hold.",
+      "BodyHTML": "<p>Claire, we agreed to hold the announcement until the sponsor confirms delivery. I’ll keep the Saint-Clair copy on hold.</p>",
+      "CreatedAt": "2026-12-23T15:00:00.000Z",
+      "IsRead": true
+    },
+    {
+      "ID": "tms-semantic-comparison",
+      "ChatID": "teams-1on1-rahimi",
+      "ReplyToMessageID": null,
+      "SenderEmail": "n.rahimi@morecheese.example",
+      "SenderName": "Noor Rahimi",
+      "Body": "Can you compare the Platinum Equipment Pavilion deal ICF-SPN-2026-001 with Henri’s keynote pavilion order ORDER-44821 before we release the sponsor briefing?",
+      "BodyHTML": "<p>Can you compare the Platinum Equipment Pavilion deal <strong>ICF-SPN-2026-001</strong> with Henri’s keynote pavilion order <strong>ORDER-44821</strong> before we release the sponsor briefing?</p>",
+      "CreatedAt": "2026-12-25T14:51:00.000Z",
+      "IsRead": false
+    },
+    {
+      "ID": "tms-semantic-release",
+      "ChatID": "teams-1on1-rahimi",
+      "ReplyToMessageID": "tms-semantic-agreement",
+      "SenderEmail": "n.rahimi@morecheese.example",
+      "SenderName": "Noor Rahimi",
+      "Body": "Claire, can we publish Henri Dubois’s pavilion announcement once the receiving team signs off? I’m checking our earlier commitment to hold the announcement until the sponsor confirms delivery.",
+      "BodyHTML": "<p>Claire, can we publish <strong>Henri Dubois</strong>’s pavilion announcement once the receiving team signs off? I’m checking our earlier commitment to <em>hold the announcement until the sponsor confirms delivery</em>.</p>",
+      "CreatedAt": "2026-12-25T14:58:00.000Z",
       "IsRead": false
     }
   ]

@@ -600,6 +600,23 @@ Claire's **Unified Inbox** brings **Email, Calendar, Slack, Microsoft Teams**, a
 
 ![Unified Inbox Front Door — Claire Dubois & Lukas Brenner ICF-SPN-2026-001](./images/guide/30-unified-inbox-front-door-claire.png)
 
+<a id="icf-semantic-mentions"></a>
+
+##### Span-Level Semantic Mention Hyperlinks & Dropbox/Canon Intelligence
+
+Sign in as **Claire Dubois** (`demo.user@morecheese.org`) in an isolated ICF demo. Use an MJ host with semantic mentions enabled and explicit demo AI consent. The [fixture plan](../data/inbox/semantic-mentions.plan.json) lists the expected spans. Ordinary fixture loading makes no semantic predictions.
+
+1. **A · Read Henri’s request.** Open *Saint-Clair — World Cheese Cup pavilion and cold-chain review*. Solid blue identifies the draft **ORDER-44821**, Fromagerie Saint-Clair and World Cheese Cup 2026. Follow the dotted violet phrases to the Dropbox deck *Cold-chain contingency review and member complaint response*, the *Transatlantic Cold-Chain & Tariff Impact Analysis* MJ Doc and the governed **Sponsor receiving policy**. The dotted amber billing phrase suggests a similar case.
+2. **B · Verify the release condition.** In *Noor Rahimi — Sponsor briefing*, hover over “hold the announcement until the sponsor confirms delivery.” Read the December 23 agreement, choose **Confirm**, then reload. The underline should remain solid amber. Henri Dubois opens his People record.
+3. **C · Reject a misleading match.** In *Checking the billing contact*, open **ORD-X-ICF-000107:2026:3**, Henri’s confirmed sale. The suggested case **MC-0117** concerns another member’s former billing contact. Choose **Dismiss** on “earlier invoice routing problem.” Reprocess the later reply and verify permanent suppression even after reload. The sale should still open.
+4. **D · Compare the offers.** In Noor’s Teams chat, open **ICF-SPN-2026-001** for the World Cheese Congress Platinum Equipment Pavilion. Compare it with Saint-Clair’s draft keynote order **ORDER-44821** for the World Cheese Cup.
+
+| Henri’s email · light | Henri’s email · dark |
+|---|---|
+| ![Draft order, supporting documents and similar issue](./images/guide/38-inbox-semantic-mentions-email-light.png) | ![The same seven mentions in dark mode](./images/guide/39-inbox-semantic-mentions-email-dark.png) |
+| **Confirmed commitment · dark** | **Teams source · dark** |
+| ![Solid amber underline after Claire confirms the commitment](./images/guide/40-inbox-semantic-mentions-confirmed-dark.png) | ![Noor’s earlier agreement in the commitment preview](./images/guide/41-inbox-semantic-mentions-teams-dark.png) |
+
 #### 9.2 Flagship ICF MJ Flow Workflows (`MC-1`–`MC-6`) & Orthogonal Canvas (`Workflows`)
 
 More Cheese ships **six first-class, Studio-inspectable MJ Flow workflows** under `metadata/agents/` organized in the **`International Cheese Federation`** category tree (see the dedicated [ICF Flagship Workflows Guide](WORKFLOWS_SHOWCASE_GUIDE.md) for full step-by-step blueprints, schedules, and Safe Preview fixtures):

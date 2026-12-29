@@ -53,6 +53,18 @@ Every capability below is running **live** on the International Cheese Federatio
 
 ---
 
+## Span-Level Semantic Mention Hyperlinks & Dropbox/Canon Intelligence
+
+**Can Claire release the World Cheese Cup announcement?** Henri’s email brings the draft order, the Dropbox contingency review, an MJ research report and the receiving policy into one conversation. In Teams, Noor’s earlier commitment explains why receiving sign-off alone is insufficient. The sponsor must also confirm delivery.
+
+[Walk through the four Inbox scenarios](docs/SHOWCASE_GUIDE.md#icf-semantic-mentions) to compare the two pavilion offers and dismiss an unrelated billing case.
+
+| Henri’s email · light | Henri’s email · dark |
+|---|---|
+| ![Draft order, supporting documents and similar issue](docs/images/guide/38-inbox-semantic-mentions-email-light.png) | ![The same seven mentions in dark mode](docs/images/guide/39-inbox-semantic-mentions-email-dark.png) |
+| **Confirmed commitment · dark** | **Teams source · dark** |
+| ![Solid amber underline after Claire confirms the commitment](docs/images/guide/40-inbox-semantic-mentions-confirmed-dark.png) | ![Noor’s earlier agreement in the commitment preview](docs/images/guide/41-inbox-semantic-mentions-teams-dark.png) |
+
 ## 🖼️ Visual Tour of the International Cheese Federation
 
 Below are **12 curated highlights** captured from a live More Cheese instance (`1440×900 @2x` HiDPI, signed in as ICF CEO *Marguerite Ashdown*). See **[all 36 screenshots and full chapter narratives in `docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md#4-deep-visual-walkthrough-of-every-functional-area-36-hidpi-screenshots)**.

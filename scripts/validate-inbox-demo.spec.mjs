@@ -22,6 +22,7 @@ const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'validate
 const REPO_ROOT = path.resolve(path.dirname(SCRIPT), '..');
 const STATIC_INBOX_FILES = [
     'manifest.json',
+    'semantic-mentions.plan.json',
     'collaboration-wiring.json',
     'demo.user@morecheese.org.json',
     'members@morecheese.org.json',
@@ -44,6 +45,9 @@ function makeTempRepoCopy(opts = { includeCanonical: true }) {
     if (opts.includeCanonical) {
         fs.symlinkSync(path.join(REPO_ROOT, 'data', 'spaces'), path.join(tmp, 'data', 'spaces'));
         fs.symlinkSync(path.join(REPO_ROOT, 'data', 'ruleset'), path.join(tmp, 'data', 'ruleset'));
+        for (const dir of ['metadata', 'vault', 'data/plans']) {
+            fs.symlinkSync(path.join(REPO_ROOT, dir), path.join(tmp, dir));
+        }
         fs.symlinkSync(path.join(REPO_ROOT, 'config'), path.join(tmp, 'config'));
         const genTmp = path.join(tmp, 'generated');
         fs.mkdirSync(genTmp, { recursive: true });
@@ -310,6 +314,73 @@ test('committed .chunks/*.json and .append.ndjson are validated for schema, ID u
         assert.ok(dirty.errors.some((e) => e.includes("unknown ChannelID 'ch-nonexistent'")));
         assert.ok(dirty.errors.some((e) => /Potential real secret/.test(e) && e.includes('loom-cycle-2026-12.json')));
         assert.ok(dirty.errors.some((e) => /Invalid JSON/.test(e) && e.includes('demo.user@morecheese.org.append.ndjson')));
+    } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+    }
+});
+
+test('semantic plan rejects swapped records, bad provenance, span drift and lost visual categories', () => {
+    const tmp = makeTempRepoCopy();
+    try {
+        const file = path.join(tmp, 'data/inbox/semantic-mentions.plan.json');
+        const plan = JSON.parse(fs.readFileSync(file, 'utf8'));
+        plan.targets.sale.recordId = plan.targets.draft.recordId;
+        plan.targets.dropbox.contentSourceId = plan.targets.dropbox.accountId;
+        plan.targets.policy.recordId = plan.targets.artifact.recordId;
+        plan.targets.artifact.path = plan.targets.dropbox.path;
+        plan.scenarios.A.anchors[0].start++;
+        plan.scenarios.B.anchors.pop();
+        plan.scenarios.C.afterDismissal.target = 'sale';
+        plan.scenarios.D.anchors[1].visualCategory = 'DocumentOrPolicy';
+        fs.writeFileSync(file, JSON.stringify(plan));
+        const cli = spawnSync(process.execPath, [SCRIPT, tmp], { encoding: 'utf8' });
+        assert.equal(cli.status, 1);
+        for (const failure of ['semantic record: sale', 'Dropbox deck', 'MJ artifact', 'Canon policy',
+            'Scenario A', 'Scenario B', 'Scenario C', 'Scenario D']) {
+            assert.ok(cli.stderr.includes(failure), cli.stderr);
+        }
+    } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+    }
+});
+
+test('semantic messages reject unreviewed copy, hidden recipients, HTML drift and inaccessible or late commitments', () => {
+    const tmp = makeTempRepoCopy();
+    try {
+        const file = path.join(tmp, 'data/inbox/demo.user@morecheese.org.json');
+        const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+        data.Messages.find((m) => m.ID === 'mc-semantic-invoice').BCCRecipients.push('outside@invalid.example');
+        data.Messages.find((m) => m.ID === 'mc-semantic-pavilion').HTMLBody = '<p>Truncated</p>';
+        data.TeamsChats.find((c) => c.ID === 'teams-1on1-rahimi').Participants.shift();
+        data.TeamsMessages.find((m) => m.ID === 'tms-semantic-agreement').CreatedAt = data.SeededAt;
+        data.TeamsMessages.find((m) => m.ID === 'tms-semantic-comparison').Body += ' Extra copy';
+        fs.writeFileSync(file, JSON.stringify(data));
+        const result = validateInboxDemoDataset(tmp);
+        assert.equal(result.ok, false);
+        for (const pattern of [/mc-semantic-invoice/, /pavilion: HTML/, /private ICF Teams/, /earlier authorized/, /tms-semantic-comparison/]) {
+            assert.match(result.errors.join('\n'), pattern);
+        }
+    } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+    }
+});
+
+test('semantic plan requires installed metadata and leaves Canon approval stamps to the server', () => {
+    const tmp = makeTempRepoCopy();
+    try {
+        const metadata = path.join(tmp, 'metadata');
+        fs.unlinkSync(metadata);
+        fs.mkdirSync(metadata);
+        fs.cpSync(path.join(REPO_ROOT, 'metadata/graph-concepts'), path.join(metadata, 'graph-concepts'), { recursive: true });
+        fs.copyFileSync(path.join(REPO_ROOT, 'metadata/.mj-sync.json'), path.join(metadata, '.mj-sync.json'));
+        const policyFile = path.join(metadata, 'graph-concepts/.sponsor-receiving.json');
+        const policy = JSON.parse(fs.readFileSync(policyFile, 'utf8'));
+        policy[0].fields.ApprovalMode = 'Person';
+        fs.writeFileSync(policyFile, JSON.stringify(policy));
+        const result = validateInboxDemoDataset(tmp);
+        assert.equal(result.ok, false);
+        assert.match(result.errors.join('\n'), /Invalid governed Canon policy/);
+        assert.match(result.errors.join('\n'), /Invalid MJ artifact provenance/);
     } finally {
         fs.rmSync(tmp, { recursive: true, force: true });
     }

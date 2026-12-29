@@ -87,6 +87,19 @@ The full catalog spans **22+ screenshots** covering the linked BizApps, `moreche
 
 ---
 
+### Semantic mentions in Claire’s Inbox
+
+For these four captures, use **Claire Dubois** (`demo.user@morecheese.org`) at `1440×900 @2x`. Keep the existing `38-workflow-mc2-reserves-board-pack.png`. Save the following files under `docs/images/guide/`. Capture 41 before 40 so the original suggestion is visible.
+
+Run `npm run inbox:validate` first. In the isolated MJ host, sync the ICF metadata with Canon approval rights and verify that Claire can open the approved **Sponsor receiving policy**. With explicit demo AI opt-in and the semantic resolver active, search as Claire for the [Dropbox deck](../vault/internal/decks/2019/2019-10-31-cold-chain-and-credential-review.md) and [MJ Doc](../metadata/artifacts/docs/transatlantic-cold-chain-tariff-analysis-2026.md). Open both from the preview. The report skips embeddings, so verify authorized text search. Stop capture if either source is unavailable. Use only live results and inspect every visible account, filename and browser tab for ICF-only content.
+
+| PNG | Required evidence |
+|---|---|
+| `38-inbox-semantic-mentions-email-light.png` | Show all seven anchors in Henri’s cold-chain email, including nested emphasis and all three colors. |
+| `39-inbox-semantic-mentions-email-dark.png` | Keep the same scroll position and verify the violet and amber dots against the dark background. |
+| `40-inbox-semantic-mentions-confirmed-dark.png` | After Confirm and reload, show the solid amber commitment in Noor’s chat. |
+| `41-inbox-semantic-mentions-teams-dark.png` | Before confirmation, hover over the dotted amber commitment and show the December 23 source and Henri’s blue link. |
+
 ## 5. Verification Checklist Before Opening a PR
 
 ```sh
