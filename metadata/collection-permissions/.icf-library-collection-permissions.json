@@ -292,5 +292,103 @@
     "primaryKey": {
       "ID": "33F0F68B-02DA-4E59-9770-251A5E92F272"
     }
+  },
+  {
+    "fields": {
+      "CollectionID": "8B4F2C91-3A6E-4D17-9F02-1C8E4B7A5D00",
+      "UserID": "@lookup:MJ: Users.Email=demo.user@morecheese.org",
+      "CanRead": true,
+      "CanEdit": true,
+      "CanDelete": false,
+      "CanShare": true,
+      "SharedByUserID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "primaryKey": {
+      "ID": "1C90925B-1B3D-40A3-A033-3337141BA227"
+    }
+  },
+  {
+    "fields": {
+      "CollectionID": "8B4F2C91-3A6E-4D17-9F02-1C8E4B7A5D00",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "CanRead": true,
+      "CanEdit": true,
+      "CanDelete": false,
+      "CanShare": true,
+      "SharedByUserID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "primaryKey": {
+      "ID": "6B152C09-3CD8-4883-9BB7-675C945F07F2"
+    }
+  },
+  {
+    "fields": {
+      "CollectionID": "8B4F2C91-3A6E-4D17-9F02-1C8E4B7A5D00",
+      "UserID": "@lookup:MJ: Users.Email=d.oyelaran@morecheese.example",
+      "CanRead": true,
+      "CanEdit": true,
+      "CanDelete": false,
+      "CanShare": true,
+      "SharedByUserID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "primaryKey": {
+      "ID": "2EDCAB27-A4F4-4D1D-99C3-30AC82917DCA"
+    }
+  },
+  {
+    "fields": {
+      "CollectionID": "8B4F2C91-3A6E-4D17-9F02-1C8E4B7A5D00",
+      "UserID": "@lookup:MJ: Users.Email=i.halloway@morecheese.example",
+      "CanRead": true,
+      "CanEdit": true,
+      "CanDelete": false,
+      "CanShare": true,
+      "SharedByUserID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "primaryKey": {
+      "ID": "92BC6BF4-97F0-4B5F-A6C3-B43C9A79F8A7"
+    }
+  },
+  {
+    "fields": {
+      "CollectionID": "8B4F2C91-3A6E-4D17-9F02-1C8E4B7A5D00",
+      "UserID": "@lookup:MJ: Users.Email=r.castellanos@morecheese.example",
+      "CanRead": true,
+      "CanEdit": true,
+      "CanDelete": false,
+      "CanShare": true,
+      "SharedByUserID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "primaryKey": {
+      "ID": "AD04E426-FED9-44E7-976C-53554535AC40"
+    }
+  },
+  {
+    "fields": {
+      "CollectionID": "8B4F2C91-3A6E-4D17-9F02-1C8E4B7A5D00",
+      "UserID": "@lookup:MJ: Users.Email=w.tsai@morecheese.example",
+      "CanRead": true,
+      "CanEdit": true,
+      "CanDelete": false,
+      "CanShare": true,
+      "SharedByUserID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "primaryKey": {
+      "ID": "10EA9DD0-A921-4EE2-94ED-B69D8AF12172"
+    }
+  },
+  {
+    "fields": {
+      "CollectionID": "8B4F2C91-3A6E-4D17-9F02-1C8E4B7A5D00",
+      "UserID": "@lookup:MJ: Users.Email=n.rahimi@morecheese.example",
+      "CanRead": true,
+      "CanEdit": true,
+      "CanDelete": false,
+      "CanShare": true,
+      "SharedByUserID": "@lookup:MJ: Users.Email=not.set@nowhere.com"
+    },
+    "primaryKey": {
+      "ID": "B95D9EE5-B3AC-482D-A55F-729BAA862C79"
+    }
   }
 ]

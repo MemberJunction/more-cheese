@@ -1,0 +1,162 @@
+{
+  "SpecVersion": "1.0",
+  "ProjectID": "C10F0004-1CF0-4E1A-A003-000000000003",
+  "Title": "ICF Weekly Market & Cooperative Briefing",
+  "MediaKind": "audio",
+  "TimebaseTicksPerSecond": 1000,
+  "BrandKitID": "C10F0005-1CF0-4B1D-B001-000000000001",
+  "CreatedAt": "2026-12-23T08:00:00.000Z",
+  "UpdatedAt": "2026-12-28T18:00:00.000Z",
+  "SourcesById": {
+    "src-econ-report": {
+      "SourceID": "src-econ-report",
+      "OrderKey": "VNpwB",
+      "Kind": "artifact",
+      "Label": "ICF Creamery Unit Economics & Milk Futures Report",
+      "ArtifactVersionID": "C10F0001-1CF0-4D0C-B002-000000000002",
+      "Provenance": "Supplied",
+      "Usage": "Weekly spot milk pricing and aging-cellar capacity figures"
+    }
+  },
+  "DataBindingsById": {},
+  "Audio": {
+    "Brief": {
+      "Title": "ICF Weekly Market & Cooperative Briefing — Episode 48",
+      "Objective": "Deliver a crisp 2-minute narrated executive audio briefing for member creamery founders and cooperative directors covering alpine milk futures, cold-chain transit slots, and Madison Summit deadlines.",
+      "Audience": "ICF member creamery owners, cooperative buyers, and regional liaisons",
+      "FormatStyle": "briefing",
+      "Language": "en-US",
+      "BrandKitID": "C10F0005-1CF0-4B1D-B001-000000000001",
+      "BrandConstraints": {
+        "PaletteHexes": [
+          "#1E3A5F",
+          "#C8922A",
+          "#FBF8F1",
+          "#2B5B4C",
+          "#4A3728"
+        ],
+        "LogoPlacementRules": "Bottom-right clear-space >= 48px on parchment or dark navy ground",
+        "TypographyMood": "Editorial heritage serif headings paired with crisp Swiss grotesque body",
+        "HeadingFont": "Playfair Display",
+        "BodyFont": "Inter",
+        "ProhibitedVisualMotifs": [
+          "neon gradients",
+          "cartoon mascots",
+          "plastic wrap"
+        ],
+        "NeverInvent": [
+          "unverified PDO seals",
+          "fictional member creamery names"
+        ],
+        "VoiceTone": "Authoritative, warm, evidence-driven cooperative stewardship"
+      }
+    },
+    "SpeakersById": {
+      "spk-claire": {
+        "SpeakerID": "spk-claire",
+        "Name": "Claire Dubois",
+        "Role": "ICF Executive Director",
+        "Provider": "ElevenLabs",
+        "VoiceID": "icf-claire-editorial",
+        "Language": "en-US",
+        "SpeakingRate": 1
+      },
+      "spk-marguerite": {
+        "SpeakerID": "spk-marguerite",
+        "Name": "Marguerite Ashdown",
+        "Role": "Chief Federation Economist",
+        "Provider": "ElevenLabs",
+        "VoiceID": "icf-marguerite-analyst",
+        "Language": "en-US",
+        "SpeakingRate": 1.02
+      }
+    },
+    "BeatsById": {
+      "chap-01-open": {
+        "BeatID": "chap-01-open",
+        "OrderKey": "VNpwB",
+        "Label": "1. Federation Headlines",
+        "DurationTicks": 18000,
+        "Purpose": "Weekly welcome and top three cooperative updates"
+      },
+      "chap-02-milk": {
+        "BeatID": "chap-02-milk",
+        "OrderKey": "kMuvj",
+        "Label": "2. Raw Milk & Aging Cellar Index",
+        "DurationTicks": 24000,
+        "Purpose": "Review winter pasture forage stability and butterfat spot rates"
+      },
+      "chap-03-exports": {
+        "BeatID": "chap-03-exports",
+        "OrderKey": "sMOrJ",
+        "Label": "3. Cold-Chain Corridors & Marketplace",
+        "DurationTicks": 22000,
+        "Purpose": "Highlight shared refrigerated freight bookings for Q1"
+      },
+      "chap-04-summit": {
+        "BeatID": "chap-04-summit",
+        "OrderKey": "wfXpb",
+        "Label": "4. Madison Summit & Member Deadlines",
+        "DurationTicks": 16000,
+        "Purpose": "Call for World Cheese Cup flight entries and board ballot reminder"
+      }
+    },
+    "NarrationLinesById": {
+      "aud-01": "Good morning ICF members, I am Claire Dubois with your Episode 48 Weekly Market and Cooperative Briefing.",
+      "aud-02": "Marguerite Ashdown joins us with this week’s alpine forage and butterfat pricing outlook: Class III farmstead input prices stabilized down 1.8 percent as cooperative grain hedging took effect.",
+      "aud-03": "Our shared cold-chain corridor into Toronto and Boston opens Q1 consolidated bookings this Friday, cutting per-pallet freight costs by nineteen percent for micro-creameries.",
+      "aud-04": "Finally, World Cheese Cup flight nominations close January 15. Open the linked ICF Library dossier to submit your lots and download the Madison delegate briefing."
+    },
+    "LineMetaById": {
+      "aud-01": {
+        "LineID": "aud-01",
+        "OrderKey": "VNpwB",
+        "BeatID": "chap-01-open",
+        "SpeakerID": "spk-claire",
+        "DurationTicks": 16000
+      },
+      "aud-02": {
+        "LineID": "aud-02",
+        "OrderKey": "kMuvj",
+        "BeatID": "chap-02-milk",
+        "SpeakerID": "spk-marguerite",
+        "DurationTicks": 22000
+      },
+      "aud-03": {
+        "LineID": "aud-03",
+        "OrderKey": "sMOrJ",
+        "BeatID": "chap-03-exports",
+        "SpeakerID": "spk-marguerite",
+        "DurationTicks": 20000
+      },
+      "aud-04": {
+        "LineID": "aud-04",
+        "OrderKey": "wfXpb",
+        "BeatID": "chap-04-summit",
+        "SpeakerID": "spk-claire",
+        "DurationTicks": 14500
+      }
+    },
+    "AudioTracksById": {
+      "trk-intro-chime": {
+        "TrackID": "trk-intro-chime",
+        "OrderKey": "VNpwB",
+        "Kind": "music",
+        "Label": "ICF Editorial Briefing Intro Theme",
+        "SynthesizedMusic": {
+          "Mood": "refined piano and soft strings",
+          "Bpm": 86,
+          "Key": "G major"
+        },
+        "StartTicks": 0,
+        "DurationTicks": 12000,
+        "GainDb": -20
+      }
+    },
+    "TargetLoudnessLufs": -16,
+    "MaxDurationSeconds": 900,
+    "OutputFormat": "mp3",
+    "IncludeCaptions": true,
+    "IncludeWaveformPeaks": true
+  }
+}
