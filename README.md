@@ -19,9 +19,9 @@
 
 ### Live Federation Scale at a Glance
 
-| `18` Composed BizApps | `230,540` Verified FKs | `125` Loom Directories | `224` Cryptographic Elections | `16` Native Docs / Slides / Sheets | `127` Curated SQL Queries |
+| `18` Composed BizApps | `230,540` Verified FKs | `125` Loom Directories | `224` Cryptographic Elections | `16` Native Docs / Slides / Sheets | `6` Flagship MJ Workflows |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| Unified MemberJunction 6.3 platform | `0` orphans across 4 FK tiers | `3,279` People · `641` Orgs · `$3.19M+` Orders | `5,373` ballots with SHA-256 rolls | `10,763` doc words · `390` live sheet formulas | Live `Data Explorer` + `Sage` AI tools |
+| Unified MemberJunction 6.3 platform | `0` orphans across 4 FK tiers | `3,279` People · `641` Orgs · `$3.19M+` Orders | `5,373` ballots with SHA-256 rolls | `10,763` doc words · `390` live sheet formulas | `MC-1`–`MC-6` Flows · `127` SQL Queries |
 
 ---
 
@@ -29,10 +29,10 @@
 
 Every capability below is running **live** on the International Cheese Federation workspace (`1440×900 @2x` HiDPI, signed in as ICF Executive Director *Claire Dubois*):
 
-| Unified Inbox & Deterministic Front Door (`Inbox`) | Workflow Studio & Docked `Agent Manager` (`Workflows`) |
+| Unified Inbox & Deterministic Front Door (`Inbox`) | Flagship ICF Workflows Studio (`MC-1`–`MC-6`) |
 | :---: | :---: |
-| ![ICF Unified Inbox Front Door — Claire & Lukas Brenner](docs/images/guide/30-unified-inbox-front-door-claire.png) | ![ICF Workflow Studio Orthogonal Canvas & Agent Manager](docs/images/guide/31-workflow-studio-orthogonal-canvas.png) |
-| Multi-channel Email/Teams/Slack/Spaces, `MJ: User Views`, Front Door discrepancy badges, docked record cards & pluggable actions | Obstacle-avoiding orthogonal connectors (`@memberjunction/diagram-core`), Basic/Pro toggle & docked `Agent Manager` co-editing |
+| ![ICF Unified Inbox Front Door — Claire & Lukas Brenner](docs/images/guide/30-unified-inbox-front-door-claire.png) | ![ICF Platinum Sponsor Renewal & Pavilion Lifecycle in Workflow Studio](docs/images/guide/31-workflow-studio-orthogonal-canvas.png) |
+| Multi-channel Email/Teams/Slack/Spaces, `MJ: User Views`, Front Door discrepancy badges, docked record cards & pluggable actions | Six shipped ICF Flow workflows ([`docs/WORKFLOWS_SHOWCASE_GUIDE.md`](docs/WORKFLOWS_SHOWCASE_GUIDE.md)) with orthogonal routing, `Decision`/`Human`/`Wait`/`ForEach` steps & `$0.00` Safe Preview |
 
 | Elevated MJ Docs Studio & Live Blocks (`Library`) | Elevated MJ Sheets Studio & Inline AI Suggestions (`Library`) |
 | :---: | :---: |
@@ -49,7 +49,7 @@ Every capability below is running **live** on the International Cheese Federatio
 | ![ICF Nonprofit 2x OpEx Reserves Policy & Multi-Company Forecast](docs/images/guide/35-fpna-reserves-policy-and-board-pack.png) | ![Responsive Split Drawer beside Library](docs/images/guide/34-docs-sheets-split-drawer-and-frozen.png) |
 | Consolidated `ICF-HQ` / `ICF-EU` / `ICF-LAB` cash forecast (`$1.22M`), `$703K` `2× OpEx` reserve floor & 1-click `Board Pack` | Side-by-side Split Drawer editing with Brand Kit masthead, `Read / Write / Suggest` & HMAC-SHA256 frozen snapshots |
 
-*See full narrative walkthroughs (plus Safe Preview `Test Run` & Unified Library Hub) in [Chapter 8](docs/SHOWCASE_GUIDE.md#chapter-8--native-knowledge-artifacts-research-reports-mj-docs-board-decks-mj-slides--live-financial-workbooks-mj-sheets) & [Chapter 9](docs/SHOWCASE_GUIDE.md#chapter-9--unified-inbox-workflow-studio-core-analytical-charts-split-drawers-fpa-reserves-policy--slides-presenter-view).*
+*See full narrative walkthroughs (plus all 6 flagship ICF MJ Workflows `MC-1`–`MC-6`, Safe Preview `Test Run` & Unified Library Hub) in [Workflows Showcase Guide](docs/WORKFLOWS_SHOWCASE_GUIDE.md), [Chapter 8](docs/SHOWCASE_GUIDE.md#chapter-8--native-knowledge-artifacts-research-reports-mj-docs-board-decks-mj-slides--live-financial-workbooks-mj-sheets) & [Chapter 9](docs/SHOWCASE_GUIDE.md#chapter-9--unified-inbox-workflow-studio-core-analytical-charts-split-drawers-fpa-reserves-policy--slides-presenter-view).*
 
 ---
 
@@ -352,7 +352,7 @@ More Cheese follows MemberJunction's **Publish-Then-No-Breaking-Changes Policy**
    NODE_OPTIONS=--max-old-space-size=16384 npx mj sync push --dir ./metadata --format=json
    ```
 
-> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds ML training pipelines, record processes, showcase views and 16 native MJ Docs, Slides and Sheets artifacts.
+> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds **6 flagship ICF MJ Flow workflows (`MC-1`–`MC-6`)**, 7 Nunjucks workflow prompt templates, 2 scheduled workflow jobs, ML training pipelines, record processes, showcase views and 16 native MJ Docs, Slides and Sheets artifacts.
 
 ### 📊 Role dashboards, local components and saved views (`config/`)
 

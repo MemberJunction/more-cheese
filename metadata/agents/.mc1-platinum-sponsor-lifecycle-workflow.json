@@ -1,0 +1,320 @@
+[
+  {
+    "primaryKey": {
+      "ID": "BF6BCAF3-DAF5-424B-BE0D-4B3A59F13A0C"
+    },
+    "fields": {
+      "Name": "ICF: Platinum Sponsor Renewal & Pavilion Lifecycle",
+      "CategoryID": "@lookup:MJ: AI Agent Categories.Name=ICF Sponsorship and Revenue",
+      "Description": "Flagship MC-1 cross-app ICF workflow spanning Sales, AI Prompt, Decision branching, CEO Human approval (BizAppsTasks), Orders invoicing, and World Cheese Cup Collaboration Space publishing. Grounded in Alpine Vat & Curd Systems (ICF-SPN-2026-001, $85K) and Fromagerie Saint-Clair (Henri Dubois, $48K).",
+      "TypeID": "@lookup:MJ: AI Agent Types.Name=Flow",
+      "Status": "Active",
+      "InvocationMode": "Any",
+      "ExecutionOrder": 0,
+      "ExposeAsAction": false,
+      "IconClass": "fa-solid fa-handshake"
+    },
+    "relatedEntities": {
+      "MJ: AI Agent Prompts": [],
+      "MJ: AI Agent Steps": [
+        {
+          "primaryKey": {
+            "ID": "719E11C2-EB25-4128-96A0-5DC28A2BC289"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Load Sponsor Deal Context",
+            "Description": "Queries active ICF corporate sponsorship deals (such as ICF-SPN-2026-001 Alpine Vat & Curd Systems $85K and Fromagerie Saint-Clair Keynote Pavilion) from MJ_BizApps_Sales: Deals.",
+            "StartingStep": true,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Get Records",
+            "ActionInputMapping": {
+              "EntityName": "MJ_BizApps_Sales: Deals",
+              "Filter": "DealNumber = 'ICF-SPN-2026-001' OR Amount >= 40000",
+              "OrderBy": "Amount DESC",
+              "MaxRows": 5,
+              "IncludeCount": true
+            },
+            "ActionOutputMapping": {
+              "Records": "sponsorDeals",
+              "TotalCount": "sponsorDealCount"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 60,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "1A35A465-C7AF-4960-806A-3CE17D64F976"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Draft Sponsor ROI and Pavilion Brief&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Deal loaded"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "55152A09-296B-42EA-A16C-21E79E2FF640"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Draft Sponsor ROI and Pavilion Brief",
+            "Description": "Synthesizes sponsorship commitment economics, World Cheese Cup 2026 pavilion deliverables, and an announcement draft for ICF leadership.",
+            "StartingStep": false,
+            "StepType": "Prompt",
+            "PromptID": "@lookup:MJ: AI Prompts.Name=ICF Workflow: Sponsor ROI and Renewal Brief",
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 256,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "8605D5FD-9C37-422C-8A45-7AFD5605EFFF"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Classify Sponsorship Tier&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Brief ready"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "72D0DE88-E5C8-4D99-B3FD-25AF48D24650"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Classify Sponsorship Tier",
+            "Description": "Native MJ Decision step routing $50K+ Platinum and Keynote Pavilion renewals to CEO Marguerite Ashdown while fast-tracking standard tier sponsorships.",
+            "StartingStep": false,
+            "StepType": "Decision",
+            "PromptID": "@lookup:MJ: AI Prompts.Name=Default Decision",
+            "Configuration": {
+              "key": "sponsorTier",
+              "state": "payload",
+              "questions": {
+                "tier": {
+                  "kind": "Choice",
+                  "instructions": "Determine whether this ICF sponsorship deal requires CEO executive sign-off ($50,000+ commitment or Platinum/Keynote Pavilion rights) or qualifies for standard tier renewal processing.",
+                  "options": [
+                    {
+                      "value": "platinum_exec",
+                      "description": "Commitment of $50,000 or more, or Platinum/Keynote Pavilion rights requiring CEO Marguerite Ashdown approval."
+                    },
+                    {
+                      "value": "standard_sponsor",
+                      "description": "Standard sponsorship renewal under $50,000 eligible for direct invoicing without executive gate."
+                    }
+                  ],
+                  "minConfidence": 0.7
+                }
+              }
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 452,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "8EDDADED-D086-4E14-9B29-449DB5DE5000"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=CEO Pavilion Approval&AgentID=@parent:AgentID",
+                  "Condition": "decisions.sponsorTier.tier.value === 'platinum_exec'",
+                  "Priority": 200,
+                  "Description": "Platinum ($50K+)"
+                }
+              },
+              {
+                "primaryKey": {
+                  "ID": "5BB4CDF3-BFDA-4DEB-B642-0E693DE4D8E7"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Log Standard Renewal Activity&AgentID=@parent:AgentID",
+                  "Condition": "decisions.sponsorTier.tier.value === 'standard_sponsor'",
+                  "Priority": 100,
+                  "Description": "Standard tier"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "32387327-7DE7-4898-BB2F-35939E235A1D"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "CEO Pavilion Approval",
+            "Description": "Review the Platinum/Keynote sponsorship ROI brief and World Cheese Cup 2026 pavilion footprint for Marguerite Ashdown's executive sign-off before invoicing and Collaboration Space release.",
+            "StartingStep": false,
+            "StepType": "Human",
+            "Configuration": {
+              "provider": "BizAppsTasks",
+              "assignToUserID": "C5045DB1-5FA7-5B3F-820E-2F9A9355643B",
+              "expiresInHours": 48
+            },
+            "Status": "Active",
+            "PositionX": 160,
+            "PositionY": 648,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "2B7ED82A-25DD-418F-A11B-11BB81B97FE6"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Generate Sponsor Invoice&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "CEO approved"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "A4F9BCC7-8B12-4C06-907D-34BA923CB59C"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Log Standard Renewal Activity",
+            "Description": "Records an audit activity on the sponsorship deal via Common.LogActivity when standard-tier pricing clears automatically.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Common.LogActivity",
+            "ActionInputMapping": {
+              "TypeCode": "SponsorshipRenewal",
+              "Title": "ICF Standard Sponsorship Renewal Cleared",
+              "Description": "payload.executiveSummary",
+              "EntityName": "MJ_BizApps_Sales: Deals",
+              "RecordID": "payload.dealId"
+            },
+            "ActionOutputMapping": {
+              "ActivityID": "renewalActivityId"
+            },
+            "Status": "Active",
+            "PositionX": 680,
+            "PositionY": 648,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "53A66000-9E9A-4E62-B4EB-F9AAC49C17CB"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Generate Sponsor Invoice&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Activity logged"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "6E6BC9CA-53B2-4828-9E8D-FEA9A2E57800"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Generate Sponsor Invoice",
+            "Description": "Generates the ICF corporate sponsorship deposit/installment invoice via bizapps-orders while keeping pricing and GL posting invariants strictly compiled.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Generate Invoice",
+            "Configuration": {
+              "joinMode": "Any"
+            },
+            "ActionInputMapping": {
+              "OrderID": "payload.orderId",
+              "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+              "Format": "HTML"
+            },
+            "ActionOutputMapping": {
+              "Invoices": "generatedInvoices",
+              "DocumentCount": "invoiceDocumentCount"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 844,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "070F2385-1348-4280-972E-C0C04A01A0C8"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Publish WCC Pavilion Brief&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Invoice ready"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "E173E469-09E0-4806-93FB-AE09D12CE882"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Publish WCC Pavilion Brief",
+            "Description": "Unlocks World Cheese Cup 2026 pavilion coordination by posting the approved sponsor brief to the Awards & Competition Collaboration Space.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Collaboration: Publish Shared Space Update",
+            "ActionInputMapping": {
+              "SpaceID": "payload.pavilionSpaceId",
+              "DeliveryPrincipalID": "payload.deliveryPrincipalId",
+              "Message": "payload.pavilionAnnouncement"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 1040,
+            "Width": 260,
+            "Height": 96
+          }
+        }
+      ]
+    }
+  }
+]

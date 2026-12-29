@@ -1,0 +1,45 @@
+[
+  {
+    "primaryKey": {
+      "ID": "034823F8-8D43-440C-A10A-6846A87A35CA"
+    },
+    "fields": {
+      "Name": "International Cheese Federation",
+      "Description": "Root category for flagship International Cheese Federation (More Cheese) operational workflows and specialist agents.",
+      "Status": "Active"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "F3EE5A43-ECAA-4C2D-AF20-B27D43EACADE"
+    },
+    "fields": {
+      "Name": "ICF Sponsorship and Revenue",
+      "Description": "Corporate sponsorship lifecycle, World Cheese Cup pavilion renewals, SOW legal redlines, and e-signature workflows.",
+      "ParentID": "@lookup:MJ: AI Agent Categories.Name=International Cheese Federation",
+      "Status": "Active"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "C56F162B-DEB2-4A1E-A9D6-555954E17AF1"
+    },
+    "fields": {
+      "Name": "ICF Treasury and Governance",
+      "Description": "Nonprofit 2x OpEx reserve sweeps, Monte Carlo liquidity stress-testing, and consolidated executive board pack workflows.",
+      "ParentID": "@lookup:MJ: AI Agent Categories.Name=International Cheese Federation",
+      "Status": "Active"
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "4C2EA68E-0C7D-4219-A0F4-5047C8BB0D39"
+    },
+    "fields": {
+      "Name": "ICF Membership and Operations",
+      "Description": "Artisan creamery accreditation, executive Unified Inbox VIP triage, and predictive at-risk member renewal rescue workflows.",
+      "ParentID": "@lookup:MJ: AI Agent Categories.Name=International Cheese Federation",
+      "Status": "Active"
+    }
+  }
+]

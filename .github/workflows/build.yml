@@ -102,3 +102,6 @@ jobs:
 
       - name: Validate Unified Inbox demo dataset, Server exports, packaging, and 5-source seeding
         run: npm run test:inbox
+
+      - name: Validate flagship ICF workflows, Server exports, and Safe Preview fixtures packaging
+        run: npm run test:workflows

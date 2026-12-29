@@ -1,0 +1,311 @@
+[
+  {
+    "primaryKey": {
+      "ID": "1DD17660-8A48-41AB-9756-54C60AF6A5E0"
+    },
+    "fields": {
+      "Name": "ICF: Artisan Member Accreditation & Onboarding",
+      "CategoryID": "@lookup:MJ: AI Agent Categories.Name=ICF Membership and Operations",
+      "Description": "Flagship MC-3 consumer onboarding workflow triggered from the ICF Membership Application form (BFB4B471-6EBF-5DA5-9337-0C7E85B21270). Invocation payload requires formResponseId and an applicant-scoped duesOrderFilter (if duesOrderFilter is omitted, verification fails closed to the dues follow-up task). Upserts the applicant Person, analyzes written responses, matches chapter/committee/certification via AI, creates the MoreCheese Member Profile, waits 72 hours for dues settlement, verifies the applicant's paid dues order, and sends the ICF Welcome Kit or raises a follow-up task.",
+      "TypeID": "@lookup:MJ: AI Agent Types.Name=Flow",
+      "Status": "Active",
+      "InvocationMode": "Any",
+      "ExecutionOrder": 0,
+      "ExposeAsAction": false,
+      "IconClass": "fa-solid fa-certificate"
+    },
+    "relatedEntities": {
+      "MJ: AI Agent Prompts": [],
+      "MJ: AI Agent Steps": [
+        {
+          "primaryKey": {
+            "ID": "C07D7244-5E60-4980-A3CC-E2B217573F1E"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Upsert Applicant Person",
+            "Description": "Creates or matches the applicant's Common: People record from the submitted ICF Membership Application form response.",
+            "StartingStep": true,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Forms: Upsert Respondent Person",
+            "ActionInputMapping": {
+              "FormResponseID": "payload.formResponseId"
+            },
+            "ActionOutputMapping": {
+              "PersonID": "applicantPersonId",
+              "Created": "applicantPersonCreated"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 60,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "333AC365-1EAC-4A18-8B4A-2699B0D71B38"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Analyze Application Responses&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Person matched"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "E900D272-27EE-40BD-9891-12617B4CC74F"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Analyze Application Responses",
+            "Description": "Extracts creamery production scale, milk focus, cheese styles, and certification goals from written application answers.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Forms: Analyze Written Responses",
+            "ActionInputMapping": {
+              "FormResponseID": "payload.formResponseId"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 256,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "22616214-9DFD-4440-BC02-4DAB6315E2D5"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Match Chapter and Committee&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Analyzed"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "70E5C410-6EE0-4A3C-8BF8-65E938950047"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Match Chapter and Committee",
+            "Description": "Recommends the canonical ICF regional chapter, technical committee (e.g., Food Safety or Raw-Milk Affineur), and starter certification pathway.",
+            "StartingStep": false,
+            "StepType": "Prompt",
+            "PromptID": "@lookup:MJ: AI Prompts.Name=ICF Workflow: Creamery Chapter and Committee Match",
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 452,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "1F41DBC0-23E4-4A29-88F6-635B89EF6646"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Create Member Profile&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Chapter matched"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "CF26E114-5A3E-4776-A9C1-41DFFF216B15"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Create Member Profile",
+            "Description": "Creates the applicant's MoreCheese: Member Profiles row using all required columns (PersonID, MemberNumber, JoinDate, Latitude, Longitude, Segment, Region, City, State, Country).",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Create Record",
+            "ActionInputMapping": {
+              "EntityName": "MoreCheese: Member Profiles",
+              "Fields": "payload.memberProfileFields"
+            },
+            "ActionOutputMapping": {
+              "PrimaryKey": "memberProfileId"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 648,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "F214BE8A-F892-4FBD-92D1-BE36EF54C44F"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Wait for Dues Settlement&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Profile saved"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "C0D078EA-2C35-436A-8918-0061FF98ADF2"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Wait for Dues Settlement",
+            "Description": "Durable 72-hour Wait timer allowing membership dues payment to settle in bizapps-orders before verifying access grants.",
+            "StartingStep": false,
+            "StepType": "Wait",
+            "Configuration": {
+              "durationSeconds": 259200
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 844,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "A261684E-A4EE-492A-8BA2-FC86BD252E5D"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Verify Dues Payment Status&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "72h elapsed"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "556BACD5-EC65-4D26-A878-449C9C9EB9A7"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Verify Dues Payment Status",
+            "Description": "Queries MJ_BizApps_Orders: Order Headers scoped strictly to this applicant's dues order filter (payload.duesOrderFilter) to verify whether membership dues have settled without triggering org-wide access cuts.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Get Records",
+            "ActionInputMapping": {
+              "EntityName": "MJ_BizApps_Orders: Order Headers",
+              "Filter": "payload.duesOrderFilter",
+              "MaxRows": 1,
+              "IncludeCount": true
+            },
+            "ActionOutputMapping": {
+              "Records": "applicantDuesOrders",
+              "TotalCount": "paidOrderCount"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 1040,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "4B4025F6-DEB0-4732-9B86-9F819EFEF346"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Send ICF Welcome Kit&AgentID=@parent:AgentID",
+                  "Condition": "payload.duesOrderFilter && payload.paidOrderCount > 0",
+                  "Priority": 200,
+                  "Description": "Dues paid"
+                }
+              },
+              {
+                "primaryKey": {
+                  "ID": "E04CD4B5-E234-4A9F-A17A-51ACB3A8EF2E"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Create Dues Follow-Up Task&AgentID=@parent:AgentID",
+                  "Condition": "!(payload.duesOrderFilter && payload.paidOrderCount > 0)",
+                  "Priority": 100,
+                  "Description": "Payment due"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "2E4D3831-2BE0-48D0-A21A-16E9A440561E"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Send ICF Welcome Kit",
+            "Description": "Dispatches the ICF onboarding confirmation email with regional chapter introduction, committee invitation, and Academy quickstart.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Forms: Send Confirmation Email",
+            "ActionInputMapping": {
+              "FormResponseID": "payload.formResponseId"
+            },
+            "Status": "Active",
+            "PositionX": 160,
+            "PositionY": 1236,
+            "Width": 260,
+            "Height": 96
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "03EE7C7A-F1B5-4D5C-8E26-2B08EA800462"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Create Dues Follow-Up Task",
+            "Description": "Creates a Member Onboarding follow-up task for ICF Membership Operations when dues remain unsettled after 72 hours.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Forms: Create Followup Task",
+            "ActionInputMapping": {
+              "FormResponseID": "payload.formResponseId",
+              "TaskTypeName": "Member Onboarding"
+            },
+            "Status": "Active",
+            "PositionX": 680,
+            "PositionY": 1236,
+            "Width": 260,
+            "Height": 96
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,397 @@
+[
+  {
+    "primaryKey": {
+      "ID": "D489843A-1A90-4330-BD33-6E2E34D0896B"
+    },
+    "fields": {
+      "Name": "ICF: Sponsor SOW Legal Redline & e-Signature",
+      "CategoryID": "@lookup:MJ: AI Agent Categories.Name=ICF Sponsorship and Revenue",
+      "Description": "Flagship MC-4 legal and signature pipeline spanning Contracts, AI clause redline review, Decision risk gating, Legal Counsel Human review, MJ eSignature envelope dispatch, durable External counter-sign wait, signed PDF archival, and Sales Contract-to-Order relinking. Grounded in GlacierChain (CTR-ICF-SPN-2026-003, $72K) and Normandie Starter Culture Labs (CTR-ICF-SPN-2026-002, $65K).",
+      "TypeID": "@lookup:MJ: AI Agent Types.Name=Flow",
+      "Status": "Active",
+      "InvocationMode": "Any",
+      "ExecutionOrder": 0,
+      "ExposeAsAction": false,
+      "IconClass": "fa-solid fa-file-signature"
+    },
+    "relatedEntities": {
+      "MJ: AI Agent Prompts": [],
+      "MJ: AI Agent Steps": [
+        {
+          "primaryKey": {
+            "ID": "2379398C-2796-41E9-A349-3668B6FE667C"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Load Sponsor SOW Contract",
+            "Description": "Loads the target ICF corporate sponsorship contract record (e.g. CTR-ICF-SPN-2026-003 GlacierChain Cold-Freight Logistics) from MJ_BizApps_Contracts: Contracts.",
+            "StartingStep": true,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Get Record",
+            "ActionInputMapping": {
+              "EntityName": "MJ_BizApps_Contracts: Contracts",
+              "PrimaryKey": "payload.contractPrimaryKey"
+            },
+            "ActionOutputMapping": {
+              "Record": "contractRecord"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 60,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "E4092F4D-883D-4EA6-AF4D-9F3C14D0332D"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=AI Redline and Clause Review&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "SOW loaded"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "E588D628-FCBD-4FB5-85A9-27F978152EFB"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "AI Redline and Clause Review",
+            "Description": "Compares the sponsor SOW terms and redline notes against ICF's baseline liability cap, IP licensing, exclusivity, and installment-payment standards.",
+            "StartingStep": false,
+            "StepType": "Prompt",
+            "PromptID": "@lookup:MJ: AI Prompts.Name=ICF Workflow: Sponsor SOW Redline and Clause Review",
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 256,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "82073C83-2438-44B7-AEAC-B3569789BC61"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Evaluate Legal Deviation Risk&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Clauses checked"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "FD4E1311-84AC-4043-B5A0-FCC2D988B904"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Evaluate Legal Deviation Risk",
+            "Description": "Native MJ Decision step separating standard ICF SOWs from agreements carrying material liability, IP, or category exclusivity redlines.",
+            "StartingStep": false,
+            "StepType": "Decision",
+            "PromptID": "@lookup:MJ: AI Prompts.Name=Default Decision",
+            "Configuration": {
+              "key": "legalRisk",
+              "state": "payload",
+              "questions": {
+                "deviation": {
+                  "kind": "Choice",
+                  "instructions": "Determine whether the reviewed ICF Sponsor SOW contains material non-standard liability, IP licensing, exclusivity, or payment deviations requiring Legal Counsel approval before e-Signature dispatch.",
+                  "options": [
+                    {
+                      "value": "material_deviation",
+                      "description": "Contains non-standard liability cap, IP rights, exclusivity, or payment deviations that Legal Counsel must approve."
+                    },
+                    {
+                      "value": "clean_standard",
+                      "description": "Conforms to standard ICF Sponsorship SOW terms and can proceed directly to e-Signature."
+                    }
+                  ],
+                  "minConfidence": 0.75
+                }
+              }
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 452,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "89A4AB99-343D-4EB3-ABCC-260F5D99C787"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Legal Counsel Redline Gate&AgentID=@parent:AgentID",
+                  "Condition": "decisions.legalRisk.deviation.value === 'material_deviation'",
+                  "Priority": 200,
+                  "Description": "Legal redline"
+                }
+              },
+              {
+                "primaryKey": {
+                  "ID": "5EA33BFE-DAD3-462C-B8E9-68DFE94F42E9"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Log Clean SOW Clearance&AgentID=@parent:AgentID",
+                  "Condition": "decisions.legalRisk.deviation.value === 'clean_standard'",
+                  "Priority": 100,
+                  "Description": "Standard SOW"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "24CE4BBA-2EED-4DFB-9DF2-E997ED994EBA"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Legal Counsel Redline Gate",
+            "Description": "Review flagged non-standard liability, IP licensing, or exclusivity redlines on this ICF Sponsorship SOW and approve counter-proposal language prior to e-Signature dispatch.",
+            "StartingStep": false,
+            "StepType": "Human",
+            "Configuration": {
+              "provider": "BizAppsTasks",
+              "assignToUserID": "C5045DB1-5FA7-5B3F-820E-2F9A9355643B",
+              "expiresInHours": 48
+            },
+            "Status": "Active",
+            "PositionX": 160,
+            "PositionY": 648,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "6C6BCC1F-29CA-415C-916E-A51BC407E4E3"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Dispatch e-Signature Envelope&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Redlines clear"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "699AD3BE-717F-437D-9D9C-50ADED3D7F74"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Log Clean SOW Clearance",
+            "Description": "Records standard-terms legal clearance on the contract via Common.LogActivity before sending the e-Signature envelope.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Common.LogActivity",
+            "ActionInputMapping": {
+              "TypeCode": "ContractClearance",
+              "Title": "Standard ICF SOW Cleared for e-Signature",
+              "Description": "payload.legalSummary",
+              "EntityName": "MJ_BizApps_Contracts: Contracts",
+              "RecordID": "payload.contractId"
+            },
+            "ActionOutputMapping": {
+              "ActivityID": "clearanceActivityId"
+            },
+            "Status": "Active",
+            "PositionX": 680,
+            "PositionY": 648,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "572D01C2-A192-48BC-BF46-BD4695134655"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Dispatch e-Signature Envelope&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Logged"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "760C3A4A-80EC-4A4E-B651-EE78379EF0C8"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Dispatch e-Signature Envelope",
+            "Description": "Dispatches the cleared sponsorship SOW envelope to sponsor and ICF executive signers through MJ's unified eSignature action. Invocation payload must supply signatureAccountId, contractEntityId, contractId, envelopeTitle, documents (base64 PDF), recipients, and signerMessage (see data/workflows/icf-preview-fixtures.json).",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Send Document for Signature",
+            "Configuration": {
+              "joinMode": "Any"
+            },
+            "ActionInputMapping": {
+              "SignatureAccountID": "payload.signatureAccountId",
+              "Title": "payload.envelopeTitle",
+              "Documents": "payload.documents",
+              "Recipients": "payload.recipients",
+              "Message": "payload.signerMessage",
+              "EntityID": "payload.contractEntityId",
+              "RecordID": "payload.contractId",
+              "SendImmediately": true
+            },
+            "ActionOutputMapping": {
+              "SignatureRequestID": "signatureRequestId",
+              "ExternalEnvelopeID": "externalEnvelopeId",
+              "Status": "signatureStatus"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 844,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "29BAB548-9C48-44D0-8FF4-6FA2348F2D7A"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Await Sponsor Counter-Sign&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Sent to sign"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "0FB00D09-B779-47AB-BB69-99EC5EE9BF1E"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Await Sponsor Counter-Sign",
+            "Description": "Durable External Signal wait suspended until the e-Signature provider callback confirms full counter-signature (7-day SLA window).",
+            "StartingStep": false,
+            "StepType": "External",
+            "Configuration": {
+              "domain": "esignature",
+              "ref": "SignatureRequest",
+              "correlationKey": "payload.signatureRequestId",
+              "expiresInHours": 168
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 1040,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "C1E8C122-19A3-407C-B98E-7F2A8991858D"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Download Executed SOW PDF&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Signed"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "3EC670DC-2A20-41CF-A17A-8CFC36265F46"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Download Executed SOW PDF",
+            "Description": "Retrieves the fully executed SOW PDF package from the e-Signature provider for archival.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Download Signed Document",
+            "ActionInputMapping": {
+              "SignatureRequestID": "payload.signatureRequestId"
+            },
+            "ActionOutputMapping": {
+              "Filename": "signedFilename",
+              "ContentType": "signedContentType"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 1236,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "0679B790-4909-41DB-B3C8-280259637EED"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Relink Contract and Order&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "PDF archived"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "1D48086F-3AA9-43CB-90DC-DB82EF59FCFD"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Relink Contract and Order",
+            "Description": "Runs bizapps-sales Relink Won Deal Orders To Contracts so the executed sponsorship agreement activates downstream billing schedules.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Relink Won Deal Orders To Contracts",
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 1432,
+            "Width": 260,
+            "Height": 96
+          }
+        }
+      ]
+    }
+  }
+]
