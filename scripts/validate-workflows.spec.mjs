@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  validateLibraryDiagramDocument,
   validateMoreCheeseWorkflows,
   validateNunjucksTemplateSyntax,
   validateWorkflowDiagramOverlay,
@@ -32,6 +33,10 @@ test('committed More Cheese workflows, Nunjucks templates, schedules, and Safe P
   assert.equal(result.summary.scheduledJobs, 2);
   assert.equal(result.summary.previewFixtures, 6);
   assert.equal(result.summary.templates, 7);
+  assert.equal(result.summary.libraryDiagrams, 3);
+  assert.equal(result.summary.libraryDiagramNodes, 34);
+  assert.equal(result.summary.libraryDiagramEdges, 34);
+  assert.equal(result.summary.libraryDiagramAnnotations, 10);
 });
 
 test('Nunjucks syntax validator catches unclosed tags, mismatched blocks, and nested delimiters', () => {
@@ -360,6 +365,7 @@ test('pure validateWorkflowDiagramOverlay helper and CLI exit status on clean vs
   assert.equal(okRun.status, 0, okRun.stderr);
   assert.match(okRun.stdout, /::notice::MORE_CHEESE_EXTRA_DENYLIST is not set/);
   assert.match(okRun.stdout, /6 TB diagram overlays, 18 phase groups, 12 annotations/);
+  assert.match(okRun.stdout, /3 Library Diagrams \(34 nodes, 34 edges, 10 annotations\)/);
 
   const badDir = makeTempFixtureTree((root) => {
     const wfPath = path.join(root, 'metadata', 'agents', '.mc1-platinum-sponsor-lifecycle-workflow.json');
@@ -373,5 +379,69 @@ test('pure validateWorkflowDiagramOverlay helper and CLI exit status on clean vs
     assert.match(failRun.stderr, /must define at least 3 shaded stage\/phase zone boxes/);
   } finally {
     fs.rmSync(badDir, { recursive: true, force: true });
+  }
+});
+
+test('Library Diagram validator rejects wrong SchemaVersion, dangling refs, hardcoded colors, verbose/1-word edge labels, personal data, and unlinked collection entries', () => {
+  const docPath = path.join(
+    REPO_ROOT,
+    'metadata',
+    'artifacts',
+    'diagrams',
+    'icf-world-cheese-cup-2026-operations-judging-flow.json',
+  );
+  const cleanDoc = JSON.parse(fs.readFileSync(docPath, 'utf8'));
+  const cleanRes = validateLibraryDiagramDocument(cleanDoc, 'wcc-clean');
+  assert.deepEqual(cleanRes.errors, []);
+
+  // Mutate a copy with multiple SchemaVersion 2 structural & visual violations
+  const broken = structuredClone(cleanDoc);
+  broken.SchemaVersion = 1;
+  broken.Groups[0].AccentColor = '#1E40AF';
+  broken.Edges[0].Label = 'Go';
+  broken.Edges[1].Label = 'This connector label is far too verbose for a clean visual pill on canvas';
+  broken.Edges[2].TargetNodeID = 'nonexistent-node';
+  broken.Nodes[0].LayerID = 'layer-notes'; // layer mismatch with parent group
+  broken.Annotations[0].Position = { X: 390, Y: 100 }; // overlaps node & group
+  const brokenRes = validateLibraryDiagramDocument(broken, 'wcc-broken');
+  assert.ok(brokenRes.errors.some((e) => e.includes('SchemaVersion must be integer 2')));
+  assert.ok(brokenRes.errors.some((e) => e.includes('hardcoded color value')));
+  assert.ok(brokenRes.errors.some((e) => e.includes('must contain at least 2 words')));
+  assert.ok(brokenRes.errors.some((e) => e.includes('exceeds 36 chars / 5 words')));
+  assert.ok(brokenRes.errors.some((e) => e.includes("dangling TargetNodeID 'nonexistent-node'")));
+  assert.ok(brokenRes.errors.some((e) => e.includes("must match parent Group")));
+  assert.ok(brokenRes.errors.some((e) => e.includes('overlaps node')));
+
+  // Tree-level test: hash mismatch, personal data leak, and missing collection link
+  const personalToken = 'Am' + 'ith';
+  const companyToken = 'Blue' + ' Cyp' + 'ress';
+  const dir = makeTempFixtureTree((root) => {
+    const diagFile = path.join(
+      root,
+      'metadata',
+      'artifacts',
+      'diagrams',
+      'icf-enterprise-architecture-creamery-data-model.json',
+    );
+    const d = JSON.parse(fs.readFileSync(diagFile, 'utf8'));
+    d.Annotations[0].Text = `Reviewed by ${personalToken} at ${companyToken}.`;
+    fs.writeFileSync(diagFile, JSON.stringify(d, null, 2));
+
+    const colsPath = path.join(root, 'metadata', 'collections', '.icf-library-collections.json');
+    const cols = JSON.parse(fs.readFileSync(colsPath, 'utf8'));
+    // Unlink Diagram 1 from ICF Executive Presentations
+    cols[1].relatedEntities['MJ: Collection Artifacts'] = cols[1].relatedEntities['MJ: Collection Artifacts'].filter(
+      (item) => item.fields.ArtifactID !== '57E3A056-60D5-42C7-9EE5-838CCD8FA5F6',
+    );
+    fs.writeFileSync(colsPath, JSON.stringify(cols, null, 2));
+  });
+  try {
+    const res = validateMoreCheeseWorkflows(dir);
+    assert.equal(res.valid, false);
+    assert.ok(res.errors.some((e) => e.includes('forbidden hardcoded personal/proprietary data')));
+    assert.ok(res.errors.some((e) => e.includes('ContentHash mismatch')));
+    assert.ok(res.errors.some((e) => e.includes('must be linked into metadata/collections/.icf-library-collections.json')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });

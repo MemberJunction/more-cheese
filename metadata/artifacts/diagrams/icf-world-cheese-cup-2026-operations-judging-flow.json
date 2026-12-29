@@ -1,0 +1,627 @@
+{
+  "SchemaVersion": 2,
+  "ID": "2f8c38d2-4869-428d-ae17-f8e6bccb1ff0",
+  "Title": "ICF World Cheese Cup 2026 — End-to-End Operations & Judging Flow",
+  "Description": "Vertical end-to-end operations and blind sensory judging blueprint for the 2026 International Cheese Federation World Cheese Cup in Madison, covering cold-chain intake, wax-sealed anonymization, 100-point rubric scoring, Grand Jury recalibration, and certified medal publication.",
+  "Direction": "vertical",
+  "DefaultRouting": "orthogonal",
+  "GridSize": 20,
+  "Preset": "workflow",
+  "Theme": {
+    "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+    "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+    "Appearance": "system"
+  },
+  "Pages": [
+    {
+      "ID": "page-wcc-ops",
+      "Name": "Operations & Judging Flow",
+      "Order": 0,
+      "Size": { "Width": 1680, "Height": 1700 },
+      "BackgroundToken": "--mj-bg-canvas"
+    }
+  ],
+  "Layers": [
+    {
+      "ID": "layer-main",
+      "PageID": "page-wcc-ops",
+      "Name": "Phases, Steps & Routing",
+      "Order": 0,
+      "Visible": true,
+      "Locked": false
+    },
+    {
+      "ID": "layer-notes",
+      "PageID": "page-wcc-ops",
+      "Name": "Sticky Notes & KPI Callouts",
+      "Order": 1,
+      "Visible": true,
+      "Locked": false
+    }
+  ],
+  "Groups": [
+    {
+      "ID": "phase-intake",
+      "Kind": "group",
+      "Label": "1. Entry Intake & Cold-Chain Audit",
+      "Subtitle": "Receiving Dock · Thermal SLA <= 6.0 C",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 1,
+      "Position": { "X": 40, "Y": 40 },
+      "Size": { "Width": 1120, "Height": 340 },
+      "AccentColor": "var(--mj-status-info)",
+      "Orientation": "vertical",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "phase-blind-prep",
+      "Kind": "group",
+      "Label": "2. Blind Anonymization & Flight Staging",
+      "Subtitle": "Wax Sealing · Category Tempering",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 2,
+      "Position": { "X": 40, "Y": 420 },
+      "Size": { "Width": 1120, "Height": 340 },
+      "AccentColor": "var(--mj-brand-primary)",
+      "Orientation": "vertical",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "phase-sensory",
+      "Kind": "group",
+      "Label": "3. Sensory Panel Scoring & Grand Jury",
+      "Subtitle": "100-Point Rubric · Spread Arbitration",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 3,
+      "Position": { "X": 40, "Y": 800 },
+      "Size": { "Width": 1120, "Height": 380 },
+      "AccentColor": "var(--mj-status-warning)",
+      "Orientation": "vertical",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "phase-awards",
+      "Kind": "group",
+      "Label": "4. Medal Certification & Gala Publication",
+      "Subtitle": "Super Gold >= 96 · Space Archive",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 4,
+      "Position": { "X": 40, "Y": 1220 },
+      "Size": { "Width": 1120, "Height": 360 },
+      "AccentColor": "var(--mj-status-success)",
+      "Orientation": "vertical",
+      "Padding": 24,
+      "HeaderHeight": 40
+    }
+  ],
+  "Nodes": [
+    {
+      "ID": "wcc-start",
+      "Kind": "start-end",
+      "Type": "Intake",
+      "Label": "Creamery Entry Registration",
+      "Subtitle": "423 Global Wheels · Portal Intake",
+      "Description": "Artisan creameries submit entry dossiers, milk-type declarations, and batch lot numbers through the ICF competition portal.",
+      "Icon": "fa-solid fa-trophy",
+      "AccentColor": "var(--mj-brand-primary)",
+      "Status": "success",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 20,
+      "GroupID": "phase-intake",
+      "Position": { "X": 470, "Y": 100 },
+      "Size": { "Width": 260, "Height": 84 },
+      "Ports": [
+        { "ID": "wcc-start-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Entries", "Value": "423", "Tone": "brand" }
+      ]
+    },
+    {
+      "ID": "wcc-cold-chain",
+      "Kind": "decision",
+      "Type": "Decision",
+      "Label": "Cold-Chain & Lot Audit",
+      "Subtitle": "<= 6.0 C Transit & Aw Gate",
+      "Description": "Stewards inspect continuous thermal logger traces, packaging integrity, and ICF-STD-101 water-activity compliance.",
+      "Icon": "fa-solid fa-temperature-low",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "default",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 21,
+      "GroupID": "phase-intake",
+      "Position": { "X": 470, "Y": 244 },
+      "Size": { "Width": 260, "Height": 108 },
+      "Ports": [
+        { "ID": "wcc-cold-chain-top", "Direction": "input", "Side": "top" },
+        { "ID": "wcc-cold-chain-right", "Direction": "output", "Side": "right" },
+        { "ID": "wcc-cold-chain-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "SLA", "Value": "<= 6.0 C", "Tone": "info" }
+      ]
+    },
+    {
+      "ID": "wcc-quarantine",
+      "Kind": "manual-operation",
+      "Type": "Exception",
+      "Label": "Quarantine & Sample Hold",
+      "Subtitle": "Food Safety Steward Review",
+      "Description": "Holds wheels with thermal excursions above 7.5 C or damaged rinds for steward disposition and creamery notice.",
+      "Icon": "fa-solid fa-shield-halved",
+      "AccentColor": "var(--mj-status-error)",
+      "Status": "warning",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 22,
+      "GroupID": "phase-intake",
+      "Position": { "X": 890, "Y": 252 },
+      "Size": { "Width": 240, "Height": 92 },
+      "Ports": [
+        { "ID": "wcc-quarantine-left", "Direction": "input", "Side": "left" }
+      ],
+      "Badges": [
+        { "Label": "Lane", "Value": "Exception", "Tone": "error" }
+      ]
+    },
+    {
+      "ID": "wcc-anonymize",
+      "Kind": "subprocess",
+      "Type": "Subprocess",
+      "Label": "Blind Lot Coding & Wax Seal",
+      "Subtitle": "Strip Producer & Origin Labels",
+      "Description": "Replaces creamery labels with tamper-evident blind lot IDs sealed in the ICF vault until final medal certification.",
+      "Icon": "fa-solid fa-eye-slash",
+      "AccentColor": "var(--mj-brand-primary)",
+      "Status": "default",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 23,
+      "GroupID": "phase-blind-prep",
+      "Position": { "X": 470, "Y": 480 },
+      "Size": { "Width": 260, "Height": 92 },
+      "Ports": [
+        { "ID": "wcc-anonymize-top", "Direction": "input", "Side": "top" },
+        { "ID": "wcc-anonymize-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Blind", "Value": "Sealed", "Tone": "brand" }
+      ]
+    },
+    {
+      "ID": "wcc-flight-stage",
+      "Kind": "process",
+      "Type": "Operations",
+      "Label": "Temper & Stage Flights",
+      "Subtitle": "Alpine · Bloomy · Washed · Blue",
+      "Description": "Tempers wheels to category-specific serving temperatures (14-18 C) and assigns balanced judging tables.",
+      "Icon": "fa-solid fa-layer-group",
+      "AccentColor": "var(--mj-status-info)",
+      "Status": "default",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 24,
+      "GroupID": "phase-blind-prep",
+      "Position": { "X": 470, "Y": 636 },
+      "Size": { "Width": 260, "Height": 92 },
+      "Ports": [
+        { "ID": "wcc-flight-stage-top", "Direction": "input", "Side": "top" },
+        { "ID": "wcc-flight-stage-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Flights", "Value": "28 Tables", "Tone": "info" }
+      ]
+    },
+    {
+      "ID": "wcc-panel-score",
+      "Kind": "subprocess",
+      "Type": "Judging",
+      "Label": "100-Point Blind Rubric Scoring",
+      "Subtitle": "Flavor 45 · Body 30 · Aroma 15 · Rind 10",
+      "Description": "Three calibrated judges independently score each wheel against the ICF sensory rubric and defect lexicon.",
+      "Icon": "fa-solid fa-clipboard-check",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "running",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 25,
+      "GroupID": "phase-sensory",
+      "Position": { "X": 470, "Y": 860 },
+      "Size": { "Width": 260, "Height": 92 },
+      "Ports": [
+        { "ID": "wcc-panel-score-top", "Direction": "input", "Side": "top" },
+        { "ID": "wcc-panel-score-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Scale", "Value": "100 pts", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "wcc-spread-gate",
+      "Kind": "decision",
+      "Type": "Decision",
+      "Label": "Judge Spread Check",
+      "Subtitle": "Delta <= 6 pts Across Panel?",
+      "Description": "Checks inter-judge score dispersion; spreads above 6 points trigger automatic Grand Jury recalibration.",
+      "Icon": "fa-solid fa-scale-balanced",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "default",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 26,
+      "GroupID": "phase-sensory",
+      "Position": { "X": 470, "Y": 1036 },
+      "Size": { "Width": 260, "Height": 108 },
+      "Ports": [
+        { "ID": "wcc-spread-gate-top", "Direction": "input", "Side": "top" },
+        { "ID": "wcc-spread-gate-left", "Direction": "output", "Side": "left" },
+        { "ID": "wcc-spread-gate-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Gate", "Value": "<= 6 pts", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "wcc-grand-jury",
+      "Kind": "manual-operation",
+      "Type": "Escalation",
+      "Label": "Grand Jury Recalibration",
+      "Subtitle": "Steward & GC-MS Arbitration",
+      "Description": "Senior Grand Jury re-tastes disputed wheels against reference proteolysis benchmarks and locks final consensus.",
+      "Icon": "fa-solid fa-gavel",
+      "AccentColor": "var(--mj-status-error)",
+      "Status": "default",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 27,
+      "GroupID": "phase-sensory",
+      "Position": { "X": 70, "Y": 1044 },
+      "Size": { "Width": 240, "Height": 92 },
+      "Ports": [
+        { "ID": "wcc-grand-jury-right", "Direction": "input", "Side": "right" },
+        { "ID": "wcc-grand-jury-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Panel", "Value": "Grand Jury", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "wcc-medal-tiers",
+      "Kind": "data",
+      "Type": "Calculation",
+      "Label": "Compute Medal Standings",
+      "Subtitle": "Super Gold >= 96 · Gold >= 92",
+      "Description": "Applies verified category thresholds to assign Super Gold, Gold, Silver, and Bronze tiers across all flights.",
+      "Icon": "fa-solid fa-medal",
+      "AccentColor": "var(--mj-status-success)",
+      "Status": "default",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 28,
+      "GroupID": "phase-awards",
+      "Position": { "X": 470, "Y": 1280 },
+      "Size": { "Width": 260, "Height": 92 },
+      "Ports": [
+        { "ID": "wcc-medal-tiers-top", "Direction": "input", "Side": "top" },
+        { "ID": "wcc-medal-tiers-left", "Direction": "input", "Side": "left" },
+        { "ID": "wcc-medal-tiers-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Tiers", "Value": "4 Levels", "Tone": "success" }
+      ]
+    },
+    {
+      "ID": "wcc-publish",
+      "Kind": "start-end",
+      "Type": "Publication",
+      "Label": "Certify & Publish Winners",
+      "Subtitle": "ICF Gala & Awards Space",
+      "Description": "Unseals producer lot codes after Chair certification and publishes official medalists to the ICF Awards Space.",
+      "Icon": "fa-solid fa-award",
+      "AccentColor": "var(--mj-status-success)",
+      "Status": "success",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 29,
+      "GroupID": "phase-awards",
+      "Position": { "X": 470, "Y": 1460 },
+      "Size": { "Width": 260, "Height": 84 },
+      "Ports": [
+        { "ID": "wcc-publish-top", "Direction": "input", "Side": "top" }
+      ],
+      "Badges": [
+        { "Label": "Status", "Value": "Certified", "Tone": "success" }
+      ]
+    }
+  ],
+  "Edges": [
+    {
+      "ID": "e-wcc-1",
+      "SourceNodeID": "wcc-start",
+      "SourcePortID": "wcc-start-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "wcc-cold-chain",
+      "TargetPortID": "wcc-cold-chain-top",
+      "TargetSide": "top",
+      "Label": "Lot received",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-info)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 10
+    },
+    {
+      "ID": "e-wcc-2",
+      "SourceNodeID": "wcc-cold-chain",
+      "SourcePortID": "wcc-cold-chain-right",
+      "SourceSide": "right",
+      "TargetNodeID": "wcc-quarantine",
+      "TargetPortID": "wcc-quarantine-left",
+      "TargetSide": "left",
+      "Label": "Temp excursion",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-error)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 11
+    },
+    {
+      "ID": "e-wcc-3",
+      "SourceNodeID": "wcc-cold-chain",
+      "SourcePortID": "wcc-cold-chain-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "wcc-anonymize",
+      "TargetPortID": "wcc-anonymize-top",
+      "TargetSide": "top",
+      "Label": "Cold chain cleared",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-primary)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 12
+    },
+    {
+      "ID": "e-wcc-4",
+      "SourceNodeID": "wcc-anonymize",
+      "SourcePortID": "wcc-anonymize-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "wcc-flight-stage",
+      "TargetPortID": "wcc-flight-stage-top",
+      "TargetSide": "top",
+      "Label": "Blind code sealed",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-primary)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 13
+    },
+    {
+      "ID": "e-wcc-5",
+      "SourceNodeID": "wcc-flight-stage",
+      "SourcePortID": "wcc-flight-stage-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "wcc-panel-score",
+      "TargetPortID": "wcc-panel-score-top",
+      "TargetSide": "top",
+      "Label": "Flight tempered",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-warning)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 14
+    },
+    {
+      "ID": "e-wcc-6",
+      "SourceNodeID": "wcc-panel-score",
+      "SourcePortID": "wcc-panel-score-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "wcc-spread-gate",
+      "TargetPortID": "wcc-spread-gate-top",
+      "TargetSide": "top",
+      "Label": "Scores tallied",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-warning)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 15
+    },
+    {
+      "ID": "e-wcc-7",
+      "SourceNodeID": "wcc-spread-gate",
+      "SourcePortID": "wcc-spread-gate-left",
+      "SourceSide": "left",
+      "TargetNodeID": "wcc-grand-jury",
+      "TargetPortID": "wcc-grand-jury-right",
+      "TargetSide": "right",
+      "Label": "Spread above 6",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-error)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 16
+    },
+    {
+      "ID": "e-wcc-8",
+      "SourceNodeID": "wcc-grand-jury",
+      "SourcePortID": "wcc-grand-jury-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "wcc-medal-tiers",
+      "TargetPortID": "wcc-medal-tiers-left",
+      "TargetSide": "left",
+      "Label": "Jury score locked",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-success)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 17
+    },
+    {
+      "ID": "e-wcc-9",
+      "SourceNodeID": "wcc-spread-gate",
+      "SourcePortID": "wcc-spread-gate-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "wcc-medal-tiers",
+      "TargetPortID": "wcc-medal-tiers-top",
+      "TargetSide": "top",
+      "Label": "Consensus reached",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-success)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 18
+    },
+    {
+      "ID": "e-wcc-10",
+      "SourceNodeID": "wcc-medal-tiers",
+      "SourcePortID": "wcc-medal-tiers-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "wcc-publish",
+      "TargetPortID": "wcc-publish-top",
+      "TargetSide": "top",
+      "Label": "Medals verified",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-success)",
+      "EndMarker": "arrow",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-main",
+      "ZIndex": 19
+    }
+  ],
+  "Annotations": [
+    {
+      "ID": "ann-wcc-kpi-medals",
+      "Kind": "callout",
+      "Text": "KPI: 423 WCC Entries Across 4 Styles",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-notes",
+      "ZIndex": 30,
+      "Position": { "X": 1220, "Y": 100 },
+      "Size": { "Width": 420, "Height": 136 },
+      "Tone": "brand",
+      "Anchor": {
+        "Kind": "group",
+        "PageID": "page-wcc-ops",
+        "ElementID": "phase-intake"
+      },
+      "Card": {
+        "Kind": "EntityView",
+        "ViewID": "3B32517C-E293-4609-99BF-BAB782D9A516",
+        "EntityName": "MoreCheese: Competition Entries",
+        "ValueField": "Result",
+        "Display": "kpi"
+      }
+    },
+    {
+      "ID": "ann-wcc-kpi-ledger",
+      "Kind": "callout",
+      "Text": "Ledger: WCC 2026 Flight Scoring (83 Formulas)",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-notes",
+      "ZIndex": 31,
+      "Position": { "X": 1220, "Y": 480 },
+      "Size": { "Width": 420, "Height": 136 },
+      "Tone": "info",
+      "Anchor": {
+        "Kind": "node",
+        "PageID": "page-wcc-ops",
+        "ElementID": "wcc-anonymize"
+      },
+      "Card": {
+        "Kind": "Artifact",
+        "ArtifactID": "C10F0003-1CF0-454E-A003-000000000003",
+        "VersionID": "C10F0003-1CF0-454E-B003-000000000003",
+        "Display": "preview"
+      }
+    },
+    {
+      "ID": "ann-wcc-sticky-blind",
+      "Kind": "sticky",
+      "Text": "Blind Audit: Claire Dubois & Wei-Lin Tsai",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-notes",
+      "ZIndex": 32,
+      "Position": { "X": 1220, "Y": 880 },
+      "Size": { "Width": 420, "Height": 136 },
+      "Tone": "warning",
+      "Anchor": {
+        "Kind": "node",
+        "PageID": "page-wcc-ops",
+        "ElementID": "wcc-spread-gate"
+      }
+    },
+    {
+      "ID": "ann-wcc-callout-lexicon",
+      "Kind": "callout",
+      "Text": "Standard: ICF-RES-2026-05 Sensory Lexicon",
+      "PageID": "page-wcc-ops",
+      "LayerID": "layer-notes",
+      "ZIndex": 33,
+      "Position": { "X": 1220, "Y": 1280 },
+      "Size": { "Width": 420, "Height": 136 },
+      "Tone": "success",
+      "Anchor": {
+        "Kind": "node",
+        "PageID": "page-wcc-ops",
+        "ElementID": "wcc-publish"
+      },
+      "Card": {
+        "Kind": "Artifact",
+        "ArtifactID": "C10F0001-1CF0-4D0C-A005-000000000005",
+        "VersionID": "C10F0001-1CF0-4D0C-B005-000000000005",
+        "Display": "link"
+      }
+    }
+  ],
+  "SemanticModel": {
+    "Kind": "flowchart",
+    "Directions": {
+      "phase-intake": "TB",
+      "phase-blind-prep": "TB",
+      "phase-sensory": "TB",
+      "phase-awards": "TB"
+    }
+  },
+  "Metadata": {
+    "Domain": "World Cheese Cup Operations",
+    "Organization": "International Cheese Federation (ICF)",
+    "FixtureMode": "SyntheticICF"
+  }
+}

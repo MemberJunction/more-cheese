@@ -31,8 +31,14 @@
  *     `data/inbox/`, and `metadata/record-processes/`.
  *  8. Strict ICF public-cleanliness hygiene (zero personal/proprietary strings, emails, or
  *     competitor branding).
+ *  9. ICF Library Diagram artifacts (`metadata/artifacts/.diagrams.json` + `metadata/artifacts/diagrams/*.json`):
+ *     valid SchemaVersion 2 `DiagramDocument` structure (§2.3), semantic MJ tokens only, valid
+ *     UUIDs & collection links in `metadata/collections/.icf-library-collections.json`, exact
+ *     SHA-256 `ContentHash` / `ContentSizeBytes`, non-overlapping geometry, crisp 2–5 word edge
+ *     labels, and zero personal data or third-party branding.
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -73,6 +79,41 @@ const CRON_6_FIELD_REGEX = /^(\S+\s+){5}\S+$/;
 const NON_ICF_EMAIL_REGEX = /\b[A-Za-z0-9._%+-]+@(?!morecheese\.(?:example|org)\b|lakemail\.example\b|quillpost\.example\b|mailhaven\.example\b|postfield\.example\b|bluebarn\.example\b|alpinevat\.example\b|normandieculture\.example\b|glacierchain\.example\b|reedmeredairysystems\.example\b|verhoevendaughtersfine\.example\b|fernholtdairy\.example\b|nowhere\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi;
 const SECRET_MARKER_REGEX = /\b(client-secret|sk-proj-[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/gi;
 const FORBIDDEN_BRANDING_REGEX = new RegExp(`\\b(${['vis' + 'io', 'lucid' + 'chart'].join('|')})\\b`, 'gi');
+const FORBIDDEN_PERSONAL_DATA_REGEX = new RegExp(`\\b(${['am' + 'ith', 'blue' + '\\s+cyp' + 'ress'].join('|')})\\b`, 'gi');
+const LIBRARY_DIAGRAM_MIN_COUNT = 3;
+const LIBRARY_DIAGRAM_MIN_EDGE_WORDS = 2;
+const LIBRARY_DIAGRAM_MAX_EDGE_WORDS = 5;
+const LIBRARY_DIAGRAM_MAX_EDGE_LENGTH = 36;
+const LIBRARY_DIAGRAM_SHAPES = new Set([
+  'process',
+  'decision',
+  'start-end',
+  'database',
+  'note',
+  'swimlane',
+  'group',
+  'subprocess',
+  'data',
+  'document',
+  'actor',
+  'manual-operation',
+  'sticky',
+  'callout',
+  'page-reference',
+  'lifeline',
+  'table',
+  'card',
+  'custom',
+]);
+const LIBRARY_DIAGRAM_DIRECTIONS = new Set(['vertical', 'horizontal']);
+const LIBRARY_DIAGRAM_PRESETS = new Set(['workflow', 'lifecycle', 'sequence', 'dataflow']);
+const LIBRARY_DIAGRAM_SIDES = new Set(['left', 'right', 'top', 'bottom', 'auto']);
+const LIBRARY_DIAGRAM_LINE_STYLES = new Set(['solid', 'dashed', 'dotted']);
+const LIBRARY_DIAGRAM_CARDINALITIES = new Set(['zero-or-one', 'one', 'zero-or-many', 'one-or-many']);
+const LIBRARY_DIAGRAM_TONES = new Set(['neutral', 'brand', 'success', 'warning', 'error', 'info']);
+const LIBRARY_DIAGRAM_CARD_DISPLAYS = new Set(['kpi', 'summary', 'table']);
+const LIBRARY_DIAGRAM_SEMANTIC_KINDS = new Set(['flowchart', 'sequence', 'er', 'class', 'state']);
+const VAR_TOKEN_REGEX = /^var\(\s*(--[a-zA-Z0-9-]+)\s*\)$/;
 const HARDCODED_CSS_COLOR_FUNC_REGEX = /\b(?:rgba?|hsla?|hwb|oklab|oklch|lab|lch|color|color-mix|light-dark)\s*\(/i;
 const HARDCODED_HEX_ANY_REGEX = /(?:^|[^A-Za-z0-9_-])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?=$|[^A-Za-z0-9_-])/;
 const HARDCODED_HEX_LONG_REGEX = /(?:^|[^A-Za-z0-9_-])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?=$|[^A-Za-z0-9_-])/;
@@ -366,6 +407,10 @@ function checkCleanliness(text, label, errors) {
   const brandingMatches = text.match(FORBIDDEN_BRANDING_REGEX);
   if (brandingMatches && brandingMatches.length > 0) {
     errors.push(`${label}: forbidden third-party branding detected: ${[...new Set(brandingMatches)].join(', ')}`);
+  }
+  const personalMatches = text.match(FORBIDDEN_PERSONAL_DATA_REGEX);
+  if (personalMatches && personalMatches.length > 0) {
+    errors.push(`${label}: forbidden hardcoded personal/proprietary data detected: ${[...new Set(personalMatches)].join(', ')}`);
   }
   const extraDenylist = buildExtraDenylistRegex();
   if (extraDenylist) {
@@ -852,6 +897,633 @@ export function validateWorkflowDiagramOverlay(row, steps, label = 'workflow') {
     groupCount: isPlainObject(groupsMap) ? Object.keys(groupsMap).length : 0,
     annotationCount: isPlainObject(annotationsMap) ? Object.keys(annotationsMap).length : 0,
   };
+}
+
+function isAllowedVarToken(val) {
+  if (typeof val !== 'string') return false;
+  const m = VAR_TOKEN_REGEX.exec(val.trim());
+  return Boolean(m && ALLOWED_SEMANTIC_THEME_TOKENS.has(m[1]));
+}
+
+function validateDiagramCardRef(card, ctx, errors) {
+  if (!isPlainObject(card)) {
+    errors.push(`${ctx}: Card must be an object`);
+    return;
+  }
+  if (card.Kind === 'EntityView') {
+    if (!UUID_REGEX.test(String(card.ViewID ?? ''))) errors.push(`${ctx}: EntityView Card requires valid UUID ViewID`);
+    if (typeof card.EntityName !== 'string' || !card.EntityName.trim()) errors.push(`${ctx}: EntityView Card requires EntityName`);
+    if (!LIBRARY_DIAGRAM_CARD_DISPLAYS.has(card.Display)) errors.push(`${ctx}: invalid EntityView Card Display '${card.Display}'`);
+  } else if (card.Kind === 'SavedQuery') {
+    if (!UUID_REGEX.test(String(card.QueryID ?? ''))) errors.push(`${ctx}: SavedQuery Card requires valid UUID QueryID`);
+    if (!LIBRARY_DIAGRAM_CARD_DISPLAYS.has(card.Display)) errors.push(`${ctx}: invalid SavedQuery Card Display '${card.Display}'`);
+  } else if (card.Kind === 'Artifact') {
+    if (!UUID_REGEX.test(String(card.ArtifactID ?? ''))) errors.push(`${ctx}: Artifact Card requires valid UUID ArtifactID`);
+    if (card.VersionID !== undefined && !UUID_REGEX.test(String(card.VersionID))) {
+      errors.push(`${ctx}: Artifact Card VersionID must be a valid UUID`);
+    }
+    if (card.Display !== 'link' && card.Display !== 'preview') {
+      errors.push(`${ctx}: invalid Artifact Card Display '${card.Display}'`);
+    }
+  } else {
+    errors.push(`${ctx}: unsupported Card.Kind '${card.Kind}'`);
+  }
+}
+
+/**
+ * Validates a SchemaVersion 2 native `DiagramDocument` (§2.3) stored in `metadata/artifacts/diagrams/*.json`.
+ */
+export function validateLibraryDiagramDocument(doc, label = 'diagram') {
+  const errors = [];
+  if (!isPlainObject(doc)) {
+    return { errors: [`${label}: DiagramDocument must be a JSON object`], nodeCount: 0, edgeCount: 0, groupCount: 0, annotationCount: 0 };
+  }
+
+  scanDiagramForHardcodedColors(doc, label, errors);
+
+  if (doc.SchemaVersion !== 2) {
+    errors.push(`${label}: SchemaVersion must be integer 2 (got ${JSON.stringify(doc.SchemaVersion)})`);
+  }
+  if (!LOWERCASE_UUID_REGEX.test(String(doc.ID ?? ''))) {
+    errors.push(`${label}: ID '${doc.ID}' must be a lowercase UUID`);
+  }
+  if (typeof doc.Title !== 'string' || !doc.Title.trim()) {
+    errors.push(`${label}: Title must be a non-empty string`);
+  }
+  if (typeof doc.Description !== 'string' || !doc.Description.trim()) {
+    errors.push(`${label}: Description must be a non-empty string`);
+  }
+  if (!LIBRARY_DIAGRAM_DIRECTIONS.has(doc.Direction)) {
+    errors.push(`${label}: Direction must be 'vertical' or 'horizontal' (got ${JSON.stringify(doc.Direction)})`);
+  }
+  if (!DIAGRAM_ROUTINGS.has(doc.DefaultRouting)) {
+    errors.push(`${label}: DefaultRouting must be orthogonal/curved/straight (got ${JSON.stringify(doc.DefaultRouting)})`);
+  }
+  if (doc.GridSize !== undefined && (!Number.isFinite(doc.GridSize) || doc.GridSize <= 0)) {
+    errors.push(`${label}: GridSize must be a positive finite number`);
+  }
+  if (doc.Preset !== undefined && !LIBRARY_DIAGRAM_PRESETS.has(doc.Preset)) {
+    errors.push(`${label}: invalid Preset '${doc.Preset}'`);
+  }
+
+  if (doc.Theme !== undefined) {
+    if (!isPlainObject(doc.Theme)) {
+      errors.push(`${label}.Theme: must be an object`);
+    } else {
+      if (!DIAGRAM_APPEARANCES.has(doc.Theme.Appearance)) {
+        errors.push(`${label}.Theme.Appearance: must be 'system', 'light', or 'dark'`);
+      }
+      if (doc.Theme.BrandKitID !== undefined && !LOWERCASE_UUID_REGEX.test(String(doc.Theme.BrandKitID))) {
+        errors.push(`${label}.Theme.BrandKitID: must be a lowercase UUID`);
+      }
+      if (doc.Theme.BrandKitVersionID !== undefined && !LOWERCASE_UUID_REGEX.test(String(doc.Theme.BrandKitVersionID))) {
+        errors.push(`${label}.Theme.BrandKitVersionID: must be a lowercase UUID`);
+      }
+    }
+  }
+
+  const allElementIds = new Set();
+  const registerElId = (idVal, ctx) => {
+    if (typeof idVal !== 'string' || !idVal.trim() || RESERVED_OBJECT_KEYS.has(idVal.trim())) {
+      errors.push(`${ctx}: invalid or missing ID`);
+      return null;
+    }
+    const key = idVal.trim();
+    if (allElementIds.has(key)) {
+      errors.push(`${ctx}: duplicate element ID '${key}'`);
+    } else {
+      allElementIds.add(key);
+    }
+    return key;
+  };
+
+  // Pages
+  const pageIds = new Set();
+  if (!Array.isArray(doc.Pages) || doc.Pages.length === 0) {
+    errors.push(`${label}.Pages: must declare at least 1 DiagramPage`);
+  } else {
+    doc.Pages.forEach((pg, i) => {
+      const ctx = `${label}.Pages[${i}]`;
+      if (!isPlainObject(pg)) {
+        errors.push(`${ctx}: must be an object`);
+        return;
+      }
+      const pid = registerElId(pg.ID, ctx);
+      if (pid) pageIds.add(pid);
+      if (typeof pg.Name !== 'string' || !pg.Name.trim()) errors.push(`${ctx}: Name is required`);
+      if (!Number.isFinite(pg.Order)) errors.push(`${ctx}: Order must be finite`);
+      if (pg.Size !== undefined && !isValidSize(pg.Size)) errors.push(`${ctx}: invalid Size`);
+      if (pg.BackgroundToken !== undefined && !ALLOWED_SEMANTIC_THEME_TOKENS.has(pg.BackgroundToken)) {
+        errors.push(`${ctx}: BackgroundToken '${pg.BackgroundToken}' must be an allowlisted semantic MJ design token`);
+      }
+    });
+  }
+
+  // Layers
+  const layerToPage = new Map();
+  const pagesWithLayers = new Set();
+  if (!Array.isArray(doc.Layers) || doc.Layers.length === 0) {
+    errors.push(`${label}.Layers: must declare at least 1 DiagramLayer`);
+  } else {
+    doc.Layers.forEach((ly, i) => {
+      const ctx = `${label}.Layers[${i}]`;
+      if (!isPlainObject(ly)) {
+        errors.push(`${ctx}: must be an object`);
+        return;
+      }
+      const lid = registerElId(ly.ID, ctx);
+      if (!pageIds.has(ly.PageID)) {
+        errors.push(`${ctx}: PageID '${ly.PageID}' does not exist in Pages`);
+      } else if (lid) {
+        layerToPage.set(lid, ly.PageID);
+        pagesWithLayers.add(ly.PageID);
+      }
+      if (typeof ly.Name !== 'string' || !ly.Name.trim()) errors.push(`${ctx}: Name is required`);
+      if (!Number.isFinite(ly.Order)) errors.push(`${ctx}: Order must be finite`);
+      if (typeof ly.Visible !== 'boolean' || typeof ly.Locked !== 'boolean') {
+        errors.push(`${ctx}: Visible and Locked must be booleans`);
+      }
+    });
+    for (const pid of pageIds) {
+      if (!pagesWithLayers.has(pid)) errors.push(`${label}.Layers: page '${pid}' has no layers`);
+    }
+  }
+
+  const checkPlacement = (item, ctx) => {
+    if (!pageIds.has(item.PageID)) {
+      errors.push(`${ctx}: invalid PageID '${item.PageID}'`);
+    } else if (layerToPage.get(item.LayerID) !== item.PageID) {
+      errors.push(`${ctx}: LayerID '${item.LayerID}' does not belong to PageID '${item.PageID}'`);
+    }
+  };
+
+  // Groups
+  const groupMap = new Map();
+  const groupBoxes = [];
+  if (!Array.isArray(doc.Groups)) {
+    errors.push(`${label}.Groups: must be an array`);
+  } else {
+    doc.Groups.forEach((grp, i) => {
+      const ctx = `${label}.Groups[${i}]`;
+      if (!isPlainObject(grp)) {
+        errors.push(`${ctx}: must be an object`);
+        return;
+      }
+      const gid = registerElId(grp.ID, ctx);
+      checkPlacement(grp, ctx);
+      if (!DIAGRAM_GROUP_KINDS.has(grp.Kind)) errors.push(`${ctx}: Kind must be 'group' or 'swimlane'`);
+      if (typeof grp.Label !== 'string' || !grp.Label.trim()) errors.push(`${ctx}: Label is required`);
+      if (!isValidPoint(grp.Position) || !isValidSize(grp.Size)) {
+        errors.push(`${ctx}: Position and positive Size are required`);
+      } else if (gid) {
+        const box = {
+          id: gid,
+          pageId: grp.PageID,
+          layerId: grp.LayerID,
+          parentId: grp.ParentGroupID ?? null,
+          PositionX: grp.Position.X,
+          PositionY: grp.Position.Y,
+          Width: grp.Size.Width,
+          Height: grp.Size.Height,
+        };
+        groupMap.set(gid, box);
+        groupBoxes.push(box);
+      }
+      if (grp.AccentColor !== undefined && !isAllowedVarToken(grp.AccentColor)) {
+        errors.push(`${ctx}: AccentColor '${grp.AccentColor}' must use var(--mj-...) semantic token`);
+      }
+    });
+    for (let i = 0; i < groupBoxes.length; i++) {
+      for (let j = i + 1; j < groupBoxes.length; j++) {
+        if (
+          groupBoxes[i].pageId === groupBoxes[j].pageId &&
+          groupBoxes[i].parentId === groupBoxes[j].parentId &&
+          rectanglesOverlap(groupBoxes[i], groupBoxes[j])
+        ) {
+          errors.push(`${label}.Groups: overlapping sibling groups '${groupBoxes[i].id}' and '${groupBoxes[j].id}'`);
+        }
+      }
+    }
+  }
+
+  // Nodes
+  const nodeMap = new Map();
+  const nodePorts = new Map();
+  const nodeBoxes = [];
+  if (!Array.isArray(doc.Nodes) || doc.Nodes.length === 0) {
+    errors.push(`${label}.Nodes: must contain at least 1 DiagramNode`);
+  } else {
+    doc.Nodes.forEach((nd, i) => {
+      const ctx = `${label}.Nodes[${i}]`;
+      if (!isPlainObject(nd)) {
+        errors.push(`${ctx}: must be an object`);
+        return;
+      }
+      const nid = registerElId(nd.ID, ctx);
+      checkPlacement(nd, ctx);
+      if (!LIBRARY_DIAGRAM_SHAPES.has(nd.Kind)) errors.push(`${ctx}: invalid Kind '${nd.Kind}'`);
+      if (typeof nd.Label !== 'string' || !nd.Label.trim()) errors.push(`${ctx}: Label is required`);
+      if (!isValidPoint(nd.Position) || !isValidSize(nd.Size)) {
+        errors.push(`${ctx}: Position and positive Size are required`);
+      } else if (nid) {
+        const box = {
+          id: nid,
+          label: nd.Label,
+          pageId: nd.PageID,
+          layerId: nd.LayerID,
+          PositionX: nd.Position.X,
+          PositionY: nd.Position.Y,
+          Width: nd.Size.Width,
+          Height: nd.Size.Height,
+        };
+        nodeMap.set(nid, box);
+        nodeBoxes.push(box);
+        if (nd.GroupID) {
+          const gBox = groupMap.get(nd.GroupID);
+          if (!gBox) {
+            errors.push(`${ctx}: GroupID '${nd.GroupID}' does not exist in Groups`);
+          } else {
+            if (gBox.layerId !== nd.LayerID) {
+              errors.push(`${ctx}: node LayerID '${nd.LayerID}' must match parent Group '${nd.GroupID}' LayerID '${gBox.layerId}'`);
+            }
+            if (!rectangleContains(gBox, box)) {
+              errors.push(`${ctx}: node '${nd.Label}' extends outside Group '${nd.GroupID}'`);
+            }
+          }
+        }
+      }
+      if (nd.AccentColor !== undefined && !isAllowedVarToken(nd.AccentColor)) {
+        errors.push(`${ctx}: AccentColor '${nd.AccentColor}' must use var(--mj-...) semantic token`);
+      }
+      if (!Array.isArray(nd.Ports)) {
+        errors.push(`${ctx}: Ports must be an array`);
+      } else {
+        const pSet = new Set();
+        nd.Ports.forEach((pt, pi) => {
+          const pCtx = `${ctx}.Ports[${pi}]`;
+          if (!isPlainObject(pt) || typeof pt.ID !== 'string' || !pt.ID.trim()) {
+            errors.push(`${pCtx}: invalid port ID`);
+          } else if (pSet.has(pt.ID)) {
+            errors.push(`${pCtx}: duplicate port ID '${pt.ID}'`);
+          } else {
+            pSet.add(pt.ID);
+          }
+          if (!LIBRARY_DIAGRAM_SIDES.has(pt?.Side)) errors.push(`${pCtx}: invalid Side '${pt?.Side}'`);
+        });
+        if (nid) nodePorts.set(nid, pSet);
+      }
+      if (nd.Kind === 'card' && !nd.Card) {
+        errors.push(`${ctx}: node with Kind 'card' requires Card descriptor`);
+      }
+      if (nd.Card !== undefined) {
+        validateDiagramCardRef(nd.Card, `${ctx}.Card`, errors);
+      }
+    });
+
+    for (let i = 0; i < nodeBoxes.length; i++) {
+      for (let j = i + 1; j < nodeBoxes.length; j++) {
+        if (nodeBoxes[i].pageId === nodeBoxes[j].pageId && rectanglesOverlap(nodeBoxes[i], nodeBoxes[j])) {
+          errors.push(`${label}.Nodes: overlapping nodes '${nodeBoxes[i].label}' and '${nodeBoxes[j].label}'`);
+        }
+      }
+    }
+  }
+
+  // Edges
+  const edgeIds = new Set();
+  if (!Array.isArray(doc.Edges) || doc.Edges.length === 0) {
+    errors.push(`${label}.Edges: must contain at least 1 DiagramEdge`);
+  } else {
+    doc.Edges.forEach((ed, i) => {
+      const ctx = `${label}.Edges[${i}]`;
+      if (!isPlainObject(ed)) {
+        errors.push(`${ctx}: must be an object`);
+        return;
+      }
+      const eid = registerElId(ed.ID, ctx);
+      if (eid) edgeIds.add(eid);
+      checkPlacement(ed, ctx);
+      const src = nodeMap.get(ed.SourceNodeID);
+      const tgt = nodeMap.get(ed.TargetNodeID);
+      if (!src) errors.push(`${ctx}: dangling SourceNodeID '${ed.SourceNodeID}'`);
+      if (!tgt) errors.push(`${ctx}: dangling TargetNodeID '${ed.TargetNodeID}'`);
+      if (src && tgt) {
+        if (src.id === tgt.id) errors.push(`${ctx}: self-loop edge is forbidden`);
+        if (src.pageId !== ed.PageID || tgt.pageId !== ed.PageID) {
+          errors.push(`${ctx}: cross-page edge endpoints are forbidden`);
+        }
+      }
+      if (ed.SourcePortID && !nodePorts.get(ed.SourceNodeID)?.has(ed.SourcePortID)) {
+        errors.push(`${ctx}: SourcePortID '${ed.SourcePortID}' not found on node '${ed.SourceNodeID}'`);
+      }
+      if (ed.TargetPortID && !nodePorts.get(ed.TargetNodeID)?.has(ed.TargetPortID)) {
+        errors.push(`${ctx}: TargetPortID '${ed.TargetPortID}' not found on node '${ed.TargetNodeID}'`);
+      }
+      if (ed.Routing !== undefined && !DIAGRAM_ROUTINGS.has(ed.Routing)) {
+        errors.push(`${ctx}: invalid Routing '${ed.Routing}'`);
+      }
+      if (ed.LineStyle !== undefined && !LIBRARY_DIAGRAM_LINE_STYLES.has(ed.LineStyle)) {
+        errors.push(`${ctx}: invalid LineStyle '${ed.LineStyle}'`);
+      }
+      if (ed.Color !== undefined && !isAllowedVarToken(ed.Color)) {
+        errors.push(`${ctx}: Color '${ed.Color}' must use var(--mj-...) semantic token`);
+      }
+      if (ed.SourceCardinality !== undefined && !LIBRARY_DIAGRAM_CARDINALITIES.has(ed.SourceCardinality)) {
+        errors.push(`${ctx}: invalid SourceCardinality '${ed.SourceCardinality}'`);
+      }
+      if (ed.TargetCardinality !== undefined && !LIBRARY_DIAGRAM_CARDINALITIES.has(ed.TargetCardinality)) {
+        errors.push(`${ctx}: invalid TargetCardinality '${ed.TargetCardinality}'`);
+      }
+      if (typeof ed.Label !== 'string' || !ed.Label.trim()) {
+        errors.push(`${ctx}: edge requires crisp 2–5 word Label`);
+      } else {
+        const trimmed = ed.Label.trim();
+        const tokens = trimmed.split(/\s+/);
+        const wordCount = tokens.filter((t) => /[A-Za-z0-9]/.test(t)).length;
+        if (wordCount < LIBRARY_DIAGRAM_MIN_EDGE_WORDS) {
+          errors.push(`${ctx}: edge Label '${trimmed}' must contain at least ${LIBRARY_DIAGRAM_MIN_EDGE_WORDS} words`);
+        } else if (trimmed.length > LIBRARY_DIAGRAM_MAX_EDGE_LENGTH || tokens.length > LIBRARY_DIAGRAM_MAX_EDGE_WORDS) {
+          errors.push(
+            `${ctx}: edge Label '${trimmed}' exceeds ${LIBRARY_DIAGRAM_MAX_EDGE_LENGTH} chars / ${LIBRARY_DIAGRAM_MAX_EDGE_WORDS} words`
+          );
+        }
+      }
+    });
+  }
+
+  // Annotations
+  const annIds = new Set();
+  const annBoxes = [];
+  if (doc.Annotations !== undefined) {
+    if (!Array.isArray(doc.Annotations)) {
+      errors.push(`${label}.Annotations: must be an array`);
+    } else {
+      doc.Annotations.forEach((ann, i) => {
+        const ctx = `${label}.Annotations[${i}]`;
+        if (!isPlainObject(ann)) {
+          errors.push(`${ctx}: must be an object`);
+          return;
+        }
+        const aid = registerElId(ann.ID, ctx);
+        if (aid) annIds.add(aid);
+        checkPlacement(ann, ctx);
+        if (!DIAGRAM_ANNOTATION_KINDS.has(ann.Kind)) errors.push(`${ctx}: invalid Kind '${ann.Kind}'`);
+        if (typeof ann.Text !== 'string' || !ann.Text.trim()) errors.push(`${ctx}: Text is required`);
+        if (ann.Tone !== undefined && !LIBRARY_DIAGRAM_TONES.has(ann.Tone)) {
+          errors.push(`${ctx}: invalid Tone '${ann.Tone}'`);
+        }
+        if (!isValidPoint(ann.Position) || !isValidSize(ann.Size)) {
+          errors.push(`${ctx}: Position and positive Size are required`);
+        } else if (aid) {
+          annBoxes.push({
+            id: aid,
+            pageId: ann.PageID,
+            PositionX: ann.Position.X,
+            PositionY: ann.Position.Y,
+            Width: ann.Size.Width,
+            Height: ann.Size.Height,
+          });
+        }
+        if (ann.Card !== undefined) {
+          if (ann.Kind !== 'callout') errors.push(`${ctx}: only 'callout' annotations may attach a Card`);
+          validateDiagramCardRef(ann.Card, `${ctx}.Card`, errors);
+        }
+      });
+
+      // Validate anchors after collecting all annotation IDs
+      doc.Annotations.forEach((ann, i) => {
+        const ctx = `${label}.Annotations[${i}].Anchor`;
+        const ref = ann?.Anchor;
+        if (!ref) return;
+        if (!isPlainObject(ref) || ref.PageID !== ann.PageID) {
+          errors.push(`${ctx}: Anchor must specify matching PageID '${ann.PageID}'`);
+        } else if (ref.Kind === 'canvas') {
+          if (!isValidPoint(ref.Point)) errors.push(`${ctx}: canvas Anchor requires finite Point`);
+        } else {
+          const validRef =
+            (ref.Kind === 'node' && nodeMap.get(ref.ElementID)?.pageId === ann.PageID) ||
+            (ref.Kind === 'group' && groupMap.get(ref.ElementID)?.pageId === ann.PageID) ||
+            (ref.Kind === 'edge' && edgeIds.has(ref.ElementID)) ||
+            (ref.Kind === 'annotation' && annIds.has(ref.ElementID) && ref.ElementID !== ann.ID);
+          if (!validRef) errors.push(`${ctx}: unresolved ${ref.Kind} ElementID '${ref.ElementID}'`);
+        }
+      });
+
+      // Non-overlapping annotations against other annotations, nodes, and groups on same page
+      for (let i = 0; i < annBoxes.length; i++) {
+        const aBox = annBoxes[i];
+        for (let j = i + 1; j < annBoxes.length; j++) {
+          if (aBox.pageId === annBoxes[j].pageId && rectanglesOverlap(aBox, annBoxes[j])) {
+            errors.push(`${label}.Annotations: overlapping annotations '${aBox.id}' and '${annBoxes[j].id}'`);
+          }
+        }
+        for (const nBox of nodeBoxes) {
+          if (aBox.pageId === nBox.pageId && rectanglesOverlap(aBox, nBox)) {
+            errors.push(`${label}.Annotations: annotation '${aBox.id}' overlaps node '${nBox.label}'`);
+          }
+        }
+        for (const gBox of groupBoxes) {
+          if (aBox.pageId === gBox.pageId && rectanglesOverlap(aBox, gBox)) {
+            errors.push(`${label}.Annotations: annotation '${aBox.id}' overlaps group '${gBox.id}'`);
+          }
+        }
+      }
+    }
+  }
+
+  // SemanticModel cross-check
+  if (doc.SemanticModel !== undefined) {
+    const sm = doc.SemanticModel;
+    if (!isPlainObject(sm) || !LIBRARY_DIAGRAM_SEMANTIC_KINDS.has(sm.Kind)) {
+      errors.push(`${label}.SemanticModel: invalid Kind '${sm?.Kind}'`);
+    } else if (sm.Kind === 'flowchart') {
+      if (!isPlainObject(sm.Directions)) {
+        errors.push(`${label}.SemanticModel.Directions: must be an object`);
+      } else {
+        for (const [gId, dir] of Object.entries(sm.Directions)) {
+          if (!groupMap.has(gId)) errors.push(`${label}.SemanticModel.Directions: unknown group ID '${gId}'`);
+          if (dir !== 'TB' && dir !== 'TD' && dir !== 'LR') {
+            errors.push(`${label}.SemanticModel.Directions.${gId}: invalid direction '${dir}'`);
+          }
+        }
+      }
+    } else if (sm.Kind === 'er') {
+      if (!isPlainObject(sm.Entities) || Object.keys(sm.Entities).length === 0) {
+        errors.push(`${label}.SemanticModel.Entities: must define entity column metadata`);
+      } else {
+        for (const [nId, cols] of Object.entries(sm.Entities)) {
+          if (!nodeMap.has(nId)) errors.push(`${label}.SemanticModel.Entities: unknown node ID '${nId}'`);
+          if (!Array.isArray(cols) || cols.length === 0) {
+            errors.push(`${label}.SemanticModel.Entities.${nId}: must list at least one column`);
+          }
+        }
+      }
+    } else if (sm.Kind === 'state') {
+      if (!isPlainObject(sm.States) || !Array.isArray(sm.Transitions)) {
+        errors.push(`${label}.SemanticModel: state model requires States object and Transitions array`);
+      } else {
+        for (const nId of Object.keys(sm.States)) {
+          if (!nodeMap.has(nId)) errors.push(`${label}.SemanticModel.States: unknown node ID '${nId}'`);
+        }
+        for (const eId of sm.Transitions) {
+          if (!edgeIds.has(eId)) errors.push(`${label}.SemanticModel.Transitions: unknown edge ID '${eId}'`);
+        }
+      }
+    }
+  }
+
+  return {
+    errors,
+    nodeCount: Array.isArray(doc.Nodes) ? doc.Nodes.length : 0,
+    edgeCount: Array.isArray(doc.Edges) ? doc.Edges.length : 0,
+    groupCount: Array.isArray(doc.Groups) ? doc.Groups.length : 0,
+    annotationCount: Array.isArray(doc.Annotations) ? doc.Annotations.length : 0,
+  };
+}
+
+/**
+ * Validates `metadata/artifacts/.diagrams.json`, its external `@file:diagrams/*.json` SchemaVersion 2
+ * documents, global UUID uniqueness, SHA-256 content hashes, and links inside
+ * `metadata/collections/.icf-library-collections.json`.
+ */
+export function validateLibraryDiagramArtifacts(repoRoot, registerUUID, errors) {
+  const metaRoot = path.join(repoRoot, 'metadata');
+  const diagramsMetaPath = path.join(metaRoot, 'artifacts', '.diagrams.json');
+  const summary = { libraryDiagrams: 0, libraryDiagramNodes: 0, libraryDiagramEdges: 0, libraryDiagramAnnotations: 0 };
+
+  if (!fs.existsSync(diagramsMetaPath)) {
+    errors.push(`Missing ICF Library Diagrams metadata file: ${path.relative(repoRoot, diagramsMetaPath)}`);
+    return summary;
+  }
+
+  const rawMeta = fs.readFileSync(diagramsMetaPath, 'utf8');
+  checkCleanliness(rawMeta, path.relative(repoRoot, diagramsMetaPath), errors);
+  const rows = readJson(diagramsMetaPath, errors);
+  if (!Array.isArray(rows) || rows.length < LIBRARY_DIAGRAM_MIN_COUNT) {
+    errors.push(
+      `metadata/artifacts/.diagrams.json: must define at least ${LIBRARY_DIAGRAM_MIN_COUNT} ICF Library Diagram artifacts (found ${Array.isArray(rows) ? rows.length : 0})`
+    );
+    return summary;
+  }
+
+  // Index collection artifact links
+  const collectionsPath = path.join(metaRoot, 'collections', '.icf-library-collections.json');
+  const linkedArtifacts = new Map(); // artifactIdUpper -> Set<versionIdUpper>
+  if (!fs.existsSync(collectionsPath)) {
+    errors.push(`Missing ICF Library collections file: ${path.relative(repoRoot, collectionsPath)}`);
+  } else {
+    const rawCols = fs.readFileSync(collectionsPath, 'utf8');
+    checkCleanliness(rawCols, path.relative(repoRoot, collectionsPath), errors);
+    const colRows = readJson(collectionsPath, errors) ?? [];
+    for (const col of colRows) {
+      const colName = col?.fields?.Name ?? '(unnamed collection)';
+      registerUUID(col?.primaryKey?.ID, `collection:${colName}`);
+      const items = col?.relatedEntities?.['MJ: Collection Artifacts'] ?? [];
+      for (const item of items) {
+        registerUUID(item?.primaryKey?.ID, `collection-artifact:${colName}`);
+        const aId = String(item?.fields?.ArtifactID ?? '').toUpperCase();
+        const vId = String(item?.fields?.ArtifactVersionID ?? '').toUpperCase();
+        if (UUID_REGEX.test(aId) && UUID_REGEX.test(vId)) {
+          if (!linkedArtifacts.has(aId)) linkedArtifacts.set(aId, new Set());
+          linkedArtifacts.get(aId).add(vId);
+        }
+      }
+    }
+  }
+
+  const seenDocIds = new Set();
+  for (const row of rows) {
+    const name = row?.fields?.Name ?? '(unnamed diagram)';
+    const artifactId = row?.primaryKey?.ID;
+    registerUUID(artifactId, `diagram-artifact:${name}`);
+
+    const f = row?.fields ?? {};
+    if (f.TypeID !== '@lookup:MJ: Artifact Types.Name=Diagram') {
+      errors.push(`diagram-artifact:${name}: TypeID must be '@lookup:MJ: Artifact Types.Name=Diagram' (got '${f.TypeID}')`);
+    }
+    if (f.EnvironmentID !== '@lookup:MJ: Environments.Name=Default') {
+      errors.push(`diagram-artifact:${name}: EnvironmentID must be '@lookup:MJ: Environments.Name=Default'`);
+    }
+    if (typeof f.UserID !== 'string' || !f.UserID.startsWith('@lookup:MJ: Users.Email=')) {
+      errors.push(`diagram-artifact:${name}: UserID must be an @lookup:MJ: Users.Email= reference`);
+    }
+
+    const versions = row?.relatedEntities?.['MJ: Artifact Versions'] ?? [];
+    if (!Array.isArray(versions) || versions.length === 0) {
+      errors.push(`diagram-artifact:${name}: must define at least one MJ: Artifact Versions record`);
+      continue;
+    }
+
+    for (const ver of versions) {
+      const verId = ver?.primaryKey?.ID;
+      registerUUID(verId, `diagram-version:${name}`);
+      const vf = ver?.fields ?? {};
+      if (vf.ArtifactID !== '@parent:ID') {
+        errors.push(`diagram-version:${name}: ArtifactID must be '@parent:ID'`);
+      }
+      if (vf.MimeType !== 'application/vnd.mj.diagram+json') {
+        errors.push(`diagram-version:${name}: MimeType must be 'application/vnd.mj.diagram+json' (got '${vf.MimeType}')`);
+      }
+      if (vf.ContentMode !== 'Text') {
+        errors.push(`diagram-version:${name}: ContentMode must be 'Text'`);
+      }
+      if (typeof vf.Content !== 'string' || !vf.Content.startsWith('@file:diagrams/')) {
+        errors.push(`diagram-version:${name}: Content must reference '@file:diagrams/<slug>.json'`);
+        continue;
+      }
+
+      const filePath = path.resolve(path.dirname(diagramsMetaPath), vf.Content.slice('@file:'.length));
+      if (!fs.existsSync(filePath)) {
+        errors.push(`diagram-version:${name}: missing @file diagram ${path.relative(repoRoot, filePath)}`);
+        continue;
+      }
+
+      const buf = fs.readFileSync(filePath);
+      const rawDoc = buf.toString('utf8');
+      const relDoc = path.relative(repoRoot, filePath);
+      checkCleanliness(rawDoc, relDoc, errors);
+
+      const actualHash = crypto.createHash('sha256').update(buf).digest('hex');
+      if (vf.ContentHash !== actualHash) {
+        errors.push(`diagram-version:${name}: ContentHash mismatch (metadata='${vf.ContentHash}', actual='${actualHash}')`);
+      }
+      if (String(vf.ContentSizeBytes) !== String(buf.length)) {
+        errors.push(`diagram-version:${name}: ContentSizeBytes mismatch (metadata='${vf.ContentSizeBytes}', actual='${buf.length}')`);
+      }
+
+      const doc = readJson(filePath, errors);
+      if (doc) {
+        if (doc.Title !== name) {
+          errors.push(`${relDoc}: DiagramDocument.Title '${doc.Title}' must match Artifact Name '${name}'`);
+        }
+        const normDocId = String(doc.ID ?? '').toLowerCase();
+        if (seenDocIds.has(normDocId)) {
+          errors.push(`${relDoc}: duplicate DiagramDocument.ID '${normDocId}'`);
+        } else if (normDocId) {
+          seenDocIds.add(normDocId);
+        }
+        const docResult = validateLibraryDiagramDocument(doc, relDoc);
+        errors.push(...docResult.errors);
+        if (docResult.errors.length === 0) {
+          summary.libraryDiagrams++;
+        }
+        summary.libraryDiagramNodes += docResult.nodeCount;
+        summary.libraryDiagramEdges += docResult.edgeCount;
+        summary.libraryDiagramAnnotations += docResult.annotationCount;
+      }
+
+      // Verify artifact + version linked in ICF Library collections
+      const normArtId = String(artifactId ?? '').toUpperCase();
+      const normVerId = String(verId ?? '').toUpperCase();
+      if (!linkedArtifacts.get(normArtId)?.has(normVerId)) {
+        errors.push(
+          `diagram-artifact:${name}: must be linked into metadata/collections/.icf-library-collections.json (ArtifactID=${normArtId}, ArtifactVersionID=${normVerId})`
+        );
+      }
+    }
+  }
+
+  return summary;
 }
 
 function loadCanonicalIdSet(filePath) {
@@ -1456,6 +2128,9 @@ export function validateMoreCheeseWorkflows(repoRoot = DEFAULT_ROOT, options = {
     }
   }
 
+  // 7. ICF Library Diagram Artifacts (SchemaVersion 2) & Collection Links
+  const diagramSummary = validateLibraryDiagramArtifacts(repoRoot, registerUUID, errors);
+
   return {
     valid: errors.length === 0,
     errors,
@@ -1472,6 +2147,10 @@ export function validateMoreCheeseWorkflows(repoRoot = DEFAULT_ROOT, options = {
       diagramAnnotations,
       scheduledJobs: scheduledJobCount,
       previewFixtures: fixtureWorkflowCount,
+      libraryDiagrams: diagramSummary.libraryDiagrams,
+      libraryDiagramNodes: diagramSummary.libraryDiagramNodes,
+      libraryDiagramEdges: diagramSummary.libraryDiagramEdges,
+      libraryDiagramAnnotations: diagramSummary.libraryDiagramAnnotations,
       uniqueUUIDs: seenUUIDs.size,
       extraDenylistChecked: buildExtraDenylistRegex() !== null,
     },
@@ -1494,8 +2173,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     );
   }
   console.log(
-    `✅ More Cheese Workflows valid — ${s.flowWorkflows} Flow workflows (${s.diagramOverlays} TB diagram overlays, ` +
+    `✅ More Cheese Workflows & Diagrams valid — ${s.flowWorkflows} Flow workflows (${s.diagramOverlays} TB diagram overlays, ` +
       `${s.diagramGroups} phase groups, ${s.diagramAnnotations} annotations), ${s.totalSteps} steps, ${s.totalPaths} paths, ` +
+      `${s.libraryDiagrams} Library Diagrams (${s.libraryDiagramNodes} nodes, ${s.libraryDiagramEdges} edges, ${s.libraryDiagramAnnotations} annotations), ` +
       `${s.prompts} prompts (${s.templates} Nunjucks templates${s.nunjucksCompiled ? `, ${s.nunjucksCompiled} nunjucks.compile() verified` : ''}), ` +
       `${s.scheduledJobs} scheduled jobs, ${s.previewFixtures} Safe Preview fixtures, ${s.uniqueUUIDs} unique UUIDs.`
   );

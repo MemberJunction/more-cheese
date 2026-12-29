@@ -1,0 +1,688 @@
+{
+  "SchemaVersion": 2,
+  "ID": "6d65b11f-3d65-4f40-bbc9-d8845183104f",
+  "Title": "ICF Member & Apprentice Creamery Certification Journey",
+  "Description": "Multi-swimlane certification lifecycle across Apprentice Creamery, ICF Dairy Academy, Food Safety & Standards Committee, and Annual Renewal Governance — highlighting milestones, CEU decision gates, human committee quorum, and renewal rescue loops.",
+  "Direction": "horizontal",
+  "DefaultRouting": "orthogonal",
+  "GridSize": 20,
+  "Preset": "lifecycle",
+  "Theme": {
+    "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+    "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+    "Appearance": "system"
+  },
+  "Pages": [
+    {
+      "ID": "page-cert-journey",
+      "Name": "Certification Lifecycle Swimlanes",
+      "Order": 0,
+      "Size": { "Width": 1860, "Height": 1280 },
+      "BackgroundToken": "--mj-bg-canvas"
+    }
+  ],
+  "Layers": [
+    {
+      "ID": "layer-main",
+      "PageID": "page-cert-journey",
+      "Name": "Swimlanes, Milestones & Gates",
+      "Order": 0,
+      "Visible": true,
+      "Locked": false
+    },
+    {
+      "ID": "layer-notes",
+      "PageID": "page-cert-journey",
+      "Name": "Governance Callouts & Learning KPIs",
+      "Order": 1,
+      "Visible": true,
+      "Locked": false
+    }
+  ],
+  "Groups": [
+    {
+      "ID": "lane-applicant",
+      "Kind": "swimlane",
+      "Label": "Swimlane 1 · Apprentice & Member Creamery",
+      "Subtitle": "Application · Academy Study · Cave Practicum · Credential",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 1,
+      "Position": { "X": 40, "Y": 40 },
+      "Size": { "Width": 1760, "Height": 220 },
+      "AccentColor": "var(--mj-brand-primary)",
+      "Orientation": "horizontal",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "lane-academy",
+      "Kind": "swimlane",
+      "Label": "Swimlane 2 · ICF Dairy Academy & Master Mentors",
+      "Subtitle": "Chapter Pairing · 40-CEU Assessment · Remedial Coaching",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 2,
+      "Position": { "X": 40, "Y": 300 },
+      "Size": { "Width": 1760, "Height": 230 },
+      "AccentColor": "var(--mj-status-info)",
+      "Orientation": "horizontal",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "lane-standards",
+      "Kind": "swimlane",
+      "Label": "Swimlane 3 · Food Safety & Standards Committee",
+      "Subtitle": "Blind Sensory & Lab Verification · Quorum Sign-Off",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 3,
+      "Position": { "X": 40, "Y": 570 },
+      "Size": { "Width": 1760, "Height": 230 },
+      "AccentColor": "var(--mj-status-warning)",
+      "Orientation": "horizontal",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "lane-renewal",
+      "Kind": "swimlane",
+      "Label": "Swimlane 4 · Annual Renewal & Governance Oversight",
+      "Subtitle": "CEU Audit · Dues Compliance · Member Rescue",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 4,
+      "Position": { "X": 40, "Y": 840 },
+      "Size": { "Width": 1760, "Height": 220 },
+      "AccentColor": "var(--mj-status-success)",
+      "Orientation": "horizontal",
+      "Padding": 24,
+      "HeaderHeight": 40
+    }
+  ],
+  "Nodes": [
+    {
+      "ID": "cert-apply",
+      "Kind": "start-end",
+      "Type": "Milestone",
+      "Label": "Submit Membership & Track",
+      "Subtitle": "Farmstead Intake · Tier Selection",
+      "Description": "Apprentice or member creamery enrolls in Certified Cheese Professional or Master Affineur track.",
+      "Icon": "fa-solid fa-file-signature",
+      "AccentColor": "var(--mj-brand-primary)",
+      "Status": "success",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 20,
+      "GroupID": "lane-applicant",
+      "Position": { "X": 80, "Y": 112 },
+      "Size": { "Width": 230, "Height": 84 },
+      "Ports": [
+        { "ID": "cert-apply-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Tracks", "Value": "7 Credentials", "Tone": "brand" }
+      ]
+    },
+    {
+      "ID": "cert-mentor-match",
+      "Kind": "process",
+      "Type": "Academy",
+      "Label": "Assign Master Mentor",
+      "Subtitle": "Chapter & Cave Pairing",
+      "Description": "ICF Dairy Academy matches the candidate with a certified Master Affineur in their regional chapter.",
+      "Icon": "fa-solid fa-people-arrows",
+      "AccentColor": "var(--mj-status-info)",
+      "Status": "default",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 21,
+      "GroupID": "lane-academy",
+      "Position": { "X": 180, "Y": 374 },
+      "Size": { "Width": 230, "Height": 92 },
+      "Ports": [
+        { "ID": "cert-mentor-match-top", "Direction": "input", "Side": "top" },
+        { "ID": "cert-mentor-match-right", "Direction": "output", "Side": "right" }
+      ],
+      "Badges": [
+        { "Label": "Chapters", "Value": "14 Regions", "Tone": "info" }
+      ]
+    },
+    {
+      "ID": "cert-coursework",
+      "Kind": "subprocess",
+      "Type": "Learning",
+      "Label": "Complete Academy Curriculum",
+      "Subtitle": "Food Safety · Sensory · Affinage",
+      "Description": "Candidate completes required courses from the 63-course ICF Dairy Academy catalog and logs 40 CEUs.",
+      "Icon": "fa-solid fa-graduation-cap",
+      "AccentColor": "var(--mj-brand-primary)",
+      "Status": "running",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 22,
+      "GroupID": "lane-applicant",
+      "Position": { "X": 460, "Y": 108 },
+      "Size": { "Width": 240, "Height": 92 },
+      "Ports": [
+        { "ID": "cert-coursework-left", "Direction": "input", "Side": "left" },
+        { "ID": "cert-coursework-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Target", "Value": "40 CEUs", "Tone": "brand" }
+      ]
+    },
+    {
+      "ID": "cert-ceu-gate",
+      "Kind": "decision",
+      "Type": "Decision",
+      "Label": "Coursework & CEU Gate",
+      "Subtitle": ">= 85% Exam & 40 CEUs?",
+      "Description": "Verifies completion of all mandatory coursework, HACCP modules, and minimum sensory exam threshold.",
+      "Icon": "fa-solid fa-clipboard-question",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "default",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 23,
+      "GroupID": "lane-academy",
+      "Position": { "X": 680, "Y": 368 },
+      "Size": { "Width": 250, "Height": 104 },
+      "Ports": [
+        { "ID": "cert-ceu-gate-left", "Direction": "input", "Side": "left" },
+        { "ID": "cert-ceu-gate-top", "Direction": "output", "Side": "top" },
+        { "ID": "cert-ceu-gate-right", "Direction": "output", "Side": "right" }
+      ],
+      "Badges": [
+        { "Label": "Gate", "Value": ">= 85%", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "cert-coaching",
+      "Kind": "manual-operation",
+      "Type": "Remediation",
+      "Label": "Targeted Mentor Coaching",
+      "Subtitle": "Sensory Lab Remediation",
+      "Description": "Provides structured bench-side mentoring and remedial calibration before re-entering practicum review.",
+      "Icon": "fa-solid fa-chalkboard-user",
+      "AccentColor": "var(--mj-status-error)",
+      "Status": "warning",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 24,
+      "GroupID": "lane-academy",
+      "Position": { "X": 1090, "Y": 374 },
+      "Size": { "Width": 240, "Height": 92 },
+      "Ports": [
+        { "ID": "cert-coaching-left", "Direction": "input", "Side": "left" },
+        { "ID": "cert-coaching-top", "Direction": "output", "Side": "top" }
+      ],
+      "Badges": [
+        { "Label": "Mode", "Value": "Remedial", "Tone": "error" }
+      ]
+    },
+    {
+      "ID": "cert-practicum",
+      "Kind": "process",
+      "Type": "Milestone",
+      "Label": "Cave Practicum & Lot Log",
+      "Subtitle": "60-Day Raw-Milk Aw/pH Dossier",
+      "Description": "Apprentice documents three aged production lots with verified temperature, pH, and water-activity logs.",
+      "Icon": "fa-solid fa-flask-vial",
+      "AccentColor": "var(--mj-brand-primary)",
+      "Status": "default",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 25,
+      "GroupID": "lane-applicant",
+      "Position": { "X": 1090, "Y": 108 },
+      "Size": { "Width": 240, "Height": 92 },
+      "Ports": [
+        { "ID": "cert-practicum-left", "Direction": "input", "Side": "left" },
+        { "ID": "cert-practicum-bottom", "Direction": "both", "Side": "bottom" },
+        { "ID": "cert-practicum-right", "Direction": "output", "Side": "right" }
+      ],
+      "Badges": [
+        { "Label": "Lots", "Value": "3 Verified", "Tone": "info" }
+      ]
+    },
+    {
+      "ID": "cert-lab-audit",
+      "Kind": "document",
+      "Type": "Verification",
+      "Label": "Blind Sensory & Lab Audit",
+      "Subtitle": "ICF-STD-101 Hurdle Review",
+      "Description": "Independent Food Safety reviewers verify pathogen log-reduction records and blind sensory organoleptic notes.",
+      "Icon": "fa-solid fa-microscope",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "default",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 26,
+      "GroupID": "lane-standards",
+      "Position": { "X": 1090, "Y": 644 },
+      "Size": { "Width": 240, "Height": 92 },
+      "Ports": [
+        { "ID": "cert-lab-audit-top", "Direction": "input", "Side": "top" },
+        { "ID": "cert-lab-audit-right", "Direction": "output", "Side": "right" }
+      ],
+      "Badges": [
+        { "Label": "Standard", "Value": "ICF-STD-101", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "cert-board-gate",
+      "Kind": "decision",
+      "Type": "Decision",
+      "Label": "Standards Panel Quorum",
+      "Subtitle": "Human Committee Sign-Off",
+      "Description": "Education and Standards Committee members cast quorum sign-off; no credential is auto-awarded without review.",
+      "Icon": "fa-solid fa-stamp",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "default",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 27,
+      "GroupID": "lane-standards",
+      "Position": { "X": 1500, "Y": 638 },
+      "Size": { "Width": 250, "Height": 104 },
+      "Ports": [
+        { "ID": "cert-board-gate-left", "Direction": "input", "Side": "left" },
+        { "ID": "cert-board-gate-top", "Direction": "output", "Side": "top" },
+        { "ID": "cert-board-gate-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "Approval", "Value": "Human Quorum", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "cert-certified",
+      "Kind": "start-end",
+      "Type": "Milestone",
+      "Label": "Master Affineur Credential",
+      "Subtitle": "Guild Seal & Directory Badge",
+      "Description": "Issues verifiable ICF digital credential, updates Member Certifications, and publishes guild standing.",
+      "Icon": "fa-solid fa-certificate",
+      "AccentColor": "var(--mj-status-success)",
+      "Status": "success",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 28,
+      "GroupID": "lane-applicant",
+      "Position": { "X": 1505, "Y": 112 },
+      "Size": { "Width": 240, "Height": 84 },
+      "Ports": [
+        { "ID": "cert-certified-bottom", "Direction": "input", "Side": "bottom" },
+        { "ID": "cert-certified-right", "Direction": "output", "Side": "right" }
+      ],
+      "Badges": [
+        { "Label": "Earned", "Value": "123 Active", "Tone": "success" }
+      ]
+    },
+    {
+      "ID": "cert-annual-check",
+      "Kind": "process",
+      "Type": "Governance",
+      "Label": "Annual CEU & Dues Audit",
+      "Subtitle": "Sonar Retention & Renewal Check",
+      "Description": "Monitors annual continuing education credits, active membership dues, and Sonar engagement signals.",
+      "Icon": "fa-solid fa-calendar-check",
+      "AccentColor": "var(--mj-status-success)",
+      "Status": "default",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 29,
+      "GroupID": "lane-renewal",
+      "Position": { "X": 1505, "Y": 910 },
+      "Size": { "Width": 245, "Height": 92 },
+      "Ports": [
+        { "ID": "cert-annual-check-right", "Direction": "input", "Side": "right" },
+        { "ID": "cert-annual-check-top", "Direction": "input", "Side": "top" },
+        { "ID": "cert-annual-check-left", "Direction": "output", "Side": "left" }
+      ],
+      "Badges": [
+        { "Label": "Cadence", "Value": "Annual", "Tone": "success" }
+      ]
+    },
+    {
+      "ID": "cert-lapse-review",
+      "Kind": "manual-operation",
+      "Type": "Governance",
+      "Label": "Grace Period & Rescue",
+      "Subtitle": "Chapter Outreach & Re-Enroll",
+      "Description": "Engages chapter stewards for members approaching credential expiration with curated refresher workshops.",
+      "Icon": "fa-solid fa-life-ring",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "warning",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 30,
+      "GroupID": "lane-renewal",
+      "Position": { "X": 460, "Y": 910 },
+      "Size": { "Width": 240, "Height": 92 },
+      "Ports": [
+        { "ID": "cert-lapse-review-right", "Direction": "input", "Side": "right" },
+        { "ID": "cert-lapse-review-left", "Direction": "output", "Side": "left" }
+      ],
+      "Badges": [
+        { "Label": "Window", "Value": "90-Day Grace", "Tone": "warning" }
+      ]
+    }
+  ],
+  "Edges": [
+    {
+      "ID": "e-cert-1",
+      "SourceNodeID": "cert-apply",
+      "SourcePortID": "cert-apply-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "cert-mentor-match",
+      "TargetPortID": "cert-mentor-match-top",
+      "TargetSide": "top",
+      "Label": "Application approved",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-primary)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 10
+    },
+    {
+      "ID": "e-cert-2",
+      "SourceNodeID": "cert-mentor-match",
+      "SourcePortID": "cert-mentor-match-right",
+      "SourceSide": "right",
+      "TargetNodeID": "cert-coursework",
+      "TargetPortID": "cert-coursework-left",
+      "TargetSide": "left",
+      "Label": "Mentor paired",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-info)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 11
+    },
+    {
+      "ID": "e-cert-3",
+      "SourceNodeID": "cert-coursework",
+      "SourcePortID": "cert-coursework-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "cert-ceu-gate",
+      "TargetPortID": "cert-ceu-gate-left",
+      "TargetSide": "left",
+      "Label": "Curriculum finished",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-info)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 12
+    },
+    {
+      "ID": "e-cert-4",
+      "SourceNodeID": "cert-ceu-gate",
+      "SourcePortID": "cert-ceu-gate-right",
+      "SourceSide": "right",
+      "TargetNodeID": "cert-coaching",
+      "TargetPortID": "cert-coaching-left",
+      "TargetSide": "left",
+      "Label": "Score below 85%",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-error)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 13
+    },
+    {
+      "ID": "e-cert-5",
+      "SourceNodeID": "cert-coaching",
+      "SourcePortID": "cert-coaching-top",
+      "SourceSide": "top",
+      "TargetNodeID": "cert-practicum",
+      "TargetPortID": "cert-practicum-bottom",
+      "TargetSide": "bottom",
+      "Label": "Coaching cleared",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-info)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 14
+    },
+    {
+      "ID": "e-cert-6",
+      "SourceNodeID": "cert-ceu-gate",
+      "SourcePortID": "cert-ceu-gate-top",
+      "SourceSide": "top",
+      "TargetNodeID": "cert-practicum",
+      "TargetPortID": "cert-practicum-left",
+      "TargetSide": "left",
+      "Label": "CEU gate passed",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-success)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 15
+    },
+    {
+      "ID": "e-cert-7",
+      "SourceNodeID": "cert-practicum",
+      "SourcePortID": "cert-practicum-right",
+      "SourceSide": "right",
+      "TargetNodeID": "cert-lab-audit",
+      "TargetPortID": "cert-lab-audit-top",
+      "TargetSide": "top",
+      "Label": "Dossier submitted",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-warning)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 16
+    },
+    {
+      "ID": "e-cert-8",
+      "SourceNodeID": "cert-lab-audit",
+      "SourcePortID": "cert-lab-audit-right",
+      "SourceSide": "right",
+      "TargetNodeID": "cert-board-gate",
+      "TargetPortID": "cert-board-gate-left",
+      "TargetSide": "left",
+      "Label": "Lab audit passed",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-warning)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 17
+    },
+    {
+      "ID": "e-cert-9",
+      "SourceNodeID": "cert-board-gate",
+      "SourcePortID": "cert-board-gate-top",
+      "SourceSide": "top",
+      "TargetNodeID": "cert-certified",
+      "TargetPortID": "cert-certified-bottom",
+      "TargetSide": "bottom",
+      "Label": "Quorum approved",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-success)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 18
+    },
+    {
+      "ID": "e-cert-10",
+      "SourceNodeID": "cert-certified",
+      "SourcePortID": "cert-certified-right",
+      "SourceSide": "right",
+      "TargetNodeID": "cert-annual-check",
+      "TargetPortID": "cert-annual-check-right",
+      "TargetSide": "right",
+      "Label": "Annual cycle active",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-success)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 19
+    },
+    {
+      "ID": "e-cert-11",
+      "SourceNodeID": "cert-annual-check",
+      "SourcePortID": "cert-annual-check-left",
+      "SourceSide": "left",
+      "TargetNodeID": "cert-lapse-review",
+      "TargetPortID": "cert-lapse-review-right",
+      "TargetSide": "right",
+      "Label": "CEUs overdue",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-warning)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 20
+    },
+    {
+      "ID": "e-cert-12",
+      "SourceNodeID": "cert-lapse-review",
+      "SourcePortID": "cert-lapse-review-left",
+      "SourceSide": "left",
+      "TargetNodeID": "cert-coursework",
+      "TargetPortID": "cert-coursework-left",
+      "TargetSide": "left",
+      "Label": "Re-enroll refresher",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-primary)",
+      "EndMarker": "arrow",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-main",
+      "ZIndex": 21
+    }
+  ],
+  "Annotations": [
+    {
+      "ID": "ann-cert-kpi-courses",
+      "Kind": "callout",
+      "Text": "KPI: 63 Academy Courses · 4,276 Enrollments",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-notes",
+      "ZIndex": 40,
+      "Position": { "X": 40, "Y": 1100 },
+      "Size": { "Width": 540, "Height": 136 },
+      "Tone": "brand",
+      "Anchor": {
+        "Kind": "node",
+        "PageID": "page-cert-journey",
+        "ElementID": "cert-coursework"
+      },
+      "Card": {
+        "Kind": "SavedQuery",
+        "QueryID": "3C5CC70D-BB24-4324-A5A3-67F213129CB8",
+        "ValueField": "TotalEnrollments",
+        "Display": "kpi"
+      }
+    },
+    {
+      "ID": "ann-cert-gov-quorum",
+      "Kind": "sticky",
+      "Text": "Quorum Gate: Human Review + Claire Dubois Audit",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-notes",
+      "ZIndex": 41,
+      "Position": { "X": 640, "Y": 1100 },
+      "Size": { "Width": 560, "Height": 136 },
+      "Tone": "warning",
+      "Anchor": {
+        "Kind": "node",
+        "PageID": "page-cert-journey",
+        "ElementID": "cert-board-gate"
+      }
+    },
+    {
+      "ID": "ann-cert-study-link",
+      "Kind": "callout",
+      "Text": "Study: ICF-RES-2026-06 Apprentice Retention",
+      "PageID": "page-cert-journey",
+      "LayerID": "layer-notes",
+      "ZIndex": 42,
+      "Position": { "X": 1260, "Y": 1100 },
+      "Size": { "Width": 540, "Height": 136 },
+      "Tone": "success",
+      "Anchor": {
+        "Kind": "node",
+        "PageID": "page-cert-journey",
+        "ElementID": "cert-certified"
+      },
+      "Card": {
+        "Kind": "Artifact",
+        "ArtifactID": "C10F0001-1CF0-4D0C-A006-000000000006",
+        "VersionID": "C10F0001-1CF0-4D0C-B006-000000000006",
+        "Display": "link"
+      }
+    }
+  ],
+  "SemanticModel": {
+    "Kind": "state",
+    "States": {
+      "cert-apply": { "Kind": "start" },
+      "cert-mentor-match": { "Kind": "state" },
+      "cert-coursework": { "Kind": "state" },
+      "cert-ceu-gate": { "Kind": "choice" },
+      "cert-coaching": { "Kind": "state" },
+      "cert-practicum": { "Kind": "state" },
+      "cert-lab-audit": { "Kind": "state" },
+      "cert-board-gate": { "Kind": "choice" },
+      "cert-certified": { "Kind": "end" },
+      "cert-annual-check": { "Kind": "state" },
+      "cert-lapse-review": { "Kind": "state" }
+    },
+    "Transitions": [
+      "e-cert-1",
+      "e-cert-2",
+      "e-cert-3",
+      "e-cert-4",
+      "e-cert-5",
+      "e-cert-6",
+      "e-cert-7",
+      "e-cert-8",
+      "e-cert-9",
+      "e-cert-10",
+      "e-cert-11",
+      "e-cert-12"
+    ]
+  },
+  "Metadata": {
+    "Domain": "Apprentice & Member Certification Lifecycle",
+    "Organization": "International Cheese Federation (ICF)",
+    "FixtureMode": "SyntheticICF"
+  }
+}

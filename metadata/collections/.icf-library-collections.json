@@ -83,6 +83,18 @@
           "primaryKey": {
             "ID": "AB05B917-160F-4F11-8595-B7DFE56D65DA"
           }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "53DB4CB3-29EE-4BE8-BDAF-AAC11527454A",
+            "ArtifactVersionID": "1EE2E9A9-7814-48E3-BB32-02C14CC66325",
+            "Sequence": 7,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "A4B7263E-AE43-4BB7-8316-80B877ED2631"
+          }
         }
       ]
     },
@@ -162,6 +174,18 @@
           "primaryKey": {
             "ID": "54B9EB5C-A36B-4BA4-B2A6-9B43D78D77A3"
           }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "57E3A056-60D5-42C7-9EE5-838CCD8FA5F6",
+            "ArtifactVersionID": "D237E5EB-CD1A-4A82-B22A-A6F26FE8C5F0",
+            "Sequence": 6,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "36F470B8-DFEE-475F-8063-051A2344A8CF"
+          }
         }
       ]
     },
@@ -240,6 +264,18 @@
           },
           "primaryKey": {
             "ID": "DCBEAC3F-F41A-4F3F-9427-1040F3626BBD"
+          }
+        },
+        {
+          "fields": {
+            "CollectionID": "@parent:ID",
+            "ArtifactID": "984DD143-CE48-42D2-ADE6-5A2B37CEC016",
+            "ArtifactVersionID": "13CA3C74-5A69-496B-9623-1227C1719E52",
+            "Sequence": 6,
+            "Preload": false
+          },
+          "primaryKey": {
+            "ID": "45965D6F-A7DB-4F60-BB65-3AAC09F50A0E"
           }
         }
       ]

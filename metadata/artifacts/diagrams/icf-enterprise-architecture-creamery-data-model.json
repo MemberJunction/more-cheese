@@ -1,0 +1,798 @@
+{
+  "SchemaVersion": 2,
+  "ID": "d8f9310a-4309-4d0d-969d-11e4e5682c8f",
+  "Title": "ICF Enterprise Architecture & Creamery Data Model",
+  "Description": "Grouped enterprise architecture and semantic ER data model illustrating how the additive morecheese_members schema composes cleanly with BizApps Common, Orders, Accounting, Committees, Voting, and Sonar across 230,540 verified foreign keys.",
+  "Direction": "horizontal",
+  "DefaultRouting": "orthogonal",
+  "GridSize": 20,
+  "Preset": "dataflow",
+  "Theme": {
+    "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+    "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+    "Appearance": "system"
+  },
+  "Pages": [
+    {
+      "ID": "page-icf-er",
+      "Name": "Enterprise SQL & Domain Model",
+      "Order": 0,
+      "Size": { "Width": 2000, "Height": 1160 },
+      "BackgroundToken": "--mj-bg-canvas"
+    }
+  ],
+  "Layers": [
+    {
+      "ID": "layer-main",
+      "PageID": "page-icf-er",
+      "Name": "Domain Zones, Entities & Relations",
+      "Order": 0,
+      "Visible": true,
+      "Locked": false
+    },
+    {
+      "ID": "layer-notes",
+      "PageID": "page-icf-er",
+      "Name": "Architecture Notes & Query Cards",
+      "Order": 1,
+      "Visible": true,
+      "Locked": false
+    }
+  ],
+  "Groups": [
+    {
+      "ID": "zone-common",
+      "Kind": "group",
+      "Label": "SQL Zone · __mj_BizAppsCommon (Party Hub)",
+      "Subtitle": "Canonical People, Organizations & Affiliations",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 1,
+      "Position": { "X": 40, "Y": 40 },
+      "Size": { "Width": 680, "Height": 480 },
+      "AccentColor": "var(--mj-brand-primary)",
+      "Orientation": "vertical",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "zone-morecheese",
+      "Kind": "group",
+      "Label": "SQL Zone · morecheese_members (ICF Domain)",
+      "Subtitle": "Additive Profiles, Entries & Guild Credentials",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 2,
+      "Position": { "X": 800, "Y": 40 },
+      "Size": { "Width": 680, "Height": 480 },
+      "AccentColor": "var(--mj-status-success)",
+      "Orientation": "vertical",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "zone-commerce",
+      "Kind": "group",
+      "Label": "SQL Zone · __mj_BizAppsOrders & Accounting",
+      "Subtitle": "Dues Orders, Payments & Double-Entry GL",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 3,
+      "Position": { "X": 40, "Y": 600 },
+      "Size": { "Width": 680, "Height": 480 },
+      "AccentColor": "var(--mj-status-warning)",
+      "Orientation": "vertical",
+      "Padding": 24,
+      "HeaderHeight": 40
+    },
+    {
+      "ID": "zone-governance",
+      "Kind": "group",
+      "Label": "SQL Zone · Committees, Voting & Sonar",
+      "Subtitle": "IS-A Spaces, Cryptographic Ballots & Scoring",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 4,
+      "Position": { "X": 800, "Y": 600 },
+      "Size": { "Width": 680, "Height": 480 },
+      "AccentColor": "var(--mj-status-info)",
+      "Orientation": "vertical",
+      "Padding": 24,
+      "HeaderHeight": 40
+    }
+  ],
+  "Nodes": [
+    {
+      "ID": "ent-person",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Common: Person",
+      "Subtitle": "3,279 Canonical People",
+      "Description": "Master party record shared across all 18 BizApps and the MoreCheese member profile extension.",
+      "Icon": "fa-solid fa-user",
+      "AccentColor": "var(--mj-brand-primary)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 20,
+      "GroupID": "zone-common",
+      "Position": { "X": 70, "Y": 110 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-person-right", "Direction": "output", "Side": "right" },
+        { "ID": "ent-person-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "PK", "Value": "ID", "Tone": "brand" },
+        { "Label": "Rows", "Value": "3,279", "Tone": "neutral" }
+      ]
+    },
+    {
+      "ID": "ent-organization",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Common: Organization",
+      "Subtitle": "641 Creameries & Guilds",
+      "Description": "Canonical creamery, distributor, laboratory, and partner organization directory.",
+      "Icon": "fa-solid fa-building",
+      "AccentColor": "var(--mj-brand-primary)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 21,
+      "GroupID": "zone-common",
+      "Position": { "X": 470, "Y": 110 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-organization-right", "Direction": "output", "Side": "right" },
+        { "ID": "ent-organization-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "PK", "Value": "ID", "Tone": "brand" },
+        { "Label": "Rows", "Value": "641", "Tone": "neutral" }
+      ]
+    },
+    {
+      "ID": "ent-relationship",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Common: Relationship",
+      "Subtitle": "2,972 Affiliations",
+      "Description": "Links cheesemakers, affineurs, and directors to their creameries and regional chapters.",
+      "Icon": "fa-solid fa-link",
+      "AccentColor": "var(--mj-status-info)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 22,
+      "GroupID": "zone-common",
+      "Position": { "X": 270, "Y": 350 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-relationship-top", "Direction": "input", "Side": "top" },
+        { "ID": "ent-relationship-left", "Direction": "input", "Side": "left" },
+        { "ID": "ent-relationship-right", "Direction": "input", "Side": "right" }
+      ],
+      "Badges": [
+        { "Label": "FK", "Value": "Person / Org", "Tone": "info" }
+      ]
+    },
+    {
+      "ID": "ent-member-profile",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Member Profile",
+      "Subtitle": "2,330 Artisans · CheeseFocus",
+      "Description": "Additive MoreCheese extension holding MemberNumber, Segment, Region, MilkFocus, and guild standing.",
+      "Icon": "fa-solid fa-id-card",
+      "AccentColor": "var(--mj-status-success)",
+      "Status": "success",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 23,
+      "GroupID": "zone-morecheese",
+      "Position": { "X": 830, "Y": 110 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-member-profile-left", "Direction": "input", "Side": "left" },
+        { "ID": "ent-member-profile-bottom", "Direction": "output", "Side": "bottom" },
+        { "ID": "ent-member-profile-right", "Direction": "output", "Side": "right" }
+      ],
+      "Badges": [
+        { "Label": "FK", "Value": "PersonID", "Tone": "success" },
+        { "Label": "Rows", "Value": "2,330", "Tone": "neutral" }
+      ]
+    },
+    {
+      "ID": "ent-org-profile",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Organization Profile",
+      "Subtitle": "Grade A · Annual Tonnage",
+      "Description": "Creamery facility accreditation, milk sourcing tier, and wholesale distribution attributes.",
+      "Icon": "fa-solid fa-industry",
+      "AccentColor": "var(--mj-status-success)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 24,
+      "GroupID": "zone-morecheese",
+      "Position": { "X": 1230, "Y": 110 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-org-profile-left", "Direction": "input", "Side": "left" },
+        { "ID": "ent-org-profile-top", "Direction": "input", "Side": "top" }
+      ],
+      "Badges": [
+        { "Label": "FK", "Value": "OrganizationID", "Tone": "success" }
+      ]
+    },
+    {
+      "ID": "ent-competition-entry",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Competition Entry",
+      "Subtitle": "423 World Cheese Cup Lots",
+      "Description": "Blind-judged competition submissions tracking style category, sensory rubric scores, and medals.",
+      "Icon": "fa-solid fa-award",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 25,
+      "GroupID": "zone-morecheese",
+      "Position": { "X": 830, "Y": 350 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-competition-entry-top", "Direction": "input", "Side": "top" }
+      ],
+      "Badges": [
+        { "Label": "FK", "Value": "MemberProfileID", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "ent-member-cert",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Member Certification",
+      "Subtitle": "123 Active Guild Credentials",
+      "Description": "Earned ICF credentials such as Certified Cheese Professional and Master Affineur with renewal dates.",
+      "Icon": "fa-solid fa-certificate",
+      "AccentColor": "var(--mj-status-info)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 26,
+      "GroupID": "zone-morecheese",
+      "Position": { "X": 1230, "Y": 350 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-member-cert-left", "Direction": "input", "Side": "left" },
+        { "ID": "ent-member-cert-top", "Direction": "input", "Side": "top" }
+      ],
+      "Badges": [
+        { "Label": "FK", "Value": "CertificationID", "Tone": "info" }
+      ]
+    },
+    {
+      "ID": "ent-order-header",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Orders: Order Header",
+      "Subtitle": "16,757 Orders · $3.19M+",
+      "Description": "Confirmed membership dues, Congress passes, and sponsorship orders serving as canonical receivables.",
+      "Icon": "fa-solid fa-file-invoice-dollar",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 27,
+      "GroupID": "zone-commerce",
+      "Position": { "X": 70, "Y": 670 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-order-header-top", "Direction": "input", "Side": "top" },
+        { "ID": "ent-order-header-right", "Direction": "output", "Side": "right" },
+        { "ID": "ent-order-header-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "FK", "Value": "PersonID", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "ent-payment",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Orders: Payment",
+      "Subtitle": "13,852 Settled Receipts",
+      "Description": "Settled payment records linked to order lines and deferred revenue schedules.",
+      "Icon": "fa-solid fa-credit-card",
+      "AccentColor": "var(--mj-status-warning)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 28,
+      "GroupID": "zone-commerce",
+      "Position": { "X": 470, "Y": 670 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-payment-left", "Direction": "input", "Side": "left" },
+        { "ID": "ent-payment-bottom", "Direction": "output", "Side": "bottom" }
+      ],
+      "Badges": [
+        { "Label": "FK", "Value": "OrderHeaderID", "Tone": "warning" }
+      ]
+    },
+    {
+      "ID": "ent-gl-entry",
+      "Kind": "database",
+      "Type": "Subledger",
+      "Label": "Accounting: GL Batch",
+      "Subtitle": "16 ICF Chart of Accounts",
+      "Description": "Double-entry journal entry batches generated by compiled BizApps Accounting invariants.",
+      "Icon": "fa-solid fa-landmark",
+      "AccentColor": "var(--mj-brand-secondary)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 29,
+      "GroupID": "zone-commerce",
+      "Position": { "X": 270, "Y": 910 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-gl-entry-top", "Direction": "input", "Side": "top" }
+      ],
+      "Badges": [
+        { "Label": "GL", "Value": "Balanced", "Tone": "neutral" }
+      ]
+    },
+    {
+      "ID": "ent-committee",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Committees: Committee",
+      "Subtitle": "9 Active · IS-A Space",
+      "Description": "Standing committees and subcommittees inheriting Collaboration Space permissions and MJ Docs minutes.",
+      "Icon": "fa-solid fa-users-gear",
+      "AccentColor": "var(--mj-status-info)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 30,
+      "GroupID": "zone-governance",
+      "Position": { "X": 830, "Y": 670 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-committee-right", "Direction": "output", "Side": "right" }
+      ],
+      "Badges": [
+        { "Label": "IS-A", "Value": "SpaceID", "Tone": "info" }
+      ]
+    },
+    {
+      "ID": "ent-election",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Voting: Election",
+      "Subtitle": "224 Elections · SHA-256 Roll",
+      "Description": "Secret-by-construction cryptographic ballots, supermajority standards tallies, and committee motion votes.",
+      "Icon": "fa-solid fa-check-to-slot",
+      "AccentColor": "var(--mj-status-info)",
+      "Status": "default",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 31,
+      "GroupID": "zone-governance",
+      "Position": { "X": 1230, "Y": 670 },
+      "Size": { "Width": 220, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-election-left", "Direction": "input", "Side": "left" }
+      ],
+      "Badges": [
+        { "Label": "Ballots", "Value": "5,373", "Tone": "info" }
+      ]
+    },
+    {
+      "ID": "ent-sonar-score",
+      "Kind": "table",
+      "Type": "Entity",
+      "Label": "Sonar: Entity Score",
+      "Subtitle": "10 Weighted Signals · Risk Band",
+      "Description": "Auditable member engagement scores fusing Orders, Events, Certifications, Advocacy, and Committee tenure.",
+      "Icon": "fa-solid fa-radar",
+      "AccentColor": "var(--mj-brand-primary)",
+      "Status": "running",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 32,
+      "GroupID": "zone-governance",
+      "Position": { "X": 1020, "Y": 910 },
+      "Size": { "Width": 240, "Height": 130 },
+      "Ports": [
+        { "ID": "ent-sonar-score-top", "Direction": "input", "Side": "top" },
+        { "ID": "ent-sonar-score-left", "Direction": "input", "Side": "left" }
+      ],
+      "Badges": [
+        { "Label": "FK", "Value": "PersonID", "Tone": "brand" }
+      ]
+    }
+  ],
+  "Edges": [
+    {
+      "ID": "e-er-1",
+      "SourceNodeID": "ent-person",
+      "SourcePortID": "ent-person-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "ent-relationship",
+      "TargetPortID": "ent-relationship-left",
+      "TargetSide": "left",
+      "Label": "Holds guild role",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-primary)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 10
+    },
+    {
+      "ID": "e-er-2",
+      "SourceNodeID": "ent-organization",
+      "SourcePortID": "ent-organization-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "ent-relationship",
+      "TargetPortID": "ent-relationship-right",
+      "TargetSide": "right",
+      "Label": "Affiliates member",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-primary)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 11
+    },
+    {
+      "ID": "e-er-3",
+      "SourceNodeID": "ent-person",
+      "SourcePortID": "ent-person-right",
+      "SourceSide": "right",
+      "TargetNodeID": "ent-member-profile",
+      "TargetPortID": "ent-member-profile-left",
+      "TargetSide": "left",
+      "Label": "Extends member",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-success)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-one",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 12
+    },
+    {
+      "ID": "e-er-4",
+      "SourceNodeID": "ent-organization",
+      "SourcePortID": "ent-organization-right",
+      "SourceSide": "right",
+      "TargetNodeID": "ent-org-profile",
+      "TargetPortID": "ent-org-profile-top",
+      "TargetSide": "top",
+      "Label": "Extends creamery",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-success)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-one",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 13
+    },
+    {
+      "ID": "e-er-5",
+      "SourceNodeID": "ent-member-profile",
+      "SourcePortID": "ent-member-profile-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "ent-competition-entry",
+      "TargetPortID": "ent-competition-entry-top",
+      "TargetSide": "top",
+      "Label": "Submits cheese lot",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-warning)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 14
+    },
+    {
+      "ID": "e-er-6",
+      "SourceNodeID": "ent-member-profile",
+      "SourcePortID": "ent-member-profile-right",
+      "SourceSide": "right",
+      "TargetNodeID": "ent-member-cert",
+      "TargetPortID": "ent-member-cert-top",
+      "TargetSide": "top",
+      "Label": "Earns credential",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-info)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 15
+    },
+    {
+      "ID": "e-er-7",
+      "SourceNodeID": "ent-person",
+      "SourcePortID": "ent-person-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "ent-order-header",
+      "TargetPortID": "ent-order-header-top",
+      "TargetSide": "top",
+      "Label": "Places dues order",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-warning)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 16
+    },
+    {
+      "ID": "e-er-8",
+      "SourceNodeID": "ent-order-header",
+      "SourcePortID": "ent-order-header-right",
+      "SourceSide": "right",
+      "TargetNodeID": "ent-payment",
+      "TargetPortID": "ent-payment-left",
+      "TargetSide": "left",
+      "Label": "Settled by payment",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-warning)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 17
+    },
+    {
+      "ID": "e-er-9",
+      "SourceNodeID": "ent-payment",
+      "SourcePortID": "ent-payment-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "ent-gl-entry",
+      "TargetPortID": "ent-gl-entry-top",
+      "TargetSide": "top",
+      "Label": "Posts GL batch",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-secondary)",
+      "SourceCardinality": "one-or-many",
+      "TargetCardinality": "one",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 18
+    },
+    {
+      "ID": "e-er-10",
+      "SourceNodeID": "ent-committee",
+      "SourcePortID": "ent-committee-right",
+      "SourceSide": "right",
+      "TargetNodeID": "ent-election",
+      "TargetPortID": "ent-election-left",
+      "TargetSide": "left",
+      "Label": "Certifies vote",
+      "Routing": "orthogonal",
+      "LineStyle": "solid",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-status-info)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 19
+    },
+    {
+      "ID": "e-er-11",
+      "SourceNodeID": "ent-member-profile",
+      "SourcePortID": "ent-member-profile-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "ent-sonar-score",
+      "TargetPortID": "ent-sonar-score-top",
+      "TargetSide": "top",
+      "Label": "Feeds engagement",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-primary)",
+      "SourceCardinality": "one",
+      "TargetCardinality": "zero-or-many",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 20
+    },
+    {
+      "ID": "e-er-12",
+      "SourceNodeID": "ent-order-header",
+      "SourcePortID": "ent-order-header-bottom",
+      "SourceSide": "bottom",
+      "TargetNodeID": "ent-sonar-score",
+      "TargetPortID": "ent-sonar-score-left",
+      "TargetSide": "left",
+      "Label": "Supplies spend",
+      "Routing": "orthogonal",
+      "LineStyle": "dashed",
+      "StrokeWidth": 2,
+      "Color": "var(--mj-brand-primary)",
+      "SourceCardinality": "zero-or-many",
+      "TargetCardinality": "one",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-main",
+      "ZIndex": 21
+    }
+  ],
+  "Annotations": [
+    {
+      "ID": "ann-er-party-hub",
+      "Kind": "sticky",
+      "Text": "Shared Hub: 18 BizApps Reuse Common Parties",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-notes",
+      "ZIndex": 40,
+      "Position": { "X": 1540, "Y": 80 },
+      "Size": { "Width": 420, "Height": 144 },
+      "Tone": "brand",
+      "Anchor": {
+        "Kind": "group",
+        "PageID": "page-icf-er",
+        "ElementID": "zone-common"
+      }
+    },
+    {
+      "ID": "ann-er-sonar-card",
+      "Kind": "callout",
+      "Text": "Live Query: Sonar Engagement Score Summary",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-notes",
+      "ZIndex": 41,
+      "Position": { "X": 1540, "Y": 320 },
+      "Size": { "Width": 420, "Height": 144 },
+      "Tone": "info",
+      "Anchor": {
+        "Kind": "node",
+        "PageID": "page-icf-er",
+        "ElementID": "ent-sonar-score"
+      },
+      "Card": {
+        "Kind": "SavedQuery",
+        "QueryID": "883691D2-377D-4660-BEDB-4C9C67E4A019",
+        "ValueField": "EngagementBand",
+        "Display": "summary"
+      }
+    },
+    {
+      "ID": "ann-er-closure",
+      "Kind": "sticky",
+      "Text": "Closure: 230,540 Verified FKs, 0 Orphans",
+      "PageID": "page-icf-er",
+      "LayerID": "layer-notes",
+      "ZIndex": 42,
+      "Position": { "X": 1540, "Y": 620 },
+      "Size": { "Width": 420, "Height": 144 },
+      "Tone": "success",
+      "Anchor": {
+        "Kind": "group",
+        "PageID": "page-icf-er",
+        "ElementID": "zone-morecheese"
+      }
+    }
+  ],
+  "SemanticModel": {
+    "Kind": "er",
+    "Entities": {
+      "ent-person": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "DisplayName", "Type": "nvarchar(200)" },
+        { "Name": "PrimaryJobFunction", "Type": "nvarchar(100)" },
+        { "Name": "PrimaryAddressCountry", "Type": "nvarchar(100)" }
+      ],
+      "ent-organization": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "Name", "Type": "nvarchar(255)" },
+        { "Name": "OrganizationTypeID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "ActivePersonCount", "Type": "int" }
+      ],
+      "ent-relationship": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "PersonID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "OrganizationID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "RelationshipTypeID", "Type": "uniqueidentifier", "FK": true }
+      ],
+      "ent-member-profile": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "PersonID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "MemberNumber", "Type": "nvarchar(32)" },
+        { "Name": "Segment", "Type": "nvarchar(64)" },
+        { "Name": "CheeseFocus", "Type": "nvarchar(100)" }
+      ],
+      "ent-org-profile": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "OrganizationID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "AccreditationTier", "Type": "nvarchar(64)" },
+        { "Name": "AnnualVolumeKg", "Type": "decimal(12,2)" }
+      ],
+      "ent-competition-entry": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "MemberProfileID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "Category", "Type": "nvarchar(100)" },
+        { "Name": "Score", "Type": "decimal(5,2)" },
+        { "Name": "Result", "Type": "nvarchar(32)" }
+      ],
+      "ent-member-cert": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "MemberProfileID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "CertificationID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "AwardedDate", "Type": "date" },
+        { "Name": "ExpiresDate", "Type": "date" }
+      ],
+      "ent-order-header": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "PersonID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "OrderNumber", "Type": "nvarchar(50)" },
+        { "Name": "Status", "Type": "nvarchar(32)" },
+        { "Name": "TotalGross", "Type": "decimal(18,2)" }
+      ],
+      "ent-payment": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "OrderHeaderID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "PaymentDate", "Type": "datetimeoffset" },
+        { "Name": "Amount", "Type": "decimal(18,2)" }
+      ],
+      "ent-gl-entry": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "GLAccountID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "DebitAmount", "Type": "decimal(18,2)" },
+        { "Name": "CreditAmount", "Type": "decimal(18,2)" }
+      ],
+      "ent-committee": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "SpaceID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "Name", "Type": "nvarchar(200)" },
+        { "Name": "QuorumStatus", "Type": "nvarchar(32)" }
+      ],
+      "ent-election": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "CommitteeID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "RollHash", "Type": "char(64)" },
+        { "Name": "Status", "Type": "nvarchar(32)" }
+      ],
+      "ent-sonar-score": [
+        { "Name": "ID", "Type": "uniqueidentifier", "PK": true },
+        { "Name": "PersonID", "Type": "uniqueidentifier", "FK": true },
+        { "Name": "NormalizedScore", "Type": "decimal(5,2)" },
+        { "Name": "EngagementBand", "Type": "nvarchar(50)" }
+      ]
+    }
+  },
+  "Metadata": {
+    "Domain": "Enterprise Architecture & Data Model",
+    "Organization": "International Cheese Federation (ICF)",
+    "FixtureMode": "SyntheticICF"
+  }
+}

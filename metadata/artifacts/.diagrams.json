@@ -1,0 +1,116 @@
+[
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF World Cheese Cup 2026 — End-to-End Operations & Judging Flow",
+      "Description": "Interactive SchemaVersion 2 vertical operations and blind sensory judging diagram for the 2026 International Cheese Federation World Cheese Cup with 4 shaded phase boxes, Cold-Chain and Judge Spread decision diamonds, sticky governance notes, crisp connector labels, and live KPI callout cards.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Diagram",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF World Cheese Cup 2026 — End-to-End Operations & Judging Flow",
+            "Description": "Interactive SchemaVersion 2 vertical operations and blind sensory judging diagram for the 2026 International Cheese Federation World Cheese Cup with 4 shaded phase boxes, Cold-Chain and Judge Spread decision diamonds, sticky governance notes, crisp connector labels, and live KPI callout cards.",
+            "Content": "@file:diagrams/icf-world-cheese-cup-2026-operations-judging-flow.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.diagram+json",
+            "FileName": "icf-world-cheese-cup-2026-operations-judging-flow.mjdiagram.json",
+            "ContentHash": "5ce315276189ae0b2ca70495d41f8ab76350b7c079166d03414599905aa86e88",
+            "ContentSizeBytes": "20713",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "D237E5EB-CD1A-4A82-B22A-A6F26FE8C5F0"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "57E3A056-60D5-42C7-9EE5-838CCD8FA5F6"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF Enterprise Architecture & Creamery Data Model",
+      "Description": "Interactive SchemaVersion 2 grouped architecture and semantic ER diagram showing 4 shaded SQL domain zones (__mj_BizAppsCommon, morecheese_members, Orders/Accounting, Committees/Voting/Sonar), 13 entity cards with cardinality markers, orthogonal routing, and live Sonar query callout.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Diagram",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF Enterprise Architecture & Creamery Data Model",
+            "Description": "Interactive SchemaVersion 2 grouped architecture and semantic ER diagram showing 4 shaded SQL domain zones (__mj_BizAppsCommon, morecheese_members, Orders/Accounting, Committees/Voting/Sonar), 13 entity cards with cardinality markers, orthogonal routing, and live Sonar query callout.",
+            "Content": "@file:diagrams/icf-enterprise-architecture-creamery-data-model.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.diagram+json",
+            "FileName": "icf-enterprise-architecture-creamery-data-model.mjdiagram.json",
+            "ContentHash": "b5fb2237fbaee304fd1def48cc0673e646663523c17f527791a24d15ac9ca640",
+            "ContentSizeBytes": "27869",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "13CA3C74-5A69-496B-9623-1227C1719E52"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "984DD143-CE48-42D2-ADE6-5A2B37CEC016"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF Member & Apprentice Creamery Certification Journey",
+      "Description": "Interactive SchemaVersion 2 multi-swimlane lifecycle diagram tracking Apprentice Creamery, ICF Dairy Academy, Food Safety & Standards Committee, and Annual Renewal Governance across milestones, CEU/quorum decision gates, governance callouts, and learning KPIs.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Diagram",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF Member & Apprentice Creamery Certification Journey",
+            "Description": "Interactive SchemaVersion 2 multi-swimlane lifecycle diagram tracking Apprentice Creamery, ICF Dairy Academy, Food Safety & Standards Committee, and Annual Renewal Governance across milestones, CEU/quorum decision gates, governance callouts, and learning KPIs.",
+            "Content": "@file:diagrams/icf-member-apprentice-creamery-certification-journey.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.diagram+json",
+            "FileName": "icf-member-apprentice-creamery-certification-journey.mjdiagram.json",
+            "ContentHash": "bb82f311682effddf4ff5b72f91a41e740122f14e1808ff4374a8c9374d17dff",
+            "ContentSizeBytes": "23183",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "1EE2E9A9-7814-48E3-BB32-02C14CC66325"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "53DB4CB3-29EE-4BE8-BDAF-AAC11527454A"
+    }
+  }
+]
