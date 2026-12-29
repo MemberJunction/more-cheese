@@ -16,9 +16,39 @@
       "ArtifactVersionID": "C10F0001-1CF0-4D0C-B002-000000000002",
       "Provenance": "Supplied",
       "Usage": "Weekly spot milk pricing and aging-cellar capacity figures"
+    },
+    "src-audio-peaks": {
+      "SourceID": "src-audio-peaks",
+      "OrderKey": "kMuvj",
+      "Kind": "file",
+      "Label": "Waveform Peaks (peaks.json)",
+      "FileID": "7BDCD7BE-2FD2-4B90-BC53-809A5FD216C5",
+      "Provenance": "Rendered",
+      "Usage": "160-bar normalized audio waveform peaks"
+    },
+    "src-audio-captions": {
+      "SourceID": "src-audio-captions",
+      "OrderKey": "sMOrJ",
+      "Kind": "file",
+      "Label": "Briefing Captions (.vtt)",
+      "FileID": "BBF8BADF-E149-46F8-A400-7943450D9498",
+      "Provenance": "Rendered",
+      "Usage": "Synced multi-speaker WebVTT transcript"
     }
   },
   "DataBindingsById": {},
+  "RenditionsById": {
+    "D986945E-B3D3-42B2-A332-4D01BA9A05B6": {
+      "RenditionID": "D986945E-B3D3-42B2-A332-4D01BA9A05B6",
+      "FileID": "6167C69D-AC27-4161-A1E2-30D1C58BF63B",
+      "RecipeKey": "audio:briefing:mp3",
+      "Format": "mp3",
+      "DurationTicks": 38990,
+      "SizeBytes": 312467,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-28T17:58:00.000Z"
+    }
+  },
   "Audio": {
     "Brief": {
       "Title": "ICF Weekly Market & Cooperative Briefing — Episode 48",
@@ -76,28 +106,28 @@
         "BeatID": "chap-01-open",
         "OrderKey": "VNpwB",
         "Label": "1. Federation Headlines",
-        "DurationTicks": 18000,
+        "DurationTicks": 6840,
         "Purpose": "Weekly welcome and top three cooperative updates"
       },
       "chap-02-milk": {
         "BeatID": "chap-02-milk",
         "OrderKey": "kMuvj",
         "Label": "2. Raw Milk & Aging Cellar Index",
-        "DurationTicks": 24000,
+        "DurationTicks": 11410,
         "Purpose": "Review winter pasture forage stability and butterfat spot rates"
       },
       "chap-03-exports": {
         "BeatID": "chap-03-exports",
         "OrderKey": "sMOrJ",
         "Label": "3. Cold-Chain Corridors & Marketplace",
-        "DurationTicks": 22000,
+        "DurationTicks": 10280,
         "Purpose": "Highlight shared refrigerated freight bookings for Q1"
       },
       "chap-04-summit": {
         "BeatID": "chap-04-summit",
         "OrderKey": "wfXpb",
         "Label": "4. Madison Summit & Member Deadlines",
-        "DurationTicks": 16000,
+        "DurationTicks": 10460,
         "Purpose": "Call for World Cheese Cup flight entries and board ballot reminder"
       }
     },
@@ -113,28 +143,28 @@
         "OrderKey": "VNpwB",
         "BeatID": "chap-01-open",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 16000
+        "DurationTicks": 6390
       },
       "aud-02": {
         "LineID": "aud-02",
         "OrderKey": "kMuvj",
         "BeatID": "chap-02-milk",
         "SpeakerID": "spk-marguerite",
-        "DurationTicks": 22000
+        "DurationTicks": 10960
       },
       "aud-03": {
         "LineID": "aud-03",
         "OrderKey": "sMOrJ",
         "BeatID": "chap-03-exports",
         "SpeakerID": "spk-marguerite",
-        "DurationTicks": 20000
+        "DurationTicks": 9830
       },
       "aud-04": {
         "LineID": "aud-04",
         "OrderKey": "wfXpb",
         "BeatID": "chap-04-summit",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 14500
+        "DurationTicks": 10010
       }
     },
     "AudioTracksById": {

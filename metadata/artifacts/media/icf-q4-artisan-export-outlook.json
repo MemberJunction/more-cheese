@@ -16,6 +16,38 @@
       "ArtifactVersionID": "C10F0002-1CF0-451D-B002-000000000002",
       "Provenance": "Supplied",
       "Usage": "Verified FY2026 export revenue and member growth KPIs"
+    },
+    "src-video-poster": {
+      "SourceID": "src-video-poster",
+      "OrderKey": "kMuvj",
+      "Kind": "file",
+      "Label": "ICF Q4 Export Outlook Poster (PNG)",
+      "FileID": "94256A25-9821-44F2-A687-6BD04804649E",
+      "Provenance": "Rendered",
+      "Usage": "16:9 poster still frame"
+    },
+    "src-video-captions": {
+      "SourceID": "src-video-captions",
+      "OrderKey": "sMOrJ",
+      "Kind": "file",
+      "Label": "Sidecar Captions (.vtt)",
+      "FileID": "72F6D2C0-FB30-419A-82C6-FC0E1C0775E8",
+      "Provenance": "Rendered",
+      "Usage": "Synced WebVTT narration captions"
+    }
+  },
+  "RenditionsById": {
+    "43954535-0FDD-465C-A90E-D678E0B5A444": {
+      "RenditionID": "43954535-0FDD-465C-A90E-D678E0B5A444",
+      "FileID": "60A2B050-E570-450A-9CCB-EA0E86363BF3",
+      "RecipeKey": "video:16x9:mp4",
+      "Format": "mp4",
+      "Width": 1280,
+      "Height": 720,
+      "DurationTicks": 31080,
+      "SizeBytes": 424950,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-28T17:08:00.000Z"
     }
   },
   "DataBindingsById": {
@@ -45,7 +77,7 @@
       "OneSentence": "A 32-second executive motion briefing highlighting +14.6% YoY artisan cheese export growth across 38 ICF member regions heading into the 2026 Madison Summit.",
       "Audience": "ICF Board of Directors, trade attachés, and regional cooperative leads",
       "Purpose": "Open the Q4 Board plenary and embed directly inside the Q4 Export Outlook MJ Doc",
-      "TargetDurationTicks": 32000,
+      "TargetDurationTicks": 31080,
       "Formats": [
         "16:9"
       ],
@@ -90,7 +122,7 @@
         "BeatID": "beat-01-opening",
         "OrderKey": "VNpwB",
         "Label": "Opening Title — Q4 Export Outlook",
-        "DurationTicks": 7000,
+        "DurationTicks": 4870,
         "Purpose": "Establish ICF Heritage Navy visual frame and headline thesis",
         "OnScreenText": [
           "ICF Q4 Artisan Export Outlook",
@@ -107,7 +139,7 @@
         "BeatID": "beat-02-kpis",
         "OrderKey": "kMuvj",
         "Label": "KPI Strip — Trade Momentum",
-        "DurationTicks": 9000,
+        "DurationTicks": 10230,
         "Purpose": "Surface governed Q4 export volume, cooperative margin lift, and cold-chain fill rate",
         "OnScreenText": [
           "+14.6% Export Volume",
@@ -128,7 +160,7 @@
         "BeatID": "beat-03-heritage",
         "OrderKey": "sMOrJ",
         "Label": "Cooperative Resilience & Certification",
-        "DurationTicks": 9000,
+        "DurationTicks": 9040,
         "Purpose": "Connect ICF-STD-101 certification adoption to micro-creamery margin expansion",
         "OnScreenText": [
           "ICF-STD-101 Adoption",
@@ -144,7 +176,7 @@
         "BeatID": "beat-04-closing",
         "OrderKey": "wfXpb",
         "Label": "Madison 2026 Summit Call to Action",
-        "DurationTicks": 7000,
+        "DurationTicks": 6970,
         "Purpose": "Close on ICF Brand Kit crest and summit registration date",
         "OnScreenText": [
           "Madison 2026 Annual Summit",
@@ -169,28 +201,28 @@
         "OrderKey": "VNpwB",
         "BeatID": "beat-01-opening",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 5500
+        "DurationTicks": 4420
       },
       "line-02": {
         "LineID": "line-02",
         "OrderKey": "kMuvj",
         "BeatID": "beat-02-kpis",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 8200
+        "DurationTicks": 9780
       },
       "line-03": {
         "LineID": "line-03",
         "OrderKey": "sMOrJ",
         "BeatID": "beat-03-heritage",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 8100
+        "DurationTicks": 8590
       },
       "line-04": {
         "LineID": "line-04",
         "OrderKey": "wfXpb",
         "BeatID": "beat-04-closing",
         "SpeakerID": "spk-claire",
-        "DurationTicks": 6000
+        "DurationTicks": 6520
       }
     },
     "AudioTracksById": {
@@ -340,6 +372,30 @@
       "ContactSheets": false,
       "Source": true,
       "Captions": true
+    },
+    "OutputManifest": {
+      "Videos": {
+        "16:9": {
+          "FileID": "60A2B050-E570-450A-9CCB-EA0E86363BF3",
+          "MimeType": "video/mp4",
+          "Width": 1280,
+          "Height": 720,
+          "DurationSeconds": 31.08,
+          "FileSizeBytes": 424950
+        }
+      },
+      "PosterFileID": "94256A25-9821-44F2-A687-6BD04804649E",
+      "CaptionsFileID": "72F6D2C0-FB30-419A-82C6-FC0E1C0775E8",
+      "RenderMetadata": {
+        "Renderer": "HyperFrames",
+        "RendererVersion": "0.8.134",
+        "Seed": 20261228,
+        "Fps": 12,
+        "DurationByFormat": {
+          "16:9": 31.08
+        },
+        "RenderedAt": "2026-12-28T17:08:00.000Z"
+      }
     }
   }
 }
