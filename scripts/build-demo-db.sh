@@ -225,6 +225,8 @@ if due spaces; then
   node scripts/load-spaces.mjs --mj $WS/MJ $P > "$LOGS/load-spaces.log" 2>&1; s=$?; tail -12 "$LOGS/load-spaces.log"; ok $s "load-spaces" spaces
   step "link flagship showcase artifacts (MJ Docs, MJ Slides, MJ Sheets) into Spaces & Permissions"
   node scripts/link-showcase-artifacts.mjs --mj $WS/MJ $P > "$LOGS/link-showcase-artifacts.log" 2>&1; s=$?; tail -12 "$LOGS/link-showcase-artifacts.log"; ok $s "link-showcase-artifacts" spaces
+  step "seed pre-rendered ICF Media Studio assets, renditions, and local storage files"
+  node scripts/seed-media-studio-assets.mjs --mj $WS/MJ > "$LOGS/seed-media-studio-assets.log" 2>&1; s=$?; tail -12 "$LOGS/seed-media-studio-assets.log"; ok $s "seed-media-studio-assets" spaces
 fi
 if due inbox; then
   step "unified inbox (load-inbox.mjs --sync)"
