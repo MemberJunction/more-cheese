@@ -285,6 +285,8 @@ test('violation: fewer than 3 phase groups, fewer than 2 notes, diamond on non-b
     d1.AnnotationsByID['note-tier-threshold'].Locked = false;
     // Non-branching starting Action step must not use 'decision' shape
     d1.NodesByStepID['719e11c2-eb25-4128-96a0-5dc28a2bc289'].Shape = 'decision';
+    // Raw DiagramGroup.AccentColor must be rejected in favor of §2.5.1 semantic AccentToken
+    d1.GroupsByID['intake-context'].AccentColor = '--mj-status-info';
     fs.writeFileSync(mc1Path, JSON.stringify(mc1, null, 2));
 
     // Also test hwb() / color-mix() in note text on MC-2
@@ -300,6 +302,7 @@ test('violation: fewer than 3 phase groups, fewer than 2 notes, diamond on non-b
     assert.ok(result.errors.some((e) => e.includes('must define at least 3 shaded stage/phase zone boxes')));
     assert.ok(result.errors.some((e) => e.includes('must define at least 2 callout or sticky annotation notes')));
     assert.ok(result.errors.some((e) => e.includes("non-branching Action step must not use Shape 'decision'")));
+    assert.ok(result.errors.some((e) => e.includes("unsupported property 'AccentColor'")));
     assert.ok(result.errors.some((e) => e.includes("unsupported property 'Tone'")));
     assert.ok(result.errors.some((e) => e.includes("unsupported property 'Locked'")));
     assert.ok(result.errors.some((e) => e.includes('hardcoded color value') && e.includes('hwb(')));

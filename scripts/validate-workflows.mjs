@@ -129,8 +129,9 @@ const DIAGRAM_TOP_LEVEL_KEYS = new Set([
 const DIAGRAM_THEME_KEYS = new Set(['BrandKitID', 'BrandKitVersionID', 'PresetID', 'Appearance', 'Tokens']);
 const DIAGRAM_NODE_KEYS = new Set(['Position', 'Size', 'GroupID', 'Shape', 'Collapsed', 'AccentToken']);
 const DIAGRAM_EDGE_KEYS = new Set(['Routing', 'Waypoints', 'LabelPlacement']);
-// §2.5.1 group fields plus `AccentToken` explicitly required by the MC-M01 slice brief
-// for shaded phase zone boxes (mirroring `NodesByStepID.AccentToken` and PR1-M07 zone tinting).
+// Strictly matches §2.5.1 group fields (including `AccentToken`, recorded in §2.5.1 for
+// semantic phase zone tinting and projected to `DiagramGroup.AccentColor` in PR1-M07;
+// raw `AccentColor` is intentionally disallowed in persisted overlays).
 const DIAGRAM_GROUP_KEYS = new Set([
   'ID',
   'Kind',
