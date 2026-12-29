@@ -61,6 +61,7 @@ More Cheese models the fictional **International Cheese Federation (ICF)** — a
 | **Strategy, Revenue & Ecosystem** | `2` Active Strategic Plans · `10` Critical Numbers · `239` WBS Tasks · `18` Corporate Sponsorship Deals (`$512K` open pipeline) · `7` Active SOW Contracts (`$376K`) · `24` Artisan Dairy Marketplace Listings · `18` Verified Referral Specialists |
 | **Support, Surveys & Security** | `869` Form Responses (`2,760` answers across 2 published forms) · `103` Member Support Issues (`209` comments) · `50` End-to-End Encrypted Secure Threads (`238` messages) |
 | **Native Artifacts & Analytics** | `16` Flagship Artifacts (`6` Research Reports = `10,763` words · `5` Slide Decks · `5` Multi-Tab Workbooks with `390` live formulas & `14` Range Charts) · `34` ICF Curated SQL Queries (`127` approved system-wide) |
+| **MJ Media Productions** | `3` Flagship Media Artifacts in **`ICF Media Productions`** (`ICF 2026 Madison Summit Hero Poster` [`Image Production`] · `ICF Q4 Artisan Export Outlook` [`Video Production`] · `ICF Weekly Market & Cooperative Briefing` [`Audio Production`]) with anchored `ImageRegion`/`TimelineRange` comments — see [ICF Media Studio Showcase](media-studio-icf-showcase.md) |
 
 ---
 
