@@ -19,6 +19,41 @@
     }
   },
   "DataBindingsById": {},
+  "RenditionsById": {
+    "BA4AB67C-0FF3-4211-AC27-6B0418592DD0": {
+      "RenditionID": "BA4AB67C-0FF3-4211-AC27-6B0418592DD0",
+      "FileID": "5B097D64-5B5C-4758-930C-E888A2F535A3",
+      "RecipeKey": "image:var-01:16x9:png",
+      "Format": "png",
+      "Width": 1280,
+      "Height": 720,
+      "SizeBytes": 215129,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-20T14:16:00.000Z"
+    },
+    "AA630BEA-779C-4D23-BA78-739F5F1D5313": {
+      "RenditionID": "AA630BEA-779C-4D23-BA78-739F5F1D5313",
+      "FileID": "A4C666DF-1C1A-4A0F-AEEC-D7A4A9DD7809",
+      "RecipeKey": "image:var-02:16x9:png",
+      "Format": "png",
+      "Width": 1280,
+      "Height": 720,
+      "SizeBytes": 170610,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-22T10:41:00.000Z"
+    },
+    "DFF21C59-CBF3-47BD-9BB6-0B82416FEF7E": {
+      "RenditionID": "DFF21C59-CBF3-47BD-9BB6-0B82416FEF7E",
+      "FileID": "56485BDF-9543-41BE-88D4-25066FE14E3A",
+      "RecipeKey": "image:var-03:16x9:png",
+      "Format": "png",
+      "Width": 1280,
+      "Height": 720,
+      "SizeBytes": 154395,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-22T10:41:30.000Z"
+    }
+  },
   "Image": {
     "CreativeBrief": {
       "Objective": "Create the flagship hero visual for the 2026 International Cheese Federation Annual Summit in Madison, Wisconsin — celebrating alpine heritage and modern artisan dairy craftsmanship.",
@@ -90,8 +125,10 @@
       "var-01": {
         "VariantID": "var-01",
         "IterationID": "iter-01",
-        "Width": 1600,
-        "Height": 900,
+        "RenditionID": "BA4AB67C-0FF3-4211-AC27-6B0418592DD0",
+        "FileID": "5B097D64-5B5C-4758-930C-E888A2F535A3",
+        "Width": 1280,
+        "Height": 720,
         "Format": "png",
         "IsSelected": false,
         "IsPublished": false,
@@ -108,8 +145,10 @@
       "var-02": {
         "VariantID": "var-02",
         "IterationID": "iter-02",
-        "Width": 1600,
-        "Height": 900,
+        "RenditionID": "AA630BEA-779C-4D23-BA78-739F5F1D5313",
+        "FileID": "A4C666DF-1C1A-4A0F-AEEC-D7A4A9DD7809",
+        "Width": 1280,
+        "Height": 720,
         "Format": "png",
         "IsSelected": true,
         "IsPublished": false,
@@ -126,8 +165,10 @@
       "var-03": {
         "VariantID": "var-03",
         "IterationID": "iter-02",
-        "Width": 1600,
-        "Height": 900,
+        "RenditionID": "DFF21C59-CBF3-47BD-9BB6-0B82416FEF7E",
+        "FileID": "56485BDF-9543-41BE-88D4-25066FE14E3A",
+        "Width": 1280,
+        "Height": 720,
         "Format": "png",
         "IsSelected": false,
         "IsPublished": false,
