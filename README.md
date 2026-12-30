@@ -9,7 +9,7 @@
 
 > **The Flagship Reference Implementation for Composable, AI-Native MemberJunction OpenApps**
 >
-> **More Cheese** models the fictional **International Cheese Federation (ICF)** — a global trade and professional association of artisan cheesemakers, creameries, affineurs, and industry partners headquartered in Madison, Wisconsin with chapters across North America and Europe. It demonstrates how **18 independent `@mj-biz-apps/*` OpenApps** compose with a thin, additive domain schema (`morecheese_members`), a multi-year causally simulated **[Loom](https://github.com/MemberJunction/loom)** universe, **16 native `MJ Docs` / `MJ Slides` / `MJ Sheets` artifacts**, and live **`Sage` AI Chief of Staff** orchestration.
+> **More Cheese** models the fictional **International Cheese Federation (ICF)** — a global trade and professional association of artisan cheesemakers, creameries, affineurs, and industry partners headquartered in Madison, Wisconsin with chapters across North America and Europe. It demonstrates how **18 independent `@mj-biz-apps/*` OpenApps** compose with a thin, additive domain schema (`morecheese_members`), a multi-year causally simulated **[Loom](https://github.com/MemberJunction/loom)** universe, **19 native `MJ Docs` / `MJ Slides` / `MJ Sheets` / `MJ Diagrams` artifacts**, **6 shaded vertical ICF Flow workflows**, and live **`Sage` AI Chief of Staff** orchestration.
 
 > [!TIP]
 > ### 📖 Looking for the Full Walkthrough, Setup Recipes & All 36 Screenshots?
@@ -19,9 +19,9 @@
 
 ### Live Federation Scale at a Glance
 
-| `18` Composed BizApps | `230,540` Verified FKs | `125` Loom Directories | `224` Cryptographic Elections | `16` Native Docs / Slides / Sheets | `6` Flagship MJ Workflows |
+| `18` Composed BizApps | `230,540` Verified FKs | `125` Loom Directories | `224` Cryptographic Elections | `19` Native Docs / Slides / Sheets / Diagrams | `6` Flagship MJ Workflows |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| Unified MemberJunction 6.3 platform | `0` orphans across 4 FK tiers | `3,279` People · `641` Orgs · `$3.19M+` Orders | `5,373` ballots with SHA-256 rolls | `10,763` doc words · `390` live sheet formulas | `MC-1`–`MC-6` Flows · `127` SQL Queries |
+| Unified MemberJunction 6.3 platform | `0` orphans across 4 FK tiers | `3,279` People · `641` Orgs · `$3.19M+` Orders | `5,373` ballots with SHA-256 rolls | `6` Docs · `5` Slides · `5` Sheets · `3` Diagrams | `MC-1`–`MC-6` `TB` Shaded Flows · `127` SQL Queries |
 
 ---
 
@@ -32,7 +32,7 @@ Every capability below is running **live** on the International Cheese Federatio
 | Unified Inbox & Deterministic Front Door (`Inbox`) | Flagship ICF Workflows Studio (`MC-1`–`MC-6`) |
 | :---: | :---: |
 | ![ICF Unified Inbox Front Door — Claire & Lukas Brenner](docs/images/guide/30-unified-inbox-front-door-claire.png) | ![ICF Platinum Sponsor Renewal & Pavilion Lifecycle in Workflow Studio](docs/images/guide/31-workflow-studio-orthogonal-canvas.png) |
-| Multi-channel Email/Teams/Slack/Spaces, `MJ: User Views`, Front Door discrepancy badges, docked record cards & pluggable actions | Six shipped ICF Flow workflows ([`docs/WORKFLOWS_SHOWCASE_GUIDE.md`](docs/WORKFLOWS_SHOWCASE_GUIDE.md)) with orthogonal routing, `Decision`/`Human`/`Wait`/`ForEach` steps & `$0.00` Safe Preview |
+| Multi-channel Email/Teams/Slack/Spaces, `MJ: User Views`, Front Door discrepancy badges, docked record cards & pluggable actions | Six shipped vertical `TB` ICF Flow workflows ([`docs/WORKFLOWS_SHOWCASE_GUIDE.md`](docs/WORKFLOWS_SHOWCASE_GUIDE.md)) with 18 shaded phase zones, decision diamonds, 12 governance notes, crisp edge pills & `$0.00` Safe Preview — plus **3 interactive Library Diagrams** (`World Cheese Cup Operations`, `Enterprise Architecture & Creamery ER Model`, `Certification Journey`) |
 
 | Elevated MJ Docs Studio & Live Blocks (`Library`) | Elevated MJ Sheets Studio & Inline AI Suggestions (`Library`) |
 | :---: | :---: |
@@ -375,7 +375,7 @@ More Cheese follows MemberJunction's **Publish-Then-No-Breaking-Changes Policy**
    NODE_OPTIONS=--max-old-space-size=16384 npx mj sync push --dir ./metadata --format=json
    ```
 
-> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds **6 flagship ICF MJ Flow workflows (`MC-1`–`MC-6`)**, 7 Nunjucks workflow prompt templates, 2 scheduled workflow jobs, ML training pipelines, record processes, showcase views and 16 native MJ Docs, Slides and Sheets artifacts.
+> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds **6 flagship shaded vertical ICF MJ Flow workflows (`MC-1`–`MC-6`)**, 7 Nunjucks workflow prompt templates, 2 scheduled workflow jobs, ML training pipelines, record processes, showcase views, and **19 native Library artifacts** (`6` MJ Docs, `5` MJ Slides, `5` MJ Sheets, and `3` SchemaVersion 2 MJ Diagrams — note that pushing `metadata/artifacts/.diagrams.json` requires a MemberJunction host with the MJ Diagrams `Artifact Types` `Diagram` record seeded).
 
 ### 📊 Role dashboards, local components and saved views (`config/`)
 

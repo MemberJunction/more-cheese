@@ -12,7 +12,150 @@
       "InvocationMode": "Any",
       "ExecutionOrder": 0,
       "ExposeAsAction": false,
-      "IconClass": "fa-solid fa-life-ring"
+      "IconClass": "fa-solid fa-life-ring",
+      "TypeConfiguration": {
+        "diagram": {
+          "SchemaVersion": 1,
+          "Direction": "TB",
+          "Theme": {
+            "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+            "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+            "Appearance": "system"
+          },
+          "NodesByStepID": {
+            "547a48f6-6c66-48c7-be87-450be2f61b8e": {
+              "Position": { "X": 320, "Y": 100 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "cohort-discovery",
+              "Shape": "start-end",
+              "AccentToken": "--mj-brand-primary"
+            },
+            "4695cc24-f458-432e-b887-45d9ef1dcdfe": {
+              "Position": { "X": 320, "Y": 312 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "cohort-discovery",
+              "Shape": "data",
+              "AccentToken": "--mj-status-info"
+            },
+            "31199b63-c779-4049-934e-b0e69a66076b": {
+              "Position": { "X": 320, "Y": 588 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "outreach-synthesis",
+              "Shape": "subprocess",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "3c3ba0c3-15f8-430b-b0ce-efb031730125": {
+              "Position": { "X": 320, "Y": 800 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "outreach-synthesis",
+              "Shape": "subprocess",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "0a84f9d6-8a83-44b2-9cbb-d1aac4d33611": {
+              "Position": { "X": 320, "Y": 1076 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "approval-renewal",
+              "Shape": "manual-operation",
+              "AccentToken": "--mj-status-warning"
+            },
+            "5d35e5fc-5ae4-42c7-b4ba-c812d506ca38": {
+              "Position": { "X": 320, "Y": 1288 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "approval-renewal",
+              "Shape": "subprocess",
+              "AccentToken": "--mj-status-warning"
+            },
+            "eebc3904-c111-4c8b-8b9d-7682d3a3b724": {
+              "Position": { "X": 320, "Y": 1500 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "approval-renewal",
+              "Shape": "start-end",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "EdgesByPathID": {
+            "35326422-0308-4db6-afe2-20aa17336339": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "619b7f8c-10cd-497f-bc20-40d352330c73": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "aeeac9e1-f09d-4304-b3a2-b51063d8e5b3": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "c8113514-a5ca-44de-a51d-28094e0a2385": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "490c7a40-3135-41c6-bcb4-2a0b63f335b2": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "fbc414cf-4f58-4afe-ac1d-2c247ee7bc02": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            }
+          },
+          "GroupsByID": {
+            "cohort-discovery": {
+              "ID": "cohort-discovery",
+              "Kind": "group",
+              "Label": "1. Churn Detection & Signal Enrichment",
+              "Position": { "X": 160, "Y": 40 },
+              "Size": { "Width": 580, "Height": 404 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-info"
+            },
+            "outreach-synthesis": {
+              "ID": "outreach-synthesis",
+              "Kind": "group",
+              "Label": "2. Bounded Rescue Loop & Strategy",
+              "Position": { "X": 160, "Y": 528 },
+              "Size": { "Width": 580, "Height": 404 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "approval-renewal": {
+              "ID": "approval-renewal",
+              "Kind": "group",
+              "Label": "3. VP Governance & Safe Renewal Preview",
+              "Position": { "X": 160, "Y": 1016 },
+              "Size": { "Width": 580, "Height": 616 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "AnnotationsByID": {
+            "note-bounded-loop": {
+              "ID": "note-bounded-loop",
+              "Kind": "callout",
+              "Text": "Bounded Weekly Loop: Runs Mondays 13:00 UTC after ML scoring (03:00) and Sonar (05:00). ForEach caps at 10 creameries (RenewalProbability < 0.65) before delegating to the Retention Specialist.",
+              "Position": { "X": 800, "Y": 580 },
+              "Size": { "Width": 280, "Height": 132 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "31199b63-c779-4049-934e-b0e69a66076b"
+              }
+            },
+            "note-preview-safety": {
+              "ID": "note-preview-safety",
+              "Kind": "sticky",
+              "Text": "Safe Preview Mode: Spawn Renewals runs with Preview=true scoped to approvedSubscriptionId so weekly runs never mutate arbitrary memberships.",
+              "Position": { "X": 800, "Y": 1492 },
+              "Size": { "Width": 280, "Height": 124 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "eebc3904-c111-4c8b-8b9d-7682d3a3b724"
+              }
+            }
+          }
+        }
+      }
     },
     "relatedEntities": {
       "MJ: AI Agent Prompts": [],
@@ -40,8 +183,8 @@
               "TotalCount": "atRiskMemberCount"
             },
             "Status": "Active",
-            "PositionX": 420,
-            "PositionY": 60,
+            "PositionX": 320,
+            "PositionY": 100,
             "Width": 260,
             "Height": 96
           },
@@ -78,8 +221,8 @@
               "Warnings": "signalWarnings"
             },
             "Status": "Active",
-            "PositionX": 420,
-            "PositionY": 256,
+            "PositionX": 320,
+            "PositionY": 312,
             "Width": 260,
             "Height": 96
           },
@@ -130,8 +273,8 @@
               "continueOnError": true
             },
             "Status": "Active",
-            "PositionX": 420,
-            "PositionY": 452,
+            "PositionX": 320,
+            "PositionY": 588,
             "Width": 260,
             "Height": 96
           },
@@ -164,8 +307,8 @@
             "StepType": "Sub-Agent",
             "SubAgentID": "@lookup:MJ: AI Agents.Name=ICF: Member Retention Specialist",
             "Status": "Active",
-            "PositionX": 420,
-            "PositionY": 648,
+            "PositionX": 320,
+            "PositionY": 800,
             "Width": 260,
             "Height": 96
           },
@@ -180,7 +323,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=VP Membership Rescue Approval&AgentID=@parent:AgentID",
                   "Condition": null,
                   "Priority": 100,
-                  "Description": "Prioritized"
+                  "Description": "Cohort prioritized"
                 }
               }
             ]
@@ -202,8 +345,8 @@
               "expiresInHours": 48
             },
             "Status": "Active",
-            "PositionX": 420,
-            "PositionY": 844,
+            "PositionX": 320,
+            "PositionY": 1076,
             "Width": 260,
             "Height": 96
           },
@@ -238,8 +381,8 @@
               "durationSeconds": 604800
             },
             "Status": "Active",
-            "PositionX": 420,
-            "PositionY": 1040,
+            "PositionX": 320,
+            "PositionY": 1288,
             "Width": 260,
             "Height": 96
           },
@@ -282,8 +425,8 @@
               "PreviewedOnly": "renewalsPreviewedOnly"
             },
             "Status": "Active",
-            "PositionX": 420,
-            "PositionY": 1236,
+            "PositionX": 320,
+            "PositionY": 1500,
             "Width": 260,
             "Height": 96
           }

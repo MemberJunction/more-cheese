@@ -1,6 +1,6 @@
 # 🧀 More Cheese — The Complete End-to-End Showcase & Architecture Guide
 
-> **A living, multi-year, 18-app MemberJunction OpenApp reference world modeling the fictional International Cheese Federation (ICF) — with `230,540` verified foreign keys, `125` Loom data directories, `224` cryptographic elections, `16` native `MJ Docs` / `MJ Slides` / `MJ Sheets` flagship artifacts, and full live `Sage` AI Chief of Staff coverage.**
+> **A living, multi-year, 18-app MemberJunction OpenApp reference world modeling the fictional International Cheese Federation (ICF) — with `230,540` verified foreign keys, `125` Loom data directories, `224` cryptographic elections, `19` native `MJ Docs` / `MJ Slides` / `MJ Sheets` / `MJ Diagrams` flagship artifacts, `6` shaded vertical ICF Flow workflows, and full live `Sage` AI Chief of Staff coverage.**
 
 [![MemberJunction OpenApp](https://img.shields.io/badge/MemberJunction-OpenApp_6.3-2563eb.svg)](https://github.com/MemberJunction/MJ)
 [![Composed BizApps](https://img.shields.io/badge/Composed_BizApps-18_Apps-0f766e.svg)](#2-18-app-composed-architecture--data-flow-map)
@@ -60,10 +60,9 @@ More Cheese models the fictional **International Cheese Federation (ICF)** — a
 | **Collaboration & Community** | `87` Collaboration Spaces (`39` core + chapter/term sub-spaces) · `594` Space Chat Messages · `29` Community Forums · `1,356` Forum Posts (`90` Q&As, `3,440` Reactions, `4` Quadratic Idea Campaigns with `332` allocations) |
 | **Strategy, Revenue & Ecosystem** | `2` Active Strategic Plans · `10` Critical Numbers · `239` WBS Tasks · `18` Corporate Sponsorship Deals (`$512K` open pipeline) · `7` Active SOW Contracts (`$376K`) · `24` Artisan Dairy Marketplace Listings · `18` Verified Referral Specialists |
 | **Support, Surveys & Security** | `869` Form Responses (`2,760` answers across 2 published forms) · `103` Member Support Issues (`209` comments) · `50` End-to-End Encrypted Secure Threads (`238` messages) |
-| **Native Artifacts & Analytics** | `16` Flagship Artifacts (`6` Research Reports = `10,763` words · `5` Slide Decks · `5` Multi-Tab Workbooks with `390` live formulas & `14` Range Charts) · `34` ICF Curated SQL Queries (`127` approved system-wide) |
+| **Native Artifacts & Analytics** | `21` Flagship Artifacts (`6` Research Reports = `10,763` words · `5` Slide Decks · `5` Multi-Tab Workbooks with `390` live formulas & `14` Range Charts · `5` Interactive SchemaVersion 2 `MJ Diagrams`) · `6` Flagship `TB` Shaded MJ Flow Workflows · `34` ICF Curated SQL Queries (`127` approved system-wide) |
 | **MJ Media Studio Productions** | `3` Flagship Pre-Rendered Playable Media Artifacts in **`ICF Media Productions`** & **Media Studio** (`/app/media-studio`): `ICF 2026 Madison Summit Hero Poster` [`Image Production`, 3 PNG variants] · `ICF Q4 Artisan Export Outlook` [`Video Production`, 31s 720p H.264/AAC MP4 + poster + WebVTT] · `ICF Weekly Market & Cooperative Briefing` [`Audio Production`, 39s `-16 LUFS` MP3 + 160-bar waveform peaks + WebVTT], seeded via `scripts/seed-media-studio-assets.mjs` — see [ICF Media Studio Showcase](media-studio-icf-showcase.md) |
-| **MJ Diagrams (Editable ERDs & Live Org Charts)** | `2` Flagship v2 Library Diagrams in **`ICF Architecture & Live Diagrams`** (`ICF Core Domain Editable ERD` [`Preset: erd`, shaded schema zones, crow's-foot FKs, live drift banner] · `ICF Leadership & Standards Committee (Live Org Chart)` [`People.SupervisorPersonID` + cross-entity Sponsor card, durable Layer 2 zones/dotted links, viewer RLS+FLS `FLS Guard Active`]) — see [ICF Diagrams, Editable ERDs & Live Data Showcase](diagrams-editable-erd-live-data-showcase.md) |
-
+| **MJ Diagrams (Editable ERDs, Live Org Charts & ICF Showcase Diagrams)** | `5` Flagship Library Diagrams (`ICF Core Domain Editable ERD` [`Preset: erd`, shaded schema zones, crow's-foot FKs, live drift banner] · `ICF Leadership & Standards Committee (Live Org Chart)` [`People.SupervisorPersonID` + cross-entity Sponsor card, viewer RLS+FLS `FLS Guard Active`] · `ICF World Cheese Cup 2026 — End-to-End Operations & Judging Flow` · `ICF Enterprise Architecture & Creamery Data Model` · `ICF Member & Apprentice Creamery Certification Journey`) — see [ICF Diagrams, Editable ERDs & Live Data Showcase](diagrams-editable-erd-live-data-showcase.md) |
 ---
 
 ## 2. 18-App Composed Architecture & Data-Flow Map
@@ -552,9 +551,9 @@ More Cheese ships **`34` curated ICF analytical queries** (`config/queries/`, al
 
 ---
 
-### Chapter 8 — Native Knowledge Artifacts: Research Reports (`MJ Docs`), Board Decks (`MJ Slides`) & Live Financial Workbooks (`MJ Sheets`)
+### Chapter 8 — Native Knowledge Artifacts: Research Reports (`MJ Docs`), Board Decks (`MJ Slides`), Live Financial Workbooks (`MJ Sheets`) & Interactive Diagrams (`MJ Diagrams`)
 
-More Cheese ships **`16` publication-grade native artifacts** under `metadata/artifacts/` — filed directly into the unified **Library** and Collaboration Space Libraries (`Research Reports`, `Executive Presentations`, `Analytics & Data Models`) and linked via `scripts/link-showcase-artifacts.mjs`.
+More Cheese ships **`19` publication-grade native artifacts** under `metadata/artifacts/` — filed directly into the unified **Library** collections (`ICF Research Reports`, `ICF Executive Presentations`, `ICF Analytics & Data Models` in `metadata/collections/.icf-library-collections.json`), with the Docs, Slides, and Sheets also linked into Collaboration Space Libraries via `scripts/link-showcase-artifacts.mjs`.
 
 #### 8.1 Unified Federation Library (`Library` — Docs, Slides, Sheets & Connected Dropbox)
 
@@ -589,6 +588,17 @@ Five `SpreadsheetEngine`-validated 4-tab workbooks ship in `metadata/artifacts/s
 In **MJ Sheets Studio**, the 4-tab operating budget surfaces **39 live formulas**, an inline AI cell suggestion on **`C6`** (`$1,040,000.00 → $1,120,000.00`, `+$80k`), the collapsible right-docked **`Charts & Model Insights`** inspector, and a floating **`ICF Revenue Engines: FY26 Forecast vs FY27 Budget ($)`** comparison bar chart (`$2.88M` vs `$3.16M`):
 
 ![Multi-Tab Operating Budget & Live Range Chart in MJ Sheets](./images/guide/29-mj-sheets-consolidated-budget.png)
+
+#### 8.5 Interactive Federation Diagrams (`MJ Diagrams` — 3 SchemaVersion 2 Artifacts)
+
+Three interactive `DiagramDocument` (`SchemaVersion: 2`) artifacts ship in [`metadata/artifacts/.diagrams.json`](../metadata/artifacts/.diagrams.json) with externalized JSON models under `metadata/artifacts/diagrams/`, semantic MJ design tokens (`var(--mj-...)`), pinned **ICF Artisan Heritage Brand Kit** theming, crisp orthogonal edge labels, and direct links inside `metadata/collections/.icf-library-collections.json`:
+
+> [!IMPORTANT]
+> **Host Prerequisite (`MJ: Artifact Types.Name = 'Diagram'`):** Pushing `metadata/artifacts/.diagrams.json` requires a **MemberJunction Diagrams** host release (`MemberJunction/MJ` PR `feat/mj-diagrams-pillar-and-workflows`) whose `MJ/metadata/artifact-types/.artifact-types.json` defines the `Diagram` artifact type. Hosts on older MJ `6.3.0-edge.4` builds without the `Diagram` type will fail `mj sync push --dir ./metadata` with `Lookup failed: No record found`; hold release/install of these diagrams until the companion MJ Diagrams release ships.
+
+1. **`ICF World Cheese Cup 2026 — End-to-End Operations & Judging Flow`** (*Executive Presentations* · vertical `workflow` preset) — 4 shaded phase boxes, Cold-Chain & Judge Spread decision diamonds, 100-point rubric (`Flavor 45 · Body 25 · Rind 15 · Typicity 10 · Harmony 5`) and medal cutoffs (`Super Gold >= 94 · Gold >= 90`), sticky governance notes, and live KPI/artifact callout cards (`MoreCheese: Competition Entries` view — `423` entries across 6 styles, `94` in 2026; WCC Flight Scoring workbook; `ICF-RES-2026-05` sensory lexicon).
+2. **`ICF Enterprise Architecture & Creamery Data Model`** (*Analytics & Data Models* · grouped `dataflow` / semantic `er` model) — 6 shaded SQL domain zones (`__mj_BizAppsCommon`, `morecheese_members`, `morecheese_events`, `morecheese_learning`, `Orders & Accounting`, `Committees, Voting & Sonar`), 13 schema-verified entity cards with cardinality markers, orthogonal routing, and a live `Member Engagement Score Summary` query callout card.
+3. **`ICF Member & Apprentice Creamery Certification Journey`** (*Research Reports* · multi-swimlane `lifecycle` / semantic `state` model) — 4 horizontal swimlanes across Apprentice Creamery, ICF Dairy Academy, Food Safety & Standards Committee, and Annual Renewal Governance with CEU/quorum decision gates (`123` records / `53` awarded), governance callouts, and `Course Enrollment Summary` KPI card.
 
 ---
 
@@ -630,7 +640,7 @@ More Cheese ships **six first-class, Studio-inspectable MJ Flow workflows** unde
 - **MC-5 (`ICF Membership and Operations`):** *ICF: Executive Inbox Triage & VIP Escalation* (`Unified Inbox → 3-Lane Decision → CEO VIP Reply Draft & Inbox Save → Human Sign-Off / Member Services / Newsletter Archive`)
 - **MC-6 (`ICF Membership and Operations`):** *ICF: At-Risk Member Renewal Rescue Loop* (`MoreCheese ML Renewal Risk → Common Party Signals → Bounded ForEach Execute AI Prompt Loop → ICF: Member Retention Specialist Sub-Agent → VP Membership Human Approval → 7d Wait → Orders Safe Renewal Preview`, weekly Mondays `0 0 13 * * 1` UTC)
 
-**Workflows Catalog** groups all six workflows cleanly under **`International Cheese Federation`** with miniature topology blueprints and schedule indicators, while **Workflow Studio** renders each graph top-to-bottom (`TB`) with MemberJunction's obstacle-avoiding orthogonal router (`@memberjunction/diagram-core`), crisp edge labels, Basic/Pro mode toggle, and docked **`Agent Manager`** co-editing:
+**Workflows Catalog** groups all six workflows cleanly under **`International Cheese Federation`** with miniature topology blueprints and schedule indicators, while **Workflow Studio** renders each graph top-to-bottom (`TB`) with **18 shaded phase zone boxes** (`TypeConfiguration.diagram` using semantic MJ `AccentToken` tints), decision diamonds on branching steps, **12 non-overlapping sticky/callout governance notes**, MemberJunction's obstacle-avoiding orthogonal router (`@memberjunction/diagram-core`), crisp 2–4 word edge labels, Basic/Pro mode toggle, and docked **`Agent Manager`** co-editing:
 
 ![ICF Workflows Catalog — International Cheese Federation (MC-1 to MC-6)](./images/guide/37-workflows-icf-catalog.png)
 
@@ -709,9 +719,9 @@ Rather than forking upstream CRM, Order, Event, or Governance tables, More Chees
 | `Advocacy Actions` | `1,007` grassroots member petitions, regulator comments, and legislative testimonies | `Advocacy Issues`, `Member Profiles` |
 | `Engagement Scores` | Historical composite engagement snapshots feeding alongside live `Sonar` scoring models | `Member Profiles`, `Sonar: Entity Scores` |
 
-### 6.2 Flagship Native Artifacts (`metadata/artifacts/` — 16 Publication-Grade Deliverables)
+### 6.2 Flagship Native Artifacts (`metadata/artifacts/` — 19 Publication-Grade Deliverables)
 
-Every artifact below ships directly in `metadata/artifacts/`, is synced into `MJ: Artifacts` + `MJ: Artifact Versions` via `mj sync push`, and is filed into Collaboration Space Libraries via `scripts/link-showcase-artifacts.mjs`:
+Every artifact below ships directly in `metadata/artifacts/`, is synced into `MJ: Artifacts` + `MJ: Artifact Versions` via `mj sync push`, and is filed into the ICF Library Collections (`metadata/collections/.icf-library-collections.json`), with the Docs, Slides, and Sheets also linked into Collaboration Space Libraries via `scripts/link-showcase-artifacts.mjs`:
 
 | Format | Artifact File (`metadata/artifacts/`) | Executive Scope & Verified Metrics |
 |---|---|---|
@@ -731,6 +741,9 @@ Every artifact below ships directly in `metadata/artifacts/`, is synced into `MJ
 | **MJ Sheets** | `sheets/icf-membership-retention-sponsorship-tracker.json` | 4-tab cohort retention, chapter renewal forecasting & corporate sponsorship revenue tracker |
 | **MJ Sheets** | `sheets/raw-milk-aging-validation-dataset-2026.json` | 4-tab microbiology & pH/Aw log-reduction dataset backing `ICF-RES-2026-01` |
 | **MJ Sheets** | `sheets/world-cheese-cup-2026-scoring.json` | 4-tab sensory judging tabulator — weighted category scores, tie-breakers & medal distribution |
+| **MJ Diagrams** | `diagrams/icf-world-cheese-cup-2026-operations-judging-flow.json` | Vertical `TB` World Cheese Cup 2026 judging & operations flow — 4 shaded phase boxes, 2 decision diamonds, sticky notes & KPI callout cards |
+| **MJ Diagrams** | `diagrams/icf-enterprise-architecture-creamery-data-model.json` | Grouped ICF enterprise architecture & semantic ER model — 6 shaded SQL domain zones (`__mj_BizAppsCommon`, `morecheese_members`, `morecheese_events`, `morecheese_learning`, `Orders/Accounting`, `Committees/Voting/Sonar`), 13 schema-verified entity cards, orthogonal cardinality routing & Sonar query card |
+| **MJ Diagrams** | `diagrams/icf-member-apprentice-creamery-certification-journey.json` | 4-swimlane apprentice & member creamery certification lifecycle — milestones, CEU/quorum gates, governance callouts & Academy KPI card |
 
 ### 6.3 Curated Analytical SQL Queries (`config/queries/`)
 

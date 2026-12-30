@@ -12,7 +12,150 @@
       "InvocationMode": "Any",
       "ExecutionOrder": 0,
       "ExposeAsAction": false,
-      "IconClass": "fa-solid fa-inbox"
+      "IconClass": "fa-solid fa-inbox",
+      "TypeConfiguration": {
+        "diagram": {
+          "SchemaVersion": 1,
+          "Direction": "TB",
+          "Theme": {
+            "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+            "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+            "Appearance": "system"
+          },
+          "NodesByStepID": {
+            "a70092f4-ca7d-45e2-8d40-19398d77cfbb": {
+              "Position": { "X": 460, "Y": 100 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "inbox-triage",
+              "Shape": "start-end",
+              "AccentToken": "--mj-brand-primary"
+            },
+            "75798dfa-764a-4772-8542-2f4730e13b38": {
+              "Position": { "X": 460, "Y": 312 },
+              "Size": { "Width": 260, "Height": 108 },
+              "GroupID": "inbox-triage",
+              "Shape": "decision",
+              "AccentToken": "--mj-status-warning"
+            },
+            "3f15777d-d2a9-47a9-b278-a08c22ac645c": {
+              "Position": { "X": 120, "Y": 600 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "lane-dispatch",
+              "Shape": "document",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "dad9e478-8e7d-4628-a7ab-839020df51b1": {
+              "Position": { "X": 120, "Y": 812 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "lane-dispatch",
+              "Shape": "process",
+              "AccentToken": "--mj-brand-primary"
+            },
+            "7cb18237-d227-4178-899d-c1dd2a4d2af4": {
+              "Position": { "X": 120, "Y": 1088 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "executive-approval",
+              "Shape": "start-end",
+              "AccentToken": "--mj-status-success"
+            },
+            "94633aa7-2aee-4ac3-8d4b-d9d52e42dc5f": {
+              "Position": { "X": 460, "Y": 600 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "lane-dispatch",
+              "Shape": "start-end",
+              "AccentToken": "--mj-status-info"
+            },
+            "16abe21c-efe3-448e-87e1-75a87f87058a": {
+              "Position": { "X": 800, "Y": 600 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "lane-dispatch",
+              "Shape": "start-end",
+              "AccentToken": "--mj-brand-primary"
+            }
+          },
+          "EdgesByPathID": {
+            "2f7dc0d2-a199-4d2b-a1cf-67ecd3559512": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "eaaadf9e-208f-4728-a400-d3766f63837a": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "68f05c00-6d9a-460e-a8da-045eecf91f1f": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "a1c629b5-b26b-4fce-aae8-98c9ba2155b7": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "a161cf89-633d-4ecc-8b55-aa0ed4cdde8b": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "a3028e92-b917-4154-93b9-e614332192d0": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            }
+          },
+          "GroupsByID": {
+            "inbox-triage": {
+              "ID": "inbox-triage",
+              "Kind": "group",
+              "Label": "1. Inbox Intake & 3-Way Classification",
+              "Position": { "X": 60, "Y": 40 },
+              "Size": { "Width": 1060, "Height": 416 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-info"
+            },
+            "lane-dispatch": {
+              "ID": "lane-dispatch",
+              "Kind": "group",
+              "Label": "2. Lane Dispatch & Draft Preparation",
+              "Position": { "X": 60, "Y": 540 },
+              "Size": { "Width": 1060, "Height": 404 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "executive-approval": {
+              "ID": "executive-approval",
+              "Kind": "group",
+              "Label": "3. CEO VIP Review & Sign-Off",
+              "Position": { "X": 60, "Y": 1028 },
+              "Size": { "Width": 1060, "Height": 192 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-warning"
+            }
+          },
+          "AnnotationsByID": {
+            "note-vip-lanes": {
+              "ID": "note-vip-lanes",
+              "Kind": "callout",
+              "Text": "Three-Lane Routing: Platinum sponsors (Henri Dubois, Lukas Brenner) and Board chairs escalate to CEO; member desk inquiries auto-tag; bulk newsletters archive cleanly.",
+              "Position": { "X": 1180, "Y": 304 },
+              "Size": { "Width": 280, "Height": 132 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "75798dfa-764a-4772-8542-2f4730e13b38"
+              }
+            },
+            "note-draft-only-guard": {
+              "ID": "note-draft-only-guard",
+              "Kind": "sticky",
+              "Text": "No Auto-Send: VIP replies are saved strictly as Unified Inbox drafts pending Marguerite Ashdown's 24h sign-off. Claire Dubois's briefing tracks executive SLA metrics.",
+              "Position": { "X": 1180, "Y": 1076 },
+              "Size": { "Width": 280, "Height": 124 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "7cb18237-d227-4178-899d-c1dd2a4d2af4"
+              }
+            }
+          }
+        }
+      }
     },
     "relatedEntities": {
       "MJ: AI Agent Prompts": [],
@@ -35,8 +178,8 @@
               "ThreadJSON": "threadData"
             },
             "Status": "Active",
-            "PositionX": 440,
-            "PositionY": 60,
+            "PositionX": 460,
+            "PositionY": 100,
             "Width": 260,
             "Height": 96
           },
@@ -94,10 +237,10 @@
               }
             },
             "Status": "Active",
-            "PositionX": 440,
-            "PositionY": 256,
+            "PositionX": 460,
+            "PositionY": 312,
             "Width": 260,
-            "Height": 96
+            "Height": 108
           },
           "relatedEntities": {
             "MJ: AI Agent Step Paths": [
@@ -134,7 +277,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Archive Trade Newsletter&AgentID=@parent:AgentID",
                   "Condition": "decisions.inboxRoute.lane.value === 'newsletter_archive'",
                   "Priority": 100,
-                  "Description": "Newsletter"
+                  "Description": "Trade newsletter"
                 }
               }
             ]
@@ -152,8 +295,8 @@
             "StepType": "Prompt",
             "PromptID": "@lookup:MJ: AI Prompts.Name=ICF Workflow: Executive VIP Reply Draft",
             "Status": "Active",
-            "PositionX": 80,
-            "PositionY": 452,
+            "PositionX": 120,
+            "PositionY": 600,
             "Width": 260,
             "Height": 96
           },
@@ -195,8 +338,8 @@
               "DraftBody": "draftBody"
             },
             "Status": "Active",
-            "PositionX": 80,
-            "PositionY": 648,
+            "PositionX": 120,
+            "PositionY": 812,
             "Width": 260,
             "Height": 96
           },
@@ -233,8 +376,8 @@
               "expiresInHours": 24
             },
             "Status": "Active",
-            "PositionX": 80,
-            "PositionY": 844,
+            "PositionX": 120,
+            "PositionY": 1088,
             "Width": 260,
             "Height": 96
           }
@@ -257,8 +400,8 @@
               "Tags": "member-services,workflow-routed"
             },
             "Status": "Active",
-            "PositionX": 440,
-            "PositionY": 452,
+            "PositionX": 460,
+            "PositionY": 600,
             "Width": 260,
             "Height": 96
           }
@@ -280,7 +423,7 @@
             },
             "Status": "Active",
             "PositionX": 800,
-            "PositionY": 452,
+            "PositionY": 600,
             "Width": 260,
             "Height": 96
           }

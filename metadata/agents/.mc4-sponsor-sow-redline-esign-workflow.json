@@ -12,7 +12,176 @@
       "InvocationMode": "Any",
       "ExecutionOrder": 0,
       "ExposeAsAction": false,
-      "IconClass": "fa-solid fa-file-signature"
+      "IconClass": "fa-solid fa-file-signature",
+      "TypeConfiguration": {
+        "diagram": {
+          "SchemaVersion": 1,
+          "Direction": "TB",
+          "Theme": {
+            "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+            "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+            "Appearance": "system"
+          },
+          "NodesByStepID": {
+            "2379398c-2796-41e9-a349-3668b6fe667c": {
+              "Position": { "X": 420, "Y": 100 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "contract-review",
+              "Shape": "start-end",
+              "AccentToken": "--mj-brand-primary"
+            },
+            "e588d628-fcbd-4fb5-85a9-27f978152efb": {
+              "Position": { "X": 420, "Y": 312 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "contract-review",
+              "Shape": "document",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "fd4e1311-84ac-4043-b5a0-fcc2d988b904": {
+              "Position": { "X": 420, "Y": 588 },
+              "Size": { "Width": 260, "Height": 108 },
+              "GroupID": "legal-risk-gate",
+              "Shape": "decision",
+              "AccentToken": "--mj-status-warning"
+            },
+            "24ce4bba-2eed-4dfb-9df2-e997ed994eba": {
+              "Position": { "X": 140, "Y": 812 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "legal-risk-gate",
+              "Shape": "manual-operation",
+              "AccentToken": "--mj-status-warning"
+            },
+            "699ad3be-717f-437d-9d9c-50aded3d7f74": {
+              "Position": { "X": 700, "Y": 812 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "legal-risk-gate",
+              "Shape": "process",
+              "AccentToken": "--mj-status-info"
+            },
+            "760c3a4a-80ec-4a4e-b651-ee78379ef0c8": {
+              "Position": { "X": 420, "Y": 1088 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "esign-archival",
+              "Shape": "document",
+              "AccentToken": "--mj-brand-primary"
+            },
+            "0fb00d09-b779-47ab-bb69-99ec5ee9bf1e": {
+              "Position": { "X": 420, "Y": 1300 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "esign-archival",
+              "Shape": "subprocess",
+              "AccentToken": "--mj-status-warning"
+            },
+            "3ec670dc-2a20-41cf-a17a-8cfc36265f46": {
+              "Position": { "X": 420, "Y": 1512 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "esign-archival",
+              "Shape": "document",
+              "AccentToken": "--mj-status-success"
+            },
+            "1d48086f-3aa9-43cb-90dc-db82ef59fcfd": {
+              "Position": { "X": 420, "Y": 1724 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "esign-archival",
+              "Shape": "start-end",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "EdgesByPathID": {
+            "e4092f4d-883d-4ea6-af4d-9f3c14d0332d": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "82073c83-2438-44b7-aeac-b3569789bc61": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "89a4ab99-343d-4eb3-abcc-260f5d99c787": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "5ea33bfe-dad3-462c-b8e9-68dfe94f42e9": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "6c6bcc1f-29ca-415c-916e-a51bc407e4e3": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "572d01c2-a192-48bc-bf46-bd4695134655": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "29bab548-9c48-44d0-8ff4-6fa2348f2d7a": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "c1e8c122-19a3-407c-b98e-7f2a8991858d": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "0679b790-4909-41db-b3c8-280259637eed": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            }
+          },
+          "GroupsByID": {
+            "contract-review": {
+              "ID": "contract-review",
+              "Kind": "group",
+              "Label": "1. Contract Intake & AI Clause Review",
+              "Position": { "X": 80, "Y": 40 },
+              "Size": { "Width": 940, "Height": 404 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-info"
+            },
+            "legal-risk-gate": {
+              "ID": "legal-risk-gate",
+              "Kind": "group",
+              "Label": "2. Deviation Risk & Counsel Clearance",
+              "Position": { "X": 80, "Y": 528 },
+              "Size": { "Width": 940, "Height": 416 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-warning"
+            },
+            "esign-archival": {
+              "ID": "esign-archival",
+              "Kind": "group",
+              "Label": "3. e-Signature, Archival & Billing Sync",
+              "Position": { "X": 80, "Y": 1028 },
+              "Size": { "Width": 940, "Height": 828 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "AnnotationsByID": {
+            "note-legal-fallback": {
+              "ID": "note-legal-fallback",
+              "Kind": "callout",
+              "Text": "Redline Policy: Liability cap deviations, IP changes, or multi-year exclusivity (such as GlacierChain CTR-ICF-SPN-2026-003) pause for Legal Counsel sign-off (48h SLA).",
+              "Position": { "X": 1080, "Y": 580 },
+              "Size": { "Width": 280, "Height": 132 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "fd4e1311-84ac-4043-b5a0-fcc2d988b904"
+              }
+            },
+            "note-esign-callback": {
+              "ID": "note-esign-callback",
+              "Kind": "sticky",
+              "Text": "Durable External Wait: Suspends cleanly on eSignature correlationKey for up to 7 days (168h) before archiving the executed PDF and relinking billing orders.",
+              "Position": { "X": 1080, "Y": 1296 },
+              "Size": { "Width": 280, "Height": 124 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "0fb00d09-b779-47ab-bb69-99ec5ee9bf1e"
+              }
+            }
+          }
+        }
+      }
     },
     "relatedEntities": {
       "MJ: AI Agent Prompts": [],
@@ -37,7 +206,7 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 60,
+            "PositionY": 100,
             "Width": 260,
             "Height": 96
           },
@@ -71,7 +240,7 @@
             "PromptID": "@lookup:MJ: AI Prompts.Name=ICF Workflow: Sponsor SOW Redline and Clause Review",
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 256,
+            "PositionY": 312,
             "Width": 260,
             "Height": 96
           },
@@ -126,9 +295,9 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 452,
+            "PositionY": 588,
             "Width": 260,
-            "Height": 96
+            "Height": 108
           },
           "relatedEntities": {
             "MJ: AI Agent Step Paths": [
@@ -175,8 +344,8 @@
               "expiresInHours": 48
             },
             "Status": "Active",
-            "PositionX": 160,
-            "PositionY": 648,
+            "PositionX": 140,
+            "PositionY": 812,
             "Width": 260,
             "Height": 96
           },
@@ -219,8 +388,8 @@
               "ActivityID": "clearanceActivityId"
             },
             "Status": "Active",
-            "PositionX": 680,
-            "PositionY": 648,
+            "PositionX": 700,
+            "PositionY": 812,
             "Width": 260,
             "Height": 96
           },
@@ -235,7 +404,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Dispatch e-Signature Envelope&AgentID=@parent:AgentID",
                   "Condition": null,
                   "Priority": 100,
-                  "Description": "Logged"
+                  "Description": "Clearance logged"
                 }
               }
             ]
@@ -272,7 +441,7 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 844,
+            "PositionY": 1088,
             "Width": 260,
             "Height": 96
           },
@@ -311,7 +480,7 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 1040,
+            "PositionY": 1300,
             "Width": 260,
             "Height": 96
           },
@@ -326,7 +495,7 @@
                   "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Download Executed SOW PDF&AgentID=@parent:AgentID",
                   "Condition": null,
                   "Priority": 100,
-                  "Description": "Signed"
+                  "Description": "Sponsor signed"
                 }
               }
             ]
@@ -352,7 +521,7 @@
             },
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 1236,
+            "PositionY": 1512,
             "Width": 260,
             "Height": 96
           },
@@ -386,7 +555,7 @@
             "ActionID": "@lookup:MJ: Actions.Name=Relink Won Deal Orders To Contracts",
             "Status": "Active",
             "PositionX": 420,
-            "PositionY": 1432,
+            "PositionY": 1724,
             "Width": 260,
             "Height": 96
           }
