@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 1,
+  "name": "International Cheese Federation — Stacked BizApps Record Digests Demo",
+  "description": "End-to-end demonstration of MemberJunction Record Digests stacking BizApps Common, Sales, Contracts, Tasks, Issues, and Marketing over causally consistent synthetic ICF records.",
+  "organization": "International Cheese Federation (More Cheese)",
+  "companyId": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+  "asOfAtISO": "2026-10-20T23:59:59.000Z",
+  "entityIds": {
+    "MJ_BizApps_Common: People": "A2F1C901-0001-4000-8000-000000000001",
+    "MJ_BizApps_Common: Organizations": "A2F1C901-0001-4000-8000-000000000002",
+    "MJ_BizApps_Common: Relationships": "A2F1C901-0001-4000-8000-000000000003",
+    "MJ_BizApps_Common: Activities": "A2F1C901-0001-4000-8000-000000000004",
+    "MJ_BizApps_Sales: Deals": "A2F1C901-0002-4000-8000-000000000001",
+    "MJ_BizApps_Contracts: Contracts": "A2F1C901-0003-4000-8000-000000000001",
+    "MJ_BizApps_Tasks: Tasks": "A2F1C901-0004-4000-8000-000000000001",
+    "MJ_BizApps_Issues: Issues": "A2F1C901-0005-4000-8000-000000000001",
+    "MJ_BizApps_Marketing: Programs": "A2F1C901-0006-4000-8000-000000000001",
+    "MJ_BizApps_Marketing: Social Mentions": "A2F1C901-0006-4000-8000-000000000002"
+  },
+  "digestTypes": [
+    {
+      "id": "49A96E4D-F633-41F8-A0C3-ACA8FD58D679",
+      "typeKey": "common.person.professional",
+      "name": "Person Professional Dossier",
+      "entityName": "MJ_BizApps_Common: People",
+      "ownerApp": "BizApps Common",
+      "maxCostUSD": 0.35,
+      "maxDurationSeconds": 45,
+      "maxDepth": 2,
+      "maxRecords": 60,
+      "identityMatchThreshold": 0.85
+    },
+    {
+      "id": "15E94300-9094-4DAF-9A46-7EA3B260782C",
+      "typeKey": "common.organization.profile",
+      "name": "Organization Profile Dossier",
+      "entityName": "MJ_BizApps_Common: Organizations",
+      "ownerApp": "BizApps Common",
+      "maxCostUSD": 0.4,
+      "maxDurationSeconds": 45,
+      "maxDepth": 2,
+      "maxRecords": 80,
+      "identityMatchThreshold": 0.85
+    },
+    {
+      "id": "51D13EC4-7DBF-48EB-98EA-850EDB2FDA32",
+      "typeKey": "sales.deal.briefing",
+      "name": "Sales Deal Briefing",
+      "entityName": "MJ_BizApps_Sales: Deals",
+      "ownerApp": "BizApps Sales",
+      "maxCostUSD": 0.35,
+      "maxDurationSeconds": 45,
+      "maxDepth": 2,
+      "maxRecords": 50,
+      "identityMatchThreshold": 0.85
+    }
+  ],
+  "sourceContributors": [
+    {
+      "id": "758B6E19-7CB3-4DE7-8DD9-831F5EC4EC6E",
+      "digestTypeKey": "common.person.professional",
+      "sourceKey": "common.person.relationships",
+      "providerKey": "common.person.relationships",
+      "ownerApp": "BizApps Common",
+      "sequence": 10,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "RelationshipType",
+        "Organization",
+        "Title",
+        "Status",
+        "Period",
+        "SeniorityLevel"
+      ]
+    },
+    {
+      "id": "97320903-F416-41E3-A276-9CCC7D4CB91D",
+      "digestTypeKey": "common.person.professional",
+      "sourceKey": "common.party.activities",
+      "providerKey": "common.party.activities",
+      "ownerApp": "BizApps Common",
+      "sequence": 20,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "ActivityType",
+        "Direction",
+        "Status",
+        "Outcome",
+        "Summary"
+      ]
+    },
+    {
+      "id": "17DD4947-B25D-4DB9-8A9D-DE69EFB3D2E5",
+      "digestTypeKey": "common.organization.profile",
+      "sourceKey": "common.org.people",
+      "providerKey": "common.org.people",
+      "ownerApp": "BizApps Common",
+      "sequence": 10,
+      "trustTier": "High",
+      "maxRecords": 20,
+      "maxDepth": 1,
+      "allowedFields": [
+        "Person",
+        "RelationshipType",
+        "Title",
+        "Status",
+        "Territory"
+      ]
+    },
+    {
+      "id": "D48C3ADA-7005-46F6-AD0E-EA02B62D9434",
+      "digestTypeKey": "common.organization.profile",
+      "sourceKey": "common.org.relationships",
+      "providerKey": "common.org.relationships",
+      "ownerApp": "BizApps Common",
+      "sequence": 20,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "RelationshipType",
+        "Counterpart",
+        "Status",
+        "Period"
+      ]
+    },
+    {
+      "id": "AB4075B9-CD13-46ED-A9CE-D7D4D9033178",
+      "digestTypeKey": "common.organization.profile",
+      "sourceKey": "common.party.activities",
+      "providerKey": "common.party.activities",
+      "ownerApp": "BizApps Common",
+      "sequence": 30,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "ActivityType",
+        "Direction",
+        "Status",
+        "Outcome",
+        "Summary"
+      ]
+    },
+    {
+      "id": "238B5ABE-B831-458C-AEB0-0D31A7323CBA",
+      "digestTypeKey": "common.organization.profile",
+      "sourceKey": "sales.org.deals",
+      "providerKey": "sales.org.deals",
+      "ownerApp": "BizApps Sales",
+      "sequence": 40,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "DealNumber",
+        "Status",
+        "Stage",
+        "ARR",
+        "MRR",
+        "Probability",
+        "ExpectedCloseDate",
+        "AutoRenew",
+        "NextStep"
+      ]
+    },
+    {
+      "id": "C3802AF3-D59A-433B-8F75-1C90C7B5A221",
+      "digestTypeKey": "common.person.professional",
+      "sourceKey": "sales.person.deals",
+      "providerKey": "sales.person.deals",
+      "ownerApp": "BizApps Sales",
+      "sequence": 40,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "DealNumber",
+        "ContactRole",
+        "Status",
+        "ARR",
+        "ExpectedCloseDate",
+        "NextStep"
+      ]
+    },
+    {
+      "id": "57869BE1-3B1B-4ACD-81BF-BA9B0270EC06",
+      "digestTypeKey": "sales.deal.briefing",
+      "sourceKey": "sales.deal.briefing.context",
+      "providerKey": "sales.deal.briefing.context",
+      "ownerApp": "BizApps Sales",
+      "sequence": 10,
+      "trustTier": "High",
+      "maxRecords": 20,
+      "maxDepth": 1,
+      "allowedFields": [
+        "DealNumber",
+        "Account",
+        "PrimaryContact",
+        "Status",
+        "ARR",
+        "TermMonths",
+        "ExpectedCloseDate",
+        "AutoRenew",
+        "NextStep"
+      ]
+    },
+    {
+      "id": "9FF559EE-17CF-40CA-8F9E-F8160E7E6C4B",
+      "digestTypeKey": "common.organization.profile",
+      "sourceKey": "contracts.org.active",
+      "providerKey": "contracts.org.active",
+      "ownerApp": "BizApps Contracts",
+      "sequence": 50,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 2,
+      "allowedFields": [
+        "ContractNumber",
+        "ContractType",
+        "PrimaryContact",
+        "Term",
+        "AutoRenew",
+        "RenewalNoticeDays",
+        "CancellationWindowDays",
+        "AnnualIncreasePercent"
+      ]
+    },
+    {
+      "id": "E2C680D5-F909-4369-83EB-E4EFFD3E4829",
+      "digestTypeKey": "common.person.professional",
+      "sourceKey": "contracts.person.signatory",
+      "providerKey": "contracts.person.signatory",
+      "ownerApp": "BizApps Contracts",
+      "sequence": 50,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "ContractNumber",
+        "ContractType",
+        "CustomerOrganization",
+        "Term",
+        "AutoRenew",
+        "RenewalNoticeDays"
+      ]
+    },
+    {
+      "id": "C073CA4D-99EE-4E84-9D35-DFBAA8B87F47",
+      "digestTypeKey": "common.person.professional",
+      "sourceKey": "tasks.party.open",
+      "providerKey": "tasks.party.open",
+      "ownerApp": "BizApps Tasks",
+      "sequence": 60,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "Task",
+        "Status",
+        "Priority",
+        "DueAt",
+        "Visibility"
+      ]
+    },
+    {
+      "id": "0D5EE5F5-F397-4960-8661-467D08E84469",
+      "digestTypeKey": "common.organization.profile",
+      "sourceKey": "tasks.party.open",
+      "providerKey": "tasks.party.open",
+      "ownerApp": "BizApps Tasks",
+      "sequence": 60,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "Task",
+        "Status",
+        "Priority",
+        "DueAt",
+        "Visibility"
+      ]
+    },
+    {
+      "id": "29227AFB-6FC2-47AE-9A49-C0CD4EF3E8A1",
+      "digestTypeKey": "common.organization.profile",
+      "sourceKey": "issues.org.recent",
+      "providerKey": "issues.org.recent",
+      "ownerApp": "BizApps Issues",
+      "sequence": 70,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "IssueNumber",
+        "Status",
+        "Severity",
+        "Priority",
+        "SLAStatus",
+        "Summary"
+      ]
+    },
+    {
+      "id": "BB8ADBB2-FE36-4B7F-8A10-9673ECECE418",
+      "digestTypeKey": "common.person.professional",
+      "sourceKey": "issues.person.recent",
+      "providerKey": "issues.person.recent",
+      "ownerApp": "BizApps Issues",
+      "sequence": 70,
+      "trustTier": "High",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "IssueNumber",
+        "Status",
+        "Severity",
+        "Priority",
+        "SLAStatus",
+        "Summary"
+      ]
+    },
+    {
+      "id": "BF079870-1291-43EF-A111-DFC7674A47F4",
+      "digestTypeKey": "common.person.professional",
+      "sourceKey": "marketing.person.engagement",
+      "providerKey": "marketing.person.engagement",
+      "ownerApp": "BizApps Marketing",
+      "sequence": 80,
+      "trustTier": "Medium",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "Campaign",
+        "Channel",
+        "EngagementSummary",
+        "ConsentStatus"
+      ]
+    },
+    {
+      "id": "718BA6F0-1264-4307-83B7-5FDDC5EA7855",
+      "digestTypeKey": "common.organization.profile",
+      "sourceKey": "marketing.org.engagement",
+      "providerKey": "marketing.org.engagement",
+      "ownerApp": "BizApps Marketing",
+      "sequence": 80,
+      "trustTier": "Medium",
+      "maxRecords": 15,
+      "maxDepth": 1,
+      "allowedFields": [
+        "ProgramCode",
+        "ProgramName",
+        "EngagementSummary",
+        "ConsentStatus"
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "code": "RD-ORG-ALPINE-VAT",
+      "digestTypeKey": "common.organization.profile",
+      "targetEntityName": "MJ_BizApps_Common: Organizations",
+      "targetRecordId": "B2608766-48B5-5EBB-9832-DDEF8D204B45",
+      "targetLabel": "Alpine Vat & Curd Systems",
+      "generatedSourceDir": "sales-accounts",
+      "consentRecord": {
+        "optedOutOfOutreach": false,
+        "scopedConsentStatus": "OptedIn",
+        "consentPurpose": "Marketing",
+        "consentMethodId": "62EA1531-99C8-4580-AB42-6A645B1A33C1",
+        "consentRecordedAtISO": "2026-04-12T12:00:00.000Z"
+      },
+      "contributingApps": [
+        "BizApps Common",
+        "BizApps Sales",
+        "BizApps Contracts",
+        "BizApps Tasks",
+        "BizApps Issues",
+        "BizApps Marketing"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "common.org.people:22056F47-745B-4ABF-9BDC-4F53515D3F90",
+          "sourceKey": "common.org.people",
+          "ownerApp": "BizApps Common",
+          "recordOrigin": "demo-overlay",
+          "sourceEntityName": "MJ_BizApps_Common: Relationships",
+          "sourceRecordId": "22056F47-745B-4ABF-9BDC-4F53515D3F90",
+          "dependentRecordIds": [
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45",
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+          ],
+          "title": "Lukas Brenner (VP Commercial Partnerships)",
+          "fields": {
+            "Person": "Lukas Brenner",
+            "RelationshipType": "Employment",
+            "Title": "VP Commercial Partnerships",
+            "Status": "Active",
+            "Territory": "North America"
+          },
+          "sourceDateISO": "2026-10-20T15:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Common: Relationships:22056F47-745B-4ABF-9BDC-4F53515D3F90",
+          "excerptText": "Person: Lukas Brenner; RelationshipType: Employment; Title: VP Commercial Partnerships; Status: Active; Territory: North America",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "06078b2b283b5736d20e99a14eb7cf9564e54555490a8072151b4917ebf957b6"
+        },
+        {
+          "evidenceId": "sales.org.deals:285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "sourceKey": "sales.org.deals",
+          "ownerApp": "BizApps Sales",
+          "recordOrigin": "generated",
+          "generatedDir": "sales-deals",
+          "sourceEntityName": "MJ_BizApps_Sales: Deals",
+          "sourceRecordId": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "dependentRecordIds": [
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45",
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+          ],
+          "title": "ICF-SPN-2026-001 — 2026 World Cheese Congress — Platinum Equipment Pavilion",
+          "fields": {
+            "DealNumber": "ICF-SPN-2026-001",
+            "Status": "Won",
+            "Stage": "Signed & Booked",
+            "ARR": "85,000",
+            "MRR": "7,083.33",
+            "Probability": "100%",
+            "ExpectedCloseDate": "2026-04-15",
+            "AutoRenew": "Yes",
+            "NextStep": "Deliver Congress exhibitor welcome kit"
+          },
+          "sourceDateISO": "2026-04-15T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Sales: Deals:285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "excerptText": "DealNumber: ICF-SPN-2026-001; Status: Won; Stage: Signed & Booked; ARR: 85,000; MRR: 7,083.33; Probability: 100%; ExpectedCloseDate: 2026-04-15; AutoRenew: Yes; NextStep: Deliver Congress exhibitor welcome kit",
+          "fingerprintAlgorithm": "sales-json-v1",
+          "contentFingerprint": "93426f53d4892b90aab3f8daf5fbc089a045fcfa0df9cffd7bf955cab8da2fd2"
+        },
+        {
+          "evidenceId": "sales.org.deals:24EE1CF4-6676-5ADB-AC07-E2920C19E4F6",
+          "sourceKey": "sales.org.deals",
+          "ownerApp": "BizApps Sales",
+          "recordOrigin": "generated",
+          "generatedDir": "sales-deals",
+          "sourceEntityName": "MJ_BizApps_Sales: Deals",
+          "sourceRecordId": "24EE1CF4-6676-5ADB-AC07-E2920C19E4F6",
+          "dependentRecordIds": [
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45",
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+          ],
+          "title": "ICF-SPN-2026-008 — 2027 World Cheese Congress — Early-Bird Double Pavilion Expansion",
+          "fields": {
+            "DealNumber": "ICF-SPN-2026-008",
+            "Status": "Open",
+            "Stage": "Contract & Pavilion Review",
+            "ARR": "110,000",
+            "MRR": "9,166.67",
+            "Probability": "80%",
+            "ExpectedCloseDate": "2026-11-30",
+            "AutoRenew": "No",
+            "NextStep": "Review pavilion floor plan and countersign sponsorship order form"
+          },
+          "sourceDateISO": "2026-10-18T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Sales: Deals:24EE1CF4-6676-5ADB-AC07-E2920C19E4F6",
+          "excerptText": "DealNumber: ICF-SPN-2026-008; Status: Open; Stage: Contract & Pavilion Review; ARR: 110,000; MRR: 9,166.67; Probability: 80%; ExpectedCloseDate: 2026-11-30; AutoRenew: No; NextStep: Review pavilion floor plan and countersign sponsorship order form",
+          "fingerprintAlgorithm": "sales-json-v1",
+          "contentFingerprint": "96832c6463d93d0beb394fcbdaa73c0bc986e9f13df56530eaa2fb76753fa5ca"
+        },
+        {
+          "evidenceId": "contracts.org.active:4D26AD58-F0AF-5160-99EF-8DDDA5DC82B6",
+          "sourceKey": "contracts.org.active",
+          "ownerApp": "BizApps Contracts",
+          "recordOrigin": "generated",
+          "generatedDir": "contracts",
+          "sourceEntityName": "MJ_BizApps_Contracts: Contracts",
+          "sourceRecordId": "4D26AD58-F0AF-5160-99EF-8DDDA5DC82B6",
+          "dependentRecordIds": [
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45",
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+          ],
+          "title": "CTR-ICF-SPN-2026-001 — Statement of Work — Active",
+          "fields": {
+            "ContractNumber": "CTR-ICF-SPN-2026-001",
+            "ContractType": "Statement of Work",
+            "PrimaryContact": "Lukas Brenner",
+            "Term": "2026-04-12 to 2027-12-31",
+            "AutoRenew": "Yes",
+            "RenewalNoticeDays": 60,
+            "CancellationWindowDays": 30,
+            "AnnualIncreasePercent": "5%"
+          },
+          "sourceDateISO": "2026-04-12T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Contracts: Contracts:4D26AD58-F0AF-5160-99EF-8DDDA5DC82B6",
+          "excerptText": "ContractNumber: CTR-ICF-SPN-2026-001; ContractType: Statement of Work; PrimaryContact: Lukas Brenner; Term: 2026-04-12 to 2027-12-31; AutoRenew: Yes; RenewalNoticeDays: 60; CancellationWindowDays: 30; AnnualIncreasePercent: 5%",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "c90611cd317e6bcffbf5813d5156df0156858e6cd05bf01748590500b42adbe3"
+        },
+        {
+          "evidenceId": "tasks.party.open:D1DD7C3D-DDE4-497B-8651-289F0D99FD6B",
+          "sourceKey": "tasks.party.open",
+          "ownerApp": "BizApps Tasks",
+          "recordOrigin": "demo-overlay",
+          "sourceEntityName": "MJ_BizApps_Tasks: Tasks",
+          "sourceRecordId": "D1DD7C3D-DDE4-497B-8651-289F0D99FD6B",
+          "dependentRecordIds": [
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45"
+          ],
+          "title": "Confirm Congress Pavilion Power & Freight Schedule",
+          "fields": {
+            "Task": "Confirm Congress Pavilion Power & Freight Schedule",
+            "Status": "Open",
+            "Priority": "High",
+            "DueAt": "2026-11-11",
+            "Visibility": "Shared"
+          },
+          "sourceDateISO": "2026-10-15T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Tasks: Tasks:D1DD7C3D-DDE4-497B-8651-289F0D99FD6B",
+          "excerptText": "Task: Confirm Congress Pavilion Power & Freight Schedule; Status: Open; Priority: High; DueAt: 2026-11-11; Visibility: Shared",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "bcbd31484434848635f050763ad7a3ffaab9007e8e7636571759a4629f42e664"
+        },
+        {
+          "evidenceId": "issues.org.recent:DFF7A1C0-AC05-48FA-A4DF-C40670AD01B6",
+          "sourceKey": "issues.org.recent",
+          "ownerApp": "BizApps Issues",
+          "recordOrigin": "demo-overlay",
+          "sourceEntityName": "MJ_BizApps_Issues: Issues",
+          "sourceRecordId": "DFF7A1C0-AC05-48FA-A4DF-C40670AD01B6",
+          "dependentRecordIds": [
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45"
+          ],
+          "title": "ICF-SUP-2026-401: Exhibitor badge portal access for booth staff",
+          "fields": {
+            "IssueNumber": "ICF-SUP-2026-401",
+            "Status": "In Progress",
+            "Severity": "Medium",
+            "Priority": "Medium",
+            "SLAStatus": "On Track",
+            "Summary": "Provision exhibitor badge portal access for Alpine Vat & Curd Systems technical crew."
+          },
+          "sourceDateISO": "2026-10-14T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Issues: Issues:DFF7A1C0-AC05-48FA-A4DF-C40670AD01B6",
+          "excerptText": "IssueNumber: ICF-SUP-2026-401; Status: In Progress; Severity: Medium; Priority: Medium; SLAStatus: On Track; Summary: Provision exhibitor badge portal access for Alpine Vat & Curd Systems technical crew.",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "939be29f5cf6adc69575cd5793862890680525c63b94e36282626ad219ee017a"
+        },
+        {
+          "evidenceId": "marketing.org.engagement:DC5A13BC-C545-4EB6-B7FA-F5C39264F31E",
+          "sourceKey": "marketing.org.engagement",
+          "ownerApp": "BizApps Marketing",
+          "recordOrigin": "demo-overlay",
+          "sourceEntityName": "MJ_BizApps_Marketing: Programs",
+          "sourceRecordId": "DC5A13BC-C545-4EB6-B7FA-F5C39264F31E",
+          "dependentRecordIds": [
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45"
+          ],
+          "title": "ICF-001 — World Cheese Congress 2027 — European Exhibitor Pavilion Campaign",
+          "fields": {
+            "ProgramCode": "ICF-001",
+            "ProgramName": "World Cheese Congress 2027 — European Exhibitor Pavilion Campaign",
+            "EngagementSummary": "198 activities, 640 clicks, 15 conversions",
+            "ConsentStatus": "OptedIn (Marketing)"
+          },
+          "sourceDateISO": "2026-10-19T00:00:00.000Z",
+          "trustTier": "Medium",
+          "identityStatus": "Confirmed",
+          "confidenceScore": 0.9,
+          "requiresOptInConsent": true,
+          "evidenceLocator": "MJ_BizApps_Marketing: Programs:DC5A13BC-C545-4EB6-B7FA-F5C39264F31E",
+          "excerptText": "ProgramCode: ICF-001; ProgramName: World Cheese Congress 2027 — European Exhibitor Pavilion Campaign; EngagementSummary: 198 activities, 640 clicks, 15 conversions; ConsentStatus: OptedIn (Marketing)",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "66c9a5e7ad9354005fecbf6687394dba73a376f39660b5c04aae8e23b9caeff6"
+        }
+      ]
+    },
+    {
+      "code": "RD-PERSON-LUKAS-BRENNER",
+      "digestTypeKey": "common.person.professional",
+      "targetEntityName": "MJ_BizApps_Common: People",
+      "targetRecordId": "18E19D9B-159C-5906-BCF8-EE2E568787E3",
+      "targetLabel": "Lukas Brenner",
+      "generatedSourceDir": "sales-contacts",
+      "consentRecord": {
+        "optedOutOfOutreach": false,
+        "scopedConsentStatus": "OptedIn",
+        "consentPurpose": "Marketing",
+        "consentMethodId": "62EA1531-99C8-4580-AB42-6A645B1A33C1",
+        "consentRecordedAtISO": "2026-04-12T12:00:00.000Z"
+      },
+      "contributingApps": [
+        "BizApps Common",
+        "BizApps Sales",
+        "BizApps Contracts",
+        "BizApps Tasks",
+        "BizApps Issues",
+        "BizApps Marketing"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "common.person.relationships:22056F47-745B-4ABF-9BDC-4F53515D3F90",
+          "sourceKey": "common.person.relationships",
+          "ownerApp": "BizApps Common",
+          "recordOrigin": "demo-overlay",
+          "sourceEntityName": "MJ_BizApps_Common: Relationships",
+          "sourceRecordId": "22056F47-745B-4ABF-9BDC-4F53515D3F90",
+          "dependentRecordIds": [
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3",
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45"
+          ],
+          "title": "Employment — Alpine Vat & Curd Systems",
+          "fields": {
+            "RelationshipType": "Employment",
+            "Organization": "Alpine Vat & Curd Systems",
+            "Title": "VP Commercial Partnerships",
+            "Status": "Active",
+            "SeniorityLevel": "Executive"
+          },
+          "sourceDateISO": "2026-10-20T15:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Common: Relationships:22056F47-745B-4ABF-9BDC-4F53515D3F90",
+          "excerptText": "RelationshipType: Employment; Organization: Alpine Vat & Curd Systems; Title: VP Commercial Partnerships; Status: Active; SeniorityLevel: Executive",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "b2714094f60987f05423e275fa1556b36d0b39b9e1ee69b0faa57f6f7df52086"
+        },
+        {
+          "evidenceId": "sales.person.deals:285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "sourceKey": "sales.person.deals",
+          "ownerApp": "BizApps Sales",
+          "recordOrigin": "generated",
+          "generatedDir": "sales-deals",
+          "sourceEntityName": "MJ_BizApps_Sales: Deals",
+          "sourceRecordId": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "dependentRecordIds": [
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3",
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45"
+          ],
+          "title": "ICF-SPN-2026-001 — Economic Buyer & Primary Contact",
+          "fields": {
+            "DealNumber": "ICF-SPN-2026-001",
+            "ContactRole": "Primary Contact, Billing Contact, Economic Buyer",
+            "Status": "Won",
+            "ARR": "85,000",
+            "ExpectedCloseDate": "2026-04-15",
+            "NextStep": "Deliver Congress exhibitor welcome kit"
+          },
+          "sourceDateISO": "2026-04-15T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Sales: Deals:285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "excerptText": "DealNumber: ICF-SPN-2026-001; ContactRole: Primary Contact, Billing Contact, Economic Buyer; Status: Won; ARR: 85,000; ExpectedCloseDate: 2026-04-15; NextStep: Deliver Congress exhibitor welcome kit",
+          "fingerprintAlgorithm": "sales-json-v1",
+          "contentFingerprint": "b5e49219f73662e0abbb2bf0682294d2982a34fbba0dca16ad00601cedec099d"
+        },
+        {
+          "evidenceId": "contracts.person.signatory:4D26AD58-F0AF-5160-99EF-8DDDA5DC82B6",
+          "sourceKey": "contracts.person.signatory",
+          "ownerApp": "BizApps Contracts",
+          "recordOrigin": "generated",
+          "generatedDir": "contracts",
+          "sourceEntityName": "MJ_BizApps_Contracts: Contracts",
+          "sourceRecordId": "4D26AD58-F0AF-5160-99EF-8DDDA5DC82B6",
+          "dependentRecordIds": [
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3",
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45"
+          ],
+          "title": "Primary Contact — CTR-ICF-SPN-2026-001",
+          "fields": {
+            "ContractNumber": "CTR-ICF-SPN-2026-001",
+            "ContractType": "Statement of Work",
+            "CustomerOrganization": "Alpine Vat & Curd Systems",
+            "Term": "2026-04-12 to 2027-12-31",
+            "AutoRenew": "Yes",
+            "RenewalNoticeDays": 60
+          },
+          "sourceDateISO": "2026-04-12T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Contracts: Contracts:4D26AD58-F0AF-5160-99EF-8DDDA5DC82B6",
+          "excerptText": "ContractNumber: CTR-ICF-SPN-2026-001; ContractType: Statement of Work; CustomerOrganization: Alpine Vat & Curd Systems; Term: 2026-04-12 to 2027-12-31; AutoRenew: Yes; RenewalNoticeDays: 60",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "368017fd70c44414d95c54d71148cb3df652983c58dcc52e69078b7feb760c04"
+        },
+        {
+          "evidenceId": "tasks.party.open:F6DD5A9C-6DE0-4BD9-81DA-2CB1A1BAEEF8",
+          "sourceKey": "tasks.party.open",
+          "ownerApp": "BizApps Tasks",
+          "recordOrigin": "demo-overlay",
+          "sourceEntityName": "MJ_BizApps_Tasks: Tasks",
+          "sourceRecordId": "F6DD5A9C-6DE0-4BD9-81DA-2CB1A1BAEEF8",
+          "dependentRecordIds": [
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+          ],
+          "title": "Congress Pavilion Sign-off Follow-up",
+          "fields": {
+            "Task": "Congress Pavilion Sign-off Follow-up",
+            "Status": "Open",
+            "Priority": "High",
+            "DueAt": "2026-11-15",
+            "Visibility": "Shared"
+          },
+          "sourceDateISO": "2026-10-16T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Tasks: Tasks:F6DD5A9C-6DE0-4BD9-81DA-2CB1A1BAEEF8",
+          "excerptText": "Task: Congress Pavilion Sign-off Follow-up; Status: Open; Priority: High; DueAt: 2026-11-15; Visibility: Shared",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "03175918408dabeaa6fdbc6b76cec3c3c93be47a037d61b72c2cb1b12ccf4e17"
+        },
+        {
+          "evidenceId": "issues.person.recent:00EB8223-FDBF-448D-B8AD-BED0111D1323",
+          "sourceKey": "issues.person.recent",
+          "ownerApp": "BizApps Issues",
+          "recordOrigin": "demo-overlay",
+          "sourceEntityName": "MJ_BizApps_Issues: Issues",
+          "sourceRecordId": "00EB8223-FDBF-448D-B8AD-BED0111D1323",
+          "dependentRecordIds": [
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+          ],
+          "title": "ICF-SUP-2026-402: Exhibitor invoice PO reference update",
+          "fields": {
+            "IssueNumber": "ICF-SUP-2026-402",
+            "Status": "In Progress",
+            "Severity": "Low",
+            "Priority": "Medium",
+            "SLAStatus": "First Response Met",
+            "Summary": "Append updated Alpine Vat purchase order code to installment invoice."
+          },
+          "sourceDateISO": "2026-10-17T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Issues: Issues:00EB8223-FDBF-448D-B8AD-BED0111D1323",
+          "excerptText": "IssueNumber: ICF-SUP-2026-402; Status: In Progress; Severity: Low; Priority: Medium; SLAStatus: First Response Met; Summary: Append updated Alpine Vat purchase order code to installment invoice.",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "4354529dc79448d452bac1965bde59cf73be78451d38e35673e61c62e226345b"
+        },
+        {
+          "evidenceId": "marketing.person.engagement:7B1D61CC-2040-4745-B62E-1AB3E3944DE9",
+          "sourceKey": "marketing.person.engagement",
+          "ownerApp": "BizApps Marketing",
+          "recordOrigin": "demo-overlay",
+          "sourceEntityName": "MJ_BizApps_Marketing: Social Mentions",
+          "sourceRecordId": "7B1D61CC-2040-4745-B62E-1AB3E3944DE9",
+          "dependentRecordIds": [
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+          ],
+          "title": "Opt-In Event Engagement — World Cheese Congress 2027",
+          "fields": {
+            "Campaign": "World Cheese Congress 2027 Exhibitor Pavilion",
+            "Channel": "Partner Events & Social",
+            "EngagementSummary": "Engaged with 2027 exhibitor pavilion preview and webinar invite",
+            "ConsentStatus": "OptedIn (Marketing)"
+          },
+          "sourceDateISO": "2026-10-19T00:00:00.000Z",
+          "trustTier": "Medium",
+          "identityStatus": "Confirmed",
+          "confidenceScore": 0.9,
+          "requiresOptInConsent": true,
+          "evidenceLocator": "MJ_BizApps_Marketing: Social Mentions:7B1D61CC-2040-4745-B62E-1AB3E3944DE9",
+          "excerptText": "Campaign: World Cheese Congress 2027 Exhibitor Pavilion; Channel: Partner Events & Social; EngagementSummary: Engaged with 2027 exhibitor pavilion preview and webinar invite; ConsentStatus: OptedIn (Marketing)",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "1992f0bd7c24f23f1c272d6d89bf42a1b82e44f1f5dfd6ebb95d1135b83da687"
+        }
+      ]
+    },
+    {
+      "code": "RD-PERSON-ELENA-RODRIGUEZ",
+      "digestTypeKey": "common.person.professional",
+      "targetEntityName": "MJ_BizApps_Common: People",
+      "targetRecordId": "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+      "targetLabel": "Elena Rodriguez",
+      "generatedSourceDir": "people",
+      "consentRecord": {
+        "optedOutOfOutreach": true,
+        "scopedConsentStatus": "OptedOut",
+        "consentPurpose": "Marketing",
+        "consentMethodId": null,
+        "consentRecordedAtISO": "2026-09-01T00:00:00.000Z"
+      },
+      "contributingApps": [
+        "BizApps Common",
+        "BizApps Marketing"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "common.person.relationships:6B3D2FF3-B8B8-5E42-A200-40F3A2E66918",
+          "sourceKey": "common.person.relationships",
+          "ownerApp": "BizApps Common",
+          "recordOrigin": "generated",
+          "generatedDir": "relationships",
+          "sourceEntityName": "MJ_BizApps_Common: Relationships",
+          "sourceRecordId": "6B3D2FF3-B8B8-5E42-A200-40F3A2E66918",
+          "dependentRecordIds": [
+            "CCFA1913-AF56-545A-B63A-3916FFA4318B",
+            "E6EF686F-D8D8-5E9A-807D-54C3B7D215B1"
+          ],
+          "title": "Employment — Crowfeather Creamery",
+          "fields": {
+            "RelationshipType": "Employment",
+            "Organization": "Crowfeather Creamery",
+            "Title": "Head Cheesemaker",
+            "Status": "Active",
+            "Period": "since 2022-03-15"
+          },
+          "sourceDateISO": "2022-03-15T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Common: Relationships:6B3D2FF3-B8B8-5E42-A200-40F3A2E66918",
+          "excerptText": "RelationshipType: Employment; Organization: Crowfeather Creamery; Title: Head Cheesemaker; Status: Active; Period: since 2022-03-15",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "e178fc0b086207c7189947b683592eb72551b403085bbd28af0d9729e4ab4d27"
+        },
+        {
+          "evidenceId": "common.party.activities:47BAF709-A876-5007-9F17-FD2B491F87A8",
+          "sourceKey": "common.party.activities",
+          "ownerApp": "BizApps Common",
+          "recordOrigin": "generated",
+          "generatedDir": "activities",
+          "sourceEntityName": "MJ_BizApps_Common: Activities",
+          "sourceRecordId": "47BAF709-A876-5007-9F17-FD2B491F87A8",
+          "dependentRecordIds": [
+            "CCFA1913-AF56-545A-B63A-3916FFA4318B"
+          ],
+          "title": "Membership renewal follow-up call — Elena Rodriguez",
+          "fields": {
+            "ActivityType": "Call",
+            "Direction": "Outbound",
+            "Status": "Completed",
+            "Outcome": "Connected",
+            "Summary": "Discussed upcoming anniversary renewal, confirmed monger roster."
+          },
+          "sourceDateISO": "2020-01-01T14:30:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Common: Activities:47BAF709-A876-5007-9F17-FD2B491F87A8",
+          "excerptText": "ActivityType: Call; Direction: Outbound; Status: Completed; Outcome: Connected; Summary: Discussed upcoming anniversary renewal, confirmed monger roster.",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "365c482eeedcdbae47aa193401af632beea2edf2c988a169ba86f622ed35806a"
+        },
+        {
+          "evidenceId": "marketing.person.engagement:OPT-OUT-SUPPRESSED",
+          "sourceKey": "marketing.person.engagement",
+          "ownerApp": "BizApps Marketing",
+          "recordOrigin": "synthetic-suppression-test",
+          "sourceEntityName": "MJ_BizApps_Marketing: Social Mentions",
+          "sourceRecordId": "A1000000-0000-4000-8000-000000000099",
+          "dependentRecordIds": [
+            "CCFA1913-AF56-545A-B63A-3916FFA4318B"
+          ],
+          "title": "Suppressed Campaign Signal (Opt-Out Guard Fixture)",
+          "fields": {
+            "Campaign": "Suppressed Guard Campaign",
+            "Channel": "Social",
+            "EngagementSummary": "Must remain suppressed when consent is OptedOut or Unknown",
+            "ConsentStatus": "OptedOut"
+          },
+          "sourceDateISO": "2026-10-19T00:00:00.000Z",
+          "trustTier": "Medium",
+          "identityStatus": "Confirmed",
+          "confidenceScore": 0.9,
+          "requiresOptInConsent": true,
+          "evidenceLocator": "MJ_BizApps_Marketing: Social Mentions:A1000000-0000-4000-8000-000000000099",
+          "excerptText": "Campaign: Suppressed Guard Campaign; Channel: Social; EngagementSummary: Must remain suppressed when consent is OptedOut or Unknown; ConsentStatus: OptedOut",
+          "fingerprintAlgorithm": "newline-v1",
+          "contentFingerprint": "45832e8f97b6ae8ea3e633e56c002526052d85a3bcae553161d5bd65b4ba0940"
+        }
+      ]
+    },
+    {
+      "code": "RD-DEAL-ICF-SPN-2026-001",
+      "digestTypeKey": "sales.deal.briefing",
+      "targetEntityName": "MJ_BizApps_Sales: Deals",
+      "targetRecordId": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+      "targetLabel": "ICF-SPN-2026-001 — 2026 World Cheese Congress — Platinum Equipment Pavilion",
+      "generatedSourceDir": "sales-deals",
+      "consentRecord": {
+        "optedOutOfOutreach": false,
+        "scopedConsentStatus": "Unknown",
+        "consentPurpose": null,
+        "consentMethodId": null,
+        "consentRecordedAtISO": null
+      },
+      "contributingApps": [
+        "BizApps Sales"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "sales.deal.briefing.context:285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "sourceKey": "sales.deal.briefing.context",
+          "ownerApp": "BizApps Sales",
+          "recordOrigin": "generated",
+          "generatedDir": "sales-deals",
+          "sourceEntityName": "MJ_BizApps_Sales: Deals",
+          "sourceRecordId": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "dependentRecordIds": [
+            "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+            "B2608766-48B5-5EBB-9832-DDEF8D204B45",
+            "18E19D9B-159C-5906-BCF8-EE2E568787E3"
+          ],
+          "title": "Sales Deal Briefing — ICF-SPN-2026-001 (Won, ARR 85,000)",
+          "fields": {
+            "DealNumber": "ICF-SPN-2026-001",
+            "Account": "Alpine Vat & Curd Systems",
+            "PrimaryContact": "Lukas Brenner",
+            "Status": "Won",
+            "ARR": "85,000",
+            "TermMonths": 12,
+            "ExpectedCloseDate": "2026-04-15",
+            "AutoRenew": "Yes",
+            "NextStep": "Deliver Congress exhibitor welcome kit"
+          },
+          "sourceDateISO": "2026-04-15T00:00:00.000Z",
+          "trustTier": "High",
+          "identityStatus": "Internal",
+          "confidenceScore": 1,
+          "evidenceLocator": "MJ_BizApps_Sales: Deals:285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+          "excerptText": "DealNumber: ICF-SPN-2026-001; Account: Alpine Vat & Curd Systems; PrimaryContact: Lukas Brenner; Status: Won; ARR: 85,000; TermMonths: 12; ExpectedCloseDate: 2026-04-15; AutoRenew: Yes; NextStep: Deliver Congress exhibitor welcome kit",
+          "fingerprintAlgorithm": "sales-json-v1",
+          "contentFingerprint": "ac7831aaf5e937e100ad5315d262e7a9171ab43991d6ec64c84c72e81fc94fb3"
+        }
+      ]
+    }
+  ]
+}
