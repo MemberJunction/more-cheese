@@ -56,3 +56,4 @@ export function LoadMoreCheeseDemoServer(): void {
 export * from './unified-inbox-demo.js';
 export * from './loom-inbox-appender.js';
 export * from './icf-workflows.js';
+export * from './icf-record-digests.js';

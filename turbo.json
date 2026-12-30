@@ -2,8 +2,8 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "build": {
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/data/inbox/*.json", "$TURBO_ROOT$/data/workflows/*.json"],
-      "outputs": ["build/**", "dist/**", "inbox-fixtures/**", "workflow-fixtures/**"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/data/inbox/*.json", "$TURBO_ROOT$/data/workflows/*.json", "$TURBO_ROOT$/data/record-digests/*.json"],
+      "outputs": ["build/**", "dist/**", "inbox-fixtures/**", "workflow-fixtures/**", "record-digest-fixtures/**"],
       "cache": true,
       "dependsOn": ["^build"],
       "persistent": false

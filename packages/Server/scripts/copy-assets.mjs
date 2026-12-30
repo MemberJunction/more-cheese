@@ -56,3 +56,12 @@ if (fs.existsSync(repoWorkflowFixture)) {
     fs.mkdirSync(pkgWorkflowFixturesDir, { recursive: true });
     fs.copyFileSync(repoWorkflowFixture, path.join(pkgWorkflowFixturesDir, 'icf-preview-fixtures.json'));
 }
+
+const repoRecordDigestFixture = path.join(repoRoot, 'data', 'record-digests', 'icf-record-digests-demo.json');
+const pkgRecordDigestFixturesDir = path.join(pkgRoot, 'record-digest-fixtures');
+if (!fs.existsSync(repoRecordDigestFixture)) {
+    throw new Error(`Missing required Record Digests fixture file: ${repoRecordDigestFixture}`);
+}
+fs.rmSync(pkgRecordDigestFixturesDir, { recursive: true, force: true });
+fs.mkdirSync(pkgRecordDigestFixturesDir, { recursive: true });
+fs.copyFileSync(repoRecordDigestFixture, path.join(pkgRecordDigestFixturesDir, 'icf-record-digests-demo.json'));
