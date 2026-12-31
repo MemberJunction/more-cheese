@@ -13,7 +13,7 @@
     "email": "marcelo.torres@bluecypress.io"
   },
   "repository": "https://github.com/MemberJunction/more-cheese",
-  "mjVersionRange": ">=6.3.0-edge.6 <7.0.0",
+  "mjVersionRange": ">=6.3.0-edge.8 <7.0.0",
   "schema": {
     "name": "morecheese_members",
     "createIfNotExists": true,
@@ -29,15 +29,15 @@
   },
   "dependencies": {
     "mj-bizapps-common": {
-      "version": ">=7.0.0 <8.0.0",
+      "version": ">=7.1.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-common"
     },
     "mj-bizapps-orders": {
-      "version": ">=7.0.0 <8.0.0",
+      "version": ">=7.2.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-orders"
     },
     "mj-bizapps-accounting": {
-      "version": ">=7.0.0 <8.0.0",
+      "version": ">=7.2.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-accounting"
     },
     "mj-committees": {
@@ -45,39 +45,39 @@
       "repository": "https://github.com/MemberJunction/bizapps-committees"
     },
     "mj-bizapps-forms": {
-      "version": ">=7.0.0 <8.0.0",
+      "version": ">=7.1.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-forms"
     },
     "mj-bizapps-tasks": {
-      "version": ">=7.0.0 <8.0.0",
+      "version": ">=7.1.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-tasks"
     },
     "mj-bizapps-issues": {
-      "version": ">=7.0.0 <8.0.0",
+      "version": ">=7.1.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-issues"
     },
     "mj-secure-messaging": {
-      "version": ">=6.3.0-edge.1 <8.0.0",
+      "version": ">=7.1.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-secure-messaging"
     },
     "mj-bizapps-sonar": {
-      "version": ">=7.1.0 <8.0.0",
+      "version": ">=7.2.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-sonar"
     },
     "mj-bizapps-collaboration": {
-      "version": ">=6.3.0-edge.1 <8.0.0",
+      "version": ">=7.2.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-collaboration"
     },
     "mj-bizapps-community": {
-      "version": ">=6.3.0-edge.1 <8.0.0",
+      "version": ">=7.0.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-community"
     },
     "mj-bizapps-voting": {
-      "version": ">=6.3.0-edge.1 <8.0.0",
+      "version": ">=7.1.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-voting"
     },
     "mj-bizapps-planning": {
-      "version": ">=6.3.0-edge.1 <8.0.0",
+      "version": ">=7.1.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-planning"
     },
     "mj-bizapps-contracts": {
@@ -85,19 +85,19 @@
       "repository": "https://github.com/MemberJunction/bizapps-contracts"
     },
     "mj-bizapps-sales": {
-      "version": ">=7.0.0 <8.0.0",
+      "version": ">=7.3.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-sales"
     },
     "mj-bizapps-fpna": {
-      "version": ">=7.3.0 <8.0.0",
+      "version": ">=7.4.1 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-fpna"
     },
     "mj-bizapps-marketplace": {
-      "version": ">=6.3.0-edge.1 <8.0.0",
+      "version": ">=7.1.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-marketplace"
     },
     "mj-bizapps-referrals": {
-      "version": ">=6.3.0-edge.1 <8.0.0",
+      "version": ">=7.0.0 <8.0.0",
       "repository": "https://github.com/MemberJunction/bizapps-referrals"
     },
     "skip-client": {
