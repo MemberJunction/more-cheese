@@ -1,0 +1,185 @@
+[
+  {
+    "fields": {
+      "LineageRootID": "A7620DD5-AE8D-4487-A8CA-BB6E37103B21",
+      "Version": 1,
+      "Name": "MoreCheese: Course Completion Risk — migrated unit",
+      "Description": "Created by the Prediction Unit pipeline migration on 2026-12-18 from the pipeline's TargetEntity, TargetVariable, ProblemType and AsOfStrategy; no adverse classes declared.",
+      "UnitRows": {
+        "kind": "grain",
+        "grainEntity": "MoreCheese: Course Enrollments",
+        "decisionDate": {
+          "kind": "fixed",
+          "date": "2026-12-18",
+          "advance": "each-run"
+        },
+        "filter": []
+      },
+      "LabelRule": {
+        "kind": "column",
+        "column": "Status"
+      },
+      "LabelWindowDays": 1,
+      "LabelGapDays": 0,
+      "TaskType": {
+        "kind": "multiclass",
+        "classOrder": [
+          "Completed",
+          "Dropped",
+          "InProgress"
+        ],
+        "adverseIndices": []
+      },
+      "LabelVersion": 1,
+      "Censoring": {
+        "rule": "exclude-unresolved",
+        "cutoff": {
+          "kind": "fixed",
+          "at": "2026-12-19"
+        }
+      },
+      "ChangeHistoryPolicy": {
+        "onUncoveredRow": "exclude-and-count",
+        "externalSourceRows": "ineligible"
+      },
+      "DecisionSpec": {
+        "action": "review",
+        "actorRole": "analyst",
+        "capacityPerPeriod": null,
+        "period": "month"
+      },
+      "IncumbentHeuristic": {
+        "kind": "none"
+      },
+      "AuthoredBy": {
+        "kind": "system",
+        "component": "pipeline-migration"
+      }
+    },
+    "primaryKey": {
+      "ID": "A7620DD5-AE8D-4487-A8CA-BB6E37103B21"
+    }
+  },
+  {
+    "fields": {
+      "LineageRootID": "2678FFB9-C80A-4ECB-BFAA-3B4212C4976D",
+      "Version": 1,
+      "Name": "MoreCheese: Event No-Show Propensity — migrated unit",
+      "Description": "Created by the Prediction Unit pipeline migration on 2026-12-18 from the pipeline's TargetEntity, TargetVariable, ProblemType and AsOfStrategy; no adverse classes declared.",
+      "UnitRows": {
+        "kind": "grain",
+        "grainEntity": "MJ_BizApps_Orders: Event Order Lines",
+        "decisionDate": {
+          "kind": "fixed",
+          "date": "2026-12-18",
+          "advance": "each-run"
+        },
+        "filter": []
+      },
+      "LabelRule": {
+        "kind": "column",
+        "column": "AttendanceStatus"
+      },
+      "LabelWindowDays": 1,
+      "LabelGapDays": 0,
+      "TaskType": {
+        "kind": "multiclass",
+        "classOrder": [
+          "Attended",
+          "Cancelled",
+          "No Show",
+          "Registered"
+        ],
+        "adverseIndices": []
+      },
+      "LabelVersion": 1,
+      "Censoring": {
+        "rule": "exclude-unresolved",
+        "cutoff": {
+          "kind": "fixed",
+          "at": "2026-12-19"
+        }
+      },
+      "ChangeHistoryPolicy": {
+        "onUncoveredRow": "exclude-and-count",
+        "externalSourceRows": "ineligible"
+      },
+      "DecisionSpec": {
+        "action": "review",
+        "actorRole": "analyst",
+        "capacityPerPeriod": null,
+        "period": "month"
+      },
+      "IncumbentHeuristic": {
+        "kind": "none"
+      },
+      "AuthoredBy": {
+        "kind": "system",
+        "component": "pipeline-migration"
+      }
+    },
+    "primaryKey": {
+      "ID": "2678FFB9-C80A-4ECB-BFAA-3B4212C4976D"
+    }
+  },
+  {
+    "fields": {
+      "LineageRootID": "3F3179BC-5476-4EFA-B1E1-642C034B3B6C",
+      "Version": 1,
+      "Name": "MoreCheese: Member Renewal Risk — migrated unit",
+      "Description": "Created by the Prediction Unit pipeline migration on 2026-12-18 from the pipeline's TargetEntity, TargetVariable, ProblemType and AsOfStrategy; adverse class Lapsed (target-name polarity: OutcomeStyles Lapsed red).",
+      "UnitRows": {
+        "kind": "grain",
+        "grainEntity": "MoreCheese: Member Renewal Signals",
+        "decisionDate": {
+          "kind": "fixed",
+          "date": "2026-12-18",
+          "advance": "each-run"
+        },
+        "filter": []
+      },
+      "LabelRule": {
+        "kind": "column",
+        "column": "RenewalOutcome"
+      },
+      "LabelWindowDays": 1,
+      "LabelGapDays": 0,
+      "TaskType": {
+        "kind": "binary",
+        "classOrder": [
+          "Lapsed",
+          "Renewed"
+        ],
+        "adverseIndex": 0
+      },
+      "LabelVersion": 1,
+      "Censoring": {
+        "rule": "exclude-unresolved",
+        "cutoff": {
+          "kind": "fixed",
+          "at": "2026-12-19"
+        }
+      },
+      "ChangeHistoryPolicy": {
+        "onUncoveredRow": "exclude-and-count",
+        "externalSourceRows": "ineligible"
+      },
+      "DecisionSpec": {
+        "action": "review",
+        "actorRole": "analyst",
+        "capacityPerPeriod": null,
+        "period": "month"
+      },
+      "IncumbentHeuristic": {
+        "kind": "none"
+      },
+      "AuthoredBy": {
+        "kind": "system",
+        "component": "pipeline-migration"
+      }
+    },
+    "primaryKey": {
+      "ID": "3F3179BC-5476-4EFA-B1E1-642C034B3B6C"
+    }
+  }
+]

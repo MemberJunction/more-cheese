@@ -9,7 +9,7 @@
       "Version": 1,
       "Status": "Published",
       "TargetEntityID": "@lookup:MJ: Entities.Name=MoreCheese: Member Renewal Signals",
-      "TargetVariable": "RenewalOutcome",
+      "TargetVariable": "RenewalOutcome within 1 days",
       "ProblemType": "classification",
       "AlgorithmID": "@lookup:MJ: ML Algorithms.Name=LightGBM",
       "Hyperparameters": {},
@@ -122,7 +122,9 @@
         "Strategy": "train_test_split",
         "TestSize": 0.2,
         "LockedHoldoutFraction": 0.15
-      }
+      },
+      "PredictionUnitID": "3F3179BC-5476-4EFA-B1E1-642C034B3B6C",
+      "EvaluationProtocolID": "E5D5DBC4-2481-445F-8159-E147133C7676"
     }
   },
   {
@@ -135,7 +137,7 @@
       "Version": 1,
       "Status": "Published",
       "TargetEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Orders: Event Order Lines",
-      "TargetVariable": "AttendanceStatus",
+      "TargetVariable": "AttendanceStatus within 1 days",
       "ProblemType": "classification",
       "AlgorithmID": "@lookup:MJ: ML Algorithms.Name=LightGBM",
       "Hyperparameters": {},
@@ -180,7 +182,9 @@
         "Strategy": "train_test_split",
         "TestSize": 0.2,
         "LockedHoldoutFraction": 0.15
-      }
+      },
+      "PredictionUnitID": "2678FFB9-C80A-4ECB-BFAA-3B4212C4976D",
+      "EvaluationProtocolID": "09A9FC78-EDB7-4A80-BD69-45574CF9C2D2"
     },
     "sync": {
       "lastModified": "2026-09-21T03:21:08.267Z",
@@ -197,7 +201,7 @@
       "Version": 1,
       "Status": "Published",
       "TargetEntityID": "@lookup:MJ: Entities.Name=MoreCheese: Course Enrollments",
-      "TargetVariable": "Status",
+      "TargetVariable": "Status within 1 days",
       "ProblemType": "classification",
       "AlgorithmID": "@lookup:MJ: ML Algorithms.Name=Random Forest",
       "Hyperparameters": {},
@@ -237,7 +241,9 @@
         "Strategy": "train_test_split",
         "TestSize": 0.2,
         "LockedHoldoutFraction": 0.15
-      }
+      },
+      "PredictionUnitID": "A7620DD5-AE8D-4487-A8CA-BB6E37103B21",
+      "EvaluationProtocolID": "1A76E4A0-FD6E-45D7-A399-8F227B6FE112"
     },
     "sync": {
       "lastModified": "2026-09-19T16:33:57.794Z",

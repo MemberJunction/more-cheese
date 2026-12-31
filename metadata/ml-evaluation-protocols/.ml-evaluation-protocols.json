@@ -1,0 +1,404 @@
+[
+  {
+    "fields": {
+      "LineageRootID": "1A76E4A0-FD6E-45D7-A399-8F227B6FE112",
+      "Version": 1,
+      "Name": "MoreCheese: Course Completion Risk — migrated protocol",
+      "Holdout": {
+        "kind": "seeded-random",
+        "fraction": 0.15
+      },
+      "InnerValidation": {
+        "kind": "repeated-stratified-kfold",
+        "folds": 5,
+        "repeats": 3
+      },
+      "Seed": 42,
+      "HoldoutAccessBudget": 1,
+      "PrimaryScore": {
+        "family": "multiclass",
+        "metric": "multiclass-log-loss"
+      },
+      "SecondaryMetrics": [
+        "accuracy",
+        "f1"
+      ],
+      "Baselines": [
+        {
+          "kind": "dummy",
+          "name": "base-rate"
+        },
+        {
+          "kind": "one-feature",
+          "selection": "best-single-feature-inner-cv"
+        },
+        {
+          "kind": "glm",
+          "family": "multinomial",
+          "penalty": "l2"
+        }
+      ],
+      "Calibration": {
+        "kind": "auto",
+        "thresholdRows": 2000,
+        "fitOn": "disjoint-calibration-fold"
+      },
+      "Resampling": {
+        "kind": "none"
+      },
+      "Intervals": {
+        "level": 0.95,
+        "method": "bootstrap",
+        "resamples": 2000,
+        "pairedTest": "paired-bootstrap"
+      },
+      "Promotion": {
+        "comparators": [
+          {
+            "kind": "dummy",
+            "name": "base-rate"
+          },
+          {
+            "kind": "one-feature",
+            "selection": "best-single-feature-inner-cv"
+          },
+          {
+            "kind": "glm",
+            "family": "multinomial",
+            "penalty": "l2"
+          }
+        ],
+        "incumbent": "current-published",
+        "margin": 0,
+        "lowerBoundLevel": 0.95,
+        "pairedOn": "same-holdout-rows",
+        "decisionTable": "Q13+Q14+Q15",
+        "requiresHumanSignOff": false,
+        "signOffExpiryDays": 30,
+        "autoPublishKeepBaseline": false,
+        "rollbackOn": {
+          "kind": "previous-beats-current",
+          "margin": 0,
+          "consecutivePeriods": 2
+        }
+      },
+      "AllowedOutcomes": [
+        "model",
+        "keep-simple-baseline",
+        "no-signal"
+      ],
+      "LeakageAudit": {
+        "singleFeatureHeldOutAucMax": 0.95,
+        "timeShiftedLabelTest": true,
+        "dropColumnTest": true,
+        "importanceAggregation": "per-source-column",
+        "highCardinalityIdCheck": true
+      },
+      "Exclusions": {
+        "denyFields": [
+          "CompletedOn",
+          "Status",
+          "IsSharedDemo",
+          "EnrollKey",
+          "PersonID",
+          "Person"
+        ],
+        "denySources": []
+      },
+      "Slices": {
+        "outOfTime": false,
+        "subgroups": []
+      },
+      "RetrainTriggers": [],
+      "SearchStrategy": {
+        "kind": "random",
+        "candidates": 1
+      },
+      "Budgets": {
+        "maxComputeSeconds": 3600,
+        "maxTokens": 0,
+        "maxCandidates": 1,
+        "hardStop": true
+      },
+      "MinMinorityClassRows": 20,
+      "GuardFieldsEditableBy": "non-agent",
+      "AuthoredBy": {
+        "kind": "system",
+        "component": "pipeline-migration"
+      }
+    },
+    "primaryKey": {
+      "ID": "1A76E4A0-FD6E-45D7-A399-8F227B6FE112"
+    }
+  },
+  {
+    "fields": {
+      "LineageRootID": "09A9FC78-EDB7-4A80-BD69-45574CF9C2D2",
+      "Version": 1,
+      "Name": "MoreCheese: Event No-Show Propensity — migrated protocol",
+      "Holdout": {
+        "kind": "seeded-random",
+        "fraction": 0.15
+      },
+      "InnerValidation": {
+        "kind": "repeated-stratified-kfold",
+        "folds": 5,
+        "repeats": 3
+      },
+      "Seed": 42,
+      "HoldoutAccessBudget": 1,
+      "PrimaryScore": {
+        "family": "multiclass",
+        "metric": "multiclass-log-loss"
+      },
+      "SecondaryMetrics": [
+        "accuracy",
+        "f1"
+      ],
+      "Baselines": [
+        {
+          "kind": "dummy",
+          "name": "base-rate"
+        },
+        {
+          "kind": "one-feature",
+          "selection": "best-single-feature-inner-cv"
+        },
+        {
+          "kind": "glm",
+          "family": "multinomial",
+          "penalty": "l2"
+        }
+      ],
+      "Calibration": {
+        "kind": "auto",
+        "thresholdRows": 2000,
+        "fitOn": "disjoint-calibration-fold"
+      },
+      "Resampling": {
+        "kind": "none"
+      },
+      "Intervals": {
+        "level": 0.95,
+        "method": "bootstrap",
+        "resamples": 2000,
+        "pairedTest": "paired-bootstrap"
+      },
+      "Promotion": {
+        "comparators": [
+          {
+            "kind": "dummy",
+            "name": "base-rate"
+          },
+          {
+            "kind": "one-feature",
+            "selection": "best-single-feature-inner-cv"
+          },
+          {
+            "kind": "glm",
+            "family": "multinomial",
+            "penalty": "l2"
+          }
+        ],
+        "incumbent": "current-published",
+        "margin": 0,
+        "lowerBoundLevel": 0.95,
+        "pairedOn": "same-holdout-rows",
+        "decisionTable": "Q13+Q14+Q15",
+        "requiresHumanSignOff": false,
+        "signOffExpiryDays": 30,
+        "autoPublishKeepBaseline": false,
+        "rollbackOn": {
+          "kind": "previous-beats-current",
+          "margin": 0,
+          "consecutivePeriods": 2
+        }
+      },
+      "AllowedOutcomes": [
+        "model",
+        "keep-simple-baseline",
+        "no-signal"
+      ],
+      "LeakageAudit": {
+        "singleFeatureHeldOutAucMax": 0.95,
+        "timeShiftedLabelTest": true,
+        "dropColumnTest": true,
+        "importanceAggregation": "per-source-column",
+        "highCardinalityIdCheck": true
+      },
+      "Exclusions": {
+        "denyFields": [
+          "AttendanceStatus",
+          "CheckInAt",
+          "BadgePrintedAt",
+          "CheckInNotes",
+          "SpecialRequests",
+          "Comments",
+          "DietaryPreferences",
+          "Allergies",
+          "PersonID"
+        ],
+        "denySources": []
+      },
+      "Slices": {
+        "outOfTime": false,
+        "subgroups": []
+      },
+      "RetrainTriggers": [],
+      "SearchStrategy": {
+        "kind": "random",
+        "candidates": 1
+      },
+      "Budgets": {
+        "maxComputeSeconds": 3600,
+        "maxTokens": 0,
+        "maxCandidates": 1,
+        "hardStop": true
+      },
+      "MinMinorityClassRows": 20,
+      "GuardFieldsEditableBy": "non-agent",
+      "AuthoredBy": {
+        "kind": "system",
+        "component": "pipeline-migration"
+      }
+    },
+    "primaryKey": {
+      "ID": "09A9FC78-EDB7-4A80-BD69-45574CF9C2D2"
+    }
+  },
+  {
+    "fields": {
+      "LineageRootID": "E5D5DBC4-2481-445F-8159-E147133C7676",
+      "Version": 1,
+      "Name": "MoreCheese: Member Renewal Risk — migrated protocol",
+      "Holdout": {
+        "kind": "seeded-random",
+        "fraction": 0.15
+      },
+      "InnerValidation": {
+        "kind": "repeated-stratified-kfold",
+        "folds": 5,
+        "repeats": 3
+      },
+      "Seed": 42,
+      "HoldoutAccessBudget": 1,
+      "PrimaryScore": {
+        "family": "binary",
+        "metric": "log-loss"
+      },
+      "SecondaryMetrics": [
+        "auc",
+        "accuracy",
+        "f1",
+        "precision",
+        "recall",
+        "calibration-slope"
+      ],
+      "Baselines": [
+        {
+          "kind": "dummy",
+          "name": "base-rate"
+        },
+        {
+          "kind": "one-feature",
+          "selection": "best-single-feature-inner-cv"
+        },
+        {
+          "kind": "glm",
+          "family": "logistic",
+          "penalty": "l2"
+        }
+      ],
+      "Calibration": {
+        "kind": "auto",
+        "thresholdRows": 2000,
+        "fitOn": "disjoint-calibration-fold"
+      },
+      "Resampling": {
+        "kind": "none"
+      },
+      "Intervals": {
+        "level": 0.95,
+        "method": "bootstrap",
+        "resamples": 2000,
+        "pairedTest": "paired-bootstrap"
+      },
+      "Promotion": {
+        "comparators": [
+          {
+            "kind": "dummy",
+            "name": "base-rate"
+          },
+          {
+            "kind": "one-feature",
+            "selection": "best-single-feature-inner-cv"
+          },
+          {
+            "kind": "glm",
+            "family": "logistic",
+            "penalty": "l2"
+          }
+        ],
+        "incumbent": "current-published",
+        "margin": 0,
+        "lowerBoundLevel": 0.95,
+        "pairedOn": "same-holdout-rows",
+        "decisionTable": "Q13+Q14+Q15",
+        "requiresHumanSignOff": false,
+        "signOffExpiryDays": 30,
+        "autoPublishKeepBaseline": false,
+        "rollbackOn": {
+          "kind": "previous-beats-current",
+          "margin": 0,
+          "consecutivePeriods": 2
+        }
+      },
+      "AllowedOutcomes": [
+        "model",
+        "keep-simple-baseline",
+        "no-signal"
+      ],
+      "LeakageAudit": {
+        "singleFeatureHeldOutAucMax": 0.95,
+        "timeShiftedLabelTest": true,
+        "dropColumnTest": true,
+        "importanceAggregation": "per-source-column",
+        "highCardinalityIdCheck": true
+      },
+      "Exclusions": {
+        "denyFields": [
+          "ID",
+          "PersonID",
+          "LastMembershipDate",
+          "ReferenceDate",
+          "RenewalOutcome"
+        ],
+        "denySources": []
+      },
+      "Slices": {
+        "outOfTime": false,
+        "subgroups": []
+      },
+      "RetrainTriggers": [],
+      "SearchStrategy": {
+        "kind": "random",
+        "candidates": 1
+      },
+      "Budgets": {
+        "maxComputeSeconds": 3600,
+        "maxTokens": 0,
+        "maxCandidates": 1,
+        "hardStop": true
+      },
+      "MinMinorityClassRows": 20,
+      "GuardFieldsEditableBy": "non-agent",
+      "AuthoredBy": {
+        "kind": "system",
+        "component": "pipeline-migration"
+      }
+    },
+    "primaryKey": {
+      "ID": "E5D5DBC4-2481-445F-8159-E147133C7676"
+    }
+  }
+]
