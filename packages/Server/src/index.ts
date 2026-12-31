@@ -57,3 +57,4 @@ export * from './unified-inbox-demo.js';
 export * from './loom-inbox-appender.js';
 export * from './icf-workflows.js';
 export * from './icf-record-digests.js';
+export * from './icf-meetings-e2e.js';
