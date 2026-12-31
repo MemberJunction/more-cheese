@@ -36,6 +36,7 @@
     "test:workflows": "node --test tests/workflows-dogfood.test.mjs",
     "record-digests:validate": "node scripts/validate-record-digests.mjs",
     "test:record-digests": "node --test tests/record-digests-full-stack.test.mjs",
+    "test:meetings": "node --test tests/meetings-full-stack-e2e.test.mjs",
     "check:release-seed": "node scripts/check-release-seed-coverage.mjs",
     "check:seed-cadence": "node scripts/check-release-seed-cadence.mjs",
     "lint:distribution": "node scripts/check-distribution-seed.mjs",
