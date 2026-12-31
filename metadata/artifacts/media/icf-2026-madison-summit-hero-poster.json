@@ -1,0 +1,211 @@
+{
+  "SpecVersion": "1.0",
+  "ProjectID": "C10F0004-1CF0-4E1A-A001-000000000001",
+  "Title": "ICF 2026 Madison Summit Hero Poster",
+  "MediaKind": "image",
+  "TimebaseTicksPerSecond": 1000,
+  "BrandKitID": "C10F0005-1CF0-4B1D-B001-000000000001",
+  "CreatedAt": "2026-12-20T14:00:00.000Z",
+  "UpdatedAt": "2026-12-28T16:30:00.000Z",
+  "SourcesById": {
+    "src-keynote-deck": {
+      "SourceID": "src-keynote-deck",
+      "OrderKey": "VNpwB",
+      "Kind": "artifact",
+      "Label": "ICF 2026 Annual Conference Keynote Deck",
+      "ArtifactVersionID": "C10F0002-1CF0-451D-B001-000000000001",
+      "Provenance": "Supplied",
+      "Usage": "Event messaging and keynote palette alignment"
+    }
+  },
+  "DataBindingsById": {},
+  "RenditionsById": {
+    "BA4AB67C-0FF3-4211-AC27-6B0418592DD0": {
+      "RenditionID": "BA4AB67C-0FF3-4211-AC27-6B0418592DD0",
+      "FileID": "5B097D64-5B5C-4758-930C-E888A2F535A3",
+      "RecipeKey": "image:var-01:16x9:png",
+      "Format": "png",
+      "Width": 1280,
+      "Height": 720,
+      "SizeBytes": 215129,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-20T14:16:00.000Z"
+    },
+    "AA630BEA-779C-4D23-BA78-739F5F1D5313": {
+      "RenditionID": "AA630BEA-779C-4D23-BA78-739F5F1D5313",
+      "FileID": "A4C666DF-1C1A-4A0F-AEEC-D7A4A9DD7809",
+      "RecipeKey": "image:var-02:16x9:png",
+      "Format": "png",
+      "Width": 1280,
+      "Height": 720,
+      "SizeBytes": 170610,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-22T10:41:00.000Z"
+    },
+    "DFF21C59-CBF3-47BD-9BB6-0B82416FEF7E": {
+      "RenditionID": "DFF21C59-CBF3-47BD-9BB6-0B82416FEF7E",
+      "FileID": "56485BDF-9543-41BE-88D4-25066FE14E3A",
+      "RecipeKey": "image:var-03:16x9:png",
+      "Format": "png",
+      "Width": 1280,
+      "Height": 720,
+      "SizeBytes": 154395,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-22T10:41:30.000Z"
+    }
+  },
+  "Image": {
+    "CreativeBrief": {
+      "Objective": "Create the flagship hero visual for the 2026 International Cheese Federation Annual Summit in Madison, Wisconsin — celebrating alpine heritage and modern artisan dairy craftsmanship.",
+      "Audience": "ICF member creameries, affineurs, agricultural delegates, and culinary press",
+      "Subject": "Editorial still life of aged alpine wheel, brass cheese trier, cedar aging shelves, and warm morning cellar light framing Madison summit typography",
+      "StylePreset": "editorial",
+      "AspectRatio": "16:9",
+      "OutputFormat": "png",
+      "NegativePrompt": "cartoon style, neon lighting, plastic packaging, watermarks, cluttered background",
+      "BrandKitID": "C10F0005-1CF0-4B1D-B001-000000000001",
+      "BrandConstraints": {
+        "PaletteHexes": [
+          "#1E3A5F",
+          "#C8922A",
+          "#FBF8F1",
+          "#2B5B4C",
+          "#4A3728"
+        ],
+        "LogoPlacementRules": "Bottom-right clear-space >= 48px on parchment or dark navy ground",
+        "TypographyMood": "Editorial heritage serif headings paired with crisp Swiss grotesque body",
+        "HeadingFont": "Playfair Display",
+        "BodyFont": "Inter",
+        "ProhibitedVisualMotifs": [
+          "neon gradients",
+          "cartoon mascots",
+          "plastic wrap"
+        ],
+        "NeverInvent": [
+          "unverified PDO seals",
+          "fictional member creamery names"
+        ],
+        "VoiceTone": "Authoritative, warm, evidence-driven cooperative stewardship"
+      }
+    },
+    "IterationsById": {
+      "iter-01": {
+        "IterationID": "iter-01",
+        "OrderKey": "VNpwB",
+        "ParentIterationID": null,
+        "Prompt": "Editorial architectural photograph of an artisan cheese aging cellar in warm golden morning light, aged Gruyere-style wheel on white oak plank, Heritage Navy (#1E3A5F) linen table runner, subtle Gruyere Gold (#C8922A) brass cheese trier, generous left negative space for ICF 2026 Madison Summit headline.",
+        "RevisedPrompt": "Warm editorial photography in an alpine-inspired stone aging cave, oak board holding a hand-brushed mountain cheese wheel with natural rind patina, muted navy linen accent, clean negative space on left third, natural directional window light, 50mm f/2.8.",
+        "EditMode": "generate",
+        "ModelName": "gpt-image-1",
+        "Parameters": {
+          "quality": "high",
+          "style": "editorial",
+          "aspectRatio": "16:9"
+        },
+        "CreatedAt": "2026-12-20T14:15:00.000Z"
+      },
+      "iter-02": {
+        "IterationID": "iter-02",
+        "OrderKey": "kMuvj",
+        "ParentIterationID": "iter-01",
+        "Prompt": "Refine cellar warmth and increase left-third contrast against Heritage Navy shadow so white Playfair Display summit title achieves WCAG AAA readability; keep wheel crust texture crisp.",
+        "RevisedPrompt": "High-contrast editorial composition balancing deep Heritage Navy ambient shadow on left third with warm amber rim light illuminating aged mountain wheel and brass trier on right two-thirds.",
+        "EditMode": "variation",
+        "SourceVariantID": "var-01",
+        "ModelName": "gpt-image-1",
+        "Parameters": {
+          "quality": "high",
+          "style": "editorial",
+          "aspectRatio": "16:9"
+        },
+        "CreatedAt": "2026-12-22T10:40:00.000Z"
+      }
+    },
+    "VariantsById": {
+      "var-01": {
+        "VariantID": "var-01",
+        "IterationID": "iter-01",
+        "RenditionID": "BA4AB67C-0FF3-4211-AC27-6B0418592DD0",
+        "FileID": "5B097D64-5B5C-4758-930C-E888A2F535A3",
+        "Width": 1280,
+        "Height": 720,
+        "Format": "png",
+        "IsSelected": false,
+        "IsPublished": false,
+        "Label": "Variant A — Warm Cellar Draft",
+        "ReviewNotes": "Strong wheel texture; left margin slightly bright for white serif typography.",
+        "Provenance": {
+          "ModelName": "gpt-image-1",
+          "Seed": 41022,
+          "Cost": 0.08,
+          "C2PA": true
+        },
+        "CreatedAt": "2026-12-20T14:16:00.000Z"
+      },
+      "var-02": {
+        "VariantID": "var-02",
+        "IterationID": "iter-02",
+        "RenditionID": "AA630BEA-779C-4D23-BA78-739F5F1D5313",
+        "FileID": "A4C666DF-1C1A-4A0F-AEEC-D7A4A9DD7809",
+        "Width": 1280,
+        "Height": 720,
+        "Format": "png",
+        "IsSelected": true,
+        "IsPublished": false,
+        "Label": "Variant B — Heritage Navy Editorial Final",
+        "ReviewNotes": "Approved by Claire Dubois for Madison Summit keynote banner and Library showcase.",
+        "Provenance": {
+          "ModelName": "gpt-image-1",
+          "Seed": 41891,
+          "Cost": 0.08,
+          "C2PA": true
+        },
+        "CreatedAt": "2026-12-22T10:41:00.000Z"
+      },
+      "var-03": {
+        "VariantID": "var-03",
+        "IterationID": "iter-02",
+        "RenditionID": "DFF21C59-CBF3-47BD-9BB6-0B82416FEF7E",
+        "FileID": "56485BDF-9543-41BE-88D4-25066FE14E3A",
+        "Width": 1280,
+        "Height": 720,
+        "Format": "png",
+        "IsSelected": false,
+        "IsPublished": false,
+        "Label": "Variant C — Daylight Parchment Print",
+        "ReviewNotes": "Light-surface alternative suited for printed delegate programs and press kits.",
+        "Provenance": {
+          "ModelName": "gpt-image-1",
+          "Seed": 41892,
+          "Cost": 0.08,
+          "C2PA": true
+        },
+        "CreatedAt": "2026-12-22T10:41:30.000Z"
+      }
+    },
+    "RegionAnnotations": {
+      "ann-title-safe": {
+        "AnnotationID": "ann-title-safe",
+        "VariantID": "var-02",
+        "X": 0.06,
+        "Y": 0.18,
+        "Width": 0.36,
+        "Height": 0.42,
+        "Label": "Title Safe Zone",
+        "Note": "Verify 9.4:1 contrast ratio for ICF 2026 Madison Summit Playfair Display headline.",
+        "CreatedAt": "2026-12-23T09:15:00.000Z"
+      },
+      "ann-logo-lockup": {
+        "AnnotationID": "ann-logo-lockup",
+        "VariantID": "var-02",
+        "X": 0.78,
+        "Y": 0.8,
+        "Width": 0.17,
+        "Height": 0.12,
+        "Label": "ICF Crest Clear-Space",
+        "Note": "Reserve 48px padding for the Gruyere Gold monochrome ICF crest lockup.",
+        "CreatedAt": "2026-12-23T09:20:00.000Z"
+      }
+    }
+  }
+}

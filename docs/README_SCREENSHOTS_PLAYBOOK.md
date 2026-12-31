@@ -23,8 +23,8 @@ Every committed screenshot in `docs/images/guide/*.png` must satisfy all six cri
 
 Never run screenshot captures against a shared dev database or occupied ports. Stand up an isolated database and server pair:
 
-1. **Create a clean linked workspace** holding `MJ@next`, the 17 BizApps declared in `mj-app.json`, and `more-cheese` (see [`docs/SHOWCASE_GUIDE.md`](SHOWCASE_GUIDE.md) Path B).
-2. **Build the full Loom + Spaces + Elections + Community database:**
+1. **Create a clean linked workspace** holding `MJ@next`, the 18 BizApps declared in `mj-app.json`, and `more-cheese`. Clone `bizapps-fpna` alongside `bizapps-sales`, register `@mj-biz-apps/fpna-server` in `dynamicPackages.server` as described in [Path B](SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--18-sibling-bizapps), and set `INBOX_HMAC_SECRET` (generated via `openssl rand -hex 32`) and `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` in `MJ/packages/MJAPI/.env`.
+2. **Build the full Loom + Spaces + Unified Inbox + Elections + Community + FP&A database:**
 
    ```sh
    scripts/build-demo-db.sh \
@@ -40,6 +40,7 @@ Never run screenshot captures against a shared dev database or occupied ports. S
 3. **Grant the ICF executive persona full navigation permissions** (if not already granted) so every BizApps workspace renders complete data:
    - Ensure `m.ashdown@morecheese.example` has `Type = 'Owner'` and roles `Developer`, `UI`, `Finance`, `Election Inspector`, and `Marketplace Administrator`.
 4. **Boot `MJAPI` (`:4138`) and `MJExplorer` (`:4208`)** with `AUTH_TYPE: 'local'` and `MJ_DEV_AUTH_DEFAULT_EMAIL=m.ashdown@morecheese.example`.
+5. If the builder deferred FP&A, point MJAPI at the isolated database and follow the [FP&A setup guide](fpna-predictive-studio-showcase.md) to resume with `--from fpna`. Restart MJAPI before capture.
 
 ---
 
@@ -72,7 +73,7 @@ When capturing at `1440×900 @2x`, raw Chromium PNGs are often 600 KB–1.8 MB. 
 
 ## 4. Shot Catalog & Domain Coverage
 
-The full catalog spans **22+ screenshots** across all 17 composed BizApps plus `morecheese_members`, MJ Docs, Saved Queries, and AI Chief of Staff (`Sage`):
+The full catalog spans **22+ screenshots** covering the linked BizApps, `morecheese_members`, MJ Docs, Saved Queries, and AI Chief of Staff (`Sage`):
 
 | Pillar | Shots |
 |---|---|
@@ -85,6 +86,19 @@ The full catalog spans **22+ screenshots** across all 17 composed BizApps plus `
 | **AI & Analytics** | Live `Sage` Chief of Staff Cross-App Briefing (`MJ AI`), Federation Saved SQL Queries (`config/queries/`) |
 
 ---
+
+### Semantic mentions in Claire’s Inbox
+
+For these four captures, use **Claire Dubois** (`demo.user@morecheese.org`) at `1440×900 @2x`. Keep the existing `38-workflow-mc2-reserves-board-pack.png`. Save the following files under `docs/images/guide/`. Capture 41 before 40 so the original suggestion is visible.
+
+Run `npm run inbox:validate` first. In the isolated MJ host, sync the ICF metadata with Canon approval rights and verify that Claire can open the approved **Sponsor receiving policy**. With explicit demo AI opt-in and the semantic resolver active, search as Claire for the [Dropbox deck](../vault/internal/decks/2019/2019-10-31-cold-chain-and-credential-review.md) and [MJ Doc](../metadata/artifacts/docs/transatlantic-cold-chain-tariff-analysis-2026.md). Open both from the preview. The report skips embeddings, so verify authorized text search. Stop capture if either source is unavailable. Use only live results and inspect every visible account, filename and browser tab for ICF-only content.
+
+| PNG | Required evidence |
+|---|---|
+| `38-inbox-semantic-mentions-email-light.png` | Show all seven anchors in Henri’s cold-chain email, including nested emphasis and all three colors. |
+| `39-inbox-semantic-mentions-email-dark.png` | Keep the same scroll position and verify the violet and amber dots against the dark background. |
+| `40-inbox-semantic-mentions-confirmed-dark.png` | After Confirm and reload, show the solid amber commitment in Noor’s chat. |
+| `41-inbox-semantic-mentions-teams-dark.png` | Before confirmation, hover over the dotted amber commitment and show the December 23 source and Henri’s blue link. |
 
 ## 5. Verification Checklist Before Opening a PR
 

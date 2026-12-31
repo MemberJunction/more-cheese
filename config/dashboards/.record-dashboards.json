@@ -1,0 +1,236 @@
+[
+  {
+    "fields": {
+      "Name": "MoreCheese — Member 360 Insights (Record Dashboard)",
+      "Description": "Entity-bound Record Dashboard for MJ_BizApps_Common: People combining side-by-side Order Revenue & Avg Ticket Combo Chart, Competition Medals Pivot with Data Bars & Medal Icons, and Academy Course Enrollments.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "CategoryID": null,
+      "Type": "Config",
+      "Scope": "Global",
+      "ApplicationID": null,
+      "DriverClass": null,
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ApprovalStatus": "Approved",
+      "UIConfigDetails": {
+        "BoundEntityName": "MJ_BizApps_Common: People",
+        "layout": null,
+        "layoutMode": "card-grid",
+        "settings": {
+          "theme": "light",
+          "showHeaders": true,
+          "enablePopout": false,
+          "enableMaximize": true,
+          "enableDragDrop": true,
+          "enableResize": true
+        },
+        "Properties": [
+          {
+            "Name": "ID",
+            "Type": "uuid",
+            "Description": "Primary key of the bound Person.",
+            "IsRequired": true
+          }
+        ],
+        "cardGrid": {
+          "columns": 12,
+          "gapPx": 16,
+          "containerWidth": "full",
+          "globalLayout": {
+            "placements": [
+              {
+                "placementId": "mc-member-360-orders-combo",
+                "title": "Order Revenue & Avg Ticket",
+                "icon": "fa-solid fa-chart-column",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "config": {
+                  "type": "View",
+                  "viewId": "22ED28F0-137D-4BA4-AB54-A3C9591645AE",
+                  "entityName": "MJ_BizApps_Orders: Order Headers",
+                  "inputMappings": [
+                    {
+                      "Input": "BillToPersonID",
+                      "Property": "ID"
+                    }
+                  ]
+                },
+                "colSpan": 6,
+                "rowSpan": 2,
+                "heightPx": 330,
+                "order": 1
+              },
+              {
+                "placementId": "mc-member-360-medals-pivot",
+                "title": "Competition Medals by Style",
+                "icon": "fa-solid fa-trophy",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "config": {
+                  "type": "View",
+                  "viewId": "C0F9E7C2-479C-44E2-8A1F-C6EDEA0D678D",
+                  "entityName": "MoreCheese: Competition Entries",
+                  "inputMappings": [
+                    {
+                      "Input": "PersonID",
+                      "Property": "ID"
+                    }
+                  ]
+                },
+                "colSpan": 6,
+                "rowSpan": 2,
+                "heightPx": 330,
+                "order": 2
+              },
+              {
+                "placementId": "mc-member-360-courses-grid",
+                "title": "Academy Course Enrollments",
+                "icon": "fa-solid fa-graduation-cap",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "config": {
+                  "type": "View",
+                  "viewId": "483E6689-0E1A-4284-9531-EEACBE1B8BD5",
+                  "entityName": "MoreCheese: Course Enrollments",
+                  "inputMappings": [
+                    {
+                      "Input": "PersonID",
+                      "Property": "ID"
+                    }
+                  ]
+                },
+                "colSpan": 12,
+                "rowSpan": 2,
+                "heightPx": 300,
+                "order": 3
+              }
+            ]
+          },
+          "roleLayouts": []
+        }
+      }
+    },
+    "primaryKey": {
+      "ID": "5AB067B6-FF8E-4ECB-A542-7AD9294EB04F"
+    }
+  },
+  {
+    "fields": {
+      "Name": "MoreCheese — Organization 360 Insights (Record Dashboard)",
+      "Description": "Entity-bound Record Dashboard for MJ_BizApps_Common: Organizations combining side-by-side Competition Entries by Style Bar Chart, Competition Medals Pivot with Data Bars & Medal Icons, and Affiliated ICF Members roster.",
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "CategoryID": null,
+      "Type": "Config",
+      "Scope": "Global",
+      "ApplicationID": null,
+      "DriverClass": null,
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "ApprovalStatus": "Approved",
+      "UIConfigDetails": {
+        "BoundEntityName": "MJ_BizApps_Common: Organizations",
+        "layout": null,
+        "layoutMode": "card-grid",
+        "settings": {
+          "theme": "light",
+          "showHeaders": true,
+          "enablePopout": false,
+          "enableMaximize": true,
+          "enableDragDrop": true,
+          "enableResize": true
+        },
+        "Properties": [
+          {
+            "Name": "ID",
+            "Type": "uuid",
+            "Description": "Primary key of the bound Organization.",
+            "IsRequired": true
+          }
+        ],
+        "cardGrid": {
+          "columns": 12,
+          "gapPx": 16,
+          "containerWidth": "full",
+          "globalLayout": {
+            "placements": [
+              {
+                "placementId": "mc-org-360-comp-bar",
+                "title": "Competition Entries by Style",
+                "icon": "fa-solid fa-chart-bar",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "config": {
+                  "type": "View",
+                  "viewId": "B129E695-CEE8-446A-988F-791685563956",
+                  "entityName": "MoreCheese: Competition Entries",
+                  "inputMappings": [
+                    {
+                      "Input": "OrganizationID",
+                      "Property": "ID"
+                    }
+                  ]
+                },
+                "colSpan": 6,
+                "rowSpan": 2,
+                "heightPx": 330,
+                "order": 1
+              },
+              {
+                "placementId": "mc-org-360-medals-pivot",
+                "title": "Competition Medals by Style & Outcome",
+                "icon": "fa-solid fa-trophy",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "config": {
+                  "type": "View",
+                  "viewId": "632D1CCA-7185-4A35-ADF9-7FC3960E353F",
+                  "entityName": "MoreCheese: Competition Entries",
+                  "inputMappings": [
+                    {
+                      "Input": "OrganizationID",
+                      "Property": "ID"
+                    }
+                  ]
+                },
+                "colSpan": 6,
+                "rowSpan": 2,
+                "heightPx": 330,
+                "order": 2
+              },
+              {
+                "placementId": "mc-org-360-members-grid",
+                "title": "Affiliated ICF Members",
+                "icon": "fa-solid fa-users",
+                "widgetRef": {
+                  "partTypeName": "View"
+                },
+                "config": {
+                  "type": "View",
+                  "viewId": "BA0CD975-BC7E-413C-A374-A683D7904556",
+                  "entityName": "MoreCheese: Member Profiles",
+                  "inputMappings": [
+                    {
+                      "Input": "OrganizationID",
+                      "Property": "ID"
+                    }
+                  ]
+                },
+                "colSpan": 12,
+                "rowSpan": 2,
+                "heightPx": 300,
+                "order": 3
+              }
+            ]
+          },
+          "roleLayouts": []
+        }
+      }
+    },
+    "primaryKey": {
+      "ID": "2A5B02CC-8016-4D84-A961-8C7E7EDD13AF"
+    }
+  }
+]

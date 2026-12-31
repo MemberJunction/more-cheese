@@ -14,7 +14,51 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": true,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Pivot",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Pivot",
+          "config": {
+            "rowFields": [
+              "OrderType",
+              "ProductType"
+            ],
+            "columnFields": [
+              "OrderYear"
+            ],
+            "values": [
+              {
+                "field": "BilledAmount",
+                "op": "sum",
+                "label": "Billed Revenue",
+                "format": "currency",
+                "currencyCode": "USD",
+                "decimals": 0
+              },
+              {
+                "field": "CapturedCashAmount",
+                "op": "sum",
+                "label": "Captured Cash",
+                "format": "currency",
+                "currencyCode": "USD",
+                "decimals": 0
+              },
+              {
+                "field": "OrderHeaderID",
+                "op": "count",
+                "label": "Orders",
+                "format": "integer"
+              }
+            ],
+            "showGrandTotals": true,
+            "showSubtotals": true,
+            "cellVisualization": "heatmap"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "070734F7-DEE7-48DC-8DD1-75332DA1CBD4"

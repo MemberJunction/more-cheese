@@ -99,3 +99,15 @@ jobs:
 
       - name: Build all packages
         run: npm run build:packages
+
+      - name: Validate Unified Inbox demo dataset, Server exports, packaging, and 5-source seeding
+        run: npm run test:inbox
+
+      - name: Validate flagship ICF workflows, Server exports, and Safe Preview fixtures packaging
+        run: npm run test:workflows
+
+      - name: Validate stacked BizApps Record Digests demo, Server exports, packaging, and uninstall isolation
+        run: npm run test:record-digests
+
+      - name: Validate 5-stage ICF Canonical Meeting Spine E2E proof, Server exports, and packaging
+        run: npm run test:meetings

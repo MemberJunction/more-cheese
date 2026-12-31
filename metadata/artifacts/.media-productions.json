@@ -1,0 +1,116 @@
+[
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF 2026 Madison Summit Hero Poster",
+      "Description": "Brand-Kit-aligned 16:9 editorial hero poster production for the 2026 ICF Annual Summit in Madison with multi-turn prompt lineage, 3 variants, and normalized ImageRegion review pins.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Image Production",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF 2026 Madison Summit Hero Poster",
+            "Description": "Brand-Kit-aligned 16:9 editorial hero poster production for the 2026 ICF Annual Summit in Madison with multi-turn prompt lineage, 3 variants, and normalized ImageRegion review pins.",
+            "Content": "@file:media/icf-2026-madison-summit-hero-poster.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.media-image+json",
+            "FileName": "icf-2026-madison-summit-hero-poster.mjmedia.json",
+            "ContentHash": "f755835772de824d10e01a663caee9028e378b0b1c9b14ca023078461e617440",
+            "ContentSizeBytes": "8199",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0004-1CF0-4E1A-B001-000000000001"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0004-1CF0-4E1A-A001-000000000001"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF Q4 Artisan Export Outlook",
+      "Description": "32-second executive motion briefing combining per-beat slotted MJVideo.OnFrame(t) scenes, governed Q4 export KPIs (+14.6% YoY), voiceover narration, and sidecar captions.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Video Production",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF Q4 Artisan Export Outlook",
+            "Description": "32-second executive motion briefing combining per-beat slotted MJVideo.OnFrame(t) scenes, governed Q4 export KPIs (+14.6% YoY), voiceover narration, and sidecar captions.",
+            "Content": "@file:media/icf-q4-artisan-export-outlook.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.media-video+json",
+            "FileName": "icf-q4-artisan-export-outlook.mjmedia.json",
+            "ContentHash": "ca63e289898592359fb2eba1a01cbcb91585e3fcfea6fa5a32bdafcaa557d007",
+            "ContentSizeBytes": "12658",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0004-1CF0-4E1A-B002-000000000002"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0004-1CF0-4E1A-A002-000000000002"
+    }
+  },
+  {
+    "fields": {
+      "EnvironmentID": "@lookup:MJ: Environments.Name=Default",
+      "Name": "ICF Weekly Market & Cooperative Briefing",
+      "Description": "4-chapter multi-speaker narrated ICF executive audio briefing (-16 LUFS EBU R128 standalone FFmpeg pipeline) with waveform peaks, synced transcript, and timeline comments.",
+      "TypeID": "@lookup:MJ: Artifact Types.Name=Audio Production",
+      "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+      "Visibility": "Always",
+      "SkipEmbeddings": true
+    },
+    "relatedEntities": {
+      "MJ: Artifact Versions": [
+        {
+          "fields": {
+            "ArtifactID": "@parent:ID",
+            "VersionNumber": 1,
+            "Name": "ICF Weekly Market & Cooperative Briefing",
+            "Description": "4-chapter multi-speaker narrated ICF executive audio briefing (-16 LUFS EBU R128 standalone FFmpeg pipeline) with waveform peaks, synced transcript, and timeline comments.",
+            "Content": "@file:media/icf-weekly-cooperative-briefing.json",
+            "ContentMode": "Text",
+            "MimeType": "application/vnd.mj.media-audio+json",
+            "FileName": "icf-weekly-cooperative-briefing.mjmedia.json",
+            "ContentHash": "4a2e501f767d9fbfd2574fe43799536206a3aba049ab9c0e8ff7f0c3b3cc7601",
+            "ContentSizeBytes": "6863",
+            "UserID": "@lookup:MJ: Users.Email=m.ashdown@morecheese.example",
+            "ForceToolsOnly": false,
+            "SkipEmbeddings": true
+          },
+          "primaryKey": {
+            "ID": "C10F0004-1CF0-4E1A-B003-000000000003"
+          }
+        }
+      ]
+    },
+    "primaryKey": {
+      "ID": "C10F0004-1CF0-4E1A-A003-000000000003"
+    }
+  }
+]

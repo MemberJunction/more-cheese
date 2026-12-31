@@ -14,7 +14,24 @@
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": false,
     "IsMaterialized": false,
-    "SkipEmbeddings": false
+    "SkipEmbeddings": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=TagCloud",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=TagCloud",
+          "config": {
+            "sourceMode": "field",
+            "fieldName": "CourseName",
+            "weightField": "TotalEnrollments",
+            "weightOp": "sum",
+            "maxTags": 40,
+            "minFrequency": 1,
+            "colorScheme": "brand"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "A438A9E2-55F2-4C19-9D5C-48A8A1BA1286"

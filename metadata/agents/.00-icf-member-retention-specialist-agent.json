@@ -1,0 +1,34 @@
+[
+  {
+    "primaryKey": {
+      "ID": "C5FB4F0F-74B7-4943-8459-9087F13C582E"
+    },
+    "fields": {
+      "Name": "ICF: Member Retention Specialist",
+      "CategoryID": "@lookup:MJ: AI Agent Categories.Name=ICF Membership and Operations",
+      "Description": "Specialist Loop sub-agent invoked by MC-6 (ICF: At-Risk Member Renewal Rescue Loop) to synthesize per-member renewal rescue plans against ICF Sonar engagement bands and prioritize Desmond Oyelaran's weekly VP Membership retention queue.",
+      "TypeID": "@lookup:MJ: AI Agent Types.Name=Loop",
+      "Status": "Active",
+      "InvocationMode": "Sub-Agent",
+      "ExecutionOrder": 0,
+      "ArtifactCreationMode": "Never",
+      "ExposeAsAction": false,
+      "IconClass": "fa-solid fa-user-shield"
+    },
+    "relatedEntities": {
+      "MJ: AI Agent Prompts": [
+        {
+          "primaryKey": {
+            "ID": "8C29FCEA-1B74-4B02-B648-90CB8E3F6382"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "PromptID": "@lookup:MJ: AI Prompts.Name=ICF: Member Retention Specialist System Prompt",
+            "ExecutionOrder": 0,
+            "Status": "Active"
+          }
+        }
+      ]
+    }
+  }
+]

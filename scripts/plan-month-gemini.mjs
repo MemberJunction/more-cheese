@@ -58,6 +58,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { appendInboxTickForCycle } from './loom-append-inbox.mjs';
 
 const ROOT = process.cwd();
 const ICF_COMPANY = 'E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30';
@@ -866,7 +867,13 @@ async function main() {
             }
             done.push(res);
         }
-        log(`PASS: ${done.reduce((s, x) => s + x.records.length, 0)} records over ${segments.length} month(s); tokens in ${usage.in} out ${usage.out}${cost()}. Review: git status, data/plans/${month}.decisions.json`);
+        const inboxResults = fs.existsSync(path.join(ROOT, 'data', 'inbox', 'manifest.json'))
+            ? appendInboxTickForCycle({ cycle: month, repoRoot: ROOT })
+            : [];
+        const inboxSummary = inboxResults.length
+            ? `; inbox ticks appended=${inboxResults.filter((r) => r.written).length}/${inboxResults.length}`
+            : '';
+        log(`PASS: ${done.reduce((s, x) => s + x.records.length, 0)} records over ${segments.length} month(s)${inboxSummary}; tokens in ${usage.in} out ${usage.out}${cost()}. Review: git status, data/plans/${month}.decisions.json`);
     } finally {
         fs.rmSync(opts.base, { recursive: true, force: true });
     }

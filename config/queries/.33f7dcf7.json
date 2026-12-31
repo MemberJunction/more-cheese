@@ -12,7 +12,49 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": false,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Pivot",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Pivot",
+          "config": {
+            "rowFields": [
+              "Region",
+              "Segment"
+            ],
+            "columnFields": [
+              "EventYear"
+            ],
+            "values": [
+              {
+                "field": "Attended",
+                "op": "sum",
+                "label": "Attended",
+                "format": "integer"
+              },
+              {
+                "field": "EventRegistrationID",
+                "op": "count",
+                "label": "Registrations",
+                "format": "integer"
+              },
+              {
+                "field": "Attended",
+                "op": "sum",
+                "label": "% of Row",
+                "showAs": "percent_of_row",
+                "format": "percent",
+                "decimals": 1
+              }
+            ],
+            "showGrandTotals": true,
+            "showSubtotals": true,
+            "cellVisualization": "databars"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "33F7DCF7-B66A-468D-8F1D-463E89B51173"

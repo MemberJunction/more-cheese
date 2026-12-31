@@ -1,3 +1,31 @@
+<!-- icf-masthead:start -->
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 108" width="100%" role="img" aria-label="International Cheese Federation — ICF-RES-2026-02">
+  <defs>
+    <linearGradient id="icfBannerBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#17304A"/>
+      <stop offset="100%" stop-color="#0E1A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="108" rx="12" fill="url(#icfBannerBg)"/>
+  <rect x="0" y="102" width="880" height="6" rx="3" fill="#C27D1A"/>
+  <g transform="translate(22 20)">
+    <circle cx="34" cy="34" r="30" fill="#0E1A2B" stroke="#FAF6EE" stroke-width="2"/>
+    <circle cx="34" cy="34" r="24" fill="none" stroke="#E09A2E" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+    <path d="M34 34 L54 24 A22 22 0 1 0 52 46 Z" fill="#FAF6EE"/>
+    <path d="M37 34 L57 24 A22 22 0 0 1 55 45 Z" fill="#E09A2E"/>
+    <circle cx="27" cy="25" r="2.4" fill="#17304A" opacity="0.25"/>
+    <circle cx="22" cy="37" r="3.1" fill="#17304A" opacity="0.25"/>
+    <circle cx="33" cy="44" r="2.0" fill="#17304A" opacity="0.25"/>
+  </g>
+  <text x="106" y="42" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#F5C05A">INTERNATIONAL CHEESE FEDERATION · ECONOMIC RESEARCH & BENCHMARKS</text>
+  <text x="106" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#FFFFFF">Global Artisan & Specialty Cheese Economy (2019–2026)</text>
+  <rect x="724" y="34" width="134" height="32" rx="16" fill="#C27D1A" fill-opacity="0.22" stroke="#F5C05A" stroke-width="1.2"/>
+  <text x="791" y="54" font-family="'Avenir Next', sans-serif" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle">ICF-RES-2026-02</text>
+</svg>
+```
+<!-- icf-masthead:end -->
+
 # State of the Global Artisan & Specialty Cheese Economy (2019–2026 Longitudinal Report)
 
 **Document ID:** `ICF-RES-2026-02`  
@@ -55,6 +83,27 @@ When hospitality and restaurant cheese-course demand collapsed by `58%` in Q2 20
 
 ---
 
+### Live Federation Data — Monthly Order Revenue & Average Ticket
+
+Explore real-time member commerce velocity directly from the governed MemberJunction orders ledger (`MJ_BizApps_Orders: Order Headers`):
+
+:::mj-block
+{
+  "BlockID": "blk-doc-econ-monthly-rev",
+  "Kind": "EntityView",
+  "Title": "Monthly Order Revenue & Avg Ticket (Live Combo Chart)",
+  "Mode": "Live",
+  "EntityName": "MJ_BizApps_Orders: Order Headers",
+  "ViewID": "E0C1E3C7-F988-4C60-9FD2-2D43FE12502D",
+  "ViewName": "MoreCheese — Monthly Order Revenue & Avg Ticket (Combo Chart)",
+  "ViewTypeID": "01F114F2-FABF-4873-B278-93CD1C6C45FB",
+  "ViewTypeName": "Chart",
+  "ViewTypeOverride": null,
+  "EmbedDisplayMode": "live",
+  "HeightPx": 440
+}
+:::
+
 ## 2. Regional Market Performance & Chapter Benchmarks
 
 Regional heterogeneity across ICF's 14 chapters reflects differences in dairy cooperative density, domestic culinary tradition, and import tariff exposure.
@@ -73,6 +122,27 @@ Regional heterogeneity across ICF's 14 chapters reflects differences in dairy co
 A defining trend of 2024–2026 is the **technical and commercial convergence** between North American farmstead leaders (notably the Wisconsin Dairy Artisans and Vermont/California chapters) and legacy European AOP guilds. Cross-chapter affineur exchanges sponsored by the ICF Master Affineur Apprenticeship Cohort have boosted North American clothbound and Alpine-style medal win rates at the World Cheese Cup from `18%` in 2019 to `31%` in 2026, while European producers have adopted North American DTC club fulfillment playbooks to lift direct European consumer sales by `46%`.
 
 ---
+
+### Live Geographic Footprint — Accredited Creameries & Partners
+
+Interact with the live regional density map across all 14 ICF chapters (`MJ_BizApps_Common: Organizations`):
+
+:::mj-block
+{
+  "BlockID": "blk-doc-econ-org-map",
+  "Kind": "EntityView",
+  "Title": "Creameries & Partner Density (Live Heat Map)",
+  "Mode": "Live",
+  "EntityName": "MJ_BizApps_Common: Organizations",
+  "ViewID": "75CC800B-A32D-41A3-8EC8-C0A9D0D9175D",
+  "ViewName": "MoreCheese — Creameries & Partner Density (Heat Map)",
+  "ViewTypeID": "ECC439A3-2042-4B01-80B0-C64D267684BA",
+  "ViewTypeName": "Map",
+  "ViewTypeOverride": null,
+  "EmbedDisplayMode": "live",
+  "HeightPx": 440
+}
+:::
 
 ## 3. Creamery Cost Structure & Unit-Economics Evolution
 

@@ -1,0 +1,437 @@
+[
+  {
+    "primaryKey": {
+      "ID": "16DA0F1B-543E-4937-BC6A-3C2E58D749B7"
+    },
+    "fields": {
+      "Name": "ICF: At-Risk Member Renewal Rescue Loop",
+      "CategoryID": "@lookup:MJ: AI Agent Categories.Name=ICF Membership and Operations",
+      "Description": "Flagship MC-6 weekly scheduled workflow running after MoreCheese: Score Member Renewal Risk (03:00 UTC) and Sonar recomputes (05:00 UTC). Queries at-risk creameries (RenewalProbability < 0.65), loads party signals, runs a bounded ForEach Action loop (Execute AI Prompt) accumulating rescuePlans[], delegates cohort prioritization to the ICF: Member Retention Specialist Sub-Agent, routes batch approval to VP Membership Desmond Oyelaran, waits 7 days, and previews renewal order spawning safely.",
+      "TypeID": "@lookup:MJ: AI Agent Types.Name=Flow",
+      "Status": "Active",
+      "InvocationMode": "Any",
+      "ExecutionOrder": 0,
+      "ExposeAsAction": false,
+      "IconClass": "fa-solid fa-life-ring",
+      "TypeConfiguration": {
+        "diagram": {
+          "SchemaVersion": 1,
+          "Direction": "TB",
+          "Theme": {
+            "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+            "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+            "Appearance": "system"
+          },
+          "NodesByStepID": {
+            "547a48f6-6c66-48c7-be87-450be2f61b8e": {
+              "Position": { "X": 320, "Y": 100 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "cohort-discovery",
+              "Shape": "start-end",
+              "AccentToken": "--mj-brand-primary"
+            },
+            "4695cc24-f458-432e-b887-45d9ef1dcdfe": {
+              "Position": { "X": 320, "Y": 312 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "cohort-discovery",
+              "Shape": "data",
+              "AccentToken": "--mj-status-info"
+            },
+            "31199b63-c779-4049-934e-b0e69a66076b": {
+              "Position": { "X": 320, "Y": 588 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "outreach-synthesis",
+              "Shape": "subprocess",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "3c3ba0c3-15f8-430b-b0ce-efb031730125": {
+              "Position": { "X": 320, "Y": 800 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "outreach-synthesis",
+              "Shape": "subprocess",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "0a84f9d6-8a83-44b2-9cbb-d1aac4d33611": {
+              "Position": { "X": 320, "Y": 1076 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "approval-renewal",
+              "Shape": "manual-operation",
+              "AccentToken": "--mj-status-warning"
+            },
+            "5d35e5fc-5ae4-42c7-b4ba-c812d506ca38": {
+              "Position": { "X": 320, "Y": 1288 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "approval-renewal",
+              "Shape": "subprocess",
+              "AccentToken": "--mj-status-warning"
+            },
+            "eebc3904-c111-4c8b-8b9d-7682d3a3b724": {
+              "Position": { "X": 320, "Y": 1500 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "approval-renewal",
+              "Shape": "start-end",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "EdgesByPathID": {
+            "35326422-0308-4db6-afe2-20aa17336339": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "619b7f8c-10cd-497f-bc20-40d352330c73": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "aeeac9e1-f09d-4304-b3a2-b51063d8e5b3": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "c8113514-a5ca-44de-a51d-28094e0a2385": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "490c7a40-3135-41c6-bcb4-2a0b63f335b2": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "fbc414cf-4f58-4afe-ac1d-2c247ee7bc02": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            }
+          },
+          "GroupsByID": {
+            "cohort-discovery": {
+              "ID": "cohort-discovery",
+              "Kind": "group",
+              "Label": "1. Churn Detection & Signal Enrichment",
+              "Position": { "X": 160, "Y": 40 },
+              "Size": { "Width": 580, "Height": 404 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-info"
+            },
+            "outreach-synthesis": {
+              "ID": "outreach-synthesis",
+              "Kind": "group",
+              "Label": "2. Bounded Rescue Loop & Strategy",
+              "Position": { "X": 160, "Y": 528 },
+              "Size": { "Width": 580, "Height": 404 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "approval-renewal": {
+              "ID": "approval-renewal",
+              "Kind": "group",
+              "Label": "3. VP Governance & Safe Renewal Preview",
+              "Position": { "X": 160, "Y": 1016 },
+              "Size": { "Width": 580, "Height": 616 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "AnnotationsByID": {
+            "note-bounded-loop": {
+              "ID": "note-bounded-loop",
+              "Kind": "callout",
+              "Text": "Bounded Weekly Loop: Runs Mondays 13:00 UTC after ML scoring (03:00) and Sonar (05:00). ForEach caps at 10 creameries (RenewalProbability < 0.65) before delegating to the Retention Specialist.",
+              "Position": { "X": 800, "Y": 580 },
+              "Size": { "Width": 280, "Height": 132 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "31199b63-c779-4049-934e-b0e69a66076b"
+              }
+            },
+            "note-preview-safety": {
+              "ID": "note-preview-safety",
+              "Kind": "sticky",
+              "Text": "Safe Preview Mode: Spawn Renewals runs with Preview=true scoped to approvedSubscriptionId so weekly runs never mutate arbitrary memberships.",
+              "Position": { "X": 800, "Y": 1492 },
+              "Size": { "Width": 280, "Height": 124 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "eebc3904-c111-4c8b-8b9d-7682d3a3b724"
+              }
+            }
+          }
+        }
+      }
+    },
+    "relatedEntities": {
+      "MJ: AI Agent Prompts": [],
+      "MJ: AI Agent Steps": [
+        {
+          "primaryKey": {
+            "ID": "547A48F6-6C66-48C7-BE87-450BE2F61B8E"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Query At-Risk Creameries",
+            "Description": "Reads scored MoreCheese: Member Profiles with RenewalProbability < 0.65 ordered by highest churn risk, capped at 10 records per weekly batch.",
+            "StartingStep": true,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Get Records",
+            "ActionInputMapping": {
+              "EntityName": "MoreCheese: Member Profiles",
+              "Filter": "RenewalProbability IS NOT NULL AND RenewalProbability < 0.65",
+              "OrderBy": "RenewalProbability ASC",
+              "MaxRows": 10,
+              "IncludeCount": true
+            },
+            "ActionOutputMapping": {
+              "Records": "atRiskMembers",
+              "TotalCount": "atRiskMemberCount"
+            },
+            "Status": "Active",
+            "PositionX": 320,
+            "PositionY": 100,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "35326422-0308-4DB6-AFE2-20AA17336339"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Load Party Engagement Signals&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Cohort loaded"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "4695CC24-F458-432E-B887-45D9EF1DCDFE"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Load Party Engagement Signals",
+            "Description": "Calls Common.GetPartySignals to enrich the at-risk cohort with cross-app event, course, committee, and Sonar engagement signals.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Common.GetPartySignals",
+            "ActionOutputMapping": {
+              "Roster": "partySignalsRoster",
+              "Warnings": "signalWarnings"
+            },
+            "Status": "Active",
+            "PositionX": 320,
+            "PositionY": 312,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "619B7F8C-10CD-497F-BC20-40D352330C73"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Draft Per-Member Rescue Plan&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Signals ready"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "31199B63-C779-4049-934E-B0E69A66076B"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Draft Per-Member Rescue Plan",
+            "Description": "Bounded ForEach Action loop (max 10 iterations) executing the 'ICF Workflow: At-Risk Member Renewal Outreach' prompt via MJ's Execute AI Prompt action and appending each member plan to payload.rescuePlans[].",
+            "StartingStep": false,
+            "StepType": "ForEach",
+            "LoopBodyType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Execute AI Prompt",
+            "ActionInputMapping": {
+              "PromptName": "ICF Workflow: At-Risk Member Renewal Outreach",
+              "Variables": {
+                "member": "{{member}}",
+                "partySignalsRoster": "{{payload.partySignalsRoster}}"
+              }
+            },
+            "ActionOutputMapping": {
+              "Response": "rescuePlans[]"
+            },
+            "Configuration": {
+              "collectionPath": "payload.atRiskMembers",
+              "itemVariable": "member",
+              "indexVariable": "index",
+              "maxIterations": 10,
+              "continueOnError": true
+            },
+            "Status": "Active",
+            "PositionX": 320,
+            "PositionY": 588,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "AEEAC9E1-F09D-4304-B3A2-B51063D8E5B3"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Synthesize Retention Cohort Strategy&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Plans drafted"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "3C3BA0C3-15F8-430B-B0CE-EFB031730125"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Synthesize Retention Cohort Strategy",
+            "Description": "Delegates cohort prioritization and systemic trend detection to the ICF: Member Retention Specialist sub-agent for VP Membership batch review.",
+            "StartingStep": false,
+            "StepType": "Sub-Agent",
+            "SubAgentID": "@lookup:MJ: AI Agents.Name=ICF: Member Retention Specialist",
+            "Status": "Active",
+            "PositionX": 320,
+            "PositionY": 800,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "C8113514-A5CA-44DE-A51D-28094E0A2385"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=VP Membership Rescue Approval&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Cohort prioritized"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "0A84F9D6-8A83-44B2-9CBB-D1AAC4D33611"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "VP Membership Rescue Approval",
+            "Description": "Review the weekly at-risk ICF creamery cohort (RenewalProbability < 0.65) and AI-drafted retention outreach plans for Desmond Oyelaran's batch sign-off.",
+            "StartingStep": false,
+            "StepType": "Human",
+            "Configuration": {
+              "provider": "BizAppsTasks",
+              "assignToUserID": "AEC60CE2-171F-56A4-85B4-D85E88724414",
+              "expiresInHours": 48
+            },
+            "Status": "Active",
+            "PositionX": 320,
+            "PositionY": 1076,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "490C7A40-3135-41C6-BCB4-2A0B63F335B2"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Wait 7 Days for Member Response&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "VP approved"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "5D35E5FC-5AE4-42C7-B4BA-C812D506CA38"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Wait 7 Days for Member Response",
+            "Description": "Durable 7-day Wait timer giving members a full week to respond to personalized outreach before spawning pending renewal orders.",
+            "StartingStep": false,
+            "StepType": "Wait",
+            "Configuration": {
+              "durationSeconds": 604800
+            },
+            "Status": "Active",
+            "PositionX": 320,
+            "PositionY": 1288,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "FBC414CF-4F58-4AFE-AC1D-2C247EE7BC02"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Spawn Pending Renewal Orders&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "7d elapsed"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "EEBC3904-C111-4C8B-8B9D-7682D3A3B724"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Spawn Pending Renewal Orders",
+            "Description": "Invokes bizapps-orders Spawn Renewals in dry-run preview mode (Preview=true) scoped to payload.approvedSubscriptionId so scheduled weekly runs never mutate arbitrary org-wide subscriptions without explicit confirmation.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Spawn Renewals",
+            "ActionInputMapping": {
+              "Preview": true,
+              "MaxCount": 10,
+              "SubscriptionID": "payload.approvedSubscriptionId"
+            },
+            "ActionOutputMapping": {
+              "Placed": "renewalsPlaced",
+              "CandidateCount": "renewalCandidates",
+              "PreviewedOnly": "renewalsPreviewedOnly"
+            },
+            "Status": "Active",
+            "PositionX": 320,
+            "PositionY": 1500,
+            "Width": 260,
+            "Height": 96
+          }
+        }
+      ]
+    }
+  }
+]

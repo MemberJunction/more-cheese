@@ -1,0 +1,416 @@
+{
+  "SpecVersion": "1.0",
+  "ProjectID": "C10F0004-1CF0-4E1A-A002-000000000002",
+  "Title": "ICF Q4 Artisan Export Outlook",
+  "MediaKind": "video",
+  "TimebaseTicksPerSecond": 1000,
+  "BrandKitID": "C10F0005-1CF0-4B1D-B001-000000000001",
+  "CreatedAt": "2026-12-21T11:00:00.000Z",
+  "UpdatedAt": "2026-12-28T17:10:00.000Z",
+  "SourcesById": {
+    "src-board-deck": {
+      "SourceID": "src-board-deck",
+      "OrderKey": "VNpwB",
+      "Kind": "artifact",
+      "Label": "Q4 2026 Executive Board Review Deck",
+      "ArtifactVersionID": "C10F0002-1CF0-451D-B002-000000000002",
+      "Provenance": "Supplied",
+      "Usage": "Verified FY2026 export revenue and member growth KPIs"
+    },
+    "src-video-poster": {
+      "SourceID": "src-video-poster",
+      "OrderKey": "kMuvj",
+      "Kind": "file",
+      "Label": "ICF Q4 Export Outlook Poster (PNG)",
+      "FileID": "94256A25-9821-44F2-A687-6BD04804649E",
+      "Provenance": "Rendered",
+      "Usage": "16:9 poster still frame"
+    },
+    "src-video-captions": {
+      "SourceID": "src-video-captions",
+      "OrderKey": "sMOrJ",
+      "Kind": "file",
+      "Label": "Sidecar Captions (.vtt)",
+      "FileID": "72F6D2C0-FB30-419A-82C6-FC0E1C0775E8",
+      "Provenance": "Rendered",
+      "Usage": "Synced WebVTT narration captions"
+    }
+  },
+  "RenditionsById": {
+    "43954535-0FDD-465C-A90E-D678E0B5A444": {
+      "RenditionID": "43954535-0FDD-465C-A90E-D678E0B5A444",
+      "FileID": "60A2B050-E570-450A-9CCB-EA0E86363BF3",
+      "RecipeKey": "video:16x9:mp4",
+      "Format": "mp4",
+      "Width": 1280,
+      "Height": 720,
+      "DurationTicks": 31270,
+      "SizeBytes": 443152,
+      "Status": "Ready",
+      "CreatedAt": "2026-12-29T18:43:00.000Z"
+    }
+  },
+  "DataBindingsById": {
+    "bind-export-kpis": {
+      "BindingID": "bind-export-kpis",
+      "OrderKey": "VNpwB",
+      "Key": "Q4ExportGrowth",
+      "SourceKind": "Inline",
+      "Shape": "Scalar",
+      "Format": {
+        "Kind": "Percent",
+        "Decimals": 1
+      },
+      "Label": "Q4 Cross-Border Artisan Export Growth (+14.6% YoY)",
+      "SnapshotAsOf": "2026-12-28",
+      "SnapshotSources": [
+        "ICF Q4 Trade Ledger"
+      ]
+    }
+  },
+  "Video": {
+    "Status": "Rendered",
+    "Archetype": {
+      "Name": "Executive Data Briefing"
+    },
+    "Brief": {
+      "OneSentence": "A 32-second executive motion briefing highlighting +14.6% YoY artisan cheese export growth across 38 ICF member regions heading into the 2026 Madison Summit.",
+      "Audience": "ICF Board of Directors, trade attachés, and regional cooperative leads",
+      "Purpose": "Open the Q4 Board plenary and embed directly inside the Q4 Export Outlook MJ Doc",
+      "TargetDurationTicks": 31080,
+      "Formats": [
+        "16:9"
+      ],
+      "Language": "en-US",
+      "BrandConstraints": {
+        "PaletteHexes": [
+          "#1E3A5F",
+          "#C8922A",
+          "#FBF8F1",
+          "#2B5B4C",
+          "#4A3728"
+        ],
+        "LogoPlacementRules": "Bottom-right clear-space >= 48px on parchment or dark navy ground",
+        "TypographyMood": "Editorial heritage serif headings paired with crisp Swiss grotesque body",
+        "HeadingFont": "Playfair Display",
+        "BodyFont": "Inter",
+        "ProhibitedVisualMotifs": [
+          "neon gradients",
+          "cartoon mascots",
+          "plastic wrap"
+        ],
+        "NeverInvent": [
+          "unverified PDO seals",
+          "fictional member creamery names"
+        ],
+        "VoiceTone": "Authoritative, warm, evidence-driven cooperative stewardship"
+      }
+    },
+    "NarrationSettings": {
+      "InheritFromBrandKit": false,
+      "TTSModelID": "F2B9433E-F36B-1410-8DA0-00021F8B792E",
+      "TTSModelName": "OpenAI TTS",
+      "TTSVendorName": "OpenAI",
+      "VoiceID": "coral",
+      "VoiceName": "Coral",
+      "Speed": 1.02,
+      "Instructions": "Warm, authoritative executive motion-briefing narrator for an international artisan food federation."
+    },
+    "SpeakersById": {
+      "spk-claire": {
+        "SpeakerID": "spk-claire",
+        "Name": "Claire Dubois",
+        "Role": "ICF Executive Director",
+        "Provider": "OpenAI",
+        "TTSModelID": "F2B9433E-F36B-1410-8DA0-00021F8B792E",
+        "TTSModelName": "OpenAI TTS",
+        "TTSVendorName": "OpenAI",
+        "VoiceID": "coral",
+        "VoiceName": "Coral",
+        "Language": "en-US",
+        "SpeakingRate": 1.02,
+        "Instructions": "Warm, authoritative executive motion-briefing narrator for an international artisan food federation."
+      }
+    },
+    "BeatsById": {
+      "beat-01-opening": {
+        "BeatID": "beat-01-opening",
+        "OrderKey": "VNpwB",
+        "Label": "Opening Title — Q4 Export Outlook",
+        "DurationTicks": 4870,
+        "Purpose": "Establish ICF Heritage Navy visual frame and headline thesis",
+        "OnScreenText": [
+          "ICF Q4 Artisan Export Outlook",
+          "38 Member Regions · FY2026"
+        ],
+        "SlotModuleID": "mod-title",
+        "SlotValues": {
+          "Headline": "ICF Q4 Artisan Export Outlook",
+          "Subtitle": "Cross-border farmstead growth across 38 member regions",
+          "AccentColor": "#C8922A"
+        }
+      },
+      "beat-02-kpis": {
+        "BeatID": "beat-02-kpis",
+        "OrderKey": "kMuvj",
+        "Label": "KPI Strip — Trade Momentum",
+        "DurationTicks": 10230,
+        "Purpose": "Surface governed Q4 export volume, cooperative margin lift, and cold-chain fill rate",
+        "OnScreenText": [
+          "+14.6% Export Volume",
+          "$6.84M Federation Revenue",
+          "98.4% Cold-Chain On-Time"
+        ],
+        "DataRefs": [
+          "bind-export-kpis"
+        ],
+        "SlotModuleID": "mod-kpi",
+        "SlotValues": {
+          "MetricTitle": "Artisan Export Volume YoY",
+          "PrimaryValue": "+14.6%",
+          "Footnote": "Data as of 2026-12-28 · ICF Trade Ledger"
+        }
+      },
+      "beat-03-heritage": {
+        "BeatID": "beat-03-heritage",
+        "OrderKey": "sMOrJ",
+        "Label": "Cooperative Resilience & Certification",
+        "DurationTicks": 9040,
+        "Purpose": "Connect ICF-STD-101 certification adoption to micro-creamery margin expansion",
+        "OnScreenText": [
+          "ICF-STD-101 Adoption",
+          "214 Certified Farmstead Creameries"
+        ],
+        "SlotModuleID": "mod-statement",
+        "SlotValues": {
+          "Quote": "Standardized cold-chain provenance opened 11 new import corridors for small-batch creameries.",
+          "Attribution": "Claire Dubois · ICF Executive Director"
+        }
+      },
+      "beat-04-closing": {
+        "BeatID": "beat-04-closing",
+        "OrderKey": "wfXpb",
+        "Label": "Madison 2026 Summit Call to Action",
+        "DurationTicks": 6970,
+        "Purpose": "Close on ICF Brand Kit crest and summit registration date",
+        "OnScreenText": [
+          "Madison 2026 Annual Summit",
+          "Full Trade Dossier in MJ Library"
+        ],
+        "SlotModuleID": "mod-closing",
+        "SlotValues": {
+          "Headline": "See You in Madison · May 2026",
+          "CtaLabel": "Open Full Dossier in ICF Library"
+        }
+      }
+    },
+    "NarrationLinesById": {
+      "line-01": "Welcome to the International Cheese Federation Q4 Artisan Export Outlook.",
+      "line-02": "Across thirty-eight member regions, certified farmstead exports rose fourteen point six percent year over year, backed by ninety-eight point four percent cold-chain reliability.",
+      "line-03": "Over two hundred fourteen small-batch creameries adopted ICF Standard 101 this quarter, unlocking eleven new direct-import retail corridors.",
+      "line-04": "Explore the complete regional dataset inside the ICF Library ahead of our 2026 Madison Summit."
+    },
+    "LineMetaById": {
+      "line-01": {
+        "LineID": "line-01",
+        "OrderKey": "VNpwB",
+        "BeatID": "beat-01-opening",
+        "SpeakerID": "spk-claire",
+        "DurationTicks": 4581
+      },
+      "line-02": {
+        "LineID": "line-02",
+        "OrderKey": "kMuvj",
+        "BeatID": "beat-02-kpis",
+        "SpeakerID": "spk-claire",
+        "DurationTicks": 9857
+      },
+      "line-03": {
+        "LineID": "line-03",
+        "OrderKey": "sMOrJ",
+        "BeatID": "beat-03-heritage",
+        "SpeakerID": "spk-claire",
+        "DurationTicks": 8681
+      },
+      "line-04": {
+        "LineID": "line-04",
+        "OrderKey": "wfXpb",
+        "BeatID": "beat-04-closing",
+        "SpeakerID": "spk-claire",
+        "DurationTicks": 6715
+      }
+    },
+    "AudioTracksById": {
+      "trk-bed-warm": {
+        "TrackID": "trk-bed-warm",
+        "OrderKey": "VNpwB",
+        "Kind": "music",
+        "Label": "Acoustic Editorial Chamber Bed",
+        "SynthesizedMusic": {
+          "Mood": "warm editorial cello & acoustic pulse",
+          "Bpm": 92,
+          "Key": "D major"
+        },
+        "StartTicks": 0,
+        "DurationTicks": 32000,
+        "GainDb": -18
+      }
+    },
+    "SlottedModulesById": {
+      "mod-title": {
+        "ModuleID": "mod-title",
+        "BeatKey": "beat-01-opening",
+        "Name": "Heritage Title Hero",
+        "RuntimeHook": "MJVideo.OnFrame",
+        "TemplateKind": "title",
+        "SlotSchema": [
+          {
+            "Key": "Headline",
+            "Label": "Headline",
+            "Type": "text",
+            "Required": true,
+            "MaxLength": 80
+          },
+          {
+            "Key": "Subtitle",
+            "Label": "Subtitle",
+            "Type": "text",
+            "MaxLength": 140
+          },
+          {
+            "Key": "AccentColor",
+            "Label": "Accent Color",
+            "Type": "color",
+            "DefaultValue": "#C8922A"
+          }
+        ],
+        "SlotValues": {
+          "Headline": "ICF Q4 Artisan Export Outlook",
+          "Subtitle": "Cross-border farmstead growth across 38 member regions",
+          "AccentColor": "#C8922A"
+        }
+      },
+      "mod-kpi": {
+        "ModuleID": "mod-kpi",
+        "BeatKey": "beat-02-kpis",
+        "Name": "Trade KPI Strip",
+        "RuntimeHook": "MJVideo.OnFrame",
+        "TemplateKind": "kpi-chart",
+        "SlotSchema": [
+          {
+            "Key": "MetricTitle",
+            "Label": "Metric Title",
+            "Type": "text",
+            "Required": true
+          },
+          {
+            "Key": "PrimaryValue",
+            "Label": "Primary Value",
+            "Type": "text",
+            "Required": true
+          },
+          {
+            "Key": "Footnote",
+            "Label": "Data Provenance Footnote",
+            "Type": "text"
+          }
+        ],
+        "SlotValues": {
+          "MetricTitle": "Artisan Export Volume YoY",
+          "PrimaryValue": "+14.6%",
+          "Footnote": "Data as of 2026-12-28 · ICF Trade Ledger"
+        }
+      },
+      "mod-statement": {
+        "ModuleID": "mod-statement",
+        "BeatKey": "beat-03-heritage",
+        "Name": "Editorial Pull Quote",
+        "RuntimeHook": "MJVideo.OnFrame",
+        "TemplateKind": "statement",
+        "SlotSchema": [
+          {
+            "Key": "Quote",
+            "Label": "Pull Quote",
+            "Type": "text",
+            "Required": true
+          },
+          {
+            "Key": "Attribution",
+            "Label": "Attribution",
+            "Type": "text"
+          }
+        ],
+        "SlotValues": {
+          "Quote": "Standardized cold-chain provenance opened 11 new import corridors for small-batch creameries.",
+          "Attribution": "Claire Dubois · ICF Executive Director"
+        }
+      },
+      "mod-closing": {
+        "ModuleID": "mod-closing",
+        "BeatKey": "beat-04-closing",
+        "Name": "Summit Closing Card",
+        "RuntimeHook": "MJVideo.OnFrame",
+        "TemplateKind": "title",
+        "SlotSchema": [
+          {
+            "Key": "Headline",
+            "Label": "Closing Headline",
+            "Type": "text",
+            "Required": true
+          },
+          {
+            "Key": "CtaLabel",
+            "Label": "Call to Action",
+            "Type": "text"
+          }
+        ],
+        "SlotValues": {
+          "Headline": "See You in Madison · May 2026",
+          "CtaLabel": "Open Full Dossier in ICF Library"
+        }
+      }
+    },
+    "CaptionsMode": "Sidecar",
+    "NarrationEnabled": true,
+    "Render": {
+      "Renderer": "HyperFrames",
+      "RendererVersion": "0.8.134",
+      "Fps": 30,
+      "Seed": 20261228,
+      "Quality": "standard"
+    },
+    "Deliverables": {
+      "Formats": [
+        "16:9"
+      ],
+      "Poster": true,
+      "ContactSheets": false,
+      "Source": true,
+      "Captions": true
+    },
+    "OutputManifest": {
+      "Videos": {
+        "16:9": {
+          "FileID": "60A2B050-E570-450A-9CCB-EA0E86363BF3",
+          "MimeType": "video/mp4",
+          "Width": 1280,
+          "Height": 720,
+          "DurationSeconds": 31.27,
+          "FileSizeBytes": 443152
+        }
+      },
+      "PosterFileID": "94256A25-9821-44F2-A687-6BD04804649E",
+      "CaptionsFileID": "72F6D2C0-FB30-419A-82C6-FC0E1C0775E8",
+      "RenderMetadata": {
+        "Renderer": "HyperFrames",
+        "RendererVersion": "0.8.134",
+        "Seed": 20261228,
+        "Fps": 12,
+        "DurationByFormat": {
+          "16:9": 31.27
+        },
+        "RenderedAt": "2026-12-29T18:43:00.000Z"
+      }
+    }
+  }
+}

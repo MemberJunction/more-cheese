@@ -1,0 +1,42 @@
+[
+  {
+    "primaryKey": {
+      "ID": "157BFE34-671C-485A-9109-56507FE3F898"
+    },
+    "fields": {
+      "Name": "Workflow: ICF Monthly 2x OpEx Reserve Sweep & Board Pack",
+      "Description": "Runs MC-2 (ICF: Monthly 2x OpEx Reserve Sweep & Board Pack) on the 1st of every month at 06:00 UTC after period-end close. Reconciled with WorkflowSpecSync via WorkflowAgentID so Workflows Studio surfaces the monthly Schedule trigger directly on the blueprint card and canvas.",
+      "JobTypeID": "@lookup:MJ: Scheduled Job Types.DriverClass=AgentScheduledJobDriver",
+      "CronExpression": "0 0 6 1 * *",
+      "Timezone": "UTC",
+      "Status": "Active",
+      "RunImmediatelyIfNeverRun": false,
+      "ConcurrencyMode": "Skip",
+      "MaxRuntimeMinutes": 30,
+      "Configuration": {
+        "WorkflowAgentID": "6157459A-94D9-42AF-9565-4570A557118C",
+        "AgentID": "6157459A-94D9-42AF-9565-4570A557118C"
+      }
+    }
+  },
+  {
+    "primaryKey": {
+      "ID": "5F7D74A9-09B6-4C39-8289-FEC8C2F103F5"
+    },
+    "fields": {
+      "Name": "Workflow: ICF At-Risk Member Renewal Rescue Loop",
+      "Description": "Runs MC-6 (ICF: At-Risk Member Renewal Rescue Loop) every Monday at 13:00 UTC (08:00 AM CT), after nightly 03:00 UTC ML Renewal Risk scoring and 05:00 UTC Sonar recomputes. Reconciled with WorkflowSpecSync via WorkflowAgentID.",
+      "JobTypeID": "@lookup:MJ: Scheduled Job Types.DriverClass=AgentScheduledJobDriver",
+      "CronExpression": "0 0 13 * * 1",
+      "Timezone": "UTC",
+      "Status": "Active",
+      "RunImmediatelyIfNeverRun": false,
+      "ConcurrencyMode": "Skip",
+      "MaxRuntimeMinutes": 30,
+      "Configuration": {
+        "WorkflowAgentID": "16DA0F1B-543E-4937-BC6A-3C2E58D749B7",
+        "AgentID": "16DA0F1B-543E-4937-BC6A-3C2E58D749B7"
+      }
+    }
+  }
+]

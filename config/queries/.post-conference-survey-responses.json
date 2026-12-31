@@ -14,7 +14,28 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": true,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+          "config": {
+            "chartType": "combo",
+            "categoryField": "ConferenceYear",
+            "valueField": "NPSScore",
+            "op": "avg",
+            "secondaryValueField": "OverallExperienceRating",
+            "secondaryOp": "avg",
+            "secondaryLabel": "Avg Experience Rating",
+            "sortBy": "category",
+            "showDataLabels": true,
+            "legendPosition": "bottom",
+            "valueFormat": "number"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "246CECBB-63BE-44AE-A368-E6D1D936F036"

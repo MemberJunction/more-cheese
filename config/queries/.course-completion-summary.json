@@ -14,7 +14,27 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": true,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+          "config": {
+            "chartType": "bar",
+            "categoryField": "CourseName",
+            "valueField": "TotalEnrollments",
+            "op": "sum",
+            "sortBy": "value_desc",
+            "topN": 15,
+            "orientation": "horizontal",
+            "showDataLabels": true,
+            "legendPosition": "hidden",
+            "valueFormat": "integer"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "3C5CC70D-BB24-4324-A5A3-67F213129CB8"

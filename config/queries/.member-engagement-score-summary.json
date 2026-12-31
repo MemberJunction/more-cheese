@@ -14,7 +14,24 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": true,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+          "config": {
+            "chartType": "donut",
+            "categoryField": "EngagementBand",
+            "op": "count",
+            "sortBy": "value_desc",
+            "showDataLabels": true,
+            "legendPosition": "right",
+            "valueFormat": "integer"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "883691D2-377D-4660-BEDB-4C9C67E4A019"

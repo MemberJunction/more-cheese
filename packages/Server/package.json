@@ -7,8 +7,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc && tsc-alias -f",
-    "test": "echo \"No tests configured yet\""
+    "build": "tsc && tsc-alias -f && node scripts/copy-assets.mjs",
+    "test": "node --test ../../tests/meetings-full-stack-e2e.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -30,7 +30,10 @@
     "typescript": "^5.9.3"
   },
   "files": [
-    "/dist"
+    "/dist",
+    "/inbox-fixtures",
+    "/workflow-fixtures",
+    "/record-digest-fixtures"
   ],
   "publishConfig": {
     "access": "public"

@@ -16,7 +16,148 @@
       "CustomWhereClause": false,
       "SortState": "[{\"field\": \"CountryName\", \"dir\": \"asc\"}]",
       "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
-      "DisplayState": null
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 3,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "mp-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Member 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "5AB067B6-FF8E-4ECB-A542-7AD9294EB04F",
+                    "dashboardName": "MoreCheese — Member 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: People",
+                    "sourceForeignKeyField": "PersonID",
+                    "showOpenFullButton": true
+                  },
+                  {
+                    "id": "mp-overview",
+                    "type": "record-overview",
+                    "title": "Member Profile",
+                    "fields": [
+                      "MemberNumber",
+                      "Person",
+                      "Organization",
+                      "Segment",
+                      "Region",
+                      "CountryName",
+                      "City",
+                      "JoinDate",
+                      "RenewalStatus"
+                    ],
+                    "columns": 3,
+                    "showOpenRecordButton": true,
+                    "mode": "summary"
+                  },
+                  {
+                    "id": "mp-mc-membership",
+                    "type": "form-contribution",
+                    "title": "MoreCheese Membership",
+                    "contributionKey": "moreCheeseMembership",
+                    "source": "class",
+                    "showChrome": false,
+                    "entityAnchor": {
+                      "entityName": "MJ_BizApps_Common: People",
+                      "keyField": "PersonID"
+                    }
+                  },
+                  {
+                    "id": "mp-membership-status-query",
+                    "type": "related-query",
+                    "title": "Membership Status (Query)",
+                    "queryId": "4D8B9190-6DAC-4E1F-BECD-CCE0272BCFE5",
+                    "queryName": "Membership Status",
+                    "parameterBindings": [
+                      {
+                        "parameterName": "PersonID",
+                        "source": "row-field",
+                        "parentField": "PersonID"
+                      }
+                    ],
+                    "viewType": "Grid",
+                    "maxRows": 25,
+                    "showOpenFullButton": true
+                  },
+                  {
+                    "id": "mp-orders-chart",
+                    "type": "related-view",
+                    "title": "Order Revenue (Saved Chart)",
+                    "relatedEntityName": "MJ_BizApps_Orders: Order Headers",
+                    "foreignKeyField": "BillToPersonID",
+                    "foreignKeyFields": [
+                      "BillToPersonID",
+                      "ShipToPersonID"
+                    ],
+                    "parentKeyField": "PersonID",
+                    "relationshipKind": "multi-fk",
+                    "savedViewId": "E0C1E3C7-F988-4C60-9FD2-2D43FE12502D",
+                    "viewType": "Chart",
+                    "maxRows": 100
+                  },
+                  {
+                    "id": "mp-orders",
+                    "type": "related-view",
+                    "title": "Order History",
+                    "relatedEntityName": "MJ_BizApps_Orders: Order Headers",
+                    "foreignKeyField": "BillToPersonID",
+                    "parentKeyField": "PersonID",
+                    "viewType": "Grid",
+                    "maxRows": 25,
+                    "masterDetail": {
+                      "enabled": true,
+                      "layout": "stacked",
+                      "maxDepth": 2,
+                      "panels": [
+                        {
+                          "id": "mp-nested-order-lines",
+                          "type": "related-view",
+                          "title": "Order Line Items",
+                          "relatedEntityName": "MJ_BizApps_Orders: Order Lines",
+                          "foreignKeyField": "OrderHeaderID",
+                          "parentKeyField": "ID",
+                          "viewType": "Grid",
+                          "maxRows": 25
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mp-courses",
+                    "type": "related-view",
+                    "title": "Course Enrollments",
+                    "relatedEntityName": "MoreCheese: Course Enrollments",
+                    "foreignKeyField": "PersonID",
+                    "parentKeyField": "PersonID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  },
+                  {
+                    "id": "mp-certs",
+                    "type": "related-view",
+                    "title": "Member Certifications",
+                    "relatedEntityName": "MoreCheese: Member Certifications",
+                    "foreignKeyField": "PersonID",
+                    "parentKeyField": "PersonID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
     },
     "primaryKey": {
       "ID": "A4B45F20-87E7-5F9D-9137-E9B8DC2E32B5"
@@ -154,7 +295,50 @@
       "CustomWhereClause": false,
       "SortState": "[{\"field\": \"LifecycleEventYear\", \"dir\": \"desc\"}]",
       "ViewTypeID": "@lookup:MJ: View Types.Name=Map",
-      "DisplayState": "{\"defaultMode\": \"map\", \"viewTypeConfigs\": [{\"viewTypeId\": \"ecc439a3-2042-4b01-80b0-c64d267684ba\", \"config\": {\"renderMode\": \"point\"}}]}"
+      "DisplayState": {
+        "defaultMode": "map",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Map",
+            "config": {
+              "renderMode": "point"
+            }
+          },
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 2,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "org-dissolved-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Organization 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "2A5B02CC-8016-4D84-A961-8C7E7EDD13AF",
+                    "dashboardName": "MoreCheese — Organization 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: Organizations",
+                    "sourceForeignKeyField": "OrganizationID",
+                    "showOpenFullButton": true
+                  },
+                  {
+                    "id": "org-dissolved-overview",
+                    "type": "record-overview",
+                    "title": "Organization Profile",
+                    "columns": 2,
+                    "maxFields": 10
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
     },
     "primaryKey": {
       "ID": "5CB88F7E-1368-5963-8973-4FC0E9D5A504"
@@ -177,7 +361,64 @@
       "CustomWhereClause": false,
       "SortState": "[{\"field\": \"DueDate\", \"dir\": \"asc\"}]",
       "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
-      "DisplayState": null
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 2,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "order-overview",
+                    "type": "record-overview",
+                    "title": "Order Summary",
+                    "fields": [
+                      "OrderNumber",
+                      "Status",
+                      "OrderDate",
+                      "DueDate",
+                      "BillToPerson",
+                      "TotalGross",
+                      "Balance"
+                    ],
+                    "columns": 3,
+                    "showOpenRecordButton": true,
+                    "mode": "summary"
+                  },
+                  {
+                    "id": "order-lines",
+                    "type": "related-view",
+                    "title": "Order Line Items",
+                    "relatedEntityName": "MJ_BizApps_Orders: Order Lines",
+                    "foreignKeyField": "OrderHeaderID",
+                    "parentKeyField": "ID",
+                    "viewType": "Grid",
+                    "maxRows": 50
+                  },
+                  {
+                    "id": "order-customer-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Customer 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "5AB067B6-FF8E-4ECB-A542-7AD9294EB04F",
+                    "dashboardName": "MoreCheese — Member 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: People",
+                    "sourceForeignKeyField": "BillToPersonID",
+                    "showOpenFullButton": true
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
     },
     "primaryKey": {
       "ID": "F89A3421-3A95-5730-A873-F4B9A46E7ABE"
@@ -223,7 +464,143 @@
       "CustomWhereClause": true,
       "SortState": "[{\"field\": \"LastName\", \"dir\": \"asc\"}]",
       "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
-      "DisplayState": null,
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 3,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "person-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Member 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "5AB067B6-FF8E-4ECB-A542-7AD9294EB04F",
+                    "dashboardName": "MoreCheese — Member 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: People",
+                    "showOpenFullButton": true
+                  },
+                  {
+                    "id": "person-overview",
+                    "type": "record-overview",
+                    "title": "Member Profile",
+                    "fields": [
+                      "FirstName",
+                      "LastName",
+                      "CurrentJobTitle",
+                      "CurrentOrganizationName",
+                      "PrimaryEmail",
+                      "PrimaryPhone",
+                      "PrimaryAddressCity",
+                      "PrimaryAddressState",
+                      "PrimaryAddressCountry"
+                    ],
+                    "columns": 3,
+                    "showOpenRecordButton": true,
+                    "mode": "summary"
+                  },
+                  {
+                    "id": "person-mc-membership",
+                    "type": "form-contribution",
+                    "title": "MoreCheese Membership",
+                    "contributionKey": "moreCheeseMembership",
+                    "source": "class",
+                    "showChrome": false
+                  },
+                  {
+                    "id": "person-membership-status-query",
+                    "type": "related-query",
+                    "title": "Membership Status (Query)",
+                    "queryId": "4D8B9190-6DAC-4E1F-BECD-CCE0272BCFE5",
+                    "queryName": "Membership Status",
+                    "parameterBindings": [
+                      {
+                        "parameterName": "PersonID",
+                        "source": "row-field",
+                        "parentField": "ID"
+                      }
+                    ],
+                    "viewType": "Grid",
+                    "maxRows": 25,
+                    "showOpenFullButton": true
+                  },
+                  {
+                    "id": "person-orders-chart",
+                    "type": "related-view",
+                    "title": "Order Revenue (Saved Chart)",
+                    "relatedEntityName": "MJ_BizApps_Orders: Order Headers",
+                    "foreignKeyField": "BillToPersonID",
+                    "foreignKeyFields": [
+                      "BillToPersonID",
+                      "ShipToPersonID"
+                    ],
+                    "parentKeyField": "ID",
+                    "relationshipKind": "multi-fk",
+                    "savedViewId": "E0C1E3C7-F988-4C60-9FD2-2D43FE12502D",
+                    "viewType": "Chart",
+                    "maxRows": 100
+                  },
+                  {
+                    "id": "person-orders",
+                    "type": "related-view",
+                    "title": "Order History",
+                    "relatedEntityName": "MJ_BizApps_Orders: Order Headers",
+                    "foreignKeyField": "BillToPersonID",
+                    "parentKeyField": "ID",
+                    "viewType": "Grid",
+                    "maxRows": 25,
+                    "masterDetail": {
+                      "enabled": true,
+                      "layout": "stacked",
+                      "maxDepth": 2,
+                      "panels": [
+                        {
+                          "id": "nested-order-lines",
+                          "type": "related-view",
+                          "title": "Order Line Items",
+                          "relatedEntityName": "MJ_BizApps_Orders: Order Lines",
+                          "foreignKeyField": "OrderHeaderID",
+                          "parentKeyField": "ID",
+                          "viewType": "Grid",
+                          "maxRows": 25
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "person-courses",
+                    "type": "related-view",
+                    "title": "Course Enrollments",
+                    "relatedEntityName": "MoreCheese: Course Enrollments",
+                    "foreignKeyField": "PersonID",
+                    "parentKeyField": "ID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  },
+                  {
+                    "id": "person-certs",
+                    "type": "related-view",
+                    "title": "Member Certifications",
+                    "relatedEntityName": "MoreCheese: Member Certifications",
+                    "foreignKeyField": "PersonID",
+                    "parentKeyField": "ID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
       "WhereClause": "([ID] IN (SELECT PersonID FROM morecheese_members.vwDataQualityLabels WHERE DefectKind = 'DuplicatePerson') OR [ID] IN (SELECT RelatedPersonID FROM morecheese_members.vwDataQualityLabels WHERE DefectKind = 'DuplicatePerson' AND RelatedPersonID IS NOT NULL))"
     },
     "primaryKey": {
@@ -273,7 +650,53 @@
       "CustomWhereClause": false,
       "SortState": "[{\"field\": \"Balance\", \"dir\": \"desc\"}]",
       "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
-      "DisplayState": null
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "stacked",
+                "maxDepth": 2,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "order-overview",
+                    "type": "record-overview",
+                    "title": "Order Summary",
+                    "fields": [
+                      "OrderNumber",
+                      "Status",
+                      "OrderDate",
+                      "DueDate",
+                      "BillToPerson",
+                      "TotalGross",
+                      "Balance"
+                    ],
+                    "columns": 3,
+                    "showOpenRecordButton": true,
+                    "mode": "summary"
+                  },
+                  {
+                    "id": "order-lines",
+                    "type": "related-view",
+                    "title": "Order Line Items",
+                    "relatedEntityName": "MJ_BizApps_Orders: Order Lines",
+                    "foreignKeyField": "OrderHeaderID",
+                    "parentKeyField": "ID",
+                    "viewType": "Grid",
+                    "maxRows": 50
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
     },
     "primaryKey": {
       "ID": "5DBB924D-9E66-5A62-BC59-065C9AA5A9F7"

@@ -31,7 +31,8 @@
           }
         ]
       },
-      "ApprovalStatus": "Approved"
+      "ApprovalStatus": "Approved",
+      "GridState": "{\"columnSettings\":[{\"ID\":\"cdf8f3e5-f527-44b0-be23-10b8431c3a19\",\"Name\":\"MemberNumber\",\"DisplayName\":\"Member #\",\"hidden\":false,\"width\":120,\"orderIndex\":0},{\"ID\":\"a85246a1-1461-4a08-8210-97d3357e04bd\",\"Name\":\"Person\",\"DisplayName\":\"Member\",\"hidden\":false,\"width\":200,\"orderIndex\":1},{\"ID\":\"c201aecb-bcdc-4fb0-9a8e-0c2bd206aed1\",\"Name\":\"Organization\",\"DisplayName\":\"Organization\",\"hidden\":false,\"width\":220,\"orderIndex\":2},{\"ID\":\"e0442068-ae13-4cc6-a5aa-6e2ebe16ef0f\",\"Name\":\"Segment\",\"DisplayName\":\"Segment\",\"hidden\":false,\"width\":120,\"orderIndex\":3},{\"ID\":\"8fa7894d-19e6-4662-82d9-c923a8a8ca57\",\"Name\":\"Region\",\"DisplayName\":\"Region\",\"hidden\":false,\"width\":90,\"orderIndex\":4},{\"ID\":\"7cfdb7cd-97c9-491e-b94d-62c5776f40a9\",\"Name\":\"City\",\"DisplayName\":\"City\",\"hidden\":false,\"width\":140,\"orderIndex\":5},{\"ID\":\"111789ca-b374-4baf-8eae-8f19487156ac\",\"Name\":\"State\",\"DisplayName\":\"State\",\"hidden\":false,\"width\":100,\"orderIndex\":6},{\"ID\":\"8a705b0f-1d40-40d1-9877-9b3662c70c40\",\"Name\":\"JoinDate\",\"DisplayName\":\"Join Date\",\"hidden\":false,\"width\":120,\"orderIndex\":7},{\"ID\":\"3589d64a-4a4a-4798-8c66-35619f664530\",\"Name\":\"RenewalStatus\",\"DisplayName\":\"Renewal Status\",\"hidden\":false,\"width\":140,\"orderIndex\":8}]}"
     },
     "primaryKey": {
       "ID": "75850001-0001-4000-8000-000000000001"
@@ -173,7 +174,57 @@
       "CustomWhereClause": false,
       "ViewTypeID": "@lookup:MJ: View Types.Name=Cards",
       "DisplayState": {
-        "defaultMode": "cards"
+        "defaultMode": "cards",
+        "enabledViewTypeIds": [
+          "@lookup:MJ: View Types.Name=Cards",
+          "@lookup:MJ: View Types.Name=Grid"
+        ],
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 2,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "org-dir-360-dashboard",
+                    "type": "dashboard",
+                    "title": "Organization 360 Insights",
+                    "icon": "fa-solid fa-gauge-high",
+                    "dashboardId": "2A5B02CC-8016-4D84-A961-8C7E7EDD13AF",
+                    "dashboardName": "MoreCheese — Organization 360 Insights (Record Dashboard)",
+                    "boundEntityName": "MJ_BizApps_Common: Organizations",
+                    "sourceForeignKeyField": "OrganizationID",
+                    "showOpenFullButton": true
+                  },
+                  {
+                    "id": "org-dir-overview",
+                    "type": "record-overview",
+                    "title": "Organization Profile",
+                    "columns": 2,
+                    "maxFields": 10
+                  },
+                  {
+                    "id": "org-dir-members",
+                    "type": "related-view",
+                    "title": "Affiliated Members",
+                    "relatedEntityName": "MoreCheese: Member Profiles",
+                    "foreignKeyField": "OrganizationID",
+                    "parentKeyField": "OrganizationID",
+                    "viewType": "Grid",
+                    "maxRows": 25,
+                    "showOpenFullButton": true
+                  }
+                ]
+              }
+            }
+          }
+        ]
       },
       "ApprovalStatus": "Approved"
     },
@@ -196,7 +247,61 @@
       "CustomWhereClause": false,
       "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
       "DisplayState": {
-        "defaultMode": "grid"
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 2,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "ce-overview",
+                    "type": "record-overview",
+                    "title": "Enrollment Summary",
+                    "fields": [
+                      "Person",
+                      "Course",
+                      "Status",
+                      "EnrolledOn",
+                      "CompletedOn"
+                    ],
+                    "columns": 3,
+                    "showOpenRecordButton": true,
+                    "mode": "summary"
+                  },
+                  {
+                    "id": "ce-mc-membership",
+                    "type": "form-contribution",
+                    "title": "MoreCheese Membership",
+                    "contributionKey": "moreCheeseMembership",
+                    "source": "class",
+                    "showChrome": false,
+                    "entityAnchor": {
+                      "entityName": "MJ_BizApps_Common: People",
+                      "keyField": "PersonID"
+                    }
+                  },
+                  {
+                    "id": "ce-certs",
+                    "type": "related-view",
+                    "title": "Member Certifications",
+                    "relatedEntityName": "MoreCheese: Member Certifications",
+                    "foreignKeyField": "PersonID",
+                    "parentKeyField": "PersonID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  }
+                ]
+              }
+            }
+          }
+        ]
       },
       "ApprovalStatus": "Approved"
     },

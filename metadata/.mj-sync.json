@@ -4,11 +4,19 @@
     "autoCreateMissingRecords": true
   },
   "directoryOrder": [
+    "agent-categories",
+    "prompt-categories",
+    "prompts",
+    "agents",
+    "scheduled-jobs",
     "ml-prediction-units",
     "ml-evaluation-protocols",
     "ml-training-pipelines",
     "record-processes",
+    "graph-concepts",
     "artifacts",
+    "collections",
+    "collection-permissions",
     "comments",
     "user-views",
     "resource-permissions"

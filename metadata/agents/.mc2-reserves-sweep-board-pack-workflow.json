@@ -1,0 +1,528 @@
+[
+  {
+    "primaryKey": {
+      "ID": "6157459A-94D9-42AF-9565-4570A557118C"
+    },
+    "fields": {
+      "Name": "ICF: Monthly 2x OpEx Reserve Sweep & Board Pack",
+      "CategoryID": "@lookup:MJ: AI Agent Categories.Name=ICF Treasury and Governance",
+      "Description": "Flagship MC-2 monthly nonprofit treasury workflow spanning Accounting GL batches, FP&A Cash Monte Carlo & Cash Variance analysis, 2x OpEx reserve policy Decision gating, CFO/CEO Human sign-off (or defensive Reverse Stress Test), and automated Executive Board Pack generation.",
+      "TypeID": "@lookup:MJ: AI Agent Types.Name=Flow",
+      "Status": "Active",
+      "InvocationMode": "Any",
+      "ExecutionOrder": 0,
+      "ExposeAsAction": false,
+      "IconClass": "fa-solid fa-landmark",
+      "TypeConfiguration": {
+        "diagram": {
+          "SchemaVersion": 1,
+          "Direction": "TB",
+          "Theme": {
+            "BrandKitID": "d862eb80-5635-5870-a342-c85c173ef39b",
+            "BrandKitVersionID": "a73b31f5-33a1-5464-b7e6-b9dc587cc781",
+            "Appearance": "system"
+          },
+          "NodesByStepID": {
+            "04c9de28-e4d1-48dd-aa8b-4a669d55ba3b": {
+              "Position": { "X": 420, "Y": 100 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "ledger-liquidity",
+              "Shape": "start-end",
+              "AccentToken": "--mj-brand-primary"
+            },
+            "04613e2a-37aa-491e-ba02-897307f61dc3": {
+              "Position": { "X": 420, "Y": 312 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "ledger-liquidity",
+              "Shape": "database",
+              "AccentToken": "--mj-status-info"
+            },
+            "903abe4a-4c67-44cd-a045-c336a235f05f": {
+              "Position": { "X": 420, "Y": 524 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "ledger-liquidity",
+              "Shape": "data",
+              "AccentToken": "--mj-status-info"
+            },
+            "9009ba49-eabb-46c0-92cf-2d7bb979761f": {
+              "Position": { "X": 420, "Y": 736 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "ledger-liquidity",
+              "Shape": "document",
+              "AccentToken": "--mj-brand-accent"
+            },
+            "d65b2c37-f0b7-492b-bdfa-c19aea33aef0": {
+              "Position": { "X": 420, "Y": 1012 },
+              "Size": { "Width": 260, "Height": 108 },
+              "GroupID": "policy-governance",
+              "Shape": "decision",
+              "AccentToken": "--mj-status-warning"
+            },
+            "f0337882-7be1-4c21-ac52-ef35a595364c": {
+              "Position": { "X": 140, "Y": 1236 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "policy-governance",
+              "Shape": "manual-operation",
+              "AccentToken": "--mj-status-warning"
+            },
+            "48749528-a8ca-4f82-bd8e-1c76f6d315ec": {
+              "Position": { "X": 700, "Y": 1236 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "policy-governance",
+              "Shape": "process",
+              "AccentToken": "--mj-status-error"
+            },
+            "c7efa5a8-30d7-4b47-a0c4-11ea2a525ed5": {
+              "Position": { "X": 420, "Y": 1512 },
+              "Size": { "Width": 260, "Height": 96 },
+              "GroupID": "board-publication",
+              "Shape": "start-end",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "EdgesByPathID": {
+            "3bee5293-6292-4671-8098-8ae7f97508b6": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "2afbf4c8-456f-4223-ae2b-e5a9f9fdb2fb": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "1aa05cc3-e248-4c22-88ab-800457c1cb71": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "6cbffaab-8dc6-4977-aa4b-4171de2b8820": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "b2597fcb-6da3-47c8-aec1-0225fd215eed": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "43ee4ced-0d5d-4827-a406-ab891e3d6275": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "06efc530-0267-4b40-b6c2-f602e037a238": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            },
+            "58a9d8b5-0e65-4bc1-b981-dbb538b0d41b": {
+              "Routing": "orthogonal",
+              "LabelPlacement": "middle"
+            }
+          },
+          "GroupsByID": {
+            "ledger-liquidity": {
+              "ID": "ledger-liquidity",
+              "Kind": "group",
+              "Label": "1. GL Close & Liquidity Analytics",
+              "Position": { "X": 80, "Y": 40 },
+              "Size": { "Width": 940, "Height": 828 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-info"
+            },
+            "policy-governance": {
+              "ID": "policy-governance",
+              "Kind": "group",
+              "Label": "2. 2x OpEx Policy Gate & Governance",
+              "Position": { "X": 80, "Y": 952 },
+              "Size": { "Width": 940, "Height": 416 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-warning"
+            },
+            "board-publication": {
+              "ID": "board-publication",
+              "Kind": "group",
+              "Label": "3. Board Pack Publication",
+              "Position": { "X": 80, "Y": 1452 },
+              "Size": { "Width": 940, "Height": 192 },
+              "Orientation": "vertical",
+              "AccentToken": "--mj-status-success"
+            }
+          },
+          "AnnotationsByID": {
+            "note-schedule-cadence": {
+              "ID": "note-schedule-cadence",
+              "Kind": "sticky",
+              "Text": "Monthly Schedule: Runs 1st of month at 06:00 UTC (RunImmediatelyIfNeverRun: false). Double-entry GL seals and 1,000-path Monte Carlo remain compiled invariants.",
+              "Position": { "X": 1080, "Y": 100 },
+              "Size": { "Width": 280, "Height": 124 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "04c9de28-e4d1-48dd-aa8b-4a669d55ba3b"
+              }
+            },
+            "note-reserve-policy": {
+              "ID": "note-reserve-policy",
+              "Kind": "callout",
+              "Text": "ICF 2x OpEx Policy: Excess headroom routes to CFO/CEO approval (72h SLA); liquidity breach risk triggers a 13-week Reverse Stress Test before compiling the Board Pack.",
+              "Position": { "X": 1080, "Y": 1004 },
+              "Size": { "Width": 280, "Height": 132 },
+              "Anchor": {
+                "Kind": "node",
+                "PageID": "flow",
+                "ElementID": "d65b2c37-f0b7-492b-bdfa-c19aea33aef0"
+              }
+            }
+          }
+        }
+      }
+    },
+    "relatedEntities": {
+      "MJ: AI Agent Prompts": [],
+      "MJ: AI Agent Steps": [
+        {
+          "primaryKey": {
+            "ID": "04C9DE28-E4D1-48DD-AA8B-4A669D55BA3B"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Build GL Journal Batches",
+            "Description": "Assembles period-end subledger journal entry batches in bizapps-accounting with double-entry conservation and seal checks strictly compiled.",
+            "StartingStep": true,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Build Journal Entry Batches",
+            "ActionInputMapping": {
+              "TargetSystem": "NetSuite",
+              "CutoffMode": "PeriodEnd",
+              "AutoPost": false
+            },
+            "ActionOutputMapping": {
+              "BatchCount": "journalBatchCount",
+              "Batches": "journalBatches"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 100,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "3BEE5293-6292-4671-8098-8AE7F97508B6"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Run Cash Monte Carlo&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Batches built"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "04613E2A-37AA-491E-BA02-897307F61DC3"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Run Cash Monte Carlo",
+            "Description": "Runs FP&A Monte Carlo liquidity simulation for ICF against the 2x Monthly OpEx reserve policy floor.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Run Cash Monte Carlo",
+            "ActionInputMapping": {
+              "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+              "NumPaths": 1000,
+              "UseMLDrivers": true,
+              "CompareAgainstBaseline": true
+            },
+            "ActionOutputMapping": {
+              "CashFloorBreachProbability": "cashFloorBreachProbability",
+              "P10DistributableHeadroom": "distributableHeadroom",
+              "TroughPercentiles": "troughPercentiles"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 312,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "2AFBF4C8-456F-4223-AE2B-E5A9F9FDB2FB"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Explain Cash Variance&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Sim complete"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "903ABE4A-4C67-44CD-A045-C336A235F05F"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Explain Cash Variance",
+            "Description": "Decomposes month-over-month ICF operating cash changes across membership dues, World Cheese Cup sponsorships, and operating expenses.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Explain Cash Variance",
+            "ActionInputMapping": {
+              "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+              "Mode": "SnapshotToSnapshot",
+              "TopN": 10
+            },
+            "ActionOutputMapping": {
+              "NetCashDelta": "netCashDelta",
+              "Reconciled": "varianceReconciled",
+              "Factors": "varianceFactors",
+              "TopMovers": "topMovers"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 524,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "1AA05CC3-E248-4C22-88AB-800457C1CB71"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Draft 2x OpEx Board Commentary&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Variance ready"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "9009BA49-EABB-46C0-92CF-2D7BB979761F"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Draft 2x OpEx Board Commentary",
+            "Description": "Generates executive liquidity commentary comparing operating cash headroom against ICF's Nonprofit 2x OpEx Monthly Reserves Policy.",
+            "StartingStep": false,
+            "StepType": "Prompt",
+            "PromptID": "@lookup:MJ: AI Prompts.Name=ICF Workflow: 2x OpEx Reserve and Board Commentary",
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 736,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "6CBFFAAB-8DC6-4977-AA4B-4171DE2B8820"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Evaluate Reserve Policy Gate&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Brief drafted"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "D65B2C37-F0B7-492B-BDFA-C19AEA33AEF0"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Evaluate Reserve Policy Gate",
+            "Description": "Native MJ Decision step assessing whether distributable cash comfortably exceeds the 2x OpEx high-water mark or requires defensive Reverse Stress Testing.",
+            "StartingStep": false,
+            "StepType": "Decision",
+            "PromptID": "@lookup:MJ: AI Prompts.Name=Default Decision",
+            "Configuration": {
+              "key": "reservePolicy",
+              "state": "payload",
+              "questions": {
+                "action": {
+                  "kind": "Choice",
+                  "instructions": "Evaluate ICF's cash headroom and cash floor breach probability against the Nonprofit 2x OpEx Monthly Reserves Policy to decide whether to route the reserve sweep for CFO/CEO approval or trigger a defensive Reverse Stress Test.",
+                  "options": [
+                    {
+                      "value": "sweep_and_publish",
+                      "description": "Cash exceeds the 2x OpEx reserve high-water mark with low breach probability; route monthly reserve sweep for CFO and CEO approval."
+                    },
+                    {
+                      "value": "stress_test_alert",
+                      "description": "Elevated cash floor breach risk or insufficient headroom; run Reverse Stress Test before compiling the Board Pack."
+                    }
+                  ],
+                  "minConfidence": 0.7
+                }
+              }
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 1012,
+            "Width": 260,
+            "Height": 108
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "B2597FCB-6DA3-47C8-AEC1-0225FD215EED"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=CFO and CEO Reserve Approval&AgentID=@parent:AgentID",
+                  "Condition": "decisions.reservePolicy.action.value === 'sweep_and_publish'",
+                  "Priority": 200,
+                  "Description": "Above 2x OpEx"
+                }
+              },
+              {
+                "primaryKey": {
+                  "ID": "43EE4CED-0D5D-4827-A406-AB891E3D6275"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Run Reverse Stress Test&AgentID=@parent:AgentID",
+                  "Condition": "decisions.reservePolicy.action.value === 'stress_test_alert'",
+                  "Priority": 100,
+                  "Description": "Floor risk"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "F0337882-7BE1-4C21-AC52-EF35A595364C"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "CFO and CEO Reserve Approval",
+            "Description": "Approve the monthly ICF 2x OpEx reserve distribution sweep and board commentary for CEO Marguerite Ashdown before publishing the Executive Board Pack.",
+            "StartingStep": false,
+            "StepType": "Human",
+            "Configuration": {
+              "provider": "BizAppsTasks",
+              "assignToUserID": "C5045DB1-5FA7-5B3F-820E-2F9A9355643B",
+              "expiresInHours": 72
+            },
+            "Status": "Active",
+            "PositionX": 140,
+            "PositionY": 1236,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "06EFC530-0267-4B40-B6C2-F602E037A238"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Generate Board Pack Artifact&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Sweep approved"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "48749528-A8CA-4F82-BD8E-1C76F6D315EC"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Run Reverse Stress Test",
+            "Description": "Computes single-driver break points and defensive liquidity mitigations when ICF cash approaches the 2x OpEx policy floor.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Run Reverse Stress Test",
+            "ActionInputMapping": {
+              "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+              "HorizonWeeks": 13,
+              "IncludeCounterpartyDrivers": true
+            },
+            "ActionOutputMapping": {
+              "SingleDriverBreakPoints": "singleDriverBreakPoints",
+              "DefensiveMitigations": "defensiveMitigations"
+            },
+            "Status": "Active",
+            "PositionX": 700,
+            "PositionY": 1236,
+            "Width": 260,
+            "Height": 96
+          },
+          "relatedEntities": {
+            "MJ: AI Agent Step Paths": [
+              {
+                "primaryKey": {
+                  "ID": "58A9D8B5-0E65-4BC1-B981-DBB538B0D41B"
+                },
+                "fields": {
+                  "OriginStepID": "@parent:ID",
+                  "DestinationStepID": "@lookup:MJ: AI Agent Steps.Name=Generate Board Pack Artifact&AgentID=@parent:AgentID",
+                  "Condition": null,
+                  "Priority": 100,
+                  "Description": "Stress tested"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "primaryKey": {
+            "ID": "C7EFA5A8-30D7-4B47-A0C4-11EA2A525ED5"
+          },
+          "fields": {
+            "AgentID": "@parent:ID",
+            "Name": "Generate Board Pack Artifact",
+            "Description": "Generates branded ICF Executive Board Review slides and narrative doc artifacts via bizapps-fpna linked to ICF's treasury plan.",
+            "StartingStep": false,
+            "StepType": "Action",
+            "ActionID": "@lookup:MJ: Actions.Name=Generate Board Pack Artifact",
+            "Configuration": {
+              "joinMode": "Any"
+            },
+            "ActionInputMapping": {
+              "CompanyID": "E8A1D92C-38A2-51E7-8FB2-12C9B7A65D30",
+              "Formats": "Slides,Doc",
+              "IncludeMonteCarlo": true,
+              "IncludeCalibration": true,
+              "LinkToPlan": true
+            },
+            "ActionOutputMapping": {
+              "Artifacts": "boardPackArtifacts",
+              "LinkedToPlan": "boardPackLinked"
+            },
+            "Status": "Active",
+            "PositionX": 420,
+            "PositionY": 1512,
+            "Width": 260,
+            "Height": 96
+          }
+        }
+      ]
+    }
+  }
+]

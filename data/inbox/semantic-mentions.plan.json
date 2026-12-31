@@ -1,0 +1,188 @@
+{
+  "mailbox": "demo.user@morecheese.org",
+  "offsets": "Body, UTF-16, zero-based, end exclusive",
+  "targets": {
+    "draft": {
+      "entity": "MJ_BizApps_Orders: Order Headers",
+      "recordId": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B010",
+      "key": "ORDER-44821"
+    },
+    "organization": {
+      "entity": "MJ_BizApps_Common: Organizations",
+      "recordId": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B001",
+      "key": "Fromagerie Saint-Clair"
+    },
+    "meeting": {
+      "entity": "MJ_BizApps_Tasks: Meetings",
+      "recordId": "E4B7C2A1-9D38-5F4E-A107-5A19C7A1B020",
+      "key": "World Cheese Cup 2026"
+    },
+    "person": {
+      "entity": "MJ_BizApps_Common: People",
+      "recordId": "3C33BD05-03EC-5EEE-9EBF-F2F5F8815E99",
+      "key": "henri.dubois.000107@lakemail.example"
+    },
+    "sale": {
+      "entity": "MJ_BizApps_Orders: Order Headers",
+      "recordId": "A21057E1-1310-52D0-AA25-6D2E415165EE",
+      "key": "ORD-X-ICF-000107:2026:3"
+    },
+    "issue": {
+      "entity": "MJ_BizApps_Issues: Issues",
+      "recordId": "5ABD6B5F-07BF-5531-AEEE-31D2F413EE3E",
+      "key": "MC-0117"
+    },
+    "deal": {
+      "entity": "MJ_BizApps_Sales: Deals",
+      "recordId": "285E6EB2-405D-5D6B-9DF9-5A19B5ED7059",
+      "key": "ICF-SPN-2026-001"
+    },
+    "dropbox": {
+      "accountId": "636E204B-12CB-4D67-A861-09DA9C825BA3",
+      "contentSourceId": "9D5F4C3B-6E1A-4B8A-AF74-5A0C1D8E9F04",
+      "path": "vault/internal/decks/2019/2019-10-31-cold-chain-and-credential-review.md",
+      "title": "Cold-chain contingency review and member complaint response"
+    },
+    "artifact": {
+      "entity": "MJ: Artifacts",
+      "recordId": "C10F0001-1CF0-4D0C-A003-000000000003",
+      "path": "metadata/artifacts/docs/transatlantic-cold-chain-tariff-analysis-2026.md"
+    },
+    "policy": {
+      "entity": "MJ: Graph Concepts",
+      "recordId": "B1C6084B-82D8-4205-8F46-412B42B83A94",
+      "graph": "MJ Canon",
+      "authority": "Executive SOP"
+    },
+    "commitment": {
+      "chatId": "teams-1on1-rahimi",
+      "messageId": "tms-semantic-agreement"
+    }
+  },
+  "scenarios": {
+    "A": {
+      "channel": "Email",
+      "messageId": "mc-semantic-pavilion",
+      "threadId": "thread-saint-clair-cold-chain",
+      "anchors": [
+        {
+          "text": "ORDER-44821",
+          "start": 36,
+          "end": 47,
+          "target": "draft",
+          "visualCategory": "EntityRecord"
+        },
+        {
+          "text": "Fromagerie Saint-Clair",
+          "start": 52,
+          "end": 74,
+          "target": "organization",
+          "visualCategory": "EntityRecord"
+        },
+        {
+          "text": "World Cheese Cup 2026",
+          "start": 78,
+          "end": 99,
+          "target": "meeting",
+          "visualCategory": "EntityRecord"
+        },
+        {
+          "text": "cold-chain contingency review",
+          "start": 120,
+          "end": 149,
+          "target": "dropbox",
+          "visualCategory": "DocumentOrPolicy"
+        },
+        {
+          "text": "Transatlantic Cold-Chain & Tariff Impact Analysis",
+          "start": 158,
+          "end": 207,
+          "target": "artifact",
+          "visualCategory": "DocumentOrPolicy"
+        },
+        {
+          "text": "sponsor receiving policy",
+          "start": 237,
+          "end": 261,
+          "target": "policy",
+          "visualCategory": "DocumentOrPolicy"
+        },
+        {
+          "text": "previous invoice routing issue",
+          "start": 278,
+          "end": 308,
+          "target": "issue",
+          "visualCategory": "SimilarOrCommitment"
+        }
+      ]
+    },
+    "B": {
+      "channel": "Teams",
+      "messageId": "tms-semantic-release",
+      "threadId": "teams-1on1-rahimi",
+      "anchors": [
+        {
+          "text": "Henri Dubois",
+          "start": 23,
+          "end": 35,
+          "target": "person",
+          "visualCategory": "EntityRecord"
+        },
+        {
+          "text": "hold the announcement until the sponsor confirms delivery",
+          "start": 134,
+          "end": 191,
+          "target": "commitment",
+          "visualCategory": "SimilarOrCommitment"
+        }
+      ]
+    },
+    "C": {
+      "channel": "Email",
+      "messageId": "mc-semantic-invoice",
+      "threadId": "thread-saint-clair-invoice",
+      "anchors": [
+        {
+          "text": "ORD-X-ICF-000107:2026:3",
+          "start": 24,
+          "end": 47,
+          "target": "sale",
+          "visualCategory": "EntityRecord"
+        },
+        {
+          "text": "earlier invoice routing problem",
+          "start": 90,
+          "end": 121,
+          "target": "issue",
+          "visualCategory": "SimilarOrCommitment"
+        }
+      ],
+      "afterDismissal": {
+        "target": "issue",
+        "messageId": "mc-semantic-followup",
+        "suppressedText": "sending the invoice to the old billing contact again"
+      }
+    },
+    "D": {
+      "channel": "Teams",
+      "messageId": "tms-semantic-comparison",
+      "threadId": "teams-1on1-rahimi",
+      "anchors": [
+        {
+          "text": "ICF-SPN-2026-001",
+          "start": 53,
+          "end": 69,
+          "target": "deal",
+          "visualCategory": "EntityRecord"
+        },
+        {
+          "text": "ORDER-44821",
+          "start": 106,
+          "end": 117,
+          "target": "draft",
+          "visualCategory": "EntityRecord"
+        }
+      ]
+    }
+  }
+}

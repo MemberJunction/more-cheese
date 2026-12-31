@@ -52,7 +52,7 @@ export const FORBIDDEN_PATTERNS = Object.freeze([
 ]);
 
 /**
- * Authoritative 29-shot catalog spanning all 17 composed BizApps + morecheese_members + MJ AI + SQL Queries + Library Docs/Slides/Sheets.
+ * Authoritative 36-shot catalog spanning all 17 composed BizApps + morecheese_members + MJ AI + SQL Queries + Library Docs/Slides/Sheets.
  */
 export const SHOT_SPECS = Object.freeze([
   {
@@ -344,7 +344,97 @@ export const SHOT_SPECS = Object.freeze([
     pillar: 'artifacts',
     appName: 'Library',
     route: '/app/library/Library',
-    caption: '4-tab FY2026–2027 ICF Consolidated Operating Budget with 96 live cross-sheet formulas and live Range Charts.',
+    caption: '4-tab FY2026–2027 ICF Consolidated Operating Budget with live cross-sheet formulas, inline AI cell suggestions, and Charts & Model Insights.',
+  },
+  {
+    id: 'unified-inbox-front-door',
+    filename: '30-unified-inbox-front-door-claire.png',
+    title: 'Unified Inbox Front Door — Claire Dubois & Lukas Brenner (ICF-SPN-2026-001)',
+    domain: 'Unified Inbox + Front Door + Common + Sales',
+    pillar: 'inbox',
+    appName: 'Inbox',
+    route: '/app/inbox/Inbox',
+    caption: 'Multi-channel Unified Inbox showing deterministic Front Door entity links, cross-system discrepancy badges, docked record cards, and MJ: User Views.',
+  },
+  {
+    id: 'workflow-studio-canvas',
+    filename: '31-workflow-studio-orthogonal-canvas.png',
+    title: 'Workflow Studio — MC-1 ICF Platinum Sponsor Renewal & Pavilion Lifecycle',
+    domain: 'Workflows + Diagram Core + Sales + Orders + Collaboration',
+    pillar: 'workflows',
+    appName: 'Workflows',
+    route: '/app/workflows/Workflows',
+    caption: 'MC-1 ICF Platinum Sponsor Renewal & Pavilion Lifecycle in Workflows Studio with obstacle-avoiding orthogonal connectors, Decision branching, and CEO Human approval.',
+  },
+  {
+    id: 'workflow-safe-preview',
+    filename: '32-workflow-safe-preview-and-chat-artifact.png',
+    title: 'Workflow Safe Preview (Test Run) — MC-5 ICF Executive Inbox Triage',
+    domain: 'Workflows + Unified Inbox',
+    pillar: 'workflows',
+    appName: 'Workflows',
+    route: '/app/workflows/Workflows',
+    caption: 'MC-5 ICF Executive Inbox Triage & VIP Escalation in Workflows Studio with right-docked Safe Preview (Test Run) simulating multi-step execution at $0.00.',
+  },
+  {
+    id: 'data-explorer-combo-chart',
+    filename: '33-data-explorer-combo-chart-and-pivot.png',
+    title: 'Data Explorer — ICF Monthly Order Revenue Combo Chart',
+    domain: 'Data Explorer + Core Charts + Orders',
+    pillar: 'analytics',
+    appName: 'Data Explorer',
+    route: '/app/data-explorer/Views',
+    caption: 'Real ICF Order Headers dual-axis Combo Chart plotting monthly Total Gross bookings and Avg Order Value with peak callouts.',
+  },
+  {
+    id: 'docs-sheets-split-drawer',
+    filename: '34-docs-sheets-split-drawer-and-frozen.png',
+    title: 'Responsive Split Drawer & Governed Document Snapshots',
+    domain: 'Library + MJ Docs & Sheets',
+    pillar: 'artifacts',
+    appName: 'Library',
+    route: '/app/library/Library',
+    caption: 'Responsive Split Drawer rendering ICF-RES-2026-06 beside the Library grid with Brand Kit masthead and live/frozen governance controls.',
+  },
+  {
+    id: 'fpna-reserves-policy',
+    filename: '35-fpna-reserves-policy-and-board-pack.png',
+    title: 'Nonprofit FP&A — 2x OpEx Reserves Policy & Multi-Company Forecast',
+    domain: 'FP&A + Treasury',
+    pillar: 'finance',
+    appName: 'FP&A',
+    route: '/app/fpa/Cash%20Flow',
+    caption: 'Consolidated ICF cash forecast across ICF-HQ, ICF-EU, and ICF-LAB enforcing the 2x monthly OpEx reserves floor with 1-click Board Pack export.',
+  },
+  {
+    id: 'slides-presenter-view',
+    filename: '36-slides-presenter-view-and-brand-kits.png',
+    title: 'MJ Slides Presenter View & Brand Kit Presentation Mode',
+    domain: 'MJ Slides + Brand Kits',
+    pillar: 'artifacts',
+    appName: 'Library',
+    route: '/app/library/Library',
+    caption: 'Live Slides Presenter View with Presentation Snapshot freeze bar, Next-Slide miniature, elapsed timer, Speaker Notes, and paired ICF logos.',
+  },
+  {
+    id: 'workflows-icf-catalog',
+    filename: '37-workflows-icf-catalog.png',
+    title: 'Workflows Catalog — International Cheese Federation (MC-1 to MC-6)',
+    domain: 'Workflows',
+    pillar: 'workflows',
+    appName: 'Workflows',
+    route: '/app/workflows/Workflows',
+    caption: 'Workflows Catalog showing the International Cheese Federation category tree and all six flagship ICF Flow workflows (MC-1 through MC-6) with live miniature SVG blueprints and schedules.',
+  },
+  {
+    id: 'workflow-mc2-reserves-board-pack',
+    filename: '38-workflow-mc2-reserves-board-pack.png',
+    title: 'Workflow Studio — MC-2 Monthly 2x OpEx Reserve Sweep & Board Pack',
+    domain: 'Workflows + Accounting + FP&A',
+    pillar: 'workflows',
+    appName: 'Workflows',
+    route: '/app/workflows/Workflows',
+    caption: 'MC-2 Monthly 2x OpEx Reserve Sweep & Board Pack showing Accounting GL batches, FP&A Monte Carlo & Cash Variance, Decision gating, CFO/CEO approval, and Board Pack generation.',
   },
 ]);
 

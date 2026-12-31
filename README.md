@@ -1,7 +1,7 @@
 # 🧀 More Cheese — The International Cheese Federation (ICF)
 
 [![MemberJunction OpenApp](https://img.shields.io/badge/MemberJunction-OpenApp_6.3-2563eb.svg)](https://github.com/MemberJunction/MJ)
-[![Composed BizApps](https://img.shields.io/badge/Composed_BizApps-17_Apps-0f766e.svg)](docs/SHOWCASE_GUIDE.md#2-17-app-composed-architecture--data-flow-map)
+[![Composed BizApps](https://img.shields.io/badge/Composed_BizApps-18_Apps-0f766e.svg)](docs/SHOWCASE_GUIDE.md#2-18-app-composed-architecture--data-flow-map)
 [![Loom Corpus](https://img.shields.io/badge/Verified_FKs-230%2C540-d97706.svg)](docs/SHOWCASE_GUIDE.md#1-what-more-cheese-is--why-it-exists)
 [![Angular](https://img.shields.io/badge/Angular-21-dd0031.svg)](https://angular.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)](https://www.typescriptlang.org/)
@@ -9,25 +9,76 @@
 
 > **The Flagship Reference Implementation for Composable, AI-Native MemberJunction OpenApps**
 >
-> **More Cheese** models the fictional **International Cheese Federation (ICF)** — a global trade and professional association of artisan cheesemakers, creameries, affineurs, and industry partners headquartered in Madison, Wisconsin with chapters across North America and Europe. It demonstrates how **17 independent `@mj-biz-apps/*` OpenApps** compose with a thin, additive domain schema (`morecheese_members`), a multi-year causally simulated **[Loom](https://github.com/MemberJunction/loom)** universe, **16 native `MJ Docs` / `MJ Slides` / `MJ Sheets` artifacts**, and live **`Sage` AI Chief of Staff** orchestration.
+> **More Cheese** models the fictional **International Cheese Federation (ICF)** — a global trade and professional association of artisan cheesemakers, creameries, affineurs, and industry partners headquartered in Madison, Wisconsin with chapters across North America and Europe. It demonstrates how **18 independent `@mj-biz-apps/*` OpenApps** compose with a thin, additive domain schema (`morecheese_members`), a multi-year causally simulated **[Loom](https://github.com/MemberJunction/loom)** universe, **19 native `MJ Docs` / `MJ Slides` / `MJ Sheets` / `MJ Diagrams` artifacts**, **6 shaded vertical ICF Flow workflows**, and live **`Sage` AI Chief of Staff** orchestration.
 
 > [!TIP]
-> ### 📖 Looking for the Full Walkthrough, Setup Recipes & All 29 Screenshots?
-> **Read the [Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** — featuring **29 HiDPI screenshots** across every app, **3 step-by-step installation paths** (OpenApp install, 17-app linked dev rig, and Loom simulation), **12 ready-to-run `Sage` AI prompts**, complete schema & artifact inventories, and troubleshooting.
+> ### 📖 Looking for the Full Walkthrough, Setup Recipes & All 36 Screenshots?
+> **Read the [Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** — featuring **36 HiDPI screenshots** from the demo, **3 step-by-step installation paths** (OpenApp install, 18-app linked dev rig, and Loom simulation), **12 ready-to-run `Sage` AI prompts**, complete schema & artifact inventories, and troubleshooting.
 
 ![International Cheese Federation Home & Composed App Switcher](docs/images/guide/01-federation-home-app-switcher.png)
 
 ### Live Federation Scale at a Glance
 
-| `17` Composed BizApps | `230,540` Verified FKs | `125` Loom Directories | `224` Cryptographic Elections | `16` Native Docs / Slides / Sheets | `127` Curated SQL Queries |
+| `18` Composed BizApps | `230,540` Verified FKs | `125` Loom Directories | `224` Cryptographic Elections | `19` Native Docs / Slides / Sheets / Diagrams | `6` Flagship MJ Workflows |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| Unified MemberJunction 6.3 platform | `0` orphans across 4 FK tiers | `3,279` People · `641` Orgs · `$3.19M+` Orders | `5,373` ballots with SHA-256 rolls | `10,763` doc words · `390` live sheet formulas | Live `Data Explorer` + `Sage` AI tools |
+| Unified MemberJunction 6.3 platform | `0` orphans across 4 FK tiers | `3,279` People · `641` Orgs · `$3.19M+` Orders | `5,373` ballots with SHA-256 rolls | `6` Docs · `5` Slides · `5` Sheets · `3` Diagrams | `MC-1`–`MC-6` `TB` Shaded Flows · `127` SQL Queries |
 
 ---
 
+## ✨ Latest Platform Highlights — Unified Inbox, Workflow Studio, Elevated Docs/Sheets/Slides, Core Charts & FP&A
+
+Every capability below is running **live** on the International Cheese Federation workspace (`1440×900 @2x` HiDPI, signed in as ICF Executive Director *Claire Dubois*):
+
+| Unified Inbox & Deterministic Front Door (`Inbox`) | Flagship ICF Workflows Studio (`MC-1`–`MC-6`) |
+| :---: | :---: |
+| ![ICF Unified Inbox Front Door — Claire & Lukas Brenner](docs/images/guide/30-unified-inbox-front-door-claire.png) | ![ICF Platinum Sponsor Renewal & Pavilion Lifecycle in Workflow Studio](docs/images/guide/31-workflow-studio-orthogonal-canvas.png) |
+| Multi-channel Email/Teams/Slack/Spaces, `MJ: User Views`, Front Door discrepancy badges, docked record cards & pluggable actions | Six shipped vertical `TB` ICF Flow workflows ([`docs/WORKFLOWS_SHOWCASE_GUIDE.md`](docs/WORKFLOWS_SHOWCASE_GUIDE.md)) with 18 shaded phase zones, decision diamonds, 12 governance notes, crisp edge pills & `$0.00` Safe Preview — plus **3 interactive Library Diagrams** (`World Cheese Cup Operations`, `Enterprise Architecture & Creamery ER Model`, `Certification Journey`) |
+
+| Elevated MJ Docs Studio & Live Blocks (`Library`) | Elevated MJ Sheets Studio & Inline AI Suggestions (`Library`) |
+| :---: | :---: |
+| ![ICF Research Report in MJ Docs Studio](docs/images/guide/27-mj-docs-research-report.png) | ![ICF Consolidated Budget in MJ Sheets Studio](docs/images/guide/29-mj-sheets-consolidated-budget.png) |
+| ICF Brand Kit masthead, `2` Live MJ Blocks, Yjs co-editing, `● Suggesting View` & `Review 2` margin comments | 4-tab model, 39 live formulas, inline AI suggestion on `C6 (+$80k)`, `Charts & Model Insights` & live comparison charts |
+
+| Live Slides Presenter View & Brand Kits (`MJ Slides`) | Core Data Explorer Dual-Axis Combo Chart (`Data Explorer`) |
+| :---: | :---: |
+| ![ICF Keynote in MJ Slides Presenter View](docs/images/guide/36-slides-presenter-view-and-brand-kits.png) | ![ICF Monthly Order Revenue Combo Chart](docs/images/guide/33-data-explorer-combo-chart-and-pivot.png) |
+| `❄ Presentation Snapshot` pause bar, fixed-coordinate 16:9 *Plenary Dark* stage, Next-Slide miniature & Speaker Notes | Live dual-axis `Orders — Monthly Revenue & Average Ticket` Combo Chart with peak callouts (`$98.01K`) |
+
+| Nonprofit FP&A `2× OpEx` Reserves Policy (`FP&A`) | Responsive Docs/Sheets Split Drawer (`Library`) |
+| :---: | :---: |
+| ![ICF Nonprofit 2x OpEx Reserves Policy & Multi-Company Forecast](docs/images/guide/35-fpna-reserves-policy-and-board-pack.png) | ![Responsive Split Drawer beside Library](docs/images/guide/34-docs-sheets-split-drawer-and-frozen.png) |
+| Consolidated `ICF-HQ` / `ICF-EU` / `ICF-LAB` cash forecast (`$1.22M`), `$703K` `2× OpEx` reserve floor & 1-click `Board Pack` | Side-by-side Split Drawer editing with Brand Kit masthead, `Read / Write / Suggest` & HMAC-SHA256 frozen snapshots |
+
+*See full narrative walkthroughs (plus all 6 flagship ICF MJ Workflows `MC-1`–`MC-6`, Safe Preview `Test Run` & Unified Library Hub) in [Workflows Showcase Guide](docs/WORKFLOWS_SHOWCASE_GUIDE.md), [Chapter 8](docs/SHOWCASE_GUIDE.md#chapter-8--native-knowledge-artifacts-research-reports-mj-docs-board-decks-mj-slides--live-financial-workbooks-mj-sheets) & [Chapter 9](docs/SHOWCASE_GUIDE.md#chapter-9--unified-inbox-workflow-studio-core-analytical-charts-split-drawers-fpa-reserves-policy--slides-presenter-view).*
+
+---
+
+## 🎨 MJ Media Studio, Editable Custom ERDs & Live Data-Bound Diagrams
+
+More Cheese ships out-of-the-box Library examples spanning **MJ Media Productions** (Image, Video & Audio — [Media Showcase](docs/media-studio-icf-showcase.md)), **Workflow-IS-A-Diagram** (`MC-1`–`MC-6` — [Workflows Guide](docs/WORKFLOWS_SHOWCASE_GUIDE.md)), **Editable Custom ERDs**, and **Live Data-Bound Org Charts** ([Full Diagrams, Editable ERDs & Live Data Showcase](docs/diagrams-editable-erd-live-data-showcase.md)):
+
+| ICF Core Domain Editable ERD (`Library Diagram Studio`) | ICF Leadership & Standards Live Org Chart (`FLS Guard Active`) |
+| :---: | :---: |
+| ![ICF Core Domain Editable ERD with shaded schema zones, crow-foot FKs, and live schema drift banner](docs/images/diagrams/01-editable-erd-studio-light.png) | ![ICF Leadership and Standards Committee Live Org Chart with People.SupervisorPersonID, dotted Jury Rubric Advisor link, and FLS Guard Active](docs/images/diagrams/03-live-org-chart-fls-light.png) |
+| Shaded schema zones (`morecheese_events`, `morecheese_learning`, `morecheese_members`), `+ Add from Schema / Entities`, crow's-foot FKs & non-blocking Schema Drift refresh | Live `People.SupervisorPersonID` reporting lines + cross-entity Sponsor card, durable pinned cards/zones/dotted links & per-viewer server-side RLS + FLS masking |
+
+---
+
+## Span-Level Semantic Mention Hyperlinks & Dropbox/Canon Intelligence
+
+**Can Claire release the World Cheese Cup announcement?** Henri’s email brings the draft order, the Dropbox contingency review, an MJ research report and the receiving policy into one conversation. In Teams, Noor’s earlier commitment explains why receiving sign-off alone is insufficient. The sponsor must also confirm delivery.
+
+[Walk through the four Inbox scenarios](docs/SHOWCASE_GUIDE.md#icf-semantic-mentions) to compare the two pavilion offers and dismiss an unrelated billing case.
+
+| Henri’s email · light | Henri’s email · dark |
+|---|---|
+| ![Draft order, supporting documents and similar issue](docs/images/guide/38-inbox-semantic-mentions-email-light.png) | ![The same seven mentions in dark mode](docs/images/guide/39-inbox-semantic-mentions-email-dark.png) |
+| **Confirmed commitment · dark** | **Teams source · dark** |
+| ![Solid amber underline after Claire confirms the commitment](docs/images/guide/40-inbox-semantic-mentions-confirmed-dark.png) | ![Noor’s earlier agreement in the commitment preview](docs/images/guide/41-inbox-semantic-mentions-teams-dark.png) |
+
 ## 🖼️ Visual Tour of the International Cheese Federation
 
-Below are **12 curated highlights** captured directly from a live 17-app More Cheese instance (`1440×900 @2x` HiDPI, signed in as ICF CEO *Marguerite Ashdown*). See **[all 29 screenshots and full chapter narratives in `docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md#4-deep-visual-walkthrough-of-every-functional-area-29-hidpi-screenshots)**.
+Below are **12 curated highlights** captured from a live More Cheese instance (`1440×900 @2x` HiDPI, signed in as ICF CEO *Marguerite Ashdown*). See **[all 36 screenshots and full chapter narratives in `docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md#4-deep-visual-walkthrough-of-every-functional-area-36-hidpi-screenshots)**.
 
 ### 1. Core CRM, Member Profiles & Revenue (`Common`, `MoreCheese`, `Orders`, `Accounting`, `Sonar`)
 
@@ -79,15 +130,15 @@ Below are **12 curated highlights** captured directly from a live 17-app More Ch
 
 ## 🏛️ Architectural Overview
 
-More Cheese demonstrates the **MemberJunction OpenApp Composable Architecture**: rather than building monolithic applications or hardcoding forks of core schemas, More Cheese sits as a thin, additive downstream extension (`morecheese_members`) on top of MemberJunction Core and **17 upstream BizApps foundations**.
+More Cheese demonstrates the **MemberJunction OpenApp Composable Architecture**: rather than building monolithic applications or hardcoding forks of core schemas, More Cheese sits as a thin, additive downstream extension (`morecheese_members`) on top of MemberJunction Core and **18 upstream BizApps foundations**.
 
 ```mermaid
 flowchart TD
     Core["MemberJunction 6.3 Core Platform<br/>Metadata · Security · GraphQL · MJ AI (Sage) · Library (Docs/Slides/Sheets)"]
 
-    subgraph BizApps["17 Composed Upstream @mj-biz-apps/* OpenApps"]
+    subgraph BizApps["18 Composed Upstream @mj-biz-apps/* OpenApps"]
         direction LR
-        CRM["Core & Finance<br/>Common · Orders<br/>Accounting · Sonar"]
+        CRM["Core & Finance<br/>Common · Orders<br/>Accounting · FP&A · Sonar"]
         Gov["Governance & Work<br/>Collaboration · Committees C4<br/>Voting · Tasks · Planning"]
         Rev["Commercial Ecosystem<br/>Sales · Contracts<br/>Marketplace · Referrals"]
         Eng["Member Experience<br/>Community · Forms<br/>Issues · Secure Messaging"]
@@ -120,7 +171,7 @@ flowchart TD
 | Setup Path | Best For | Entry Command | Full Instructions |
 |---|---|---|---|
 | **Path A — OpenApp Install** | Adding More Cheese to an existing MJ host | `mj app install https://github.com/MemberJunction/more-cheese` | [SHOWCASE_GUIDE §3 Path A](docs/SHOWCASE_GUIDE.md#path-a--one-command-openapp-install-mj-app-install) |
-| **Path B — Full 17-App Dev Rig** | Running all 17 BizApps + Spaces + Elections + Community + Artifacts from `next` | `scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com` | [SHOWCASE_GUIDE §3 Path B](docs/SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--17-sibling-bizapps) |
+| **Path B — Full 18-App Dev Rig** | Running all 18 BizApps, including [FP&A](docs/fpna-predictive-studio-showcase.md), with Spaces, Unified Inbox, Elections, Community and Artifacts from `next` | `scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com` | [SHOWCASE_GUIDE §3 Path B](docs/SHOWCASE_GUIDE.md#path-b--full-linked-multi-repo-developer-setup-next-against-mjnext--18-sibling-bizapps) |
 | **Path C — Loom World Simulation** | Extending causal rules, appending monthly cycles & running all 21 CI gates | `npm run validate:loom && npm run generate` | [SHOWCASE_GUIDE §3 Path C](docs/SHOWCASE_GUIDE.md#path-c--re-running--extending-the-loom-causal-simulation--21-validation-gates) |
 
 ---
@@ -301,8 +352,11 @@ npm run build:packages
 
 # Run local gate test suite and instruction checks
 npm run test:gates
+npm run test:meetings
 npm run check:claude-md
 ```
+
+> **Canonical Meeting Spine 5-Stage Contract Simulation & Parity Suite**: `npm run test:meetings` runs the DB-free 5-stage ICF discovery-call contract simulation (plus live compiled sibling parity when sibling BizApps checkouts are present) across `MJ: Scheduling Bookings` → `MJ: Calendar Event Links` / `MJ: Meetings`, `MJ_BizApps_Tasks: Meetings` (+ v7.x FK correlation & Shared-PK IS-A subtypes), `BizAppsTasksMeetingFollowUpWriter` SHA-256 `TaskLink` provenance & Private visibility guards, `ICalUIDKey`-deduped multi-mailbox `MJ_BizApps_Common: Activities`, and `tasks.party.meetings` 7-entity Record Digest security isolation. See [`docs/meetings-full-stack-e2e-showcase.md`](docs/meetings-full-stack-e2e-showcase.md).
 
 ### Managing Migrations & Schema Evolution
 
@@ -324,7 +378,7 @@ More Cheese follows MemberJunction's **Publish-Then-No-Breaking-Changes Policy**
    NODE_OPTIONS=--max-old-space-size=16384 npx mj sync push --dir ./metadata --format=json
    ```
 
-> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds ML training pipelines, record processes, showcase views and 16 native MJ Docs, Slides and Sheets artifacts.
+> The OpenApp manifest points to `generated/` for world data. The release seed also includes `config/`, which holds Explorer queries, conversations, Sonar models, dashboards and their components. The separate `metadata/` tree holds **6 flagship shaded vertical ICF MJ Flow workflows (`MC-1`–`MC-6`)**, 7 Nunjucks workflow prompt templates, 2 scheduled workflow jobs, ML training pipelines, record processes, showcase views, and **19 native Library artifacts** (`6` MJ Docs, `5` MJ Slides, `5` MJ Sheets, and `3` SchemaVersion 2 MJ Diagrams — note that pushing `metadata/artifacts/.diagrams.json` requires a MemberJunction host with the MJ Diagrams `Artifact Types` `Diagram` record seeded).
 
 ### 📊 Role dashboards, local components and saved views (`config/`)
 
@@ -360,18 +414,22 @@ More Cheese ships a complete **International Cheese Federation (`ICF`) Web Studi
 
   Restart MJAPI (or refresh `BrandKitEngine`) after seeding so `PagesEdgeRouter` serves `/pages/domain/icf.worldcheese-demo.example/congress-2027` with the pinned ICF Brand Kit tokens. Screenshots live under [`docs/assets/web-studio/`](docs/assets/web-studio/). The full walkthrough — paths A–F, the adaptive allocation, seeded per-arm results, and guardrails — is in [`docs/web-studio-icf-showcase.md`](docs/web-studio-icf-showcase.md).
 
-### Building the full demo database (Spaces, committees, voting, community & artifacts)
+### Building the full demo database (Spaces, committees, unified inbox, voting, community & artifacts)
 
-The full federation environment includes collaboration Spaces (chapters, committees, working groups and staff teams), `224` elections from `bizapps-voting`, `29` community forums, and `16` native Library artifacts filed into Space Libraries. Build the entire database end-to-end with:
+The full federation environment includes collaboration Spaces (chapters, committees, working groups and staff teams), the multi-source Unified Inbox demo (`data/inbox/` covering Email, Calendar, Slack, Teams, and 5 live Collaboration Spaces), `224` elections from `bizapps-voting`, `29` community forums, and `16` native Library artifacts filed into Space Libraries.
+
+Before running the build, set `INBOX_HMAC_SECRET` (generate once with `openssl rand -hex 32`) in your shell or in `<workspace>/MJ/packages/MJAPI/.env` — `build-demo-db.sh` resolves and verifies `INBOX_HMAC_SECRET` up front before the `create` step drops the database so `load-inbox.mjs --sync` and MJAPI share the exact same signing secret. Also configure `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` for MJAPI so `LocalJsonMultiSource` serves the disk-backed multi-source demo fixtures.
+
+Build the entire database end-to-end with:
 
 ```sh
 scripts/build-demo-db.sh --ws <workspace> --db MJ_MoreCheese_Demo --presenter you@example.com
 ```
 
-`<workspace>` is an `mj dev workspace` containing MJ and the sibling BizApps repos, built, with upstream server packages wired in `dynamicPackages.server` of MJ's `mj.config.cjs`. The script creates the database, migrates MJ and every app, pushes their metadata, runs CodeGen, pushes `generated/`, `config/`, and `metadata/`, clones your user from `demo.user@morecheese.org`, and runs [`load-spaces.mjs`](scripts/load-spaces.mjs), [`load-elections.mjs`](scripts/load-elections.mjs), [`load-community.mjs`](scripts/load-community.mjs), and [`link-showcase-artifacts.mjs`](scripts/link-showcase-artifacts.mjs). `--from <step>` resumes after a failure. Restart MJAPI on the new database when it finishes.
+`<workspace>` is an `mj dev workspace` containing MJ and the sibling BizApps repos, built, with upstream server packages wired in `dynamicPackages.server` of MJ's `mj.config.cjs`. The script creates the database, migrates MJ and every app, pushes their metadata, runs CodeGen, pushes `generated/`, `config/`, and `metadata/`, clones your user from `demo.user@morecheese.org`, and runs [`load-spaces.mjs`](scripts/load-spaces.mjs), [`link-showcase-artifacts.mjs`](scripts/link-showcase-artifacts.mjs), [`load-inbox.mjs`](scripts/load-inbox.mjs) (`--sync`), and [`load-elections.mjs`](scripts/load-elections.mjs) (run [`load-community.mjs`](scripts/load-community.mjs) afterwards for Community Forums). `--from <step>` resumes after a failure (`create`, `mj`, `apps`, `more-cheese`, `codegen`, `data`, `presenter`, `spaces`, `inbox`, `elections`). Restart MJAPI on the new database with `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` and the same `INBOX_HMAC_SECRET` when it finishes.
 
-After a monthly run merges, an existing demo database needs only the loaders and an MJAPI restart:
-`node scripts/load-spaces.mjs --mj <MJ dir>`, `node scripts/load-elections.mjs --mj <MJ dir> --presenter you@example.com`, and `node scripts/load-community.mjs --mj <MJ dir>`.
+After a monthly run merges, an existing demo database needs only the loaders and an MJAPI restart (with `MJ_MOCK_COMM_DIR=<more-cheese>/data/inbox` and the matching `INBOX_HMAC_SECRET` configured for MJAPI):
+`node scripts/load-spaces.mjs --mj <MJ dir>`, `node scripts/load-elections.mjs --mj <MJ dir> --presenter you@example.com`, `node scripts/load-community.mjs --mj <MJ dir>`, and `INBOX_HMAC_SECRET=<secret> node scripts/load-inbox.mjs --mj <MJ dir> --presenter you@example.com --sync`.
 
 > **Note on cadence**: `generated/` is refreshed by re-running Loom roughly monthly, and each run
 > **appends** the next month rather than replacing the corpus — see
@@ -380,13 +438,13 @@ After a monthly run merges, an existing demo database needs only the loaders and
 
 ### Refreshing README & Showcase Guide Screenshots
 
-All `29` HiDPI (`1440×900 @2x`) screenshots under `docs/images/guide/` are cataloged and verified by a reusable capture + validation harness:
+All `36` HiDPI (`1440×900 @2x`) screenshots under `docs/images/guide/` are cataloged and verified by a reusable capture + validation harness:
 
 ```sh
-# List all 29 shot specifications
+# List all 36 shot specifications
 npm run screenshots:refresh -- --list
 
-# Verify dimensions (2880x1800), PNG integrity & < 400 KB budget across all 29 PNGs
+# Verify dimensions (2880x1800), PNG integrity & < 400 KB budget across all 36 PNGs
 npm run screenshots:refresh -- --verify-only
 
 # Re-capture a subset or full set against a live Explorer instance (authenticated as ICF staff)
@@ -423,8 +481,8 @@ and the failure-mode table for a red run.
 ---
 
 > [!IMPORTANT]
-> ### Ready to Explore the Entire 17-App Federation?
-> Jump into the **[Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** for all **29 HiDPI screenshots**, **3 complete setup paths**, **12 live `Sage` AI executive prompts**, full entity & artifact tables, and troubleshooting.
+> ### Ready to Explore the Entire 18-App Federation?
+> Jump into the **[Complete End-to-End Showcase & Architecture Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** for all **36 HiDPI screenshots**, **3 complete setup paths**, **12 live `Sage` AI executive prompts**, full entity & artifact tables, and troubleshooting.
 
 ---
 

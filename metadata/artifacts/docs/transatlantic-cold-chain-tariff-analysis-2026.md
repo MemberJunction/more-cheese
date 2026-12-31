@@ -1,3 +1,31 @@
+<!-- icf-masthead:start -->
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 108" width="100%" role="img" aria-label="International Cheese Federation — ICF-RES-2026-03">
+  <defs>
+    <linearGradient id="icfBannerBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#17304A"/>
+      <stop offset="100%" stop-color="#0E1A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="108" rx="12" fill="url(#icfBannerBg)"/>
+  <rect x="0" y="102" width="880" height="6" rx="3" fill="#C27D1A"/>
+  <g transform="translate(22 20)">
+    <circle cx="34" cy="34" r="30" fill="#0E1A2B" stroke="#FAF6EE" stroke-width="2"/>
+    <circle cx="34" cy="34" r="24" fill="none" stroke="#E09A2E" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+    <path d="M34 34 L54 24 A22 22 0 1 0 52 46 Z" fill="#FAF6EE"/>
+    <path d="M37 34 L57 24 A22 22 0 0 1 55 45 Z" fill="#E09A2E"/>
+    <circle cx="27" cy="25" r="2.4" fill="#17304A" opacity="0.25"/>
+    <circle cx="22" cy="37" r="3.1" fill="#17304A" opacity="0.25"/>
+    <circle cx="33" cy="44" r="2.0" fill="#17304A" opacity="0.25"/>
+  </g>
+  <text x="106" y="42" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#F5C05A">INTERNATIONAL CHEESE FEDERATION · TRADE POLICY & COLD-CHAIN LOGISTICS</text>
+  <text x="106" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#FFFFFF">Transatlantic Cold-Chain & EU AOP Tariff Impact Analysis</text>
+  <rect x="724" y="34" width="134" height="32" rx="16" fill="#C27D1A" fill-opacity="0.22" stroke="#F5C05A" stroke-width="1.2"/>
+  <text x="791" y="54" font-family="'Avenir Next', sans-serif" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle">ICF-RES-2026-03</text>
+</svg>
+```
+<!-- icf-masthead:end -->
+
 # Transatlantic Cold-Chain & Tariff Impact Analysis: EU AOP Exports vs. North American Specialty Retail
 
 **Document ID:** `ICF-RES-2026-03`  
@@ -54,6 +82,27 @@ Across the 1,260 audited shipments (tracked via calibrated USB/cellular data log
 
 ---
 
+### Live Order Mix — Revenue by Type, Status & Quarter (Pivot Heatmap)
+
+Inspect quarterly revenue concentration across trade channels and order statuses directly from `MJ_BizApps_Orders: Order Headers`:
+
+:::mj-block
+{
+  "BlockID": "blk-doc-trade-rev-pivot",
+  "Kind": "EntityView",
+  "Title": "Order Revenue by Type, Status & Quarter (Live Pivot Heatmap)",
+  "Mode": "Live",
+  "EntityName": "MJ_BizApps_Orders: Order Headers",
+  "ViewID": "59DBD858-2A9F-454B-8D6A-AD0E1D3323DF",
+  "ViewName": "MoreCheese — Order Revenue by Type, Status & Quarter (Pivot Heatmap)",
+  "ViewTypeID": "0AA349EF-CFA3-4525-AB22-65C99DB3D674",
+  "ViewTypeName": "Pivot",
+  "ViewTypeOverride": null,
+  "EmbedDisplayMode": "live",
+  "HeightPx": 440
+}
+:::
+
 ## 2. Tariff Sensitivity & Landed-Price Waterfall Analysis
 
 ### 2.1 Landed Cost Build Across Six Flagship European AOP & North American Benchmark SKUs
@@ -89,6 +138,21 @@ Engineering trials conducted jointly by the ICF Alpine Chapter and three Newark/
 4. **Micro-Perforated Breathable Film under `ICF-STD-202`:** Transitioning pre-cut retail wedges from standard PVC overwrap to oxygen-calibrated breathable two-ply parchment film extends counter sellable life by **+6.5 days** and prevents ammonia-burn off-flavors in bloomy and washed-rind cheeses.
 
 ---
+
+### Live Category Breakdown — Total Revenue by Product Category
+
+:::mj-block
+{
+  "BlockID": "blk-doc-trade-rev-cat",
+  "Kind": "SavedQuery",
+  "Title": "Total Revenue by Product Category (Live Query)",
+  "Mode": "Live",
+  "QueryID": "4833639C-B08E-4DE8-8D40-736537600210",
+  "QueryName": "Total Revenue by Product Category",
+  "EmbedDisplayMode": "live",
+  "HeightPx": 420
+}
+:::
 
 ## 4. Policy & Commercial Recommendations
 

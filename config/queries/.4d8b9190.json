@@ -12,7 +12,27 @@
     "CacheEnabled": false,
     "SQLDialectID": "1F203987-A37B-4BC1-85B3-BA50DC33C3E0",
     "Reusable": false,
-    "IsMaterialized": false
+    "IsMaterialized": false,
+    "ViewTypeID": "@lookup:MJ: View Types.Name=Chart",
+    "DisplayState": {
+      "viewTypeConfigs": [
+        {
+          "viewTypeId": "@lookup:MJ: View Types.Name=Chart",
+          "config": {
+            "chartType": "bar",
+            "categoryField": "Segment",
+            "seriesField": "MembershipStatus",
+            "op": "count",
+            "sortBy": "value_desc",
+            "stacked": true,
+            "orientation": "vertical",
+            "showDataLabels": false,
+            "legendPosition": "bottom",
+            "valueFormat": "integer"
+          }
+        }
+      ]
+    }
   },
   "primaryKey": {
     "ID": "4D8B9190-6DAC-4E1F-BECD-CCE0272BCFE5"

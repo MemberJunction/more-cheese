@@ -1,0 +1,25 @@
+{
+  "entity": "MJ: AI Prompts",
+  "filePattern": "**/.*.json",
+  "defaults": {
+    "CategoryID": "@lookup:MJ: AI Prompt Categories.Name=MoreCheese: Workflows",
+    "TypeID": "@lookup:MJ: AI Prompt Types.Name=Chat"
+  },
+  "ignoreDirectories": [
+    "templates"
+  ],
+  "pull": {
+    "createNewFileIfNotFound": true,
+    "newFileName": ".icf-workflow-prompts.json",
+    "appendRecordsToExistingFile": true,
+    "updateExistingRecords": true,
+    "ignoreNullFields": true,
+    "ignoreVirtualFields": true,
+    "preserveFields": [
+      "TemplateText"
+    ],
+    "excludeFields": [
+      "TemplateID"
+    ]
+  }
+}
