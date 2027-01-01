@@ -1,0 +1,101 @@
+{
+  "TickNumber": 1,
+  "Cycle": "2026-12",
+  "Mailbox": "demo.user@morecheese.org",
+  "GeneratedAt": "2026-12-31T09:00:00.000Z",
+  "Messages": [
+    {
+      "ID": "loom-exec-msg-cycle-2026-12",
+      "ThreadID": "loom-exec-thread-cycle-2026-12",
+      "Folder": "Inbox",
+      "Direction": "Inbound",
+      "From": "henri.dubois.000107@lakemail.example",
+      "FromName": "Henri Dubois",
+      "To": "demo.user@morecheese.org",
+      "ToRecipients": [
+        "demo.user@morecheese.org"
+      ],
+      "CCRecipients": [
+        "i.halloway@morecheese.example"
+      ],
+      "BCCRecipients": [],
+      "Subject": "World Cheese Cup 2026 Follow-Up [Cycle 2026-12]: Henri Dubois (Fromagerie Saint-Clair) — Keynote Pavilion Amendment (ORDER-44821 & Renewal #R-904)",
+      "Body": "Hi Demo User,\n\nFollow-up from Henri Dubois (Affineur & Owner, Fromagerie Saint-Rémille / Fromagerie Saint-Clair, member ICF-000107) regarding Keynote Pavilion Amendment (ORDER-44821 & Renewal #R-904) with France Chapter ahead of World Cheese Cup 2026. Copying Ingrid Halloway so ORDER-44821 / Renewal #R-904 stay aligned.\n\nBest regards,\nHenri Dubois\nFromagerie Saint-Rémille · Fromagerie Saint-Clair",
+      "HTMLBody": "<p>Hi Demo User,</p><p>Follow-up from <strong>Henri Dubois</strong> (Affineur & Owner, Fromagerie Saint-Rémille / Fromagerie Saint-Clair, member <strong>ICF-000107</strong>) regarding <strong>Keynote Pavilion Amendment (ORDER-44821 & Renewal #R-904)</strong> with <strong>France Chapter</strong> ahead of <strong>World Cheese Cup 2026</strong>. Copying Ingrid Halloway so <strong>ORDER-44821 / Renewal #R-904</strong> stay aligned.</p><p>Best regards,<br/>Henri Dubois<br/>Fromagerie Saint-Rémille · Fromagerie Saint-Clair</p>",
+      "IsRead": false,
+      "IsArchived": false,
+      "IsStarred": false,
+      "SnoozedUntil": null,
+      "InternetMessageID": "<loom-exec-cycle-2026-12@morecheese.example>",
+      "CreatedAt": "2026-12-31T09:00:00.000Z",
+      "ReceivedAt": "2026-12-31T09:00:00.000Z"
+    }
+  ],
+  "Events": [
+    {
+      "ID": "loom-exec-evt-cycle-2026-12",
+      "SeriesID": null,
+      "ICalUID": "ical-loom-exec-evt-cycle-2026-12@morecheese.org",
+      "Subject": "ICF Check-In [Cycle 2026-12]: Henri Dubois (Fromagerie Saint-Clair) — France Chapter",
+      "Body": "Loom-scheduled session with Henri Dubois (Affineur & Owner, Fromagerie Saint-Rémille / Fromagerie Saint-Clair, ICF-000107) and Ingrid Halloway covering Keynote Pavilion Amendment (ORDER-44821 & Renewal #R-904) (ORDER-44821 / Renewal #R-904) for World Cheese Cup 2026.",
+      "StartTime": "2027-01-02T09:00:00.000Z",
+      "EndTime": "2027-01-02T09:45:00.000Z",
+      "TimeZone": "UTC",
+      "IsAllDay": false,
+      "Location": "Teams Meeting · ICF Bridge",
+      "Organizer": "i.halloway@morecheese.example",
+      "Attendees": [
+        {
+          "Email": "demo.user@morecheese.org",
+          "Name": "Demo User",
+          "Required": true,
+          "Response": "None"
+        },
+        {
+          "Email": "henri.dubois.000107@lakemail.example",
+          "Name": "Henri Dubois",
+          "Required": true,
+          "Response": "Accepted"
+        },
+        {
+          "Email": "i.halloway@morecheese.example",
+          "Name": "Ingrid Halloway",
+          "Required": true,
+          "Response": "Accepted"
+        }
+      ],
+      "IsCancelled": false,
+      "OnlineMeetingUrl": "https://meet.morecheese.example/loom-exec-evt-cycle-2026-12",
+      "ShowAs": "Busy",
+      "LastModified": "2026-12-31T09:00:00.000Z",
+      "IsRead": false
+    }
+  ],
+  "SlackMessages": [
+    {
+      "ID": "loom-exec-slk-cycle-2026-12",
+      "ChannelID": "ch-wcc-2026",
+      "ThreadTs": null,
+      "Ts": "1798707600.000001",
+      "SenderEmail": "i.halloway@morecheese.example",
+      "SenderName": "Ingrid Halloway",
+      "SenderHandle": "i.halloway",
+      "Body": "[Cycle 2026-12] Logged update with Henri Dubois (Fromagerie Saint-Clair) (ICF-000107) on Keynote Pavilion Amendment (ORDER-44821 & Renewal #R-904) [ORDER-44821 / Renewal #R-904] for World Cheese Cup 2026.",
+      "CreatedAt": "2026-12-31T09:00:00.000Z",
+      "IsRead": false
+    }
+  ],
+  "TeamsMessages": [
+    {
+      "ID": "loom-exec-tms-cycle-2026-12",
+      "ChatID": "teams-1on1-ashdown",
+      "ReplyToMessageID": null,
+      "SenderEmail": "i.halloway@morecheese.example",
+      "SenderName": "Ingrid Halloway",
+      "Body": "[Cycle 2026-12] Quick update: Henri Dubois (Fromagerie Saint-Clair) confirmed next steps on Keynote Pavilion Amendment (ORDER-44821 & Renewal #R-904) (ORDER-44821 / Renewal #R-904) with France Chapter.",
+      "BodyHTML": "<p>[Cycle 2026-12] Quick update: <strong>Henri Dubois (Fromagerie Saint-Clair)</strong> confirmed next steps on <strong>Keynote Pavilion Amendment (ORDER-44821 & Renewal #R-904)</strong> (<strong>ORDER-44821 / Renewal #R-904</strong>) with <strong>France Chapter</strong>.</p>",
+      "CreatedAt": "2026-12-31T09:00:00.000Z",
+      "IsRead": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# title: Weekly operations snapshot for week ending 2026-12-13
+# date: 2026-12-13
+# doc_type: spreadsheet
+# visibility: internal
+# org: International Cheese Federation
+# era: era-stabilization-2026
+# fiscal_year: 2026
+# week_of: 2026-12-07
+# fictional: true
+# owner_role: Membership Operations
+# tags: [weekly-snapshot, membership, orders, advocacy]
+# data_sources: [generated/orders, generated/payments, generated/advocacy-actions]
+# source: node scripts/vault-facts.mjs week 2026-12-07
+# basis: confirmed orders, membership purchases, cash captured, and advocacy actions recorded during the window 2026-12-07 to 2026-12-13.
+# caveat: complete week totals as of data ends on 2026-12-31.
+# notice: FICTIONAL DEMONSTRATION DATA - International Cheese Federation, a fictitious
+#   association created for the MemberJunction More Cheese demo. All names, figures, events,
+#   and decisions are invented.
+#
+metric_group,metric,value,unit,basis,status
+membership,current_members_at_week_end,1733,members,rolling 12 months,final
+membership,membership_purchases_total,100,purchases,booked in week,final
+membership,membership_purchases_first_time,15,purchases,booked in week,final
+membership,membership_purchases_individual,67,purchases,booked in week,final
+membership,membership_purchases_enthusiast,11,purchases,booked in week,final
+membership,membership_purchases_small_business,19,purchases,booked in week,final
+membership,membership_purchases_corporate,3,purchases,booked in week,final
+membership,membership_sales_gross,23975,usd,booked in week,final
+orders,confirmed_orders,100,orders,booked in week,final
+orders,orders_gross,25335,usd,booked in week,final
+orders,cancellations,0,orders,booked in week,final
+cash,cash_captured,25335,usd,payments in week,final
+advocacy,petition_signatures_dairy_pricing,2,actions,logged in week,final
+advocacy,letter_campaigns_dairy_pricing,1,actions,logged in week,final
