@@ -1,0 +1,42 @@
+[
+  {
+    "fields": {
+      "Name": "More Cheese: Certification Expiring",
+      "Description": "Alerts an ICF member and the membership coordinator when a member certification is approaching expiration within 30 days so renewal can be initiated before lapse.",
+      "DefaultInApp": true,
+      "DefaultEmail": true,
+      "DefaultSMS": false,
+      "AllowUserPreference": true,
+      "Icon": "fa-certificate",
+      "Color": "#D97706",
+      "AutoExpireDays": 30,
+      "Priority": 10,
+      "DefaultPriority": "Normal",
+      "DefaultNeedsAction": true,
+      "WrapInBrandKit": true
+    },
+    "primaryKey": {
+      "ID": "FD70050A-46E4-4907-809A-23DBB126D838"
+    }
+  },
+  {
+    "fields": {
+      "Name": "More Cheese: Competition Entry Judged",
+      "Description": "Notifies an ICF entrant member when judging and award scoring for their World Cheese Cup competition entry have been finalized.",
+      "DefaultInApp": true,
+      "DefaultEmail": false,
+      "DefaultSMS": false,
+      "AllowUserPreference": true,
+      "Icon": "fa-trophy",
+      "Color": "#2E7D32",
+      "AutoExpireDays": 30,
+      "Priority": 20,
+      "DefaultPriority": "Low",
+      "DefaultNeedsAction": false,
+      "WrapInBrandKit": true
+    },
+    "primaryKey": {
+      "ID": "B3794F90-54BC-4E71-AEFE-452655A0AE3B"
+    }
+  }
+]

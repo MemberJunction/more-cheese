@@ -8,7 +8,7 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc && tsc-alias -f && node scripts/copy-assets.mjs",
-    "test": "node --test ../../tests/meetings-full-stack-e2e.test.mjs"
+    "test": "node --test ../../tests/meetings-full-stack-e2e.test.mjs ../../tests/notifications-unified-inbox.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -23,6 +23,7 @@
     "@memberjunction/ai-betty-bot": "^6.3.0-edge.8",
     "@memberjunction/core": "^6.3.0-edge.8",
     "@memberjunction/global": "^6.3.0-edge.8",
+    "@memberjunction/notifications": "^6.3.0-edge.8",
     "@memberjunction/server": "^6.3.0-edge.8",
     "@memberjunction/sqlserver-dataprovider": "^6.3.0-edge.8"
   },
