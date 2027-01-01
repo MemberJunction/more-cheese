@@ -18,6 +18,10 @@
       "EnvironmentID": {
         "entity": "MJ: Environments",
         "field": "Name"
+      },
+      "OwnerUserID": {
+        "entity": "MJ: Users",
+        "field": "Email"
       }
     }
   }
