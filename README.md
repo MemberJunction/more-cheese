@@ -357,6 +357,8 @@ npm run check:claude-md
 ```
 
 > **Canonical Meeting Spine 5-Stage Contract Simulation & Parity Suite**: `npm run test:meetings` runs the DB-free 5-stage ICF discovery-call contract simulation (plus live compiled sibling parity when sibling BizApps checkouts are present) across `MJ: Scheduling Bookings` → `MJ: Calendar Event Links` / `MJ: Meetings`, `MJ_BizApps_Tasks: Meetings` (+ v7.x FK correlation & Shared-PK IS-A subtypes), `BizAppsTasksMeetingFollowUpWriter` SHA-256 `TaskLink` provenance & Private visibility guards, `ICalUIDKey`-deduped multi-mailbox `MJ_BizApps_Common: Activities`, and `tasks.party.meetings` 7-entity Record Digest security isolation. See [`docs/meetings-full-stack-e2e-showcase.md`](docs/meetings-full-stack-e2e-showcase.md).
+>
+> **Unified Inbox Notifications (`NotificationEngine`)**: `npm run test:notifications` validates the two ICF showcase notification types (`More Cheese: Certification Expiring` with `ActionCompletedAt` renewal stamping and `More Cheese: Competition Entry Judged`), server-side entity hooks, and deduplication against `MC-1`–`MC-6`. See [`docs/NOTIFICATIONS.md`](docs/NOTIFICATIONS.md).
 
 ### Managing Migrations & Schema Evolution
 

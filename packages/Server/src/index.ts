@@ -15,10 +15,10 @@
  * Pattern mirrors bizapps-common's Server bootstrap.
  */
 
-// Import the entities package to trigger @RegisterClass decorators.
-// (This app ships no custom Actions or server-side entity overrides — the
-// Actions + CoreEntitiesServer packages were dropped as empty; see mj-app.json.)
+// Import the entities package first to trigger generated @RegisterClass decorators,
+// then load server-side entity subclasses so they register at higher priority.
 import '@mj-biz-apps/more-cheese-entities';
+import './more-cheese-notification-entities.js';
 
 // Import generated GraphQL resolvers (registers them with type-graphql)
 import './generated/generated.js';
@@ -58,3 +58,5 @@ export * from './loom-inbox-appender.js';
 export * from './icf-workflows.js';
 export * from './icf-record-digests.js';
 export * from './icf-meetings-e2e.js';
+export * from './more-cheese-notifications.js';
+export * from './more-cheese-notification-entities.js';
