@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "asOf": "2026-11-30",
-  "throughMonth": "2026-11",
+  "asOf": "2026-12-31",
+  "throughMonth": "2026-12",
   "baselineAsOf": "2026-10-31",
   "generatedBy": "scripts/build-community-plan.mjs",
   "namespace": "a3f7c812-49b0-4d1e-8c6a-91d4e70b2f55",
@@ -101,7 +101,8 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "stats": {
     "communitySpaces": 9,
@@ -112,23 +113,23 @@
     "uniqueTopicSlugs": 52,
     "memberProfiles": 564,
     "uniqueProfileUsers": 417,
-    "totalPosts": 1372,
-    "rootPosts": 302,
-    "replyPosts": 1070,
-    "qaQuestionPosts": 91,
-    "qaAnswerPosts": 182,
-    "verifiedCanonAnswers": 81,
-    "acceptedAnswers": 91,
+    "totalPosts": 1379,
+    "rootPosts": 304,
+    "replyPosts": 1075,
+    "qaQuestionPosts": 92,
+    "qaAnswerPosts": 184,
+    "verifiedCanonAnswers": 82,
+    "acceptedAnswers": 92,
     "ideaPosts": 14,
     "ideaAllocations": 332,
     "casePosts": 29,
     "amaPosts": 51,
-    "artifactPosts": 26,
+    "artifactPosts": 27,
     "synthesizedThreads": 159,
-    "reactions": 3475,
-    "postTags": 899,
-    "subscriptions": 475,
-    "monthsCovered": 95,
+    "reactions": 3499,
+    "postTags": 905,
+    "subscriptions": 480,
+    "monthsCovered": 96,
     "postsByYear": {
       "2019": 124,
       "2020": 201,
@@ -137,7 +138,7 @@
       "2023": 148,
       "2024": 174,
       "2025": 212,
-      "2026": 150
+      "2026": 157
     }
   },
   "summary": {
@@ -280,6 +281,93 @@
             "acceptedCount": 0,
             "reactionsReceived": 1,
             "reputationDelta": 7
+          }
+        }
+      },
+      "2026-12": {
+        "postsAdded": 7,
+        "repliesAdded": 5,
+        "reactionsAdded": 24,
+        "postTagsAdded": 6,
+        "subscriptionsAdded": 5,
+        "topicTagPostCounts": {
+          "committee-awards-and-competition:sensory-judging-calibration": 1,
+          "committee-awards-and-competition:world-cheese-cup-rules": 1,
+          "committee-awards-and-competition:world-cheese-cup-2026": 1,
+          "committee-education:ccp-exam-prep": 1,
+          "committee-education:rennet-coagulation": 1,
+          "committee-education:acidification-ph-curves": 1
+        },
+        "memberProfileDeltas": {
+          "committee-awards-and-competition:6CB2F86E-F84E-56D4-86DD-61E8AE72362E": {
+            "profileId": "C3709C43-4A72-56C7-860B-E4DF572DCA2A",
+            "spaceKey": "committee-awards-and-competition",
+            "userEmail": "long.dang.101349@bluebarn.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 8,
+            "reputationDelta": 21
+          },
+          "committee-awards-and-competition:BF884989-DE1F-5ABD-9ACC-300A2109DA48": {
+            "profileId": "AC7EEC44-00D4-52DE-843D-598E005D86DD",
+            "spaceKey": "committee-awards-and-competition",
+            "userEmail": "maren.ravn.100604@elderfencreamery.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 2,
+            "reputationDelta": 9
+          },
+          "committee-awards-and-competition:73329B67-531C-5029-9D80-3CFEB85AB79D": {
+            "profileId": "511D2165-26CC-5CB6-91B4-BF70FB18D3F9",
+            "spaceKey": "committee-awards-and-competition",
+            "userEmail": "calvin.ferrier.101872@homestead.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 4,
+            "reputationDelta": 13
+          },
+          "committee-awards-and-competition:6F5AAFC2-B5A3-5A1D-B227-4A5B1423FC97": {
+            "profileId": "EA1EF4FD-C87B-5C74-947E-8E21A5C8070A",
+            "spaceKey": "committee-awards-and-competition",
+            "userEmail": "iris.halston.101681@postfield.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 2,
+            "reputationDelta": 9
+          },
+          "committee-education:EFF70968-7ADC-599B-9A28-8DE8863C96BC": {
+            "profileId": "8E41521F-DBF8-5FC2-B679-B766AAF2BAC2",
+            "spaceKey": "committee-education",
+            "userEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 8,
+            "reputationDelta": 21
+          },
+          "committee-education:495B7DBD-59CD-5AA3-B516-644615A44F73": {
+            "profileId": "01BDF6CF-2FFE-562E-B8A5-5C43718CBA73",
+            "spaceKey": "committee-education",
+            "userEmail": "david.hale.101368@mistlebrookfinecheese.example",
+            "postCount": 1,
+            "helpfulCount": 1,
+            "acceptedCount": 1,
+            "reactionsReceived": 1,
+            "reputationDelta": 42
+          },
+          "committee-education:7B3778A0-44E8-5791-809A-CBB0D2FD25AE": {
+            "profileId": "F1224F55-D7B0-5989-9BB8-BEEDD7654633",
+            "spaceKey": "committee-education",
+            "userEmail": "eric.marsh.101077@mailhaven.example",
+            "postCount": 1,
+            "helpfulCount": 0,
+            "acceptedCount": 0,
+            "reactionsReceived": 3,
+            "reputationDelta": 11
           }
         }
       }
@@ -85098,6 +85186,293 @@
         "LinkedRecordID": null,
         "ConversationID": null
       }
+    },
+    {
+      "key": "post:root:2026-12:wcc-sensory-calibration-playbooks:deck-world-cheese-cup-sensory-calibration-defect-lexicon-training-2026-rev-12:1372",
+      "cycle": "2026-12",
+      "forumKey": "wcc-sensory-calibration-playbooks",
+      "spaceKey": "committee-awards-and-competition",
+      "postTypeCode": "collaborative-deck",
+      "authorEmail": "long.dang.101349@bluebarn.example",
+      "createdAt": "2026-12-07T09:10:00Z",
+      "fields": {
+        "ID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "ForumID": "F897FC8A-55F0-545D-AC81-C241FBC8C015",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000010",
+        "RootPostID": null,
+        "ParentPostID": null,
+        "ReplyDepth": 0,
+        "AuthorUserID": "6CB2F86E-F84E-56D4-86DD-61E8AE72362E",
+        "AuthorPersonID": "F6C9862B-FDBF-58D8-B7E2-DA4CC32556B0",
+        "AuthorAgentID": null,
+        "Title": "Deck: World Cheese Cup Sensory Calibration & Defect Lexicon Training (2026 Rev 12)",
+        "Slug": "deck-world-cheese-cup-sensory-calibration-defect-lexicon-training-2026-rev-12-a380440b",
+        "BodyMarkdown": "Judge & steward calibration slide deck covering 100-point sensory scoring sheets, blind defect reference standards (late-blowing, slip-skin, oxidation, phage sourness), and affineur co-attribution rules.\n\n*Maintained in Sensory Scoring & Steward Playbooks (2026-12). Suggest section updates in the thread below.*",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": true,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 3,
+        "ParticipantCount": 4,
+        "ReactionScore": 8,
+        "ViewCount": 101,
+        "LastActivityAt": "2026-12-08T12:35:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-12:wcc-sensory-calibration-playbooks:deck-world-cheese-cup-sensory-calibration-defect-lexicon-training-2026-rev-12:1372:r0",
+      "cycle": "2026-12",
+      "forumKey": "wcc-sensory-calibration-playbooks",
+      "spaceKey": "committee-awards-and-competition",
+      "postTypeCode": "reply",
+      "authorEmail": "maren.ravn.100604@elderfencreamery.example",
+      "createdAt": "2026-12-07T15:41:00Z",
+      "fields": {
+        "ID": "903C3F4E-CFE0-591C-B4D2-0BD3ED87C87F",
+        "ForumID": "F897FC8A-55F0-545D-AC81-C241FBC8C015",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000002",
+        "RootPostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "ParentPostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "ReplyDepth": 1,
+        "AuthorUserID": "BF884989-DE1F-5ABD-9ACC-300A2109DA48",
+        "AuthorPersonID": "B253E680-3869-5D3B-8349-57E1D2424E02",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Reviewed section 1 of this presentation—Verified this in our make-room last week—logging temperature at both cut and drain made the trend unmistakable.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 2,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-12-07T15:41:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-12:wcc-sensory-calibration-playbooks:deck-world-cheese-cup-sensory-calibration-defect-lexicon-training-2026-rev-12:1372:r1",
+      "cycle": "2026-12",
+      "forumKey": "wcc-sensory-calibration-playbooks",
+      "spaceKey": "committee-awards-and-competition",
+      "postTypeCode": "reply",
+      "authorEmail": "calvin.ferrier.101872@homestead.example",
+      "createdAt": "2026-12-08T03:15:00Z",
+      "fields": {
+        "ID": "1579439F-0B3C-576B-90C1-72DC21A64923",
+        "ForumID": "F897FC8A-55F0-545D-AC81-C241FBC8C015",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000002",
+        "RootPostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "ParentPostID": "903C3F4E-CFE0-591C-B4D2-0BD3ED87C87F",
+        "ReplyDepth": 2,
+        "AuthorUserID": "73329B67-531C-5029-9D80-3CFEB85AB79D",
+        "AuthorPersonID": "15B3FB99-3484-5847-94C8-1FFF8C578C91",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Reviewed section 2 of this presentation—Great data point. We adjusted our evening cave dampers by 4% RH and saw immediate improvement in rind suppleness.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 4,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-12-08T03:15:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-12:wcc-sensory-calibration-playbooks:deck-world-cheese-cup-sensory-calibration-defect-lexicon-training-2026-rev-12:1372:r2",
+      "cycle": "2026-12",
+      "forumKey": "wcc-sensory-calibration-playbooks",
+      "spaceKey": "committee-awards-and-competition",
+      "postTypeCode": "comment",
+      "authorEmail": "iris.halston.101681@postfield.example",
+      "createdAt": "2026-12-08T12:35:00Z",
+      "fields": {
+        "ID": "D29FEDB7-49A1-50DC-867B-0A546D9C4C93",
+        "ForumID": "F897FC8A-55F0-545D-AC81-C241FBC8C015",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000003",
+        "RootPostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "ParentPostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "ReplyDepth": 1,
+        "AuthorUserID": "6F5AAFC2-B5A3-5A1D-B227-4A5B1423FC97",
+        "AuthorPersonID": "8F7D513E-220F-5D68-A329-2A9C1021F6CC",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Reviewed section 3 of this presentation—Agree with the approach above; happy to compare batch numbers at the next regional meetup.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 2,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-12-08T12:35:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-12:edu-ccp-study-qa:ccp-exam-prep-distinguishing-enzymatic-vs-acid-coagulation-and-whey-mineral-loss-2026-12-batch-c:1376",
+      "cycle": "2026-12",
+      "forumKey": "edu-ccp-study-qa",
+      "spaceKey": "committee-education",
+      "postTypeCode": "question",
+      "authorEmail": "karen.diallo.102051@quillbrookdairyinstitute.example",
+      "createdAt": "2026-12-11T12:55:00Z",
+      "fields": {
+        "ID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "ForumID": "6DFBD53A-1253-515B-8A2F-CF872C8E9C93",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000004",
+        "RootPostID": null,
+        "ParentPostID": null,
+        "ReplyDepth": 0,
+        "AuthorUserID": "EFF70968-7ADC-599B-9A28-8DE8863C96BC",
+        "AuthorPersonID": "DBE0287D-6ABA-59B0-A251-C6F2B6049265",
+        "AuthorAgentID": null,
+        "Title": "CCP Exam Prep: Distinguishing enzymatic vs. acid coagulation and whey mineral loss (2026-12 batch check)",
+        "Slug": "ccp-exam-prep-distinguishing-enzymatic-vs-acid-coagulation-and-whey-mineral-loss-2026-12-batch-c-fbcf84b4",
+        "BodyMarkdown": "On the Certified Cheese Professional (CCP) practice domain, questions frequently contrast rennet-coagulated vs. direct-acid/lactic curds in calcium retention and meltability. What is the crispest rule-of-thumb for the exam?\n\n*Context: Cost stabilization, next-generation succession, raw-milk aging rule modernization, lot-level traceability, and Madison 2026 conference. (2026-12).*",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Answered",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 2,
+        "ParticipantCount": 3,
+        "ReactionScore": 8,
+        "ViewCount": 99,
+        "LastActivityAt": "2026-12-11T18:42:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-12:edu-ccp-study-qa:ccp-exam-prep-distinguishing-enzymatic-vs-acid-coagulation-and-whey-mineral-loss-2026-12-batch-c:1376:r0",
+      "cycle": "2026-12",
+      "forumKey": "edu-ccp-study-qa",
+      "spaceKey": "committee-education",
+      "postTypeCode": "answer",
+      "authorEmail": "david.hale.101368@mistlebrookfinecheese.example",
+      "createdAt": "2026-12-11T14:20:00Z",
+      "fields": {
+        "ID": "BE31A31F-7DF0-5644-B324-F4F01196AD9F",
+        "ForumID": "6DFBD53A-1253-515B-8A2F-CF872C8E9C93",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000005",
+        "RootPostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "ParentPostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "ReplyDepth": 1,
+        "AuthorUserID": "495B7DBD-59CD-5AA3-B516-644615A44F73",
+        "AuthorPersonID": "05C8361C-A865-5308-B6B4-5894F9C71535",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Remember **pH at drain determines bound calcium**:\n1. **Rennet-dominant curds** drained high (pH 6.1–6.4, e.g., Alpine, Gouda, Cheddar) retain colloidal calcium phosphate inside the casein micelle network, yielding **elastic, meltable paste** when heated.\n2. **Lactic/acid-set curds** (e.g., fresh chèvre, Valencay) acidify down near the isoelectric point (**pH 4.6**) *before* draining, solubilizing calcium into the whey—producing **chalky/crumbly, non-melting paste**.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 1,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-12-11T14:20:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
+    },
+    {
+      "key": "post:root:2026-12:edu-ccp-study-qa:ccp-exam-prep-distinguishing-enzymatic-vs-acid-coagulation-and-whey-mineral-loss-2026-12-batch-c:1376:r1",
+      "cycle": "2026-12",
+      "forumKey": "edu-ccp-study-qa",
+      "spaceKey": "committee-education",
+      "postTypeCode": "answer",
+      "authorEmail": "eric.marsh.101077@mailhaven.example",
+      "createdAt": "2026-12-11T18:42:00Z",
+      "fields": {
+        "ID": "0FD64E7D-5CEE-52F7-98C4-AA8A393AC6EE",
+        "ForumID": "6DFBD53A-1253-515B-8A2F-CF872C8E9C93",
+        "PostTypeID": "C8A17200-4E12-4B8F-9A10-100000000005",
+        "RootPostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "ParentPostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "ReplyDepth": 1,
+        "AuthorUserID": "7B3778A0-44E8-5791-809A-CBB0D2FD25AE",
+        "AuthorPersonID": "D6115D11-B9EC-5280-A5D4-A408527454F8",
+        "AuthorAgentID": null,
+        "Title": null,
+        "Slug": null,
+        "BodyMarkdown": "Adding a field note from our education vat runs: verify calibrated thermometer/pH probe buffers weekly when testing this parameter.",
+        "SummaryMarkdown": null,
+        "SummaryGeneratedAt": null,
+        "SummaryReplyWatermark": 0,
+        "VisibilityBand": "Shared",
+        "Status": "Published",
+        "IsPinned": false,
+        "IsLocked": false,
+        "IsFeatured": false,
+        "ReplyCount": 0,
+        "ParticipantCount": 1,
+        "ReactionScore": 3,
+        "ViewCount": 0,
+        "LastActivityAt": "2026-12-11T18:42:00Z",
+        "PromotedToSpaceID": null,
+        "LinkedTaskID": null,
+        "LinkedEntityID": null,
+        "LinkedRecordID": null,
+        "ConversationID": null
+      }
     }
   ],
   "questionPosts": [
@@ -86191,6 +86566,18 @@
         "BountyPoints": 0,
         "ResolvedAt": "2026-11-14T19:52:00Z",
         "DeflectionCount": 13
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "forumKey": "edu-ccp-study-qa",
+      "fields": {
+        "ID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "AcceptedAnswerPostID": "BE31A31F-7DF0-5644-B324-F4F01196AD9F",
+        "AICanonAnswerPostID": "BE31A31F-7DF0-5644-B324-F4F01196AD9F",
+        "BountyPoints": 0,
+        "ResolvedAt": "2026-12-11T17:20:00Z",
+        "DeflectionCount": 5
       }
     }
   ],
@@ -89285,6 +89672,40 @@
         "VerifiedAt": null,
         "AIEpistemicStatus": "Novel Insight",
         "AIConfidenceScore": 0.843,
+        "AIRationaleMarkdown": "Corroborating operational peer observation.",
+        "FreshnessReviewDueAt": null
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "forumKey": "edu-ccp-study-qa",
+      "verifiedByEmail": "ashley.ackerley.100143@quillpost.example",
+      "fields": {
+        "ID": "BE31A31F-7DF0-5644-B324-F4F01196AD9F",
+        "QuestionPostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "IsAcceptedByAuthor": true,
+        "IsVerifiedByModerator": true,
+        "VerifiedByUserID": "928DEEEC-BD1B-520C-8FAF-B536818301DA",
+        "VerifiedAt": "2026-12-11T17:20:00Z",
+        "AIEpistemicStatus": "Canon Verified",
+        "AIConfidenceScore": 0.886,
+        "AIRationaleMarkdown": "Directly matches ICF CCP Study Domain 2 (Cheese Science & Milk Chemistry).",
+        "FreshnessReviewDueAt": "2027-12-11T00:00:00Z"
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "forumKey": "edu-ccp-study-qa",
+      "verifiedByEmail": null,
+      "fields": {
+        "ID": "0FD64E7D-5CEE-52F7-98C4-AA8A393AC6EE",
+        "QuestionPostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "IsAcceptedByAuthor": false,
+        "IsVerifiedByModerator": false,
+        "VerifiedByUserID": null,
+        "VerifiedAt": null,
+        "AIEpistemicStatus": "Novel Insight",
+        "AIConfidenceScore": 0.764,
         "AIRationaleMarkdown": "Corroborating operational peer observation.",
         "FreshnessReviewDueAt": null
       }
@@ -95751,6 +96172,23 @@
         "PinnedArtifactVersionID": "FA8E27B8-15FF-5A7A-BAB5-EE08BF2C9BD0",
         "SpaceItemID": "F3524D79-84F1-5989-83D4-6AED615C5686",
         "ArtifactModality": "Document",
+        "CollaborationMode": "Suggest",
+        "ShowInlinePreview": true
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "forumKey": "wcc-sensory-calibration-playbooks",
+      "spaceKey": "committee-awards-and-competition",
+      "artifactName": "Deck: World Cheese Cup Sensory Calibration & Defect Lexicon Training (2026 Rev 12)",
+      "artifactType": "Presentation",
+      "artifactContent": "Judge & steward calibration slide deck covering 100-point sensory scoring sheets, blind defect reference standards (late-blowing, slip-skin, oxidation, phage sourness), and affineur co-attribution rules.\n\n*Maintained in Sensory Scoring & Steward Playbooks (2026-12). Suggest section updates in the thread below.*",
+      "fields": {
+        "ID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "ArtifactID": "1E4475FF-34F5-58C1-B978-355DDE079E82",
+        "PinnedArtifactVersionID": "804E24B5-B582-5B5F-8040-33B3682870E7",
+        "SpaceItemID": "C0BF85F9-E8F0-5BC2-8631-92D5F49955E9",
+        "ArtifactModality": "Presentation",
         "CollaborationMode": "Suggest",
         "ShowInlinePreview": true
       }
@@ -105643,6 +106081,72 @@
         "ID": "188E81DC-D7FF-57AC-855B-B40662B13F29",
         "PostID": "041EA8DD-89A5-5BB0-8F56-E40482CAC182",
         "TopicTagID": "056D05F3-5F6A-52AB-A41D-72BE3A7CB007",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "spaceKey": "committee-awards-and-competition",
+      "tagSlug": "sensory-judging-calibration",
+      "fields": {
+        "ID": "AF870D95-457B-5498-B29B-C787990431AF",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "TopicTagID": "BA06CA3B-180D-5C69-8F04-6160F1BC38C7",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "spaceKey": "committee-awards-and-competition",
+      "tagSlug": "world-cheese-cup-rules",
+      "fields": {
+        "ID": "D858B59B-1A19-569D-AEDE-CA2580DA8B64",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "TopicTagID": "0B8A5AB8-C53E-5B5E-9FC6-BC045A9A7936",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "spaceKey": "committee-awards-and-competition",
+      "tagSlug": "world-cheese-cup-2026",
+      "fields": {
+        "ID": "FFBAD37D-8094-5FF6-9B8F-575C4DE42016",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "TopicTagID": "BEAC92AA-74A4-5F4B-BC06-C0BC7D87444E",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "spaceKey": "committee-education",
+      "tagSlug": "ccp-exam-prep",
+      "fields": {
+        "ID": "1AFC2B73-12B4-54D0-B2CF-63786004D395",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "TopicTagID": "E536E0DD-E135-58CB-BBD3-3C647B8EF73B",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "spaceKey": "committee-education",
+      "tagSlug": "rennet-coagulation",
+      "fields": {
+        "ID": "B5E9402D-5AE7-5510-8FD6-A00D6A275634",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "TopicTagID": "4BC76572-3047-5323-BAB8-9CFC22143CD9",
+        "AssignedByAI": false
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "spaceKey": "committee-education",
+      "tagSlug": "acidification-ph-curves",
+      "fields": {
+        "ID": "BB10ACC6-2450-53D0-9283-D3FA45EF3088",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "TopicTagID": "3E35A1AA-56A2-5012-A3F9-672B25DAA98E",
         "AssignedByAI": false
       }
     }
@@ -147347,6 +147851,294 @@
         "ReactionKind": "Curious",
         "Weight": 1
       }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "lucy.farrow.100560@bluebarn.example",
+      "createdAt": "2026-12-07T21:06:00Z",
+      "fields": {
+        "ID": "60726B86-E06A-59C0-8633-4DD5C9FB5E16",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "UserID": "1DC96CFF-DE91-5D45-9B96-CB387D2146A1",
+        "ReactionKind": "Upvote",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "maren.ravn.100604@elderfencreamery.example",
+      "createdAt": "2026-12-08T15:37:00Z",
+      "fields": {
+        "ID": "726CD948-53FC-52ED-BBC2-9033879A11F6",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "UserID": "BF884989-DE1F-5ABD-9ACC-300A2109DA48",
+        "ReactionKind": "Helpful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "grace.sutton.101234@postfield.example",
+      "createdAt": "2026-12-08T05:27:00Z",
+      "fields": {
+        "ID": "02244BE6-B824-5750-BF03-358C48D19909",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "UserID": "B24D83EC-C5BD-50E5-A537-F10FADF2B8BB",
+        "ReactionKind": "Insightful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "calvin.ferrier.101872@homestead.example",
+      "createdAt": "2026-12-10T00:52:00Z",
+      "fields": {
+        "ID": "D78B875C-96B0-50A3-BBD2-34BF441FB4DD",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "UserID": "73329B67-531C-5029-9D80-3CFEB85AB79D",
+        "ReactionKind": "Helpful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "calvin.ferrier.101872@homestead.example",
+      "createdAt": "2026-12-08T08:19:00Z",
+      "fields": {
+        "ID": "54AAD7E7-9AE7-5EA6-93AE-D4763132B135",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "UserID": "73329B67-531C-5029-9D80-3CFEB85AB79D",
+        "ReactionKind": "Upvote",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "maren.ravn.100604@elderfencreamery.example",
+      "createdAt": "2026-12-07T17:41:00Z",
+      "fields": {
+        "ID": "2FD8E173-AA17-5CDD-B814-24E76745BE45",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "UserID": "BF884989-DE1F-5ABD-9ACC-300A2109DA48",
+        "ReactionKind": "Celebrate",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "rosaria.iannone.101983@mailhaven.example",
+      "createdAt": "2026-12-08T17:48:00Z",
+      "fields": {
+        "ID": "0E31BDF5-2BF1-5BE3-8D8C-5CA5731A7EE6",
+        "PostID": "A380440B-6B15-5D12-8FFE-2FBC16CC4F09",
+        "UserID": "0FBE57BB-B2F3-592D-A47C-01561526F675",
+        "ReactionKind": "Agree",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "rosaria.iannone.101983@mailhaven.example",
+      "createdAt": "2026-12-09T03:52:00Z",
+      "fields": {
+        "ID": "B18D2096-1CBC-59F1-B337-5CF3BC29286F",
+        "PostID": "903C3F4E-CFE0-591C-B4D2-0BD3ED87C87F",
+        "UserID": "0FBE57BB-B2F3-592D-A47C-01561526F675",
+        "ReactionKind": "Curious",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "long.dang.101349@bluebarn.example",
+      "createdAt": "2026-12-09T01:02:00Z",
+      "fields": {
+        "ID": "245BD69C-4830-50C8-9475-EC30DD3B059C",
+        "PostID": "903C3F4E-CFE0-591C-B4D2-0BD3ED87C87F",
+        "UserID": "6CB2F86E-F84E-56D4-86DD-61E8AE72362E",
+        "ReactionKind": "Curious",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "iris.halston.101681@postfield.example",
+      "createdAt": "2026-12-11T00:20:00Z",
+      "fields": {
+        "ID": "67E4C7AC-8C97-5FF0-A819-E07EE69D6B3F",
+        "PostID": "1579439F-0B3C-576B-90C1-72DC21A64923",
+        "UserID": "6F5AAFC2-B5A3-5A1D-B227-4A5B1423FC97",
+        "ReactionKind": "Insightful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "long.dang.101349@bluebarn.example",
+      "createdAt": "2026-12-09T07:53:00Z",
+      "fields": {
+        "ID": "4ADD10FE-063C-5552-99E3-C1ADDF075098",
+        "PostID": "1579439F-0B3C-576B-90C1-72DC21A64923",
+        "UserID": "6CB2F86E-F84E-56D4-86DD-61E8AE72362E",
+        "ReactionKind": "Upvote",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "maren.ravn.100604@elderfencreamery.example",
+      "createdAt": "2026-12-09T12:44:00Z",
+      "fields": {
+        "ID": "53A6C70D-A7B4-5C62-AA1A-753C0C04BB11",
+        "PostID": "1579439F-0B3C-576B-90C1-72DC21A64923",
+        "UserID": "BF884989-DE1F-5ABD-9ACC-300A2109DA48",
+        "ReactionKind": "Celebrate",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "long.dang.101349@bluebarn.example",
+      "createdAt": "2026-12-09T19:55:00Z",
+      "fields": {
+        "ID": "14C6380C-C1DD-5A5F-A40F-A4439B855307",
+        "PostID": "D29FEDB7-49A1-50DC-867B-0A546D9C4C93",
+        "UserID": "6CB2F86E-F84E-56D4-86DD-61E8AE72362E",
+        "ReactionKind": "Helpful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "hector.guerrero.100463@emberleafinecheese.example",
+      "createdAt": "2026-12-10T14:58:00Z",
+      "fields": {
+        "ID": "4A09ACC9-C474-564F-B8FD-A46A2260A9ED",
+        "PostID": "D29FEDB7-49A1-50DC-867B-0A546D9C4C93",
+        "UserID": "DB8997D7-626A-5FC5-8CBC-654F88823EC8",
+        "ReactionKind": "Upvote",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "ishita.kaur.100472@cindervalefinecheese.example",
+      "createdAt": "2026-12-12T20:18:00Z",
+      "fields": {
+        "ID": "F05A3F81-235E-532F-B8FE-72171CD81675",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "UserID": "0B9E6423-74FE-5F65-8791-36EAA1AEBA03",
+        "ReactionKind": "Helpful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "camila.peixotoesposito.102115@mailhaven.example",
+      "createdAt": "2026-12-14T09:52:00Z",
+      "fields": {
+        "ID": "183A953E-A899-5DE5-AB21-0CDEFBC87D7E",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "UserID": "F0D02F20-CC93-58FF-84F7-70D1A4D9CBAB",
+        "ReactionKind": "Upvote",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "ravi.dutta.100595@lakemail.example",
+      "createdAt": "2026-12-12T16:31:00Z",
+      "fields": {
+        "ID": "40C75134-302A-55A0-9C72-3A505B9C3612",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "UserID": "A45890E4-6830-5DB2-A95D-5D57500F2B07",
+        "ReactionKind": "Helpful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "cole.ortega.100521@aspenholtcheeseco.example",
+      "createdAt": "2026-12-12T13:34:00Z",
+      "fields": {
+        "ID": "450AF73E-7A72-55A8-93E2-640A77F65E1B",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "UserID": "EBE61CF9-5E20-546F-BF06-D529307DFEAD",
+        "ReactionKind": "Agree",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "cole.ortega.100521@aspenholtcheeseco.example",
+      "createdAt": "2026-12-13T12:51:00Z",
+      "fields": {
+        "ID": "548760FB-03A2-5C62-BB38-BCFEA42F94F9",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "UserID": "EBE61CF9-5E20-546F-BF06-D529307DFEAD",
+        "ReactionKind": "Upvote",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "david.hale.101368@mistlebrookfinecheese.example",
+      "createdAt": "2026-12-14T06:33:00Z",
+      "fields": {
+        "ID": "0543E430-5714-5B59-886B-C58ACED43470",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "UserID": "495B7DBD-59CD-5AA3-B516-644615A44F73",
+        "ReactionKind": "Insightful",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "ishita.kaur.100472@cindervalefinecheese.example",
+      "createdAt": "2026-12-13T16:20:00Z",
+      "fields": {
+        "ID": "342B18E8-A149-56DF-9ACA-5E5D893BDBE4",
+        "PostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "UserID": "0B9E6423-74FE-5F65-8791-36EAA1AEBA03",
+        "ReactionKind": "Insightful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "camila.peixotoesposito.102115@mailhaven.example",
+      "createdAt": "2026-12-12T04:15:00Z",
+      "fields": {
+        "ID": "5428E736-4075-5575-8EBF-4A52A0FEB9C9",
+        "PostID": "BE31A31F-7DF0-5644-B324-F4F01196AD9F",
+        "UserID": "F0D02F20-CC93-58FF-84F7-70D1A4D9CBAB",
+        "ReactionKind": "Helpful",
+        "Weight": 1
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "ravi.dutta.100595@lakemail.example",
+      "createdAt": "2026-12-13T19:04:00Z",
+      "fields": {
+        "ID": "D2F2752F-5219-5E7F-B494-B8DC29B3746E",
+        "PostID": "0FD64E7D-5CEE-52F7-98C4-AA8A393AC6EE",
+        "UserID": "A45890E4-6830-5DB2-A95D-5D57500F2B07",
+        "ReactionKind": "Upvote",
+        "Weight": 1.25
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "david.hale.101368@mistlebrookfinecheese.example",
+      "createdAt": "2026-12-13T13:55:00Z",
+      "fields": {
+        "ID": "B6C825FF-E2C9-5CEE-880D-9D7F007EB637",
+        "PostID": "0FD64E7D-5CEE-52F7-98C4-AA8A393AC6EE",
+        "UserID": "495B7DBD-59CD-5AA3-B516-644615A44F73",
+        "ReactionKind": "Curious",
+        "Weight": 1.25
+      }
     }
   ],
   "subscriptions": [
@@ -153523,6 +154315,71 @@
         "RootPostID": null,
         "TopicTagID": "FB34CB5E-29BE-5744-865F-1B40D8343B9D",
         "DeliveryLevel": "Every Post"
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "ravi.dutta.100595@lakemail.example",
+      "createdAt": "2026-12-11T12:30:00Z",
+      "fields": {
+        "ID": "1BF7A1AD-D311-500F-AC2E-40BCA6AFF573",
+        "UserID": "A45890E4-6830-5DB2-A95D-5D57500F2B07",
+        "ForumID": null,
+        "RootPostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "TopicTagID": null,
+        "DeliveryLevel": "Digest Only"
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "jamie.fuller.000113@postfield.example",
+      "createdAt": "2026-12-15T13:30:00Z",
+      "fields": {
+        "ID": "C2A62412-2DA7-5B6A-B041-269738FF0E6C",
+        "UserID": "C3A6EF13-BEDE-5827-8E24-E4B266C790A5",
+        "ForumID": null,
+        "RootPostID": null,
+        "TopicTagID": "997F68D7-07D8-5C12-B235-38195C965F97",
+        "DeliveryLevel": "Digest Only"
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "linda.colton.102411@birchmoorcheese.example",
+      "createdAt": "2026-12-23T15:30:00Z",
+      "fields": {
+        "ID": "D5A89F03-FA6C-575B-A9EF-CD1E8DD6E7A8",
+        "UserID": "D78F18E3-6182-5A54-9D2B-F4124A969C44",
+        "ForumID": "D8288A2E-2BB6-5AE7-9349-0E34B94837C2",
+        "RootPostID": null,
+        "TopicTagID": null,
+        "DeliveryLevel": "Digest Only"
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "david.hale.101368@mistlebrookfinecheese.example",
+      "createdAt": "2026-12-27T16:30:00Z",
+      "fields": {
+        "ID": "588C5DA0-33FB-5594-BDD4-61B847C4D00A",
+        "UserID": "495B7DBD-59CD-5AA3-B516-644615A44F73",
+        "ForumID": null,
+        "RootPostID": "FBCF84B4-1F49-52E2-9635-4DE611C5573A",
+        "TopicTagID": null,
+        "DeliveryLevel": "Digest Only"
+      }
+    },
+    {
+      "cycle": "2026-12",
+      "userEmail": "lea.chevalier.100105@beauchampfarmstead.example",
+      "createdAt": "2026-12-10T10:30:00Z",
+      "fields": {
+        "ID": "7DFBE24A-25A9-578A-9790-65BD4A59C9A9",
+        "UserID": "45BF3390-1C4D-59A8-B7B0-F73FD2DC4678",
+        "ForumID": "B4889AEF-59C4-5F1C-AEFD-1939007A5A48",
+        "RootPostID": null,
+        "TopicTagID": null,
+        "DeliveryLevel": "First Post Only"
       }
     }
   ]

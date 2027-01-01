@@ -1,0 +1,1784 @@
+{
+  "segments": [
+    {
+      "window": {
+        "from": "2026-12-01",
+        "asOf": "2026-12-31"
+      },
+      "summary": "In December 2026, the ICF welcomed 75 new members (46 Individual, 15 Enthusiast, 11 SmallBusiness, and 3 Corporate), closely tracking last year's year-end onboarding volume as makers and mongers tapped 2027 milk-budgeting guides, year-end cave inventory tools, credential renewal calendars, and federal standards-of-identity briefings. During the federation's peak annual renewal cycle of 915 due members, 809 renewed for an 88.4% retention rate matching the December 2025 baseline, highlighted by six upgrades to SmallBusiness and three cooperative or multi-site expansions to Corporate alongside two cost-control downgrades to Individual. Meanwhile, 106 zero-engagement members lapsed and 10 late-month invoices remained unpaid over the year-end holiday close. With no paid workshops or conferences scheduled in December, event registrations paused while members managed quieter-than-record holiday cheese counters and submitted specialty cheese pricing documentation.",
+      "joins": [
+        {
+          "key": "j1",
+          "firstName": "Garrett",
+          "lastName": "Vandenberg",
+          "gender": "Male",
+          "title": "VP of Operations",
+          "segment": "Producer",
+          "tier": "Corporate",
+          "city": "Madison",
+          "country": "US",
+          "addressLine1": "1420 East Washington Avenue",
+          "postalCode": "53703",
+          "date": "2026-12-02",
+          "journal": true,
+          "organization": "Briarholt Cheese Co.",
+          "why": "Joined at Corporate tier to align multi-plant quality teams after federal dairy standards of identity revocation briefings."
+        },
+        {
+          "key": "j2",
+          "firstName": "Mathilde",
+          "lastName": "Chauveau",
+          "gender": "Female",
+          "title": "Directrice Générale",
+          "segment": "Producer",
+          "tier": "Corporate",
+          "city": "Poligny",
+          "country": "FR",
+          "addressLine1": "18 Rue Travot",
+          "postalCode": "39800",
+          "date": "2026-12-10",
+          "journal": true,
+          "organization": "Fromagerie Saint-Rémille",
+          "why": "Expanded cooperative representation for 2027 transatlantic traceability and raw-milk aging advocacy."
+        },
+        {
+          "key": "j3",
+          "firstName": "Lachlan",
+          "lastName": "McAllister",
+          "gender": "Male",
+          "title": "Director of Supply Chain",
+          "segment": "Producer",
+          "tier": "Corporate",
+          "city": "Bega",
+          "country": "AU",
+          "addressLine1": "84 Carp Street",
+          "postalCode": "2550",
+          "date": "2026-12-18",
+          "journal": true,
+          "organization": "Elderfen Creamery",
+          "why": "Enrolled leadership team using year-end budget for export compliance and specialty pricing benchmarks."
+        },
+        {
+          "key": "j4",
+          "firstName": "Meredith",
+          "lastName": "Callahan",
+          "gender": "Female",
+          "title": "Co-Owner & Head Cheesemaker",
+          "segment": "Producer",
+          "tier": "SmallBusiness",
+          "city": "Burlington",
+          "country": "US",
+          "addressLine1": "215 Pine Street",
+          "postalCode": "05401",
+          "date": "2026-12-01",
+          "journal": true,
+          "organization": "Bent Willow Creamery",
+          "why": "Signed up creamery staff ahead of the December 6 lot-code traceability comment deadline."
+        },
+        {
+          "key": "j5",
+          "firstName": "Trevor",
+          "lastName": "Hargrove",
+          "gender": "Male",
+          "title": "Freight & Cold-Chain Manager",
+          "segment": "Producer",
+          "tier": "SmallBusiness",
+          "city": "Lancaster",
+          "country": "US",
+          "addressLine1": "312 North Queen Street",
+          "postalCode": "17603",
+          "date": "2026-12-03",
+          "journal": false,
+          "organization": "Stonewick Cheese Co.",
+          "why": "Joined after reading the mid-Atlantic freight-per-pound member spotlight to overhaul 2027 shipping rates."
+        },
+        {
+          "key": "j6",
+          "firstName": "Nadine",
+          "lastName": "Boulanger",
+          "gender": "Female",
+          "title": "Maître Fromager",
+          "segment": "Producer",
+          "tier": "SmallBusiness",
+          "city": "Saint-Hyacinthe",
+          "country": "CA",
+          "addressLine1": "1650 Rue Girouard Ouest",
+          "postalCode": "J2S 2Z8",
+          "date": "2026-12-05",
+          "journal": true,
+          "organization": "Pippinvale Creamery Cooperative",
+          "why": "Added production leads for year-end cave inventory and 2027 credentialing planning."
+        },
+        {
+          "key": "j7",
+          "firstName": "Gavin",
+          "lastName": "Stoddard",
+          "gender": "Male",
+          "title": "General Manager",
+          "segment": "Retailer",
+          "tier": "SmallBusiness",
+          "city": "Petaluma",
+          "country": "US",
+          "addressLine1": "128 Kentucky Street",
+          "postalCode": "94952",
+          "date": "2026-12-08",
+          "journal": false,
+          "organization": "The Cave Door",
+          "why": "Enrolled shop management to map out 2027 Certified Cheesemonger renewals for counter staff."
+        },
+        {
+          "key": "j8",
+          "firstName": "Klara",
+          "lastName": "Weinberger",
+          "gender": "Female",
+          "title": "Betriebsleiterin",
+          "segment": "Producer",
+          "tier": "SmallBusiness",
+          "city": "Allgäu",
+          "country": "DE",
+          "addressLine1": "Alpenstraße 27",
+          "postalCode": "87561",
+          "date": "2026-12-11",
+          "journal": true,
+          "organization": "Harrowfen Creamery Cooperative",
+          "why": "Joined to participate in ICF washed-rind and Alpine specialty cheese pricing documentation."
+        },
+        {
+          "key": "j9",
+          "firstName": "Daisuke",
+          "lastName": "Morimoto",
+          "gender": "Male",
+          "title": "Managing Director",
+          "segment": "Retailer",
+          "tier": "SmallBusiness",
+          "city": "Hokkaido",
+          "country": "JP",
+          "addressLine1": "4-2 Kita 5 Jonishi, Chuo-ku",
+          "postalCode": "060-0005",
+          "date": "2026-12-14",
+          "journal": true,
+          "organization": "The Paraffin Wheel",
+          "why": "Brought retail buyers onto a shared account for import sourcing and sensory training in 2027."
+        },
+        {
+          "key": "j10",
+          "firstName": "Bridget",
+          "lastName": "Kavanagh",
+          "gender": "Female",
+          "title": "Operations Partner",
+          "segment": "Producer",
+          "tier": "SmallBusiness",
+          "city": "Cork",
+          "country": "IE",
+          "addressLine1": "41 MacCurtain Street",
+          "postalCode": "T23 K2V6",
+          "date": "2026-12-16",
+          "journal": false,
+          "organization": "Kilnbrook Cheese Co.",
+          "why": "Joined during farmstead succession planning to train next-generation cave managers."
+        },
+        {
+          "key": "j11",
+          "firstName": "Caleb",
+          "lastName": "Whitmore",
+          "gender": "Male",
+          "title": "Sales & Technical Director",
+          "segment": "Supplier",
+          "tier": "SmallBusiness",
+          "city": "Chicago",
+          "country": "US",
+          "addressLine1": "940 West Fulton Market",
+          "postalCode": "60607",
+          "date": "2026-12-19",
+          "journal": false,
+          "organization": "Curdsmith Equipment",
+          "why": "Registered equipment engineers ahead of Q1 creamery expansion projects."
+        },
+        {
+          "key": "j12",
+          "firstName": "Izaskun",
+          "lastName": "Zubizarreta",
+          "gender": "Female",
+          "title": "Directora de Quesería",
+          "segment": "Producer",
+          "tier": "SmallBusiness",
+          "city": "Idiazabal",
+          "country": "ES",
+          "addressLine1": "Kale Nagusia 14",
+          "postalCode": "20213",
+          "date": "2026-12-21",
+          "journal": true,
+          "organization": "Pellegrini Farmstead",
+          "why": "Joined for raw-milk aging rule updates and European export networking."
+        },
+        {
+          "key": "j13",
+          "firstName": "Fergus",
+          "lastName": "MacGillivray",
+          "gender": "Male",
+          "title": "Head of Cheese Production",
+          "segment": "Producer",
+          "tier": "SmallBusiness",
+          "city": "Oamaru",
+          "country": "NZ",
+          "addressLine1": "19 Tyne Street",
+          "postalCode": "9400",
+          "date": "2026-12-23",
+          "journal": false,
+          "organization": "Plumgate Creamery",
+          "why": "Used year-end training budget to enroll vat room supervisors for 2027 workshops."
+        },
+        {
+          "key": "j14",
+          "firstName": "Whitney",
+          "lastName": "Sorenson",
+          "gender": "Female",
+          "title": "Finance & Operations Lead",
+          "segment": "Producer",
+          "tier": "SmallBusiness",
+          "city": "Green Bay",
+          "country": "US",
+          "addressLine1": "518 South Broadway",
+          "postalCode": "54303",
+          "date": "2026-12-28",
+          "journal": true,
+          "organization": "Fallowfen Cheese Co.",
+          "why": "Joined after the three-number milk budget spotlight to benchmark Q1 Class III milk costs."
+        },
+        {
+          "key": "j15",
+          "firstName": "Colin",
+          "lastName": "MacPherson",
+          "gender": "Male",
+          "title": "Cave Manager",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Point Reyes Station",
+          "country": "US",
+          "addressLine1": "11401 State Route 1",
+          "postalCode": "94956",
+          "date": "2026-12-01",
+          "journal": true,
+          "organization": "Bellows & Brine Creamery",
+          "why": "Joined to adopt the federation's year-end cave count template."
+        },
+        {
+          "key": "j16",
+          "firstName": "Solenne",
+          "lastName": "Chambon",
+          "gender": "Female",
+          "title": "Affineuse",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Annecy",
+          "country": "FR",
+          "addressLine1": "9 Rue Filaterie",
+          "postalCode": "74000",
+          "date": "2026-12-02",
+          "journal": false,
+          "organization": "Cindervale Creamery Cooperative",
+          "why": "Joined for Alpine affinage peer forums and 2027 credentialing."
+        },
+        {
+          "key": "j17",
+          "firstName": "Devin",
+          "lastName": "Osterhout",
+          "gender": "Non-binary",
+          "title": "Lead Cheesemonger",
+          "segment": "Retailer",
+          "tier": "Individual",
+          "city": "Brooklyn",
+          "country": "US",
+          "addressLine1": "384 Court Street",
+          "postalCode": "11231",
+          "date": "2026-12-03",
+          "journal": false,
+          "organization": "Briarholt Cheesemonger",
+          "why": "Preparing for 2027 Certified Cheesemonger exam window after holiday rush."
+        },
+        {
+          "key": "j18",
+          "firstName": "Silvano",
+          "lastName": "Bertolini",
+          "gender": "Male",
+          "title": "Casaro",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Parma",
+          "country": "IT",
+          "addressLine1": "Strada Farini 32",
+          "postalCode": "43121",
+          "date": "2026-12-04",
+          "journal": true,
+          "organization": "Birchmoor Creamery",
+          "why": "Joined for export traceability resources and raw-milk aging research in the journal."
+        },
+        {
+          "key": "j19",
+          "firstName": "Hannah",
+          "lastName": "Wainwright",
+          "gender": "Female",
+          "title": "Pasteurization Specialist",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Somerset",
+          "country": "GB",
+          "addressLine1": "16 High Street, Bruton",
+          "postalCode": "BA10 0AA",
+          "date": "2026-12-04",
+          "journal": false,
+          "organization": "Gorsemere Cheese Co.",
+          "why": "Enrolled for HACCP continuing education credits before year-end."
+        },
+        {
+          "key": "j20",
+          "firstName": "Bastian",
+          "lastName": "Schröder",
+          "gender": "Male",
+          "title": "Käsermeister",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Münster",
+          "country": "DE",
+          "addressLine1": "Prinzipalmarkt 21",
+          "postalCode": "48143",
+          "date": "2026-12-05",
+          "journal": true,
+          "organization": "Nettlewick Creamery",
+          "why": "Joined to contribute European Gouda and washed-rind market data to ICF advocacy."
+        },
+        {
+          "key": "j21",
+          "firstName": "Lorena",
+          "lastName": "Villalobos",
+          "gender": "Female",
+          "title": "Coordinadora de Calidad",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Querétaro",
+          "country": "MX",
+          "addressLine1": "Av. Constituyentes 145",
+          "postalCode": "76030",
+          "date": "2026-12-06",
+          "journal": false,
+          "organization": "Sorrelgate Cheese Co.",
+          "why": "Joined on the lot-code traceability deadline to track cross-border labeling rules."
+        },
+        {
+          "key": "j22",
+          "firstName": "Grant",
+          "lastName": "Halvorsen",
+          "gender": "Male",
+          "title": "Milk Procurement Analyst",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Madison",
+          "country": "US",
+          "addressLine1": "712 Williamson Street",
+          "postalCode": "53703",
+          "date": "2026-12-07",
+          "journal": true,
+          "organization": "Briarholt Cheese Co.",
+          "why": "Joined following the Class III milk price rebound analysis for Q1 hedging insights."
+        },
+        {
+          "key": "j23",
+          "firstName": "Maaike",
+          "lastName": "Van Der Berg",
+          "gender": "Female",
+          "title": "Quality Assurance Cheesemaker",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Gouda",
+          "country": "NL",
+          "addressLine1": "Markt 44",
+          "postalCode": "2801 JJ",
+          "date": "2026-12-08",
+          "journal": true,
+          "organization": "Stonewick Creamery",
+          "why": "Joined to follow specialty Gouda pricing series advocacy and journal papers."
+        },
+        {
+          "key": "j24",
+          "firstName": "Tadhg",
+          "lastName": "Dunphy",
+          "gender": "Male",
+          "title": "Farmstead Cheesemaker",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Kilkenny",
+          "country": "IE",
+          "addressLine1": "23 Kieran Street",
+          "postalCode": "R95 X2P1",
+          "date": "2026-12-08",
+          "journal": false,
+          "organization": "Speltmoor Creamery",
+          "why": "Taking over family vat operations in 2027 succession transition."
+        },
+        {
+          "key": "j25",
+          "firstName": "Mallory",
+          "lastName": "Pritchard",
+          "gender": "Female",
+          "title": "Specialty Cheese Buyer",
+          "segment": "Retailer",
+          "tier": "Individual",
+          "city": "Seattle",
+          "country": "US",
+          "addressLine1": "1912 Pike Place",
+          "postalCode": "98101",
+          "date": "2026-12-09",
+          "journal": false,
+          "organization": "Mongers' Row",
+          "why": "Joined after the holiday blue cheese timing spotlight to connect with small-batch seasonal makers."
+        },
+        {
+          "key": "j26",
+          "firstName": "Bautista",
+          "lastName": "Mendizabal",
+          "gender": "Male",
+          "title": "Maestro Quesero",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Tandil",
+          "country": "AR",
+          "addressLine1": "Av. España 640",
+          "postalCode": "B7000",
+          "date": "2026-12-10",
+          "journal": false,
+          "organization": "Quillbrook Creamery",
+          "why": "Joined for export readiness standards and aging cave humidity benchmarks."
+        },
+        {
+          "key": "j27",
+          "firstName": "Tamsin",
+          "lastName": "Crowther",
+          "gender": "Female",
+          "title": "Dairy Curriculum Lecturer",
+          "segment": "Educator",
+          "tier": "Individual",
+          "city": "Guelph",
+          "country": "CA",
+          "addressLine1": "58 Gordon Street",
+          "postalCode": "N1G 1Y2",
+          "date": "2026-12-11",
+          "journal": true,
+          "organization": "Gildermere Dairy Institute",
+          "why": "Joined to align 2027 dairy extension syllabus with ICF credentialing calendars."
+        },
+        {
+          "key": "j28",
+          "firstName": "Torben",
+          "lastName": "Skovgaard",
+          "gender": "Male",
+          "title": "Shop Manager",
+          "segment": "Retailer",
+          "tier": "Individual",
+          "city": "Aarhus",
+          "country": "DK",
+          "addressLine1": "Jægergårdsgade 52",
+          "postalCode": "8000",
+          "date": "2026-12-11",
+          "journal": false,
+          "organization": "Nettlewick Cheesemonger",
+          "why": "Checking 2027 credential renewal requirements for Nordic retail staff."
+        },
+        {
+          "key": "j29",
+          "firstName": "Courtney",
+          "lastName": "Wetherell",
+          "gender": "Female",
+          "title": "Assistant Cheesemaker",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Asheville",
+          "country": "US",
+          "addressLine1": "174 Haywood Road",
+          "postalCode": "28806",
+          "date": "2026-12-12",
+          "journal": false,
+          "organization": "Alderwick Creamery",
+          "why": "Using year-end professional development stipend for Cheese Foundations study."
+        },
+        {
+          "key": "j30",
+          "firstName": "Evan",
+          "lastName": "McCullough",
+          "gender": "Male",
+          "title": "Culture Technical Rep",
+          "segment": "Supplier",
+          "tier": "Individual",
+          "city": "Portland",
+          "country": "US",
+          "addressLine1": "825 SE Hawthorne Boulevard",
+          "postalCode": "97214",
+          "date": "2026-12-13",
+          "journal": true,
+          "organization": "Bergstrom Cultures Co.",
+          "why": "Joined to track federal standards of identity updates affecting starter culture specs."
+        },
+        {
+          "key": "j31",
+          "firstName": "Chiara",
+          "lastName": "Zamboni",
+          "gender": "Female",
+          "title": "Responsabile Banco Formaggi",
+          "segment": "Retailer",
+          "tier": "Individual",
+          "city": "Reggio Emilia",
+          "country": "IT",
+          "addressLine1": "Via Emilia Santo Stefano 19",
+          "postalCode": "42121",
+          "date": "2026-12-14",
+          "journal": false,
+          "organization": "Aspenholt Cheesemonger",
+          "why": "Joined for retail merchandising benchmarks during a quieter December holiday counter."
+        },
+        {
+          "key": "j32",
+          "firstName": "Nikolaos",
+          "lastName": "Papadimitriou",
+          "gender": "Male",
+          "title": "Production Supervisor",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Trikala",
+          "country": "GR",
+          "addressLine1": "Asklipiou 28",
+          "postalCode": "421 00",
+          "date": "2026-12-14",
+          "journal": false,
+          "organization": "Wrenfield Dairy",
+          "why": "Joined for brine management and export documentation resources."
+        },
+        {
+          "key": "j33",
+          "firstName": "Kelsey",
+          "lastName": "Davenport",
+          "gender": "Female",
+          "title": "Head Cheesemaker",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Ithaca",
+          "country": "US",
+          "addressLine1": "206 North Tioga Street",
+          "postalCode": "14850",
+          "date": "2026-12-15",
+          "journal": true,
+          "organization": "Whistling Doe Dairy",
+          "why": "Joined after the Northeast holiday blue spotlight to network with regional farmstead peers."
+        },
+        {
+          "key": "j34",
+          "firstName": "Lukas",
+          "lastName": "Abegg",
+          "gender": "Male",
+          "title": "Käser",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Gruyères",
+          "country": "CH",
+          "addressLine1": "Rue du Bourg 12",
+          "postalCode": "1663",
+          "date": "2026-12-16",
+          "journal": true,
+          "organization": "Rushfen Cheese Co.",
+          "why": "Joined to document Swiss-style pricing gaps relative to US cheddar block benchmarks."
+        },
+        {
+          "key": "j35",
+          "firstName": "Beatriz",
+          "lastName": "Guerreiro",
+          "gender": "Female",
+          "title": "Proprietária",
+          "segment": "Retailer",
+          "tier": "Individual",
+          "city": "Serpa",
+          "country": "PT",
+          "addressLine1": "Rua das Portas de Moura 11",
+          "postalCode": "7830-352",
+          "date": "2026-12-16",
+          "journal": false,
+          "organization": "Cellar & Cloth",
+          "why": "Joined for raw sheep's-milk aging advocacy and retail preservation guides."
+        },
+        {
+          "key": "j36",
+          "firstName": "Spencer",
+          "lastName": "Kowalewski",
+          "gender": "Male",
+          "title": "Dairy Economist & Instructor",
+          "segment": "Educator",
+          "tier": "Individual",
+          "city": "Sonoma",
+          "country": "US",
+          "addressLine1": "445 First Street West",
+          "postalCode": "95476",
+          "date": "2026-12-17",
+          "journal": true,
+          "organization": "Briarholt Dairy Institute",
+          "why": "Joined to incorporate federal monthly production report guides into producer workshops."
+        },
+        {
+          "key": "j37",
+          "firstName": "Citlali",
+          "lastName": "Mondragon",
+          "gender": "Female",
+          "title": "Productora Artesanal",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Oaxaca",
+          "country": "MX",
+          "addressLine1": "Calle Macedonio Alcalá 308",
+          "postalCode": "68000",
+          "date": "2026-12-18",
+          "journal": false,
+          "organization": "Maplefen Cheese Co.",
+          "why": "Joined for small-producer food safety certification pathways in 2027."
+        },
+        {
+          "key": "j38",
+          "firstName": "Dorian",
+          "lastName": "Vasseur",
+          "gender": "Male",
+          "title": "Chef de Cave",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Rodez",
+          "country": "FR",
+          "addressLine1": "14 Place du Bourg",
+          "postalCode": "12000",
+          "date": "2026-12-18",
+          "journal": false,
+          "organization": "Quernstone Creamery",
+          "why": "Joined for cave airflow and mold-ripened inventory tracking resources."
+        },
+        {
+          "key": "j39",
+          "firstName": "Piper",
+          "lastName": "Weatherby",
+          "gender": "Non-binary",
+          "title": "Cheese Counter Lead",
+          "segment": "Retailer",
+          "tier": "Individual",
+          "city": "Sonoma",
+          "country": "US",
+          "addressLine1": "520 Broadway",
+          "postalCode": "95476",
+          "date": "2026-12-19",
+          "journal": false,
+          "organization": "The Brined Board",
+          "why": "Signed up to prepare for 2027 sensory evaluation credentialing."
+        },
+        {
+          "key": "j40",
+          "firstName": "Mads",
+          "lastName": "Christoffersen",
+          "gender": "Male",
+          "title": "Mejerist",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Nykøbing Mors",
+          "country": "DK",
+          "addressLine1": "Algade 19",
+          "postalCode": "7900",
+          "date": "2026-12-20",
+          "journal": false,
+          "organization": "Tarnwick Cheese Co.",
+          "why": "Joined for export packaging traceability standards."
+        },
+        {
+          "key": "j41",
+          "firstName": "Phoebe",
+          "lastName": "Langford",
+          "gender": "Female",
+          "title": "Cheesemaker",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Hobart",
+          "country": "AU",
+          "addressLine1": "67 Salamanca Place",
+          "postalCode": "7000",
+          "date": "2026-12-20",
+          "journal": true,
+          "organization": "Caseificio Valdorna",
+          "why": "Enrolled using calendar-year training allowance for raw-milk aging research access."
+        },
+        {
+          "key": "j42",
+          "firstName": "Wyatt",
+          "lastName": "Bingham",
+          "gender": "Male",
+          "title": "Plant Quality Supervisor",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Boise",
+          "country": "US",
+          "addressLine1": "408 South 8th Street",
+          "postalCode": "83702",
+          "date": "2026-12-21",
+          "journal": false,
+          "organization": "Cindervale Creamery",
+          "why": "Joined following October Boise workshop referrals and December milk supply outlook."
+        },
+        {
+          "key": "j43",
+          "firstName": "Alistair",
+          "lastName": "McIntyre",
+          "gender": "Male",
+          "title": "Cheesemaker",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Ayrshire",
+          "country": "GB",
+          "addressLine1": "31 Sandgate, Ayr",
+          "postalCode": "KA7 1BG",
+          "date": "2026-12-21",
+          "journal": false,
+          "organization": "Foxcombe Creamery Cooperative",
+          "why": "Joined for farmstead energy cost and milk budgeting resources."
+        },
+        {
+          "key": "j44",
+          "firstName": "Weronika",
+          "lastName": "Kaczmarek",
+          "gender": "Female",
+          "title": "Specjalista ds. Jakości",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Kraków",
+          "country": "PL",
+          "addressLine1": "ul. Karmelicka 29",
+          "postalCode": "31-131",
+          "date": "2026-12-22",
+          "journal": false,
+          "organization": "Rushfen Creamery Cooperative",
+          "why": "Joined for EU-US export compliance templates and HACCP updates."
+        },
+        {
+          "key": "j45",
+          "firstName": "Jared",
+          "lastName": "Stauffer",
+          "gender": "Male",
+          "title": "Creamery Bookkeeper",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Denver",
+          "country": "US",
+          "addressLine1": "1745 Wazee Street",
+          "postalCode": "80202",
+          "date": "2026-12-22",
+          "journal": false,
+          "organization": "Cloverholt Cheese Co.",
+          "why": "Joined for Q1 milk-price forecasting and freight cost accounting tools."
+        },
+        {
+          "key": "j46",
+          "firstName": "Celine",
+          "lastName": "Delaunay",
+          "gender": "Female",
+          "title": "Technicienne Laitière",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Saint-Lô",
+          "country": "FR",
+          "addressLine1": "22 Rue Torteron",
+          "postalCode": "50000",
+          "date": "2026-12-23",
+          "journal": false,
+          "organization": "Alderwick Dairy",
+          "why": "Joined after federal dairy standards revocation notice to review export cheese classifications."
+        },
+        {
+          "key": "j47",
+          "firstName": "Derrick",
+          "lastName": "Van Houten",
+          "gender": "Male",
+          "title": "Regulatory Affairs Specialist",
+          "segment": "Supplier",
+          "tier": "Individual",
+          "city": "Madison",
+          "country": "US",
+          "addressLine1": "309 West Johnson Street",
+          "postalCode": "53703",
+          "date": "2026-12-23",
+          "journal": true,
+          "organization": "Dvorak Cultures Co.",
+          "why": "Joined on the day of the federal food standards revocation post to track ingredient rule impacts."
+        },
+        {
+          "key": "j48",
+          "firstName": "Fiona",
+          "lastName": "MacLeod",
+          "gender": "Female",
+          "title": "Artisan Cheesemaker",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Courtenay",
+          "country": "CA",
+          "addressLine1": "420 5th Street",
+          "postalCode": "V9N 1J8",
+          "date": "2026-12-24",
+          "journal": false,
+          "organization": "Bramblewick Creamery",
+          "why": "Joined for washed-rind cave maintenance and 2027 workshop announcements."
+        },
+        {
+          "key": "j49",
+          "firstName": "Aurelio",
+          "lastName": "Valdespino",
+          "gender": "Male",
+          "title": "Afinador",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Cabrales",
+          "country": "ES",
+          "addressLine1": "Carretera General s/n, Arenas",
+          "postalCode": "33554",
+          "date": "2026-12-25",
+          "journal": false,
+          "organization": "Elderfen Cheese Co.",
+          "why": "Joined for blue cheese maturation and export compliance networking."
+        },
+        {
+          "key": "j50",
+          "firstName": "Shannon",
+          "lastName": "Hildebrand",
+          "gender": "Female",
+          "title": "Operations Accountant",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Brattleboro",
+          "country": "US",
+          "addressLine1": "139 Main Street",
+          "postalCode": "05301",
+          "date": "2026-12-26",
+          "journal": false,
+          "organization": "Quillbrook Cheese Co.",
+          "why": "Joined immediately after reading the three-number milk budget member spotlight."
+        },
+        {
+          "key": "j51",
+          "firstName": "Bachisio",
+          "lastName": "Delogu",
+          "gender": "Male",
+          "title": "Responsabile Stagionatura",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Sassari",
+          "country": "IT",
+          "addressLine1": "Corso Vittorio Emanuele II 54",
+          "postalCode": "07100",
+          "date": "2026-12-27",
+          "journal": true,
+          "organization": "Nornbrook Cheese Co.",
+          "why": "Joined after checking standards of identity changes affecting imported grating cheeses."
+        },
+        {
+          "key": "j52",
+          "firstName": "Florian",
+          "lastName": "Moosbrugger",
+          "gender": "Male",
+          "title": "Senn",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Bregenz",
+          "country": "AT",
+          "addressLine1": "Kaiserstraße 18",
+          "postalCode": "6900",
+          "date": "2026-12-27",
+          "journal": false,
+          "organization": "Dubois Family Dairy",
+          "why": "Joined for raw Alpine milk aging modernization updates."
+        },
+        {
+          "key": "j53",
+          "firstName": "Marjolein",
+          "lastName": "Koster",
+          "gender": "Female",
+          "title": "Dairy Educator",
+          "segment": "Educator",
+          "tier": "Individual",
+          "city": "Alkmaar",
+          "country": "NL",
+          "addressLine1": "Laat 88",
+          "postalCode": "1811 EK",
+          "date": "2026-12-28",
+          "journal": true,
+          "organization": null,
+          "why": "Independent sensory instructor joining for 2027 ICF curriculum materials."
+        },
+        {
+          "key": "j54",
+          "firstName": "Callum",
+          "lastName": "Blackwood",
+          "gender": "Male",
+          "title": "Cheesemonger",
+          "segment": "Retailer",
+          "tier": "Individual",
+          "city": "Ludlow",
+          "country": "GB",
+          "addressLine1": "12 Broad Street",
+          "postalCode": "SY8 1NG",
+          "date": "2026-12-29",
+          "journal": false,
+          "organization": "Dvorak's Cheese Shop",
+          "why": "Enrolled before year-end to start Certified Cheesemonger prep in January."
+        },
+        {
+          "key": "j55",
+          "firstName": "Kendra",
+          "lastName": "Thibodeaux",
+          "gender": "Female",
+          "title": "Head Cheesemaker",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Austin",
+          "country": "US",
+          "addressLine1": "1204 East 6th Street",
+          "postalCode": "78702",
+          "date": "2026-12-29",
+          "journal": false,
+          "organization": "Dubois Farmstead Creamery",
+          "why": "Joined to plan Q1 milk purchases using ICF's December outlook."
+        },
+        {
+          "key": "j56",
+          "firstName": "Reto",
+          "lastName": "Siegenthaler",
+          "gender": "Male",
+          "title": "Fromager",
+          "segment": "Retailer",
+          "tier": "Individual",
+          "city": "Emmental",
+          "country": "CH",
+          "addressLine1": "Dorfstrasse 33, Langnau",
+          "postalCode": "3550",
+          "date": "2026-12-30",
+          "journal": false,
+          "organization": "Rushfen Cheese & Provisions",
+          "why": "Joined for international specialty retail benchmarking."
+        },
+        {
+          "key": "j57",
+          "firstName": "Wiremu",
+          "lastName": "Teague",
+          "gender": "Male",
+          "title": "Quality & Export Coordinator",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Auckland",
+          "country": "NZ",
+          "addressLine1": "115 Ponsonby Road",
+          "postalCode": "1011",
+          "date": "2026-12-30",
+          "journal": false,
+          "organization": "Cloverholt Creamery Cooperative",
+          "why": "Using remaining 2026 departmental budget for export traceability resources."
+        },
+        {
+          "key": "j58",
+          "firstName": "Chelsea",
+          "lastName": "Abernathy",
+          "gender": "Female",
+          "title": "Cave & Inventory Lead",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Greensboro",
+          "country": "US",
+          "addressLine1": "82 Craftsbury Road",
+          "postalCode": "05841",
+          "date": "2026-12-30",
+          "journal": true,
+          "organization": "Emberlea Creamery",
+          "why": "Joined while running year-end cave counts to access 2027 aging benchmarks."
+        },
+        {
+          "key": "j59",
+          "firstName": "Severin",
+          "lastName": "Zürcher",
+          "gender": "Male",
+          "title": "Käsereiberater",
+          "segment": "Producer",
+          "tier": "Individual",
+          "city": "Bern",
+          "country": "CH",
+          "addressLine1": "Kramgasse 47",
+          "postalCode": "3011",
+          "date": "2026-12-31",
+          "journal": true,
+          "organization": "Quincewick Cheese Co.",
+          "why": "Year-end sign-up for specialty pricing series documentation and journal subscription."
+        },
+        {
+          "key": "j60",
+          "firstName": "Blythe",
+          "lastName": "Pennington",
+          "gender": "Female",
+          "title": "Program Instructor",
+          "segment": "Educator",
+          "tier": "Individual",
+          "city": "Asheville",
+          "country": "US",
+          "addressLine1": "64 Biltmore Avenue",
+          "postalCode": "28801",
+          "date": "2026-12-31",
+          "journal": false,
+          "organization": "Center for Artisan Dairy Arts",
+          "why": "Renewed professional focus with year-end educator membership for 2027 courses."
+        },
+        {
+          "key": "j61",
+          "firstName": "Julianna",
+          "lastName": "Satterfield",
+          "gender": "Female",
+          "title": "Home Cheesemaker",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Portland",
+          "country": "US",
+          "addressLine1": "2415 NE Alberta Street",
+          "postalCode": "97211",
+          "date": "2026-12-02",
+          "journal": false,
+          "organization": null,
+          "why": "Joined for home blue-cheese aging tips during the holidays."
+        },
+        {
+          "key": "j62",
+          "firstName": "Warren",
+          "lastName": "Pemberthy",
+          "gender": "Male",
+          "title": "Retired Architect & Cheese Blogger",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Brooklyn",
+          "country": "US",
+          "addressLine1": "157 Garfield Place",
+          "postalCode": "11215",
+          "date": "2026-12-05",
+          "journal": true,
+          "organization": null,
+          "why": "Gifted himself an ICF membership and journal subscription for holiday reading."
+        },
+        {
+          "key": "j63",
+          "firstName": "Chihiro",
+          "lastName": "Yanagisawa",
+          "gender": "Female",
+          "title": "Wine & Cheese Sommelier",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Hokkaido",
+          "country": "JP",
+          "addressLine1": "7-1 Minami 2 Jonishi, Chuo-ku",
+          "postalCode": "060-0062",
+          "date": "2026-12-07",
+          "journal": false,
+          "organization": null,
+          "why": "Joined to follow international artisan cheese spotlights and tasting notes."
+        },
+        {
+          "key": "j64",
+          "firstName": "Benoit",
+          "lastName": "Charpentier",
+          "gender": "Male",
+          "title": "Amateur Affineur",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Annecy",
+          "country": "FR",
+          "addressLine1": "24 Avenue d'Albigny",
+          "postalCode": "74000",
+          "date": "2026-12-09",
+          "journal": false,
+          "organization": null,
+          "why": "Joined after reading the December blue cheese release calendar spotlight."
+        },
+        {
+          "key": "j65",
+          "firstName": "Megan",
+          "lastName": "Fitzsimmons",
+          "gender": "Female",
+          "title": "Culinary Writer",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Chicago",
+          "country": "US",
+          "addressLine1": "2134 North Halsted Street",
+          "postalCode": "60614",
+          "date": "2026-12-12",
+          "journal": true,
+          "organization": null,
+          "why": "Joined to follow US cheese standards of identity coverage and producer profiles."
+        },
+        {
+          "key": "j66",
+          "firstName": "Ludovico",
+          "lastName": "Cravero",
+          "gender": "Male",
+          "title": "Gastronomy Student",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Bra",
+          "country": "IT",
+          "addressLine1": "Via Cavour 18",
+          "postalCode": "12042",
+          "date": "2026-12-14",
+          "journal": false,
+          "organization": null,
+          "why": "Inspired by the November Bra workshop buzz among local classmates."
+        },
+        {
+          "key": "j67",
+          "firstName": "Skylar",
+          "lastName": "Van Valkenburg",
+          "gender": "Non-binary",
+          "title": "Sourdough & Curd Hobbyist",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Seattle",
+          "country": "US",
+          "addressLine1": "4312 Fremont Avenue North",
+          "postalCode": "98103",
+          "date": "2026-12-16",
+          "journal": false,
+          "organization": null,
+          "why": "Holiday gift membership for home fermentation and washed-rind projects."
+        },
+        {
+          "key": "j68",
+          "firstName": "Gemma",
+          "lastName": "Houghton",
+          "gender": "Female",
+          "title": "Food Tour Guide",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Hobart",
+          "country": "AU",
+          "addressLine1": "102 Elizabeth Street",
+          "postalCode": "7000",
+          "date": "2026-12-18",
+          "journal": false,
+          "organization": null,
+          "why": "Joined to deepen Tasmanian farmstead cheese knowledge for 2027 tours."
+        },
+        {
+          "key": "j69",
+          "firstName": "Trenton",
+          "lastName": "Merriweather",
+          "gender": "Male",
+          "title": "Software Engineer & Turophile",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Austin",
+          "country": "US",
+          "addressLine1": "908 South Congress Avenue",
+          "postalCode": "78704",
+          "date": "2026-12-20",
+          "journal": false,
+          "organization": null,
+          "why": "Holiday gift membership from family ahead of 2027 tasting events."
+        },
+        {
+          "key": "j70",
+          "firstName": "Anouk",
+          "lastName": "Vermeulen",
+          "gender": "Female",
+          "title": "Cheese Club Organizer",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Alkmaar",
+          "country": "NL",
+          "addressLine1": "Rittersstraat 15",
+          "postalCode": "1811 DP",
+          "date": "2026-12-22",
+          "journal": false,
+          "organization": null,
+          "why": "Joined to curate seasonal European cheese flights for local tasting club."
+        },
+        {
+          "key": "j71",
+          "firstName": "Zachary",
+          "lastName": "Lichtenstein",
+          "gender": "Male",
+          "title": "Home Cellar Enthusiast",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Petaluma",
+          "country": "US",
+          "addressLine1": "318 D Street",
+          "postalCode": "94952",
+          "date": "2026-12-24",
+          "journal": true,
+          "organization": null,
+          "why": "Christmas Eve gift membership including the journal."
+        },
+        {
+          "key": "j72",
+          "firstName": "Paige",
+          "lastName": "Applegate",
+          "gender": "Female",
+          "title": "Farm-to-Table Host",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Burlington",
+          "country": "US",
+          "addressLine1": "74 College Street",
+          "postalCode": "05401",
+          "date": "2026-12-25",
+          "journal": false,
+          "organization": null,
+          "why": "Received annual Enthusiast membership as a holiday gift."
+        },
+        {
+          "key": "j73",
+          "firstName": "Declan",
+          "lastName": "O'Sullivan",
+          "gender": "Male",
+          "title": "Specialty Food Podcaster",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Cork",
+          "country": "IE",
+          "addressLine1": "15 Douglas Street",
+          "postalCode": "T12 W6P2",
+          "date": "2026-12-27",
+          "journal": false,
+          "organization": null,
+          "why": "Joined to research next-generation farmstead succession stories."
+        },
+        {
+          "key": "j74",
+          "firstName": "Valerie",
+          "lastName": "Archambault",
+          "gender": "Female",
+          "title": "Home Cheesemaking Hobbyist",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Saint-Hyacinthe",
+          "country": "CA",
+          "addressLine1": "890 Avenue du Palais",
+          "postalCode": "J2S 5C6",
+          "date": "2026-12-29",
+          "journal": false,
+          "organization": null,
+          "why": "Joined during holiday break to start small-batch camembert projects in 2027."
+        },
+        {
+          "key": "j75",
+          "firstName": "Ross",
+          "lastName": "Chamberlain",
+          "gender": "Male",
+          "title": "Cheese Board Caterer",
+          "segment": "Enthusiast",
+          "tier": "Enthusiast",
+          "city": "Denver",
+          "country": "US",
+          "addressLine1": "2630 Larimer Street",
+          "postalCode": "80205",
+          "date": "2026-12-31",
+          "journal": false,
+          "organization": null,
+          "why": "New Year's Eve sign-up to connect with domestic farmstead producers."
+        }
+      ],
+      "lapses": [
+        {
+          "memberNumber": "ICF-100040",
+          "reason": "Zero event participation over two years; let SmallBusiness membership expire at year-end budget review."
+        },
+        {
+          "memberNumber": "ICF-100049",
+          "reason": "No engagement in 24 months; supplier shifted focus outside artisan dairy."
+        },
+        {
+          "memberNumber": "ICF-100053",
+          "reason": "Zero events attended; consolidated professional dues elsewhere."
+        },
+        {
+          "memberNumber": "ICF-100055",
+          "reason": "Inactive for three years with no event attendance; did not respond to December notices."
+        },
+        {
+          "memberNumber": "ICF-100067",
+          "reason": "Retired from active production after long tenure and zero recent event attendance."
+        },
+        {
+          "memberNumber": "ICF-100069",
+          "reason": "Zero events in 24 months; pivoted teaching schedule away from dairy."
+        },
+        {
+          "memberNumber": "ICF-100084",
+          "reason": "No event engagement since joining; declined year-end renewal."
+        },
+        {
+          "memberNumber": "ICF-100106",
+          "reason": "Shop role changed and zero events attended in two years."
+        },
+        {
+          "memberNumber": "ICF-100107",
+          "reason": "Stepped back from creamery operations; zero event attendance in 24 months."
+        },
+        {
+          "memberNumber": "ICF-100140",
+          "reason": "No portal logins or event attendance in 24 months."
+        },
+        {
+          "memberNumber": "ICF-100145",
+          "reason": "Farmstead merged into neighboring dairy; individual seat no longer needed."
+        },
+        {
+          "memberNumber": "ICF-100147",
+          "reason": "Zero engagement across two-year SmallBusiness term; trimmed retail overhead."
+        },
+        {
+          "memberNumber": "ICF-100176",
+          "reason": "No event attendance in 24 months; opted out of 2027 renewal."
+        },
+        {
+          "memberNumber": "ICF-100201",
+          "reason": "Second-year producer with zero event participation; unresponsive to renewal reminders."
+        },
+        {
+          "memberNumber": "ICF-100222",
+          "reason": "Zero events attended in 24 months; left specialty cheese role."
+        },
+        {
+          "memberNumber": "ICF-100260",
+          "reason": "No engagement over two years; did not renew educator membership."
+        },
+        {
+          "memberNumber": "ICF-100325",
+          "reason": "Zero events attended; concluded temporary dairy curriculum project."
+        },
+        {
+          "memberNumber": "ICF-100331",
+          "reason": "Supplier rep reassigned to non-dairy territory; zero recent events."
+        },
+        {
+          "memberNumber": "ICF-100334",
+          "reason": "Zero team attendance in 24 months; paused SmallBusiness dues for 2027."
+        },
+        {
+          "memberNumber": "ICF-100336",
+          "reason": "No event participation over two years; lapsed without reply."
+        },
+        {
+          "memberNumber": "ICF-100339",
+          "reason": "Zero engagement in 24 months; opted not to renew."
+        },
+        {
+          "memberNumber": "ICF-100354",
+          "reason": "Inactive international member with zero events attended."
+        },
+        {
+          "memberNumber": "ICF-100356",
+          "reason": "Five-year supplier member with zero engagement over past two years."
+        },
+        {
+          "memberNumber": "ICF-100370",
+          "reason": "Enthusiast member with zero event attendance; let membership lapse."
+        },
+        {
+          "memberNumber": "ICF-100388",
+          "reason": "Left retail counter position; zero events in 24 months."
+        },
+        {
+          "memberNumber": "ICF-100405",
+          "reason": "Zero event attendance in 24 months; dropped individual membership and journal."
+        },
+        {
+          "memberNumber": "ICF-100407",
+          "reason": "No engagement since 2024; did not renew."
+        },
+        {
+          "memberNumber": "ICF-100425",
+          "reason": "SmallBusiness account with zero staff participation in 24 months; cut discretionary dues."
+        },
+        {
+          "memberNumber": "ICF-100434",
+          "reason": "Retired from retail management after eight years; zero recent events."
+        },
+        {
+          "memberNumber": "ICF-100437",
+          "reason": "Zero events attended in 24 months; cancelled renewal."
+        },
+        {
+          "memberNumber": "ICF-100466",
+          "reason": "No supplier team usage over two-year term; lapsed at year-end."
+        },
+        {
+          "memberNumber": "ICF-100469",
+          "reason": "Zero event attendance; quieter holiday retail margin prompted dues cut."
+        },
+        {
+          "memberNumber": "ICF-100504",
+          "reason": "Zero engagement in 24 months; shifted focus to general foodservice supply."
+        },
+        {
+          "memberNumber": "ICF-100511",
+          "reason": "Enthusiast with zero events attended; did not renew."
+        },
+        {
+          "memberNumber": "ICF-100517",
+          "reason": "Farmstead succession completed; retiring founder let individual seat lapse."
+        },
+        {
+          "memberNumber": "ICF-100522",
+          "reason": "Zero events in 24 months; covered informally by cooperative peers."
+        },
+        {
+          "memberNumber": "ICF-100562",
+          "reason": "Inactive second-year member with zero event attendance."
+        },
+        {
+          "memberNumber": "ICF-100570",
+          "reason": "Zero events in 24 months; declined renewal invoice."
+        },
+        {
+          "memberNumber": "ICF-100577",
+          "reason": "No engagement in two years; left retail cheese buying."
+        },
+        {
+          "memberNumber": "ICF-100581",
+          "reason": "Zero event attendance in 24 months; focusing on local state guild only."
+        },
+        {
+          "memberNumber": "ICF-100598",
+          "reason": "Enthusiast member with zero events attended; lapsed after holiday reminders."
+        },
+        {
+          "memberNumber": "ICF-100613",
+          "reason": "Zero utilization of SmallBusiness benefits over 24 months."
+        },
+        {
+          "memberNumber": "ICF-100632",
+          "reason": "No event attendance in two years; transitioned out of retail shop."
+        },
+        {
+          "memberNumber": "ICF-100655",
+          "reason": "Zero events in 24 months; opted out during year-end expense review."
+        },
+        {
+          "memberNumber": "ICF-100659",
+          "reason": "Longtime member retiring at end of 2026; zero recent events."
+        },
+        {
+          "memberNumber": "ICF-100667",
+          "reason": "Zero supplier engagement in 24 months; lapsed."
+        },
+        {
+          "memberNumber": "ICF-100704",
+          "reason": "Zero events attended in 24 months; did not renew."
+        },
+        {
+          "memberNumber": "ICF-100749",
+          "reason": "Stepped down from retail buyer role; zero events in 24 months."
+        },
+        {
+          "memberNumber": "ICF-100756",
+          "reason": "Zero event participation over two years; let membership expire."
+        },
+        {
+          "memberNumber": "ICF-100779",
+          "reason": "No events attended in 24 months; unresponsive to December notices."
+        },
+        {
+          "memberNumber": "ICF-100785",
+          "reason": "Zero engagement over two years; cancelled renewal."
+        },
+        {
+          "memberNumber": "ICF-100799",
+          "reason": "First-year SmallBusiness member with zero onboarding or event usage."
+        },
+        {
+          "memberNumber": "ICF-100844",
+          "reason": "Zero events attended in 24 months; paused professional memberships."
+        },
+        {
+          "memberNumber": "ICF-100862",
+          "reason": "No educator event participation in 24 months; did not renew."
+        },
+        {
+          "memberNumber": "ICF-100888",
+          "reason": "First-year Enthusiast gift membership from last December did not renew; zero events."
+        },
+        {
+          "memberNumber": "ICF-100902",
+          "reason": "Zero events in 24 months; left specialty retail."
+        },
+        {
+          "memberNumber": "ICF-100918",
+          "reason": "Inactive retail member with zero events in 24 months."
+        },
+        {
+          "memberNumber": "ICF-100993",
+          "reason": "Zero engagement Enthusiast; opted out of auto-renewal."
+        },
+        {
+          "memberNumber": "ICF-101004",
+          "reason": "No events attended in two years; did not respond to renewal calls."
+        },
+        {
+          "memberNumber": "ICF-101011",
+          "reason": "Zero event attendance in 24 months; dropped retail membership."
+        },
+        {
+          "memberNumber": "ICF-101012",
+          "reason": "Changed roles within culture supplier; zero recent ICF engagement."
+        },
+        {
+          "memberNumber": "ICF-101018",
+          "reason": "Zero events in 24 months; trimmed personal professional dues."
+        },
+        {
+          "memberNumber": "ICF-101058",
+          "reason": "Enthusiast with zero events in 24 months; let membership expire."
+        },
+        {
+          "memberNumber": "ICF-101076",
+          "reason": "Zero event participation over two years; lapsed."
+        },
+        {
+          "memberNumber": "ICF-101089",
+          "reason": "Retired from retail counter after eight-year membership; zero recent events."
+        },
+        {
+          "memberNumber": "ICF-101112",
+          "reason": "Concluded retail career; zero events in past 24 months."
+        },
+        {
+          "memberNumber": "ICF-101115",
+          "reason": "Zero engagement in two years; did not renew."
+        },
+        {
+          "memberNumber": "ICF-101117",
+          "reason": "Zero events attended in 24 months; moved to non-dairy food safety role."
+        },
+        {
+          "memberNumber": "ICF-101123",
+          "reason": "Enthusiast member with zero engagement; lapsed."
+        },
+        {
+          "memberNumber": "ICF-101140",
+          "reason": "First-year holiday Enthusiast joiner with zero event attendance."
+        },
+        {
+          "memberNumber": "ICF-101146",
+          "reason": "Zero events in 24 months; left specialty cheese shop."
+        },
+        {
+          "memberNumber": "ICF-101173",
+          "reason": "No engagement in 24 months; lapsed educator account."
+        },
+        {
+          "memberNumber": "ICF-101223",
+          "reason": "Zero events attended over two years; unresponsive to notices."
+        },
+        {
+          "memberNumber": "ICF-101225",
+          "reason": "Inactive retailer with zero events in 24 months."
+        },
+        {
+          "memberNumber": "ICF-101248",
+          "reason": "Sold small herd in regional consolidation; retiring from active membership."
+        },
+        {
+          "memberNumber": "ICF-101273",
+          "reason": "Zero events attended in two years; declined renewal."
+        },
+        {
+          "memberNumber": "ICF-101341",
+          "reason": "No event engagement in 24 months; did not renew."
+        },
+        {
+          "memberNumber": "ICF-101342",
+          "reason": "Zero team events in two years; closed SmallBusiness account."
+        },
+        {
+          "memberNumber": "ICF-101442",
+          "reason": "Left cheese counter job; zero events in 24 months."
+        },
+        {
+          "memberNumber": "ICF-101463",
+          "reason": "Zero events attended in 24 months; lapsed."
+        },
+        {
+          "memberNumber": "ICF-101489",
+          "reason": "Three-year member with zero recent event attendance; opted not to renew."
+        },
+        {
+          "memberNumber": "ICF-101502",
+          "reason": "First-year producer with zero engagement since joining."
+        },
+        {
+          "memberNumber": "ICF-101562",
+          "reason": "Zero events in 24 months; covered by colleague's membership."
+        },
+        {
+          "memberNumber": "ICF-101566",
+          "reason": "No event attendance over two years; let dues lapse."
+        },
+        {
+          "memberNumber": "ICF-101585",
+          "reason": "Zero engagement in 24 months; left retail sector."
+        },
+        {
+          "memberNumber": "ICF-101634",
+          "reason": "No events attended in two years; unresponsive to renewal emails."
+        },
+        {
+          "memberNumber": "ICF-101771",
+          "reason": "Supplier rep with zero event attendance in 24 months; lapsed."
+        },
+        {
+          "memberNumber": "ICF-101781",
+          "reason": "Three-year Enthusiast with zero recent activity; did not renew."
+        },
+        {
+          "memberNumber": "ICF-101796",
+          "reason": "Zero events in 24 months; reassigned away from dairy accounts."
+        },
+        {
+          "memberNumber": "ICF-101812",
+          "reason": "Inactive international member with zero event attendance."
+        },
+        {
+          "memberNumber": "ICF-101979",
+          "reason": "Zero engagement in 24 months; declined 2027 renewal."
+        },
+        {
+          "memberNumber": "ICF-102002",
+          "reason": "No events attended over two years; left retail role."
+        },
+        {
+          "memberNumber": "ICF-102007",
+          "reason": "Zero events in 24 months; paused individual dues."
+        },
+        {
+          "memberNumber": "ICF-102018",
+          "reason": "Apprenticeship ended and moved outside dairy; zero events."
+        },
+        {
+          "memberNumber": "ICF-102028",
+          "reason": "Zero event attendance in two years; lapsed."
+        },
+        {
+          "memberNumber": "ICF-102429",
+          "reason": "No activity in 24 months; did not renew."
+        },
+        {
+          "memberNumber": "ICF-102458",
+          "reason": "Enthusiast with zero events attended; let membership expire."
+        },
+        {
+          "memberNumber": "ICF-100065",
+          "reason": "Zero educator events in 24 months; opted out of renewal."
+        },
+        {
+          "memberNumber": "ICF-100059",
+          "reason": "First-year member with zero engagement; did not renew."
+        },
+        {
+          "memberNumber": "ICF-100746",
+          "reason": "Zero events attended in 24 months; unresponsive at due date."
+        },
+        {
+          "memberNumber": "ICF-100712",
+          "reason": "First-year educator joiner with zero event attendance; lapsed."
+        },
+        {
+          "memberNumber": "ICF-100601",
+          "reason": "First-year Enthusiast holiday joiner with zero activity."
+        },
+        {
+          "memberNumber": "ICF-100512",
+          "reason": "Unrenewed first-year holiday Enthusiast membership; zero events."
+        },
+        {
+          "memberNumber": "ICF-100978",
+          "reason": "First-year Enthusiast with zero engagement; lapsed."
+        },
+        {
+          "memberNumber": "ICF-100564",
+          "reason": "Zero activity during first year as Enthusiast; did not renew."
+        },
+        {
+          "memberNumber": "ICF-101799",
+          "reason": "First-year retail member with zero events attended; left shop prior to holidays."
+        }
+      ],
+      "tierChanges": [
+        {
+          "memberNumber": "ICF-000111",
+          "tier": "SmallBusiness",
+          "reason": "Upgraded after attending seven events to cover shop mongers preparing for 2027 credential renewals."
+        },
+        {
+          "memberNumber": "ICF-100308",
+          "tier": "SmallBusiness",
+          "reason": "Expanded from Individual to SmallBusiness to bring assistant cheesemakers onto the Harrowfen Dairy account."
+        },
+        {
+          "memberNumber": "ICF-100415",
+          "tier": "SmallBusiness",
+          "reason": "Farmstead succession milestone: upgraded to SmallBusiness to add next-generation makers after nine events attended."
+        },
+        {
+          "memberNumber": "ICF-100837",
+          "tier": "SmallBusiness",
+          "reason": "Upgraded retail seat to SmallBusiness to enroll counter leads for 2027 sensory and monger training."
+        },
+        {
+          "memberNumber": "ICF-101029",
+          "tier": "SmallBusiness",
+          "reason": "High-engagement educator (nine events) upgraded to SmallBusiness to include adjunct instructors."
+        },
+        {
+          "memberNumber": "ICF-101598",
+          "tier": "SmallBusiness",
+          "reason": "Upgraded supplier membership to SmallBusiness so technical reps can join 2027 workshops."
+        },
+        {
+          "memberNumber": "ICF-100264",
+          "tier": "Corporate",
+          "reason": "Upgraded from SmallBusiness to Corporate following regional creamery consolidation and heavy workshop usage."
+        },
+        {
+          "memberNumber": "ICF-101033",
+          "tier": "Corporate",
+          "reason": "Cooperative expanded to Corporate tier to cover multi-site quality leads tracking traceability and federal cheese standards."
+        },
+        {
+          "memberNumber": "ICF-102413",
+          "tier": "Corporate",
+          "reason": "Upgraded Rowanbrook Creamery Cooperative to Corporate after nine events attended to broaden producer representation."
+        },
+        {
+          "memberNumber": "ICF-102350",
+          "tier": "Individual",
+          "reason": "Downgraded from SmallBusiness to Individual to trim fixed overhead after zero team event usage in 24 months."
+        },
+        {
+          "memberNumber": "ICF-102195",
+          "tier": "Individual",
+          "reason": "Consolidated SmallBusiness account to solo Individual seat following staff restructuring and zero recent event travel."
+        }
+      ],
+      "unpaidRenewals": [
+        "ICF-100191",
+        "ICF-101182",
+        "ICF-101350",
+        "ICF-101591",
+        "ICF-100350",
+        "ICF-100768",
+        "ICF-101497",
+        "ICF-102144",
+        "ICF-102296",
+        "ICF-100582"
+      ],
+      "registrations": []
+    }
+  ]
+}
